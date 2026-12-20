@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Dashboard — ORMITA Analytics Lab</title>
+<style>
+  :root{
+    --bg:#0f172a; --surface:#1e293b; --surface2:#243349; --text:#f1f5f9;
+    --muted:#94a3b8; --accent:#2dd4bf; --accent2:#38bdf8; --warn:#fbbf24; --bad:#f87171;
+    --border:#334155; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:24px}
+  .wrap{max-width:1100px;margin:0 auto}
+  header{margin-bottom:20px}
+  h1{font-size:1.6rem;margin-bottom:6px}
+  .subtitle{color:var(--muted);max-width:70ch}
+  .badge{display:inline-block;background:var(--surface2);border:1px solid var(--border);color:var(--warn);
+    border-radius:999px;padding:2px 12px;font-size:.8rem;margin-top:10px}
+  .filters{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+  .filters label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+  select{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+  .kpi-label{color:var(--muted);font-size:.85rem}
+  .kpi-value{font-size:1.9rem;font-weight:700;margin:4px 0}
+  .kpi-note{font-size:.85rem;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+  h2{font-size:1.05rem;margin-bottom:10px}
+  .takeaway{color:var(--accent);font-size:.92rem;margin-top:10px}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--border)}
+  th{color:var(--muted);font-weight:600}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+  footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
+  @media (max-width:560px){body{padding:14px}h1{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Project Dashboard Title</h1>
+    <p class="subtitle">One sentence: the decision this dashboard supports, for whom, and over what period.</p>
+    <span class="badge">Simulated data — replace with source label when using open data</span>
+  </header>
+
+  <div class="filters">
+    <label>Region
+      <select id="regionFilter">
+        <option value="all">All regions</option>
+        <option value="Riyadh">Riyadh</option>
+        <option value="Jeddah">Jeddah</option>
+        <option value="Dammam">Dammam</option>
+      </select>
+    </label>
+    <label>Category
+      <select id="categoryFilter">
+        <option value="all">All categories</option>
+        <option value="A">Category A</option>
+        <option value="B">Category B</option>
+      </select>
+    </label>
+  </div>
+
+  <section class="kpis">
+    <div class="card"><div class="kpi-label">Headline KPI</div><div class="kpi-value" id="kpi1">—</div><div class="kpi-note">vs target / previous period</div></div>
+    <div class="card"><div class="kpi-label">Second KPI</div><div class="kpi-value" id="kpi2">—</div><div class="kpi-note">unit and definition</div></div>
+    <div class="card"><div class="kpi-label">Value at risk (SAR)</div><div class="kpi-value" id="kpi3">—</div><div class="kpi-note">estimate, assumptions in README</div></div>
+    <div class="card"><div class="kpi-label">Items tracked</div><div class="kpi-value" id="kpi4">—</div><div class="kpi-note">coverage note</div></div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Main chart — what the decision depends on</h2>
+      <svg id="barChart" viewBox="0 0 480 260" width="100%" role="img" aria-label="Bar chart"></svg>
+      <p class="takeaway">Takeaway sentence: what a manager should conclude from this chart.</p>
+    </div>
+    <div class="card">
+      <h2>Priority table — act on these first</h2>
+      <table>
+        <thead><tr><th>Item</th><th>Region</th><th>Risk</th><th>Value (SAR)</th></tr></thead>
+        <tbody id="riskTable"></tbody>
+      </table>
+      <p class="takeaway">Takeaway sentence: who owns the next action and by when.</p>
+    </div>
+  </section>
+
+  <footer>
+    Source: <span id="sourceLabel">simulated data, generation rules in project README</span> ·
+    Period: <span id="periodLabel">—</span> · Methods: Python analysis following the A-to-Z process ·
+    ORMITA Analytics Lab — Mohamed Sameer
+  </footer>
+</div>
+
+<script>
+// Replace this sample payload with aggregates exported by the Python analysis.
+// Keep every number traceable to code that ran; label simulated data honestly.
+const DATA = {
+  kpis: { kpi1: "—", kpi2: "—", kpi3: "—", kpi4: "—" },
+  bars: [
+    { label: "Group 1", value: 42 },
+    { label: "Group 2", value: 35 },
+    { label: "Group 3", value: 27 },
+    { label: "Group 4", value: 18 }
+  ],
+  rows: [
+    { item: "Example item 1", region: "Riyadh", risk: "High", value: "—" },
+    { item: "Example item 2", region: "Jeddah", risk: "Medium", value: "—" },
+    { item: "Example item 3", region: "Dammam", risk: "Low", value: "—" }
+  ]
+};
+
+const riskColor = { High: "var(--bad)", Medium: "var(--warn)", Low: "var(--accent)" };
+
+function renderKpis() {
+  for (const [id, value] of Object.entries(DATA.kpis)) {
+    document.getElementById(id).textContent = value;
+  }
+}
+
+function renderBars() {
+  const svg = document.getElementById("barChart");
+  const max = Math.max(...DATA.bars.map(d => d.value), 1);
+  const barW = 72, gap = 34, base = 220, top = 20;
+  svg.innerHTML = DATA.bars.map((d, i) => {
+    const h = (d.value / max) * (base - top);
+    const x = 30 + i * (barW + gap), y = base - h;
+    return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="6" fill="var(--accent2)"></rect>
+      <text x="${x + barW / 2}" y="${y - 8}" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="600">${d.value}</text>
+      <text x="${x + barW / 2}" y="${base + 22}" text-anchor="middle" fill="var(--muted)" font-size="12">${d.label}</text>`;
+  }).join("") + `<line x1="16" y1="${base}" x2="464" y2="${base}" stroke="var(--border)"></line>`;
+}
+
+function renderTable() {
+  const region = document.getElementById("regionFilter").value;
+  const rows = DATA.rows.filter(r => region === "all" || r.region === region);
+  document.getElementById("riskTable").innerHTML = rows.map(r =>
+    `<tr><td>${r.item}</td><td>${r.region}</td>
+     <td><span class="dot" style="background:${riskColor[r.risk]}"></span>${r.risk}</td>
+     <td>${r.value}</td></tr>`).join("") ||
+    `<tr><td colspan="4">No items for this filter.</td></tr>`;
+}
+
+document.getElementById("regionFilter").addEventListener("change", renderTable);
+document.getElementById("categoryFilter").addEventListener("change", renderTable);
+renderKpis(); renderBars(); renderTable();
+</script>
+</body>
+</html>

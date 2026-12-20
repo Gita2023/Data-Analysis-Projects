@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Data: keep raw/large files out of git; commit generation/download scripts instead
+data/raw/
+*.csv
+!templates/**/sample*.csv
+*.xlsx
+*.parquet
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets
+.env
+*.key
