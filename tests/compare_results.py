@@ -27,7 +27,7 @@ def diff(a, b, path="", out=None):
                 diff(x, y, f"{path}[{i}]", out)
     elif isinstance(a, float) or isinstance(b, float):
         try:
-            if not math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-12):
+            if not (math.isnan(a) and math.isnan(b)) and not math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-12):
                 out.append(f"{path}: {a} -> {b}")
         except TypeError:
             out.append(f"{path}: {a!r} -> {b!r}")
