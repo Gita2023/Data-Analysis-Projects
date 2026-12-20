@@ -2,7 +2,7 @@
 
 ## At a glance
 
-**Headline finding:** Saudi unemployment fell from 7.1% (2024Q2) to 6.5% (2026Q2), but Saudi labour-force participation fell further — from a 51.5% peak (2024Q3) to 48.7% — so the Saudi employment-to-population ratio dropped 1.7 pp to 45.5%. The unemployment improvement is partly a smaller denominator, not only more jobs.
+**Headline finding:** Saudi unemployment fell from 7.1% (2024Q2) to 6.5% (2026Q2), but Saudi labour-force participation fell further — from a 51.5% peak (2024Q3) to 48.7% — so the Saudi employment-to-population ratio dropped 1.7 pp to 45.5%. The employment ratio fell because participation fell, so the lower unemployment rate does not mean more Saudis are working.
 
 **Data:** Fully real published data, no simulated layer. GASTAT Labour Force Survey Table 1, 2024Q2–2026Q2: 243 rows (216 primary from GASTAT PDFs on stats.gov.sa, 27 secondary for 2026Q2 — see the plain statement below). Every row carries a source URL and a primary/secondary flag.
 
@@ -12,11 +12,11 @@
 
 ![Saudi Labour Market Monitor — headline figure](reports/figures/unemployment_by_nationality.svg)
 
-> **Sensitivity — what is assumed vs robust:** Nothing here is simulated, so there are no generator assumptions to recover. The fragile parts are survey noise (rates published to one decimal from a ~96,000-dwelling quarterly sample), bulletin revisions between releases, and the 2026Q2 rows, which are secondary-flagged. Trend slopes over nine quarters are descriptive, not causal.
+> **Sensitivity — what is assumed vs robust:** Nothing here is simulated, so there are no generator assumptions to recover. The fragile parts are survey noise (rates published to one decimal from a ~96,000-dwelling quarterly sample (bulletin methodology section: "a sample size of about 96,000 dwellings per quarter")), bulletin revisions between releases, and the 2026Q2 rows, which are secondary-flagged. Trend slopes over nine quarters are descriptive, not causal.
 
 **Problem.** Saudi unemployment headlines mix three different labour markets: Saudi nationals (6.5% in 2026Q2), non-Saudi residents (1.3%), and the blended total (3.0%). Policy and hiring decisions aimed at Saudization need the Saudi series — and need participation and the employment ratio beside it, because the unemployment rate can fall while fewer Saudis are actually working.
 
-**Data honesty — plain statement on sources.** 2024Q2–2026Q1 rows are transcribed from the primary GASTAT Labor Market Statistics bulletin PDFs on stats.gov.sa. **2026Q2 figures are only available here from a secondary reproduction of the GASTAT bulletin** (the primary PDF was not retrievable from stats.gov.sa at retrieval on 2026-12-20); those 27 rows are flagged `source_type = secondary` in the CSV and should be re-verified against the primary release before operational use. Each quarter is taken from the latest bulletin containing it, because bulletins occasionally revise earlier quarters.
+**Data honesty — plain statement on sources.** 2024Q2–2026Q1 rows are transcribed from the primary GASTAT Labor Market Statistics bulletin PDFs on stats.gov.sa. **2026Q2 figures are only available here from a secondary reproduction of the GASTAT bulletin** (the primary PDF was not retrievable from stats.gov.sa at retrieval on 2026-12-20); those 27 rows are flagged `source_type = secondary` in the CSV and should be re-verified against the primary release before operational use. Rechecked 2026-12-20: the secondary PDF URL opens live and reproduces the full bulletin including Table 1 and methodology; the primary release page exists at https://www.stats.gov.sa/en/w/labor-market-statistics-q2-of-2026 (released 30 September 2026) but its PDF was still not directly retrievable, and the 2026Q2 headline figures corroborate press reporting of the same release (e.g. https://www.argaam.com/en/article/articledetail/id/1940210). Each quarter is taken from the latest bulletin containing it, because bulletins occasionally revise earlier quarters.
 
 ## Findings (published data)
 
@@ -36,7 +36,7 @@
 - **Participation trend is the statistically clear one.** Saudi participation trend −0.36 pp/quarter (p = 0.003, OLS on 9 quarters); Saudi unemployment trend −0.08 pp/quarter (p = 0.23) — indistinguishable from flat once the Q3 seasonal spikes are in the window.
 - **Seasonality dominates the unemployment wiggle.** Mean Saudi unemployment by quarter-of-year: Q1 6.35%, Q2 6.80%, Q3 7.65%, Q4 7.10% (only 2–3 observations per quarter — indicative, not a seasonal adjustment). Both Q3s in the window are the local maxima (7.8%, 7.5%).
 - **Gender gap narrowing from a high level.** Saudi female unemployment 12.8% → 9.6%; the gap to Saudi males narrowed to 4.8 pp. But Saudi female participation also eased (35.4% → 33.7%), and the participation gap remains 30.2 pp.
-- **Forecast check, honestly weak.** Holding out 2026Q1–Q2: seasonal-naive MAE 0.20 pp beats trend (0.57 pp) and naive (0.75 pp) — with two holdout points that is a hint about seasonality, not a validated model. Next-quarter (2026Q3) trend forecast 6.54% vs seasonal-naive 7.50%; the gap between methods is the honest uncertainty statement.
+- **Forecast check, honestly weak.** Holding out 2026Q1–Q2: seasonal-naive MAE 0.20 pp beats trend (0.57 pp) and naive (0.75 pp) — with two holdout points that is a hint about seasonality, not a validated model. No single next-quarter forecast is quoted: two holdout points cannot support one, and the gap between methods is the honest uncertainty statement.
 - **Correlation is not the story.** Participation vs unemployment correlation is +0.26 in levels and −0.12 in quarterly differences (n = 9 / 8) — neither supports a mechanical "participation down ⇒ unemployment down" reading at this frequency; the decomposition above is arithmetic, not causation.
 
 ![Saudi participation and employment ratio](reports/figures/saudi_participation_employment.svg)

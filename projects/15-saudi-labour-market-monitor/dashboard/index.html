@@ -78,7 +78,7 @@ lineChart('gChart',[
 document.getElementById('uTake').textContent=
  `Saudi unemployment fell from ${k.saudi_unemployment_first.toFixed(1)}% (2024Q2) to ${k.saudi_unemployment_last.toFixed(1)}% (2026Q2), with a low of ${k.saudi_unemployment_min.toFixed(1)}% in ${k.saudi_unemployment_min_quarter}. The total-population rate (${k.total_unemployment_last.toFixed(1)}%) blends in non-Saudi residents at ${k.nonsaudi_unemployment_last.toFixed(1)}%.`;
 document.getElementById('pTake').textContent=
- `Saudi participation peaked at ${k.saudi_participation_peak.toFixed(1)}% in ${k.saudi_participation_peak_quarter} and eased to ${k.saudi_participation_last.toFixed(1)}% — so part of the unemployment improvement is a smaller denominator, not only more jobs.`;
+ `Saudi participation peaked at ${k.saudi_participation_peak.toFixed(1)}% in ${k.saudi_participation_peak_quarter} and eased to ${k.saudi_participation_last.toFixed(1)}% — so the employment ratio fell with participation — the lower unemployment rate does not mean more Saudis are working.`;
 document.getElementById('gTake').textContent=
  `Saudi female unemployment fell from ${k.saudi_female_unemployment_first.toFixed(1)}% to ${k.saudi_female_unemployment_last.toFixed(1)}%, but the gap to Saudi males is still ${k.gender_unemployment_gap_last_pp.toFixed(1)} pp.`;
 const d=k.decomposition_saudi_employment;
