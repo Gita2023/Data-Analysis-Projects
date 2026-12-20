@@ -13,13 +13,13 @@ By **Mohamed Sameer** — Data Analyst / Power BI Developer based in Saudi Arabi
 
 ## Why this repo exists
 
-The fifteen projects below start from problems Saudi businesses actually pay to solve: construction projects finishing late and over budget, spare-parts pricing that leaks margin, Ramadan demand that breaks inventory plans, deliveries that miss their SLA, rents that move faster than spreadsheets, workforce turnover that threatens Saudization ratios, water networks losing a third of supply before it is billed, ports whose headline growth hides transshipment risk, desert solar plants losing output to dust between cleans, hotels absorbing a record room-supply pipeline, motor claims stalling between inspection and parts waits, distribution transformers overloading as air-conditioning drives summer peak higher every year, and a Saudi unemployment rate that improves while participation falls.
+The sixteen projects below start from problems Saudi businesses actually pay to solve: construction projects finishing late and over budget, spare-parts pricing that leaks margin, Ramadan demand that breaks inventory plans, deliveries that miss their SLA, rents that move faster than spreadsheets, workforce turnover that threatens Saudization ratios, water networks losing a third of supply before it is billed, ports whose headline growth hides transshipment risk, desert solar plants losing output to dust between cleans, hotels absorbing a record room-supply pipeline, motor claims stalling between inspection and parts waits, distribution transformers overloading as air-conditioning drives summer peak higher every year, and a Saudi unemployment rate that improves while participation falls.
 
 Every project follows the same process, from problem to decision:
 
 **Problem → Data → Cleaning & validation → EDA → Statistics → Modelling → Evaluation → HTML dashboard → Recommendation**
 
-The full method is in [docs/A_TO_Z_PROCESS.md](docs/A_TO_Z_PROCESS.md), the ranked plan in [docs/PROJECT_ROADMAP.md](docs/PROJECT_ROADMAP.md), sector research in [docs/PROJECT_IDEAS.md](docs/PROJECT_IDEAS.md), and every published source in [docs/SOURCES.md](docs/SOURCES.md). The [projects index](projects/README.md) lists all fifteen with Arabic summaries and decision memos.
+The full method is in [docs/A_TO_Z_PROCESS.md](docs/A_TO_Z_PROCESS.md), the ranked plan in [docs/PROJECT_ROADMAP.md](docs/PROJECT_ROADMAP.md), sector research in [docs/PROJECT_IDEAS.md](docs/PROJECT_IDEAS.md), and every published source in [docs/SOURCES.md](docs/SOURCES.md). The [projects index](projects/README.md) lists all sixteen with Arabic summaries and decision memos.
 
 > Data honesty rule: every project uses published/open data, clearly labelled simulated data designed to mirror a real Saudi business process, or a labelled mix of the two. Simulated data is never presented as a real company's data, and no results are invented. Each README leads with a sensitivity note stating which conclusions are assumed by the generator and which are robust — read it before quoting a headline number, because simulated models partly recover the rules built into their generators.
 
@@ -42,6 +42,7 @@ The full method is in [docs/A_TO_Z_PROCESS.md](docs/A_TO_Z_PROCESS.md), the rank
 | 13 | [Motor Claims Settlement Clock](projects/13-motor-claims-settlement-clock/) | Median FNOL→payment was 15.7 days (p90 30.3) in the simulated claim lifecycle; parts wait was the largest bottleneck and import-parts claims took 24.1 vs 12.5 days in-stock. | Mixed: published aggregates + simulated claim lifecycle | [Live dashboard](https://gita2023.github.io/Data-Analysis-Projects/projects/13-motor-claims-settlement-clock/dashboard/) |
 | 14 | [Transformer Summer Overload Risk](projects/14-transformer-summer-overload-risk/) | Simulated units overloaded at least once in summer rose from 4.6% (2023) to 16.2% (2025); the hottest decile caused 92.0% of thermal ageing. | Mixed: published aggregates + real NASA POWER temperature + simulated fleet | [Live dashboard](https://gita2023.github.io/Data-Analysis-Projects/projects/14-transformer-summer-overload-risk/dashboard/) |
 | 15 | [Saudi Labour Market Monitor](projects/15-saudi-labour-market-monitor/) | Saudi unemployment fell 7.1% (2024Q2) to 6.5% (2026Q2), but Saudi participation fell from a 51.5% peak to 48.7%, so the Saudi employment ratio dropped 1.7 pp to 45.5% — the lower unemployment rate does not mean more Saudis are working. | Fully real: GASTAT Labour Force Survey Table 1 (216 primary rows, 27 secondary-flagged for 2026Q2), no simulated layer | [Live dashboard](https://gita2023.github.io/Data-Analysis-Projects/projects/15-saudi-labour-market-monitor/dashboard/) |
+| 16 | [Saudi Retail Trade Monitor](projects/16-saudi-retail-trade-monitor/) | Wholesale/retail revenue growth cooled 13.5% YoY (2025Q3) to 4.0% (2026Q3) while retail e-commerce growth fell 33.9% to 6.6%, narrowing its premium over retail revenue growth from 16.9 pp to 2.7 pp; compensation growth stayed near 10%. | Fully real: GASTAT Wholesale and Retail Trade bulletins (48 primary rows, 13 secondary-flagged for 2026Q2), no simulated layer | [Live dashboard](https://gita2023.github.io/Data-Analysis-Projects/projects/16-saudi-retail-trade-monitor/dashboard/) |
 
 Each project README embeds its headline figure, links the live dashboard, an Arabic summary (`README_AR.md`) and a one-page decision memo (`DECISION_MEMO.md`), and states its limitations. Numbers in READMEs and dashboards come from one `reports/results.json` per project, written by the analysis script, so they cannot drift apart.
 
@@ -50,7 +51,7 @@ Each project README embeds its headline figure, links the live dashboard, an Ara
 - [Excel-Projects](Excel-Projects/) — earlier Excel course projects (tutorial datasets, labelled as such in that folder)
 - [PowerBI-Projects](PowerBI-Projects/) — earlier Power BI course dashboards, including Adventure Works tutorial data
 
-These are kept as a learning record. The fifteen projects above are the current portfolio: Saudi-market problems, published aggregates where available, labelled simulation where operational data is not open, and one fully real-data project (15) with no simulated layer.
+These are kept as a learning record. The sixteen projects above are the current portfolio: Saudi-market problems, published aggregates where available, labelled simulation where operational data is not open, and two fully real-data projects (15, 16) with no simulated layer.
 
 ## Tech stack (as actually used in this repo)
 
@@ -83,7 +84,7 @@ Data-Analysis-Projects/
 ├── README.md                  ← you are here
 ├── index.html                 ← live-dashboard landing page (GitHub Pages)
 ├── docs/                      ← method, roadmap, sector research, sources
-├── projects/                  ← 15 projects, see projects/README.md
+├── projects/                  ← 16 projects, see projects/README.md
 ├── tests/                     ← data-quality and packaging checks
 ├── Excel-Projects/            ← earlier course work (archive)
 ├── PowerBI-Projects/          ← earlier course work (archive)

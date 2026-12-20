@@ -1,6 +1,6 @@
 # Projects index
 
-Fifteen Saudi-market data projects, each following the same pipeline:
+Sixteen Saudi-market data projects, each following the same pipeline:
 problem → data → cleaning & validation → EDA → statistics → modelling →
 evaluation → HTML dashboard → recommendation. Every number in a README or
 dashboard comes from that project's `reports/results.json`, written by its
@@ -24,6 +24,7 @@ aggregates are sourced per row.
 | 13 | [Motor Claims Settlement Clock](13-motor-claims-settlement-clock/) | Median FNOL→payment was 15.7 days (p90 30.3) in the simulated claim lifecycle; parts wait was the largest bottleneck and import-parts claims took 24.1 vs 12.5 days in-stock. | Mixed: published aggregates + simulated claim lifecycle | [Dashboard](https://gita2023.github.io/Data-Analysis-Projects/projects/13-motor-claims-settlement-clock/dashboard/) · [Arabic](13-motor-claims-settlement-clock/README_AR.md) |
 | 14 | [Transformer Summer Overload Risk](14-transformer-summer-overload-risk/) | Simulated units overloaded at least once in summer rose from 4.6% (2023) to 16.2% (2025); the hottest decile caused 92.0% of thermal ageing. | Mixed: published aggregates + real NASA POWER temperature + simulated fleet | [Dashboard](https://gita2023.github.io/Data-Analysis-Projects/projects/14-transformer-summer-overload-risk/dashboard/) · [Arabic](14-transformer-summer-overload-risk/README_AR.md) |
 | 15 | [Saudi Labour Market Monitor](15-saudi-labour-market-monitor/) | Saudi unemployment fell 7.1% (2024Q2) to 6.5% (2026Q2), but Saudi participation fell from a 51.5% peak to 48.7%, so the Saudi employment ratio dropped 1.7 pp to 45.5% — the lower unemployment rate does not mean more Saudis are working. | Fully real: GASTAT Labour Force Survey Table 1 (216 primary rows, 27 secondary-flagged for 2026Q2), no simulated layer | [Dashboard](https://gita2023.github.io/Data-Analysis-Projects/projects/15-saudi-labour-market-monitor/dashboard/) · [Arabic](15-saudi-labour-market-monitor/README_AR.md) |
+| 16 | [Saudi Retail Trade Monitor](16-saudi-retail-trade-monitor/) | Wholesale/retail revenue growth cooled 13.5% YoY (2025Q3) to 4.0% (2026Q3) while retail e-commerce growth fell 33.9% to 6.6%, narrowing its premium over retail revenue growth from 16.9 pp to 2.7 pp; compensation growth stayed near 10%. | Fully real: GASTAT Wholesale and Retail Trade bulletins (48 primary rows, 13 secondary-flagged for 2026Q2), no simulated layer | [Dashboard](https://gita2023.github.io/Data-Analysis-Projects/projects/16-saudi-retail-trade-monitor/dashboard/) · [Arabic](16-saudi-retail-trade-monitor/README_AR.md) |
 
 Run any project from its folder:
 

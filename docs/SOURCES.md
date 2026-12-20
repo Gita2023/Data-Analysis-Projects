@@ -220,3 +220,18 @@ Mawani/SPA primary releases before operational or investment use.
 - GASTAT Labor Market Statistics Q2 2026, Table 1, via secondary reproduction of the bulletin (primary PDF not retrievable from stats.gov.sa at retrieval) — https://ent.news/2026/09/1325.pdf (retrieved 2026-12-20)  
   _in published_labour_market.csv_
 
+## 16 — Saudi Retail Trade Monitor
+
+- GASTAT Wholesale and Retail Trade Statistics bulletins Q3 2025, Q4 2025, Q1 2026, Q3 2026 (primary PDFs, stats.gov.sa) and Q2 2026 (secondary reproduction, ent.news) — per-row URLs in `data/published_retail_trade.csv`.
+- GASTAT Methodology and Quality Report for Wholesale and Retail Trade Statistics (Short-Term Business Statistics Survey; index = quarter value / base-year average).
+- GASTAT Wholesale and Retail Trade Statistics Q3 2025 — https://www.stats.gov.sa/documents/20117/2435267/Wholesale+and+Retail+Trade+Statistics-Q3-+2025+EN.pdf/b93b2a7a-482c-0c7d-28a3-1f047904cd77 (retrieved 2026-12-20)  
+  _in published_retail_trade.csv_
+- GASTAT Wholesale and Retail Trade Statistics Q4 2025 — https://stats.gov.sa/documents/20117/2435267/WR_T._Q4_2025_EN.pdf_fixed_11995404/f8a629ee-c924-79c9-2b73-dce554ab4bb1?t=1772106316761 (retrieved 2026-12-20)  
+  _in published_retail_trade.csv_
+- GASTAT Wholesale and Retail Trade Statistics Q1 2026 — https://www.stats.gov.sa/documents/20117/2435267/WR_T._Q1_2026_EN.pdf_fixed_14796610/615507b2-563d-c979-518d-4d11a9d52657?t=1780157645252 (retrieved 2026-12-20)  
+  _in published_retail_trade.csv_
+- GASTAT Wholesale and Retail Trade Statistics Q2 2026 (secondary reproduction) — https://ent.news/2026/08/307.pdf (retrieved 2026-12-20)  
+  _in published_retail_trade.csv_
+- GASTAT Wholesale and Retail Trade Statistics Q3 2026 — https://www.stats.gov.sa/documents/20117/2435267/WR+T+Q3+2026+EN.pdf/e7918ab3-982c-32e8-dfdf-51e2f6492005?t=1795943101323 (retrieved 2026-12-20)  
+  _in published_retail_trade.csv_
+

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saudi Retail Trade Monitor — ORMITA Analytics Lab</title>
+<style>
+:root{--bg:#0b1c2c;--surface:#12293f;--text:#f1f5f9;--muted:#a8bdd1;--accent:#2dd4bf;--border:#274b6d;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:24px}
+.wrap{max-width:1150px;margin:0 auto}h1{font-size:1.65rem;margin-bottom:6px}
+.subtitle{color:var(--muted);max-width:92ch}
+.badge{display:inline-block;background:#06281f;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:600;margin-top:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.kpi-label{color:var(--muted);font-size:.85rem}.kpi-value{font-size:1.55rem;font-weight:700;margin:4px 0}
+.kpi-note{font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-bottom:14px}
+h2{font-size:1.08rem;margin-bottom:10px}.takeaway{color:var(--accent);font-size:.93rem;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--border)}
+th{color:var(--muted)}.wide{margin-bottom:14px}
+footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
+@media(max-width:560px){body{padding:14px}h1{font-size:1.32rem}}
+</style></head><body><div class="wrap">
+<header><h1>Saudi Retail Trade Monitor: Growth Cooling, E-Commerce Still Ahead</h1>
+<p class="subtitle">Fully real data: GASTAT Wholesale and Retail Trade Statistics bulletins, 2025Q3–2026Q3, year-on-year index changes as first published. Every row carries its source URL and a primary/secondary flag; Q2 2026 is transcribed from a secondary reproduction of the GASTAT bulletin because the primary PDF was not directly retrievable from stats.gov.sa at retrieval. No simulated layer.</p>
+<span class="badge">Fully real published data · no simulated layer · per-row sources</span></header>
+<section class="kpis" id="kpis"></section>
+<section class="grid">
+<div class="card"><h2>Operating revenues, YoY %</h2><svg id="revChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway" id="revTake"></p></div>
+<div class="card"><h2>E-commerce sales, YoY %</h2><svg id="ecoChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway">Retail e-commerce growth fell from 33.9% to 6.6% YoY, but stayed above retail revenue growth in every quarter.</p></div>
+<div class="card"><h2>Employees compensation, YoY %</h2><svg id="compChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway">Compensation growth stayed near 10% while revenue growth cooled — arithmetic, not a causal claim about margins.</p></div>
+<div class="card"><h2>Retail e-commerce premium (pp)</h2><div id="premTable"></div><p class="takeaway">The premium narrowed from 16.9 pp to 2.7 pp: e-commerce is converging toward overall retail growth, not pulling away.</p></div>
+</section>
+<section class="card wide"><h2>Published YoY changes — general index</h2><div id="mainTable"></div>
+<p class="takeaway">Indices are 2023 = 100 (quarter value over base-year average, per GASTAT methodology). Values are as first published; later bulletins revise earlier quarters.</p></section>
+<footer>ORMITA Analytics Lab · Project 16 · Source: GASTAT Wholesale and Retail Trade Statistics bulletins, retrieved 2026-12-20 · Q2 2026 rows are secondary-flagged in the CSV</footer>
+</div>
+<script>
+/*DATA_START*/
+const DATA = {"published": true, "simulated_layer": false, "period": "2025Q3 to 2026Q3", "kpis": {"quarters": ["2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "rows": 61, "primary_rows": 48, "secondary_rows": 13, "general_revenue_yoy_first": 13.5, "general_revenue_yoy_last": 4.0, "general_revenue_yoy_min": 3.2, "general_revenue_yoy_min_quarter": "2026Q2", "retail_revenue_yoy": [17.0, 13.6, 9.6, 5.2, 3.9], "retail_ecommerce_yoy": [33.9, 31.3, 18.4, 13.4, 6.6], "retail_ecommerce_premium_pp": [16.9, 17.7, 8.8, 8.2, 2.7], "compensation_general_yoy": [null, null, 10.1, 9.0, 10.0], "automobile_yoy": [8.9, 6.0, 3.4, 0.6, 4.3], "general_trend_pp_per_quarter": -2.63, "general_trend_p": 0.011, "forecast_eval": {"holdout_quarters": ["2026Q2", "2026Q3"], "actual": [3.2, 4.0], "trend_mae_pp": 1.95, "naive_mae_pp": 3.7}}, "series": {"automobile_sales_yoy": {"general": [8.9, 6.0, 3.4, 0.6, 4.3], "retail": [null, null, null, null, null], "wholesale": [null, null, null, null, null], "motor_vehicles": [null, null, null, null, null]}, "ecommerce_sales_yoy": {"general": [null, null, 13.6, 9.8, 4.8], "retail": [33.9, 31.3, 18.4, 13.4, 6.6], "wholesale": [13.5, 13.0, 10.0, 6.5, 2.7], "motor_vehicles": [5.4, 3.7, 3.2, 2.4, 1.6]}, "employees_compensation_yoy": {"general": [null, null, 10.1, 9.0, 10.0], "retail": [12.6, 12.3, 11.4, 10.8, 12.8], "wholesale": [8.3, 8.8, 8.1, 6.6, 8.3], "motor_vehicles": [9.5, 9.9, 8.2, 5.7, 3.7]}, "operating_revenues_yoy": {"general": [13.5, 10.5, 7.3, 3.2, 4.0], "retail": [17.0, 13.6, 9.6, 5.2, 3.9], "wholesale": [13.3, 8.5, 5.5, 0.8, 2.0], "motor_vehicles": [6.8, 7.3, 5.4, 2.7, 7.6]}}};
+/*DATA_END*/
+const k = DATA.kpis, qs = k.quarters;
+const cards = [
+ ["General revenue growth", k.general_revenue_yoy_first + "% → " + k.general_revenue_yoy_last + "%", "YoY, " + qs[0] + " to " + qs[qs.length-1]],
+ ["Slowest quarter", k.general_revenue_yoy_min + "%", k.general_revenue_yoy_min_quarter + ", general index YoY"],
+ ["Retail e-commerce", k.retail_ecommerce_yoy[0] + "% → " + k.retail_ecommerce_yoy[k.retail_ecommerce_yoy.length-1] + "%", "YoY, still above retail revenue growth"],
+ ["Rows / primary", k.rows + " / " + k.primary_rows, k.secondary_rows + " secondary rows (2026Q2)"],
+];
+document.getElementById("kpis").innerHTML = cards.map(c =>
+ `<div class="card"><div class="kpi-label">${c[0]}</div><div class="kpi-value">${c[1]}</div><div class="kpi-note">${c[2]}</div></div>`).join("");
+function chart(id, measure){
+ const acts = [["general","#2dd4bf"],["retail","#38bdf8"],["wholesale","#fbbf24"],["motor_vehicles","#f87171"]];
+ const all = acts.flatMap(a => DATA.series[measure][a[0]].filter(v => v !== null));
+ const max = Math.max(...all) * 1.15, W = 500, H = 300, pad = 34;
+ let s = "";
+ acts.forEach(([act, col]) => {
+   const vals = DATA.series[measure][act];
+   const pts = vals.map((v,i) => v === null ? null :
+     (pad + i*(W-2*pad)/(qs.length-1)).toFixed(1) + "," + (H-pad-(v/max)*(H-2*pad)).toFixed(1)).filter(Boolean);
+   s += `<polyline points="${pts.join(" ")}" fill="none" stroke="${col}" stroke-width="2.5"/>`;
+   pts.forEach(p => { const [x,y] = p.split(","); s += `<circle cx="${x}" cy="${y}" r="3.5" fill="${col}"/>`; });
+ });
+ qs.forEach((q,i) => { s += `<text x="${pad + i*(W-2*pad)/(qs.length-1)}" y="${H-8}" fill="#a8bdd1" font-size="11" text-anchor="middle">${q}</text>`; });
+ document.getElementById(id).innerHTML = s;
+}
+chart("revChart", "operating_revenues_yoy");
+chart("ecoChart", "ecommerce_sales_yoy");
+chart("compChart", "employees_compensation_yoy");
+document.getElementById("revTake").textContent =
+ `General operating-revenue growth cooled from ${k.general_revenue_yoy_first}% YoY in ${qs[0]} to ${k.general_revenue_yoy_last}% in ${qs[qs.length-1]}, with the low in ${k.general_revenue_yoy_min_quarter}.`;
+document.getElementById("premTable").innerHTML =
+ "<table><tr><th>Quarter</th><th>Retail e-commerce</th><th>Retail revenue</th><th>Premium</th></tr>" +
+ qs.map((q,i) => `<tr><td>${q}</td><td>${k.retail_ecommerce_yoy[i]}%</td><td>${k.retail_revenue_yoy[i]}%</td><td>${k.retail_ecommerce_premium_pp[i]} pp</td></tr>`).join("") + "</table>";
+document.getElementById("mainTable").innerHTML =
+ "<table><tr><th>Quarter</th><th>Revenue</th><th>E-commerce</th><th>Compensation</th><th>Automobile sales</th></tr>" +
+ qs.map((q,i) => `<tr><td>${q}</td><td>${DATA.series.operating_revenues_yoy.general[i]}%</td><td>${DATA.series.ecommerce_sales_yoy.general[i] ?? "not printed"}</td><td>${DATA.series.employees_compensation_yoy.general[i] ?? "not printed"}</td><td>${k.automobile_yoy[i]}%</td></tr>`).join("") + "</table>";
+</script></body></html>
