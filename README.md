@@ -12,7 +12,7 @@ By **Mohamed Sameer** — Data Analyst / Power BI Developer based in Saudi Arabi
 
 ## Why this repo exists
 
-Most portfolio projects analyse tutorial datasets. These projects start from problems Saudi businesses actually pay to solve: construction projects finishing late and over budget, spare-parts pricing that leaks margin, Ramadan demand that breaks inventory plans, deliveries that miss their SLA, rents that move faster than spreadsheets, workforce turnover that threatens Saudization ratios, water networks losing a third of supply before it is billed, ports whose headline growth hides transshipment risk, desert solar plants losing output to dust between cleans, and hotels absorbing a record room-supply pipeline without giving growth back in discounting.
+Most portfolio projects analyse tutorial datasets. These projects start from problems Saudi businesses actually pay to solve: construction projects finishing late and over budget, spare-parts pricing that leaks margin, Ramadan demand that breaks inventory plans, deliveries that miss their SLA, rents that move faster than spreadsheets, workforce turnover that threatens Saudization ratios, water networks losing a third of supply before it is billed, ports whose headline growth hides transshipment risk, desert solar plants losing output to dust between cleans, hotels absorbing a record room-supply pipeline without giving growth back in discounting, motor claims stalling between inspection, estimate approval, workshop queues and parts waits, and distribution transformers overloading as air-conditioning drives summer peak higher every year.
 
 Every project follows the same clear process, from problem to decision:
 
@@ -38,13 +38,15 @@ The full method is documented in [docs/A_TO_Z_PROCESS.md](docs/A_TO_Z_PROCESS.md
 | 10 | [Hajj & Umrah Peak-Capacity Planning](projects/10-hajj-umrah-peak-capacity-planning/) | Ramadan/Hajj demand concentration overwhelms check-in, buses and rooms at peak hours | Published GASTAT/PEP aggregates + simulated operations, Erlang-C staffing, queue simulation, scenario analysis | ✅ Complete |
 | 11 | [Solar Panel Cleaning Optimisation](projects/11-solar-panel-cleaning-optimisation/) | Dust soiling cuts PV output; cleaning costs money and scarce desert water | Real NASA POWER irradiance (4 Saudi sites) + simulated plant operations, soiling-rate regression, cleaning-interval optimisation, water-constraint and sensitivity analysis | ✅ Complete |
 | 12 | [Hotel RevPAR and New Supply Absorption](projects/12-hotel-revpar-new-supply/) | Record room-supply pipeline; which cities absorb new rooms without discounting RevPAR away | Published GASTAT/DataSaudi/Knight Frank aggregates + calibrated simulated hotel panel, RevPAR decomposition, supply-absorption and elasticity analysis, supply-scenario forecasts with break-evens | ✅ Complete |
+| 13 | [Motor Claims Settlement Clock](projects/13-motor-claims-settlement-clock/) | Motor claims stall between inspection, approval, workshop queue and parts wait; complaints follow the tail | Published Insurance Authority/SAMA aggregates + labelled simulated claim lifecycle, stage decomposition, bottleneck Pareto, Kaplan-Meier time-to-settle, leakage-safe breach model, operations scenarios | ✅ Complete |
+| 14 | [Transformer Summer Overload Risk](projects/14-transformer-summer-overload-risk/) | Cooling-driven summer peak overloads a minority of distribution transformers; which units first, and which intervention per riyal | Published SEC/Saudi Energy/GASTAT aggregates + real NASA POWER temperature + labelled simulated fleet, thermal ageing/loss-of-life, temperature-load forecasting, leakage-safe overload risk ranking, intervention scenarios | ✅ Complete |
 
 ## Earlier work in this repo
 
 - [Excel-Projects](Excel-Projects/) — Excel data analysis projects
 - [PowerBI-Projects](PowerBI-Projects/) — Power BI dashboards and reports
 
-Twelve projects are complete, from construction and pricing to water-network leakage, Saudi ports throughput, Hajj/Umrah peak-capacity planning, solar panel cleaning optimisation and hotel RevPAR under new supply. They build on that foundation with Python, statistics and HTML dashboards.
+Fourteen projects are complete, from construction and pricing to water-network leakage, Saudi ports throughput, Hajj/Umrah peak-capacity planning, solar panel cleaning optimisation, hotel RevPAR under new supply, the motor claims settlement clock and transformer summer overload risk. They build on that foundation with Python, statistics and HTML dashboards.
 
 ## Tech stack
 
@@ -87,7 +89,9 @@ Data-Analysis-Projects/
 │   ├── 09-saudi-ports-throughput-monitor/
 │   ├── 10-hajj-umrah-peak-capacity-planning/
 │   ├── 11-solar-panel-cleaning-optimisation/
-│   └── 12-hotel-revpar-new-supply/
+│   ├── 12-hotel-revpar-new-supply/
+│   ├── 13-motor-claims-settlement-clock/
+│   └── 14-transformer-summer-overload-risk/
 └── templates/
     └── project_template/      ← reusable README, Python and dashboard templates
 ```
