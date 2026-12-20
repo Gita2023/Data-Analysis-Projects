@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" font-family="sans-serif">
+<rect width="760" height="380" fill="#ffffff"/><text x="30" y="32" font-size="16" font-weight="bold">Annual solar resource by site, NASA POWER 2023-2025 (real)</text>
+<rect x="60" y="81" width="99" height="229" fill="#d97706"/>
+<text x="110" y="73" font-size="12" text-anchor="middle">2,290.00 kWh/m2</text>
+<text x="110" y="332" font-size="11" text-anchor="middle">NEOM area</text>
+<rect x="220" y="88" width="99" height="222" fill="#d97706"/>
+<text x="270" y="80" font-size="12" text-anchor="middle">2,219.00 kWh/m2</text>
+<text x="270" y="332" font-size="11" text-anchor="middle">Jeddah</text>
+<rect x="380" y="89" width="99" height="221" fill="#d97706"/>
+<text x="430" y="81" font-size="12" text-anchor="middle">2,215.00 kWh/m2</text>
+<text x="430" y="332" font-size="11" text-anchor="middle">Sakaka</text>
+<rect x="540" y="92" width="99" height="218" fill="#d97706"/>
+<text x="590" y="84" font-size="12" text-anchor="middle">2,180.00 kWh/m2</text>
+<text x="590" y="332" font-size="11" text-anchor="middle">Riyadh</text>
+</svg>

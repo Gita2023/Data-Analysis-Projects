@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" font-family="sans-serif">
+<rect width="760" height="380" fill="#ffffff"/><text x="30" y="32" font-size="16" font-weight="bold">Total cost vs fixed cleaning interval (simulated plant)</text>
+<line x1="80" y1="320" x2="730" y2="320" stroke="#94a3b8"/>
+<line x1="80" y1="50" x2="80" y2="320" stroke="#94a3b8"/>
+<polyline points="80,58 87,153 95,207 102,242 110,266 117,281 125,292 132,299 140,306 147,308 155,313 162,315 170,314 177,315 185,311 192,312 200,307 207,307 214,304 222,301 229,302 237,297 244,290 252,295 259,293 267,283 274,283 282,279 289,279 297,275 304,271 312,266 319,255 327,253 334,254 341,245 349,250 356,248 364,243 371,237 379,243 386,233 394,222 401,221 409,220 416,211 424,203 431,202 439,199 446,189 454,198 461,199 469,190 476,182 483,180 491,170 498,171 506,171 513,169 521,167 528,165 536,172 543,168 551,150 558,155 566,142 573,141 581,131 588,131 596,123 603,121 610,112 618,99 625,96 633,106 640,107 648,102 655,102 663,96 670,78 678,75 685,73 693,95 700,103 708,103 715,87 723,73 730,63" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+<text x="380" y="362" font-size="12" text-anchor="middle">cleaning interval, days</text>
+<text x="18" y="190" font-size="12" transform="rotate(-90 18 190)" text-anchor="middle">SAR/year (cleaning + lost energy)</text>
+<text x="80" y="338" font-size="11">3</text>
+<text x="700" y="338" font-size="11">90</text>
+<text x="72" y="54" font-size="11" text-anchor="end">7,850,260</text>
+<text x="72" y="324" font-size="11" text-anchor="end">2,931,252</text>
+<circle cx="177" cy="315" r="5" fill="#dc2626"/><text x="187" y="307" font-size="12">optimum 16 days</text>
+</svg>
