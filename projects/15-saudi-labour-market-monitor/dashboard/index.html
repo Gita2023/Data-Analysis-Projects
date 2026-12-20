@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saudi Labour Market Monitor — ORMITA Analytics Lab</title>
+<style>
+:root{--bg:#0b1c2c;--surface:#12293f;--text:#f1f5f9;--muted:#a8bdd1;--accent:#2dd4bf;--accent2:#38bdf8;--warn:#fbbf24;--bad:#f87171;--border:#274b6d;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:24px}
+.wrap{max-width:1150px;margin:0 auto}h1{font-size:1.65rem;margin-bottom:6px}
+.subtitle{color:var(--muted);max-width:92ch}
+.badge{display:inline-block;background:#06281f;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:600;margin-top:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.kpi-label{color:var(--muted);font-size:.85rem}.kpi-value{font-size:1.55rem;font-weight:700;margin:4px 0}
+.kpi-note{font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-bottom:14px}
+h2{font-size:1.08rem;margin-bottom:10px}.takeaway{color:var(--accent);font-size:.93rem;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--border)}
+th{color:var(--muted)}.wide{margin-bottom:14px}
+footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
+@media(max-width:560px){body{padding:14px}h1{font-size:1.32rem}}
+</style></head><body><div class="wrap">
+<header><h1>Saudi Labour Market Monitor: Unemployment Down, Participation Down Too</h1>
+<p class="subtitle">Fully real data: GASTAT Labour Force Survey Table 1, 2024Q2–2026Q2. Every row carries its source URL and a primary/secondary flag; Q2 2026 is transcribed from a secondary reproduction of the GASTAT bulletin because the primary PDF was not retrievable from stats.gov.sa at retrieval. No simulated layer.</p>
+<span class="badge">Fully real published data · no simulated layer · per-row sources</span></header>
+<section class="kpis" id="kpis"></section>
+<section class="grid">
+<div class="card"><h2>Unemployment by nationality (%)</h2><svg id="uChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway" id="uTake"></p></div>
+<div class="card"><h2>Saudi participation vs employment ratio (%)</h2><svg id="pChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway" id="pTake"></p></div>
+<div class="card"><h2>Saudi unemployment by sex (%)</h2><svg id="gChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway" id="gTake"></p></div>
+<div class="card"><h2>Employment-ratio decomposition (pp, first to last quarter)</h2><div id="decomp"></div><p class="takeaway">The Saudi employment ratio fell because participation fell; lower unemployment offset only part of it.</p></div>
+</section>
+<section class="card wide"><h2>Published table — headline indicators</h2><div id="mainTable"></div>
+<p class="takeaway">Survey estimates for the working-age population (15+), ILO definitions, ~96,000 dwellings per quarter. Rates are published to one decimal; small quarter-to-quarter moves are within survey noise.</p></section>
+<footer>ORMITA Analytics Lab · Project 15 · Source: GASTAT Labor Market Statistics bulletins (Table 1), retrieved 2026-12-20 · Q2 2026 rows are secondary-flagged in the CSV</footer>
+</div>
+<script>
+/*DATA_START*/
+const DATA = {"published": true, "simulated_layer": false, "period": "2024Q2 to 2026Q2", "kpis": {"quarters": ["2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2"], "rows": 243, "primary_rows": 216, "secondary_rows": 27, "saudi_unemployment_first": 7.1, "saudi_unemployment_last": 6.5, "saudi_unemployment_min": 6.3, "saudi_unemployment_min_quarter": "2025Q1", "saudi_unemployment_max": 7.8, "saudi_unemployment_max_quarter": "2024Q3", "total_unemployment_last": 3.0, "nonsaudi_unemployment_last": 1.3, "saudi_participation_first": 50.8, "saudi_participation_last": 48.7, "saudi_participation_peak": 51.5, "saudi_participation_peak_quarter": "2024Q3", "saudi_employment_first": 47.2, "saudi_employment_last": 45.5, "saudi_female_unemployment_first": 12.8, "saudi_female_unemployment_last": 9.6, "saudi_male_unemployment_last": 4.8, "gender_unemployment_gap_last_pp": 4.8, "gender_participation_gap_last_pp": 30.2, "identity_max_abs_error_pp": 0.096, "identity_mean_abs_error_pp": 0.036, "decomposition_saudi_employment": {"employment_ratio_change_pp": -1.7, "participation_effect_pp": -1.95, "unemployment_effect_pp": 0.29}, "saudi_unemployment_trend_pp_per_quarter": -0.083, "saudi_unemployment_trend_p": 0.225, "saudi_participation_trend_pp_per_quarter": -0.357, "saudi_participation_trend_p": 0.003, "corr_participation_unemployment_levels": 0.256, "corr_participation_unemployment_diffs": -0.115, "seasonal_mean_saudi_unemployment_by_quarter": {"Q1": 6.35, "Q2": 6.8, "Q3": 7.65, "Q4": 7.1}, "forecast_eval": {"holdout_quarters": ["2026Q1", "2026Q2"], "actual": [6.4, 6.5], "trend_mae_pp": 0.57, "naive_mae_pp": 0.75, "seasonal_naive_mae_pp": 0.2}, "next_quarter_trend_forecast_saudi_unemployment": 6.54, "next_quarter_seasonal_naive_saudi_unemployment": 7.5}, "series": {"quarters": ["2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2"], "saudi_unemployment": [7.1, 7.8, 7.0, 6.3, 6.8, 7.5, 7.2, 6.4, 6.5], "total_unemployment": [3.3, 3.7, 3.5, 2.8, 3.2, 3.4, 3.5, 3.1, 3.0], "nonsaudi_unemployment": [1.1, 1.4, 1.5, 0.8, 1.4, 1.4, 1.7, 1.5, 1.3], "saudi_participation": [50.8, 51.5, 51.1, 51.3, 49.2, 49.0, 49.5, 49.0, 48.7], "saudi_employment": [47.2, 47.4, 47.5, 48.0, 45.9, 45.3, 45.9, 45.8, 45.5], "saudi_female_unemployment": [12.8, 13.6, 11.9, 10.5, 11.3, 12.1, 10.3, 9.0, 9.6], "saudi_male_unemployment": [4.0, 4.7, 4.3, 4.0, 4.3, 5.0, 5.6, 4.9, 4.8], "saudi_female_participation": [35.4, 36.2, 36.0, 36.3, 34.5, 33.7, 34.5, 33.9, 33.7], "saudi_male_participation": [66.3, 66.9, 66.2, 66.4, 64.0, 64.3, 64.7, 64.2, 63.9]}, "table": [{"quarter": "2024Q2", "saudi_unemployment": 7.1, "total_unemployment": 3.3, "saudi_participation": 50.8, "saudi_employment": 47.2, "saudi_female_unemployment": 12.8, "saudi_male_unemployment": 4.0}, {"quarter": "2024Q3", "saudi_unemployment": 7.8, "total_unemployment": 3.7, "saudi_participation": 51.5, "saudi_employment": 47.4, "saudi_female_unemployment": 13.6, "saudi_male_unemployment": 4.7}, {"quarter": "2024Q4", "saudi_unemployment": 7.0, "total_unemployment": 3.5, "saudi_participation": 51.1, "saudi_employment": 47.5, "saudi_female_unemployment": 11.9, "saudi_male_unemployment": 4.3}, {"quarter": "2025Q1", "saudi_unemployment": 6.3, "total_unemployment": 2.8, "saudi_participation": 51.3, "saudi_employment": 48.0, "saudi_female_unemployment": 10.5, "saudi_male_unemployment": 4.0}, {"quarter": "2025Q2", "saudi_unemployment": 6.8, "total_unemployment": 3.2, "saudi_participation": 49.2, "saudi_employment": 45.9, "saudi_female_unemployment": 11.3, "saudi_male_unemployment": 4.3}, {"quarter": "2025Q3", "saudi_unemployment": 7.5, "total_unemployment": 3.4, "saudi_participation": 49.0, "saudi_employment": 45.3, "saudi_female_unemployment": 12.1, "saudi_male_unemployment": 5.0}, {"quarter": "2025Q4", "saudi_unemployment": 7.2, "total_unemployment": 3.5, "saudi_participation": 49.5, "saudi_employment": 45.9, "saudi_female_unemployment": 10.3, "saudi_male_unemployment": 5.6}, {"quarter": "2026Q1", "saudi_unemployment": 6.4, "total_unemployment": 3.1, "saudi_participation": 49.0, "saudi_employment": 45.8, "saudi_female_unemployment": 9.0, "saudi_male_unemployment": 4.9}, {"quarter": "2026Q2", "saudi_unemployment": 6.5, "total_unemployment": 3.0, "saudi_participation": 48.7, "saudi_employment": 45.5, "saudi_female_unemployment": 9.6, "saudi_male_unemployment": 4.8}]};
+/*DATA_END*/
+const k=DATA.kpis,s=DATA.series;
+const kpiData=[
+ ['Saudi unemployment, latest',k.saudi_unemployment_last.toFixed(1)+'%','2026Q2 (secondary-flagged)'],
+ ['Saudi unemployment, lowest',k.saudi_unemployment_min.toFixed(1)+'%','in '+k.saudi_unemployment_min_quarter],
+ ['Total unemployment, latest',k.total_unemployment_last.toFixed(1)+'%','Saudis + non-Saudis'],
+ ['Saudi participation, latest',k.saudi_participation_last.toFixed(1)+'%','peak '+k.saudi_participation_peak.toFixed(1)+'% in '+k.saudi_participation_peak_quarter],
+ ['Saudi employment ratio',k.saudi_employment_last.toFixed(1)+'%','was '+k.saudi_employment_first.toFixed(1)+'% in 2024Q2'],
+ ['Data rows',k.rows,k.primary_rows+' primary · '+k.secondary_rows+' secondary']
+];
+document.getElementById('kpis').innerHTML=kpiData.map(d=>
+ `<div class="card"><div class="kpi-label">${d[0]}</div><div class="kpi-value">${d[1]}</div><div class="kpi-note">${d[2]}</div></div>`).join('');
+function lineChart(id,seriesList){
+ const svg=document.getElementById(id),W=500,H=300,padL=38,padR=10,padT=14,padB=42;
+ const all=seriesList.flatMap(x=>x.values),min=Math.min(...all)*0.92,max=Math.max(...all)*1.05;
+ const X=i=>padL+i*(W-padL-padR)/(s.quarters.length-1);
+ const Y=v=>H-padB-(v-min)/(max-min)*(H-padT-padB);
+ let out='';
+ for(let g=0;g<=4;g++){const v=min+(max-min)*g/4,y=Y(v);
+  out+=`<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#274b6d" stroke-width="1"/><text x="4" y="${y+4}" fill="#a8bdd1" font-size="11">${v.toFixed(0)}</text>`;}
+ seriesList.forEach(sr=>{
+  out+=`<polyline points="${sr.values.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${sr.color}" stroke-width="2.4"/>`;
+  out+=sr.values.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${sr.color}"/>`).join('');
+ });
+ out+=s.quarters.map((q,i)=>`<text x="${X(i)}" y="${H-22}" fill="#a8bdd1" font-size="10" text-anchor="middle" transform="rotate(-30 ${X(i)} ${H-22})">${q}</text>`).join('');
+ out+=seriesList.map((sr,i)=>`<text x="${padL+i*150}" y="12" fill="${sr.color}" font-size="11">${sr.label}</text>`).join('');
+ svg.innerHTML=out;
+}
+lineChart('uChart',[
+ {label:'Saudi',values:s.saudi_unemployment,color:'#2dd4bf'},
+ {label:'Total',values:s.total_unemployment,color:'#38bdf8'},
+ {label:'Non-Saudi',values:s.nonsaudi_unemployment,color:'#fbbf24'}]);
+lineChart('pChart',[
+ {label:'Participation',values:s.saudi_participation,color:'#38bdf8'},
+ {label:'Employment ratio',values:s.saudi_employment,color:'#2dd4bf'}]);
+lineChart('gChart',[
+ {label:'Saudi females',values:s.saudi_female_unemployment,color:'#f87171'},
+ {label:'Saudi males',values:s.saudi_male_unemployment,color:'#38bdf8'}]);
+document.getElementById('uTake').textContent=
+ `Saudi unemployment fell from ${k.saudi_unemployment_first.toFixed(1)}% (2024Q2) to ${k.saudi_unemployment_last.toFixed(1)}% (2026Q2), with a low of ${k.saudi_unemployment_min.toFixed(1)}% in ${k.saudi_unemployment_min_quarter}. The total-population rate (${k.total_unemployment_last.toFixed(1)}%) blends in non-Saudi residents at ${k.nonsaudi_unemployment_last.toFixed(1)}%.`;
+document.getElementById('pTake').textContent=
+ `Saudi participation peaked at ${k.saudi_participation_peak.toFixed(1)}% in ${k.saudi_participation_peak_quarter} and eased to ${k.saudi_participation_last.toFixed(1)}% — so part of the unemployment improvement is a smaller denominator, not only more jobs.`;
+document.getElementById('gTake').textContent=
+ `Saudi female unemployment fell from ${k.saudi_female_unemployment_first.toFixed(1)}% to ${k.saudi_female_unemployment_last.toFixed(1)}%, but the gap to Saudi males is still ${k.gender_unemployment_gap_last_pp.toFixed(1)} pp.`;
+const d=k.decomposition_saudi_employment;
+document.getElementById('decomp').innerHTML=
+ `<table><tr><th>Component</th><th>pp</th></tr>
+ <tr><td>Employment ratio change</td><td>${d.employment_ratio_change_pp.toFixed(2)}</td></tr>
+ <tr><td>Participation effect</td><td>${d.participation_effect_pp.toFixed(2)}</td></tr>
+ <tr><td>Unemployment effect</td><td>+${d.unemployment_effect_pp.toFixed(2)}</td></tr></table>`;
+document.getElementById('mainTable').innerHTML=
+ '<table><tr><th>Quarter</th><th>Saudi unemp.</th><th>Total unemp.</th><th>Saudi participation</th><th>Saudi employment ratio</th><th>Saudi female unemp.</th><th>Saudi male unemp.</th></tr>'+
+ DATA.table.map(r=>`<tr><td>${r.quarter}</td><td>${r.saudi_unemployment.toFixed(1)}%</td><td>${r.total_unemployment.toFixed(1)}%</td><td>${r.saudi_participation.toFixed(1)}%</td><td>${r.saudi_employment.toFixed(1)}%</td><td>${r.saudi_female_unemployment.toFixed(1)}%</td><td>${r.saudi_male_unemployment.toFixed(1)}%</td></tr>`).join('')+'</table>';
+</script></body></html>

@@ -13,8 +13,8 @@ PROJECTS = sorted(p for p in (ROOT / "projects").iterdir() if p.is_dir())
 
 
 class TestProjects(unittest.TestCase):
-    def test_fourteen_projects(self):
-        self.assertEqual(len(PROJECTS), 14)
+    def test_fifteen_projects(self):
+        self.assertEqual(len(PROJECTS), 15)
 
     def test_each_project_is_complete(self):
         for p in PROJECTS:

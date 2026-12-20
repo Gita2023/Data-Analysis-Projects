@@ -217,3 +217,16 @@ Mawani/SPA primary releases before operational or investment use.
 - GASTAT Household Energy Statistics 2024 — https://stats.gov.sa/documents/20117/2435281/Household_Energy_Statistics_2024_EN.pdf_fixed_9761053/e75adba8-4b9c-ed71-7683-6468baf2744b?t=1764136506880 (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 
+## 15 — Saudi Labour Market Monitor
+
+- GASTAT Labor Market Statistics Q2 2025, Table 1 — https://www.stats.gov.sa/documents/20117/2435273/LMS+Q2_2025_EN.pdf/c596f7f3-bfce-007a-b0ed-83792da1654f (retrieved 2026-12-20)  
+  _in published_labour_market.csv_
+- GASTAT Labor Market Statistics Q3 2025, Table 1 — https://stats.gov.sa/documents/d/guest/lms-q3_2025-en-pdf (retrieved 2026-12-20)  
+  _in published_labour_market.csv_
+- GASTAT Labor Market Statistics Q4 2025, Table 1 — https://www.stats.gov.sa/documents/20117/2435273/LMS_Q4_2025_PR_EN_Press_Release.pdf_fixed_13014555/0864f377-d570-e8bd-a899-114b41ae572e?version=1.0&t=1774932615506&download=true (retrieved 2026-12-20)  
+  _in published_labour_market.csv_
+- GASTAT Labor Market Statistics Q1 2026, Table 1 — https://stats.gov.sa/documents/20117/2435273/Labor+Market+Statistics-+Q1+2026-EN+1.pdf/30ff8f67-d121-d9f8-4740-c68d394c38f9?t=1782815866165 (retrieved 2026-12-20)  
+  _in published_labour_market.csv_
+- GASTAT Labor Market Statistics Q2 2026, Table 1, via secondary reproduction of the bulletin (primary PDF not retrievable from stats.gov.sa at retrieval) — https://ent.news/2026/09/1325.pdf (retrieved 2026-12-20)  
+  _in published_labour_market.csv_
+
