@@ -1,0 +1,529 @@
+{
+ "simulated": true,
+ "period": "2024-01 to 2025-12",
+ "cities": [
+  "Dammam",
+  "Jeddah",
+  "Riyadh"
+ ],
+ "dma_months_clean": 2016,
+ "cleaning_log": [
+  "Raw DMA-month rows 2040, DMAs 84",
+  "After de-duplication: 2016",
+  "Fixed 6 system-input x10 typos (balance check)",
+  "Rebuilt 18 missing billed volumes from the water balance",
+  "Set 8 negative burst placeholders to missing",
+  "Imputed 30 missing mean_pressure_bar with DMA median",
+  "Imputed 20 missing customer_complaints with DMA median",
+  "Imputed 8 missing burst_count with DMA median",
+  "Water-balance max residual after cleaning: 0.20 m3"
+ ],
+ "kpis": {
+  "dma_count": 84,
+  "connections": 451169,
+  "network_km": 2827.66,
+  "system_input_m3_per_year": 200524804.60000002,
+  "nrw_pct": 30.201718670568905,
+  "nrw_pct_ci95": [
+   26.782948441823272,
+   33.752565111189796
+  ],
+  "nrw_m3_per_year": 60561937.350000024,
+  "real_losses_m3_per_year": 50067649.9,
+  "real_losses_pct_input": 24.968307536752484,
+  "apparent_losses_m3_per_year": 7692891.0,
+  "apparent_losses_pct_input": 3.8363787539130203,
+  "unbilled_pct_input": 1.3970319560156796,
+  "loss_value_sar_per_year": 175602261.68,
+  "top10_real_loss_share_pct": 43.38807881613792,
+  "top20_real_loss_share_pct": 60.34721364063865,
+  "bursts_per_year": 1264.0,
+  "bursts_per_km_year": 0.4470127243020731,
+  "median_dma_nrw_pct": 25.18136602668193,
+  "median_real_litres_per_conn_day": 222.49519661833858
+ },
+ "water_balance": [
+  {
+   "component": "Billed authorised",
+   "m3_per_year": 139962867.25,
+   "pct_of_input": 69.79828132943109
+  },
+  {
+   "component": "Unbilled authorised",
+   "m3_per_year": 2801395.6,
+   "pct_of_input": 1.3970319560156796
+  },
+  {
+   "component": "Apparent losses",
+   "m3_per_year": 7692891.0,
+   "pct_of_input": 3.8363787539130203
+  },
+  {
+   "component": "Real losses",
+   "m3_per_year": 50067649.9,
+   "pct_of_input": 24.968307536752484
+  }
+ ],
+ "city_table": [
+  {
+   "city": "Jeddah",
+   "dmas": 28,
+   "connections": 146615,
+   "nrw_pct": 39.28681804500877,
+   "nrw_pct_ci95": [
+    33.30821912389076,
+    44.48962104593832
+   ],
+   "real_litres_per_conn_day": 489.88251718223586,
+   "real_m3_per_year": 26233761.75,
+   "median_pipe_age": 28.4,
+   "corrosive_share_pct": 67.85714285714286
+  },
+  {
+   "city": "Riyadh",
+   "dmas": 28,
+   "connections": 161294,
+   "nrw_pct": 26.91103359244905,
+   "nrw_pct_ci95": [
+    21.495905549829697,
+    33.46300828286165
+   ],
+   "real_litres_per_conn_day": 249.90897241081575,
+   "real_m3_per_year": 14722795.7,
+   "median_pipe_age": 22.6,
+   "corrosive_share_pct": 25.0
+  },
+  {
+   "city": "Dammam",
+   "dmas": 28,
+   "connections": 143260,
+   "nrw_pct": 22.14930901200777,
+   "nrw_pct_ci95": [
+    19.86388201810762,
+    24.337561142463993
+   ],
+   "real_litres_per_conn_day": 174.12265556237503,
+   "real_m3_per_year": 9111092.45,
+   "median_pipe_age": 20.2,
+   "corrosive_share_pct": 71.42857142857143
+  }
+ ],
+ "city_takeaway": "Jeddah runs hottest at 39.3% NRW vs Dammam 22.1% \u2014 consistent with its older pipes (median 28 years) and 68% of DMAs on corrosive soil. City averages still hide the DMA hotspots below.",
+ "pareto_top15": [
+  {
+   "dma_id": "RIY-25",
+   "city": "Riyadh",
+   "real_m3_per_year": 3547610.2,
+   "cum_real_share_pct": 7.0856335519754445
+  },
+  {
+   "dma_id": "JED-22",
+   "city": "Jeddah",
+   "real_m3_per_year": 3126906.95,
+   "cum_real_share_pct": 13.330997487062
+  },
+  {
+   "dma_id": "JED-23",
+   "city": "Jeddah",
+   "real_m3_per_year": 2672957.85,
+   "cum_real_share_pct": 18.669689946841306
+  },
+  {
+   "dma_id": "JED-09",
+   "city": "Jeddah",
+   "real_m3_per_year": 2492309.75,
+   "cum_real_share_pct": 23.647574379160147
+  },
+  {
+   "dma_id": "JED-03",
+   "city": "Jeddah",
+   "real_m3_per_year": 1854518.65,
+   "cum_real_share_pct": 27.35160013971417
+  },
+  {
+   "dma_id": "JED-08",
+   "city": "Jeddah",
+   "real_m3_per_year": 1839371.4,
+   "cum_real_share_pct": 31.025372333283812
+  },
+  {
+   "dma_id": "JED-15",
+   "city": "Jeddah",
+   "real_m3_per_year": 1761749.95,
+   "cum_real_share_pct": 34.54411138638245
+  },
+  {
+   "dma_id": "JED-10",
+   "city": "Jeddah",
+   "real_m3_per_year": 1725193.05,
+   "cum_real_share_pct": 37.98983542864472
+  },
+  {
+   "dma_id": "DAM-16",
+   "city": "Dammam",
+   "real_m3_per_year": 1459586.65,
+   "cum_real_share_pct": 40.90506442963683
+  },
+  {
+   "dma_id": "RIY-06",
+   "city": "Riyadh",
+   "real_m3_per_year": 1243186.95,
+   "cum_real_share_pct": 43.38807881613793
+  },
+  {
+   "dma_id": "JED-24",
+   "city": "Jeddah",
+   "real_m3_per_year": 1046250.9,
+   "cum_real_share_pct": 45.47775329075311
+  },
+  {
+   "dma_id": "JED-27",
+   "city": "Jeddah",
+   "real_m3_per_year": 929693.75,
+   "cum_real_share_pct": 47.3346284423867
+  },
+  {
+   "dma_id": "RIY-23",
+   "city": "Riyadh",
+   "real_m3_per_year": 867298.7,
+   "cum_real_share_pct": 49.06688210664347
+  },
+  {
+   "dma_id": "JED-06",
+   "city": "Jeddah",
+   "real_m3_per_year": 854363.45,
+   "cum_real_share_pct": 50.77330022634035
+  },
+  {
+   "dma_id": "JED-18",
+   "city": "Jeddah",
+   "real_m3_per_year": 837368.5,
+   "cum_real_share_pct": 52.445774372166
+  }
+ ],
+ "statistics": {
+  "spearman_age_leakage": {
+   "rho": 0.6281944849792445,
+   "p": 1.5882366600288563e-10
+  },
+  "spearman_pressure_leakage": {
+   "rho": 0.4499544396071682,
+   "p": 1.7537775625072553e-05
+  },
+  "spearman_nightflow_leakage": {
+   "rho": 0.9963551685734536,
+   "p": 1.9221289042360797e-89
+  },
+  "spearman_meterage_apparent": {
+   "rho": 0.9953318934116249,
+   "p": 4.798271530253531e-85
+  },
+  "old_vs_new": {
+   "old_dmas": 34,
+   "new_dmas": 15,
+   "old_median": 317.1135127278818,
+   "new_median": 140.33074768663457,
+   "p": 9.15489418504772e-06,
+   "rank_biserial": -0.803921568627451
+  },
+  "kruskal_city": {
+   "h": 15.405882352941205,
+   "p": 0.0004514972949075425,
+   "median_by_city": {
+    "Dammam": 184.42008968529896,
+    "Jeddah": 328.8828431756077,
+    "Riyadh": 175.44162543748823
+   }
+  },
+  "kruskal_material": {
+   "h": 27.431389482489863,
+   "p": 4.780337023737318e-06,
+   "median_by_material": {
+    "Asbestos cement": 262.3952379025905,
+    "Cast iron": 302.0309262949312,
+    "Ductile iron": 167.2585306471109,
+    "PVC/HDPE": 120.94747644483732
+   }
+  },
+  "chi2_burst_soil": {
+   "chi2": 43.82625797469804,
+   "p": 3.588580387986956e-11,
+   "cramers_v": 0.1474422438286504,
+   "burst_month_rate_corrosive": 0.6005434782608695,
+   "burst_month_rate_other": 0.4517543859649123
+  }
+ },
+ "driver_model": {
+  "target": "Real losses, litres/connection/day (DMA level)",
+  "features": [
+   "mean_pipe_age_years",
+   "mean_pressure_bar",
+   "connections_per_km",
+   "mean_elevation_m",
+   "corrosive_soil_flag",
+   "dominant_pipe_material_Cast iron",
+   "dominant_pipe_material_Ductile iron",
+   "dominant_pipe_material_PVC/HDPE"
+  ],
+  "test_r2": 0.5508254342298887,
+  "test_mae": 127.64860123306954,
+  "baseline_mae": 211.03141828918544,
+  "standardised_effects": [
+   {
+    "feature": "Corrosive soil",
+    "effect": 97.8894021565419
+   },
+   {
+    "feature": "Pipe age",
+    "effect": 73.1139801424477
+   },
+   {
+    "feature": "Pressure",
+    "effect": 69.7985441173783
+   },
+   {
+    "feature": "Material: PVC/HDPE",
+    "effect": -69.54494374474672
+   },
+   {
+    "feature": "Material: Ductile iron",
+    "effect": -22.668933339936988
+   },
+   {
+    "feature": "Material: Cast iron",
+    "effect": 20.8064093598136
+   },
+   {
+    "feature": "Connection density",
+    "effect": -9.942654317987722
+   },
+   {
+    "feature": "Elevation",
+    "effect": 5.807907095385355
+   }
+  ],
+  "anomaly_flag_count": 6
+ },
+ "priority_queue": [
+  {
+   "dma_id": "JED-22",
+   "city": "Jeddah",
+   "connections": 6385,
+   "nrw_pct": 61.71,
+   "real_litres_per_conn_day": 1340.8,
+   "predicted_real_litres_per_conn_day": 488.81,
+   "excess_real_m3_per_year": 1986946.41,
+   "anomaly_z": 4.7,
+   "mean_pipe_age_years": 23.1,
+   "dominant_pipe_material": "Cast iron",
+   "mean_pressure_bar": 5.03,
+   "corrosive_soil_flag": 1,
+   "first_action": "Acoustic survey; check service connections"
+  },
+  {
+   "dma_id": "RIY-25",
+   "city": "Riyadh",
+   "connections": 9676,
+   "nrw_pct": 55.57,
+   "real_litres_per_conn_day": 1003.81,
+   "predicted_real_litres_per_conn_day": 508.13,
+   "excess_real_m3_per_year": 1751783.96,
+   "anomaly_z": 2.74,
+   "mean_pipe_age_years": 22.1,
+   "dominant_pipe_material": "Asbestos cement",
+   "mean_pressure_bar": 5.88,
+   "corrosive_soil_flag": 1,
+   "first_action": "Pressure check + acoustic survey"
+  },
+  {
+   "dma_id": "JED-23",
+   "city": "Jeddah",
+   "connections": 8878,
+   "nrw_pct": 50.46,
+   "real_litres_per_conn_day": 824.3,
+   "predicted_real_litres_per_conn_day": 434.54,
+   "excess_real_m3_per_year": 1263890.58,
+   "anomaly_z": 2.15,
+   "mean_pipe_age_years": 26.0,
+   "dominant_pipe_material": "Asbestos cement",
+   "mean_pressure_bar": 4.74,
+   "corrosive_soil_flag": 1,
+   "first_action": "Acoustic survey; check service connections"
+  },
+  {
+   "dma_id": "JED-08",
+   "city": "Jeddah",
+   "connections": 6419,
+   "nrw_pct": 49.8,
+   "real_litres_per_conn_day": 784.53,
+   "predicted_real_litres_per_conn_day": 390.44,
+   "excess_real_m3_per_year": 923967.31,
+   "anomaly_z": 2.18,
+   "mean_pipe_age_years": 44.7,
+   "dominant_pipe_material": "Asbestos cement",
+   "mean_pressure_bar": 4.87,
+   "corrosive_soil_flag": 0,
+   "first_action": "Acoustic survey; plan mains renewal"
+  },
+  {
+   "dma_id": "JED-03",
+   "city": "Jeddah",
+   "connections": 5200,
+   "nrw_pct": 55.04,
+   "real_litres_per_conn_day": 976.42,
+   "predicted_real_litres_per_conn_day": 552.69,
+   "excess_real_m3_per_year": 804791.59,
+   "anomaly_z": 2.34,
+   "mean_pipe_age_years": 29.5,
+   "dominant_pipe_material": "Cast iron",
+   "mean_pressure_bar": 5.15,
+   "corrosive_soil_flag": 1,
+   "first_action": "Acoustic survey; check service connections"
+  },
+  {
+   "dma_id": "JED-09",
+   "city": "Jeddah",
+   "connections": 9123,
+   "nrw_pct": 48.22,
+   "real_litres_per_conn_day": 747.95,
+   "predicted_real_litres_per_conn_day": 615.44,
+   "excess_real_m3_per_year": 441542.69,
+   "anomaly_z": 0.73,
+   "mean_pipe_age_years": 27.3,
+   "dominant_pipe_material": "Cast iron",
+   "mean_pressure_bar": 6.3,
+   "corrosive_soil_flag": 1,
+   "first_action": "Pressure check + acoustic survey"
+  },
+  {
+   "dma_id": "JED-15",
+   "city": "Jeddah",
+   "connections": 4712,
+   "nrw_pct": 55.59,
+   "real_litres_per_conn_day": 1023.64,
+   "predicted_real_litres_per_conn_day": 784.77,
+   "excess_real_m3_per_year": 411123.63,
+   "anomaly_z": 1.32,
+   "mean_pipe_age_years": 49.9,
+   "dominant_pipe_material": "Asbestos cement",
+   "mean_pressure_bar": 6.43,
+   "corrosive_soil_flag": 1,
+   "first_action": "Pressure check + acoustic survey"
+  },
+  {
+   "dma_id": "RIY-17",
+   "city": "Riyadh",
+   "connections": 6799,
+   "nrw_pct": 14.46,
+   "real_litres_per_conn_day": 77.51,
+   "predicted_real_litres_per_conn_day": -82.11,
+   "excess_real_m3_per_year": 396376.5,
+   "anomaly_z": 0.88,
+   "mean_pipe_age_years": 5.8,
+   "dominant_pipe_material": "PVC/HDPE",
+   "mean_pressure_bar": 4.33,
+   "corrosive_soil_flag": 0,
+   "first_action": "Night-flow step test + acoustic survey"
+  },
+  {
+   "dma_id": "DAM-01",
+   "city": "Dammam",
+   "connections": 8205,
+   "nrw_pct": 19.34,
+   "real_litres_per_conn_day": 111.98,
+   "predicted_real_litres_per_conn_day": -12.5,
+   "excess_real_m3_per_year": 373049.13,
+   "anomaly_z": 0.69,
+   "mean_pipe_age_years": 9.0,
+   "dominant_pipe_material": "Ductile iron",
+   "mean_pressure_bar": 4.09,
+   "corrosive_soil_flag": 0,
+   "first_action": "Night-flow step test + acoustic survey"
+  },
+  {
+   "dma_id": "JED-19",
+   "city": "Jeddah",
+   "connections": 3755,
+   "nrw_pct": 19.26,
+   "real_litres_per_conn_day": 140.33,
+   "predicted_real_litres_per_conn_day": -81.75,
+   "excess_real_m3_per_year": 304583.1,
+   "anomaly_z": 1.23,
+   "mean_pipe_age_years": 8.0,
+   "dominant_pipe_material": "PVC/HDPE",
+   "mean_pressure_bar": 4.43,
+   "corrosive_soil_flag": 0,
+   "first_action": "Night-flow step test + acoustic survey"
+  },
+  {
+   "dma_id": "JED-24",
+   "city": "Jeddah",
+   "connections": 3465,
+   "nrw_pct": 50.05,
+   "real_litres_per_conn_day": 826.69,
+   "predicted_real_litres_per_conn_day": 600.35,
+   "excess_real_m3_per_year": 286448.97,
+   "anomaly_z": 1.25,
+   "mean_pipe_age_years": 38.7,
+   "dominant_pipe_material": "Cast iron",
+   "mean_pressure_bar": 4.98,
+   "corrosive_soil_flag": 1,
+   "first_action": "Acoustic survey; plan mains renewal"
+  },
+  {
+   "dma_id": "JED-11",
+   "city": "Jeddah",
+   "connections": 1731,
+   "nrw_pct": 49.93,
+   "real_litres_per_conn_day": 803.57,
+   "predicted_real_litres_per_conn_day": 465.64,
+   "excess_real_m3_per_year": 213654.5,
+   "anomaly_z": 1.87,
+   "mean_pipe_age_years": 34.5,
+   "dominant_pipe_material": "Ductile iron",
+   "mean_pressure_bar": 4.99,
+   "corrosive_soil_flag": 1,
+   "first_action": "Acoustic survey; check service connections"
+  }
+ ],
+ "scenarios": [
+  {
+   "scenario": "Active leakage control in top-20 DMAs (-18% real losses there)",
+   "m3_per_year": 5438597.697000001,
+   "value_sar_per_year": 17403512.630400002,
+   "capex_sar": 0.0,
+   "annual_cost_sar": 8400000.0,
+   "cost_per_m3_saved_sar": 1.5445157866031434,
+   "payback_years": null,
+   "cost_assumption": "SAR 420k per DMA-year survey + repair (assumption)",
+   "assumption": "Acoustic survey, pinpointing and repair; effectiveness decays without repeat survey"
+  },
+  {
+   "scenario": "Pressure management: -0.5 bar in 52 DMAs above 4.5 bar",
+   "m3_per_year": 4002466.5072844867,
+   "value_sar_per_year": 12807892.823310358,
+   "capex_sar": 9360000.0,
+   "annual_cost_sar": 300000.0,
+   "cost_per_m3_saved_sar": 0.30880957973051887,
+   "payback_years": 0.7483274866695546,
+   "cost_assumption": "SAR 180k per DMA valves/controllers + SAR 300k/yr O&M (assumption)",
+   "assumption": "Leakage exponent 1.15; minimum service pressure protected"
+  },
+  {
+   "scenario": "Meter replacement in 21 highest apparent-loss DMAs (-45% apparent losses there)",
+   "m3_per_year": 1144987.6500000001,
+   "value_sar_per_year": 2289975.3000000003,
+   "capex_sar": 35360960.0,
+   "annual_cost_sar": 250000.0,
+   "cost_per_m3_saved_sar": 3.3066697269616836,
+   "payback_years": 17.334013799088645,
+   "cost_assumption": "SAR 320 per meter installed + SAR 250k/yr reading/billing QA (assumption)",
+   "assumption": "Recovered volume becomes billed; value at SAR 2.0/m3 recovered revenue"
+  }
+ ],
+ "scenario_takeaway": "Unit values are assumptions: real losses at SAR 3.2/m3 avoided production/pumping cost, apparent losses at SAR 2.0/m3 recovered revenue. Leakage control pays fastest because losses are concentrated; meter replacement is a revenue and data-quality play with a longer payback. Sequence, then re-measure night flow.",
+ "unit_value_assumptions": {
+  "real_loss_sar_m3": 3.2,
+  "apparent_loss_sar_m3": 2.0
+ }
+}

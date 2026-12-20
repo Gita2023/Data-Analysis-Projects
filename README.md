@@ -12,7 +12,7 @@ By **Mohamed Sameer** — Data Analyst / Power BI Developer based in Saudi Arabi
 
 ## Why this repo exists
 
-Most portfolio projects analyse tutorial datasets. These projects start from problems Saudi businesses actually pay to solve: construction projects finishing late and over budget, spare-parts pricing that leaks margin, Ramadan demand that breaks inventory plans, deliveries that miss their SLA, rents that move faster than spreadsheets, and workforce turnover that threatens Saudization ratios.
+Most portfolio projects analyse tutorial datasets. These projects start from problems Saudi businesses actually pay to solve: construction projects finishing late and over budget, spare-parts pricing that leaks margin, Ramadan demand that breaks inventory plans, deliveries that miss their SLA, rents that move faster than spreadsheets, workforce turnover that threatens Saudization ratios, and water networks losing a third of supply before it is billed.
 
 Every project follows the same clear process, from problem to decision:
 
@@ -33,13 +33,14 @@ The full method is documented in [docs/A_TO_Z_PROCESS.md](docs/A_TO_Z_PROCESS.md
 | 5 | [Saudi Real Estate Rent & Price Monitor](projects/05-saudi-real-estate-rent-price-monitor/) | Rents/prices move by city and district; decisions need evidence | Published GASTAT/REGA aggregates + calibrated simulated microdata, hedonic-adjusted indices, hedonic regression, yield analysis | ✅ Complete |
 | 6 | [Workforce Turnover & Saudization Planning](projects/06-workforce-turnover-saudization-planning/) | Turnover destabilises Nitaqat ratios and hiring plans | Kaplan-Meier cohorts, fairness-audited logistic model, Nitaqat scenario simulation | ✅ Complete |
 | 7 | [Restaurant Food Waste & Menu Engineering](projects/07-restaurant-food-waste-menu-engineering/) | Waste, menu mix and delivery commissions leak margin invisibly | Menu-engineering matrix, waste-driver regression, demand forecasting, newsvendor prep quantities, savings scenarios | ✅ Complete |
+| 8 | [Water NRW Hotspots](projects/08-water-nrw-hotspots/) | Non-revenue water far above target; crews need district-level priorities | IWA water balance, Pareto hotspot ranking, driver regression, anomaly detection, intervention scenarios | ✅ Complete |
 
 ## Earlier work in this repo
 
 - [Excel-Projects](Excel-Projects/) — Excel data analysis projects
 - [PowerBI-Projects](PowerBI-Projects/) — Power BI dashboards and reports
 
-All six Saudi-market roadmap projects are complete, plus Project 7 — a restaurant waste & menu diagnostic. They build on that foundation with Python, statistics and HTML dashboards.
+Eight projects are complete, from construction and pricing to restaurant waste and water-network leakage. They build on that foundation with Python, statistics and HTML dashboards.
 
 ## Tech stack
 
@@ -77,7 +78,8 @@ Data-Analysis-Projects/
 │   ├── 04-last-mile-delivery-sla-returns/
 │   ├── 05-saudi-real-estate-rent-price-monitor/
 │   ├── 06-workforce-turnover-saudization-planning/
-│   └── 07-restaurant-food-waste-menu-engineering/
+│   ├── 07-restaurant-food-waste-menu-engineering/
+│   └── 08-water-nrw-hotspots/
 └── templates/
     └── project_template/      ← reusable README, Python and dashboard templates
 ```
