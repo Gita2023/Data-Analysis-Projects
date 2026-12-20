@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workforce Turnover &amp; Saudization Planning — ORMITA Analytics Lab</title>
+<style>
+:root{--bg:#0b1c2c;--surface:#12293f;--text:#f1f5f9;--muted:#a8bdd1;--accent:#2dd4bf;--accent2:#38bdf8;--warn:#fbbf24;--border:#274b6d;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:24px}
+.wrap{max-width:1150px;margin:0 auto}h1{font-size:1.65rem;margin-bottom:6px}
+.subtitle{color:var(--muted);max-width:85ch}
+.badge{display:inline-block;background:#3a2a08;border:1px solid var(--warn);color:var(--warn);border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:600;margin-top:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.kpi-label{color:var(--muted);font-size:.85rem}.kpi-value{font-size:1.55rem;font-weight:700;margin:4px 0}
+.kpi-note{font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-bottom:14px}
+h2{font-size:1.08rem;margin-bottom:10px}.takeaway{color:var(--accent);font-size:.93rem;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--border)}
+th{color:var(--muted)}.wide{margin-bottom:14px}ul{margin-left:20px}li{margin-bottom:6px}
+.pain{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:14px}
+.pain .card h2{color:var(--accent2)}
+footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
+@media(max-width:560px){body{padding:14px}h1{font-size:1.32rem}}
+</style></head><body><div class="wrap">
+<header><h1>Workforce Turnover &amp; Saudization Planning</h1>
+<p class="subtitle">Turnover destabilises the Saudization (Nitaqat) ratio, visa capacity and hiring plans. This project measures retention properly, finds the process drivers of early exit, and simulates ratio scenarios — so HR plans ahead instead of reacting.</p>
+<span class="badge">⚠ Simulated HR data — no real people or company · Nationality used only for ratio accounting, never as a risk-model feature</span></header>
+<section class="kpis" id="kpis"></section>
+<section class="grid">
+<div class="card"><h2>Retention curves by hire cohort (Kaplan-Meier)</h2><svg id="retChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway" id="retTake"></p></div>
+<div class="card"><h2>Early exit (&lt;12 months) by department</h2><svg id="deptChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway" id="deptTake"></p></div>
+<div class="card"><h2>Saudization ratio: history + 12-month scenarios</h2><svg id="ratioChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway" id="ratioTake"></p></div>
+<div class="card"><h2>Exit reasons (share of leavers)</h2><div id="reasonTable"></div><p class="takeaway">Better offer + pay dominate: retention is a pay-and-progression problem before it is a hiring problem.</p></div>
+</section>
+<section class="card wide"><h2>Early-exit risk bands → HR actions (process features only)</h2><div id="bandTable"></div>
+<p class="takeaway" id="modelTake"></p></section>
+<section class="card wide"><h2>Nitaqat scenarios — illustrative thresholds</h2><div id="scenTable"></div>
+<p class="takeaway">Developed Nitaqat bands (Red, Low/Mid/High Green, Platinum) are set by a formula varying by economic activity and entity size — thresholds here are illustrative only. Verify your entity's thresholds on Qiwa/MHRSD before acting. Higher bands preserve visa requests, transfers and permit renewals; Red blocks them.</p></section>
+<section class="pain">
+<div class="card"><h2>Pain</h2><p>Saudi hires leave early, the ratio slides toward Low Green/Red, visa capacity freezes, and HR rehires reactively at rising cost.</p></div>
+<div class="card"><h2>Evidence</h2><p id="evidence"></p></div>
+<div class="card"><h2>Decision</h2><p>Fix pay-vs-market, onboarding, overtime and manager span for high-risk bands; plan Saudi hiring against scenario ratios, not last month's snapshot.</p></div>
+<div class="card"><h2>Impact</h2><p>Stable ratio with buffer above the band floor, lower replacement cost, and hiring plans that survive normal turnover.</p></div>
+</section>
+<section class="card wide"><h2>HR playbook</h2><ul>
+<li>Stay interviews at month 3 and 9 for High-band employees; act on pay, workload and manager issues raised.</li>
+<li>Pay review trigger: salary &gt;10% below market in a high-turnover role family.</li>
+<li>Onboarding quality gate: buddy, 30-60-90 plan, training hours booked in first quarter.</li>
+<li>Cap sustained overtime and manager span in Operations/Customer Service rosters.</li>
+<li>Monthly ratio forecast with buffer target above your band floor; hire ahead of projected dips.</li>
+<li>Never use nationality or gender to score individuals — audit the model for proxy leakage.</li>
+</ul></section>
+<section class="card wide"><h2>Fairness, methods &amp; limitations</h2><p id="methods"></p>
+<p>Nationality group is used only to compute the regulatory Saudization ratio. The early-exit model excludes nationality; gender is not collected. In this simulation, Saudi hires were given a higher outside-option hazard — a labour-market assumption stated openly, not a claim about people. Real deployment needs HRIS data with PDPL-compliant handling, consent/purpose limits, and human review of every intervention. Turnover cost uses a stated 50%-of-annual-salary replacement scenario.</p></section>
+<footer>ORMITA Analytics Lab · Project 6 · Python analysis + standalone HTML dashboard · Simulated data</footer>
+</div>
+<script>
+/*DATA_START*/
+const DATA = {"data_label": "SIMULATED HR data - no real people or company", "cleaning_log": ["Raw rows: 2425", "After de-duplication: 2400", "Imputed 35 missing salary_vs_market_pct with median", "Imputed 30 missing overtime_hours_month with median", "Imputed 25 missing commute_km with median", "Imputed 20 missing training_hours_year with median", "Fixed 8 salary x10 outliers with level median"], "kpis": {"n_employees": 2400, "active": 1383, "saudi_active": 503, "ratio_dec2025": 36.370209689081705, "ratio_jan2023": 35.46099290780142, "turnover_2025_pct": 21.259240377262298, "turnover_saudi_pct": 27.272727272727273, "turnover_nonsaudi_pct": 17.725617159044923, "early6_pct": 15.827711468604047, "early12_pct": 29.216398546964196, "median_tenure_leavers": 8.5742444152431, "exits_2025": 278, "turnover_cost_2025_sar": 16344054.0, "turnover_ci": [19.122550851340215, 23.5534551542629]}, "cohorts": {"2022": {"n": 470, "retention": {"3": 91.06382978723401, "6": 82.34042553191487, "12": 68.29787234042558, "24": 57.021276595744716}}, "2023": {"n": 472, "retention": {"3": 92.58474576271189, "6": 84.11016949152547, "12": 70.55084745762717, "24": 56.56779661016959}}, "2024": {"n": 502, "retention": {"3": 92.43027888446215, "6": 84.46215139442232, "12": 72.11155378486058, "24": 60.7032290042939}}}, "department": {"Customer Service": {"n": 356, "early12_pct": 32.081911262798634, "retention12": 67.18437941163637, "turnover_share_exits": 14.388489208633093}, "Engineering": {"n": 361, "early12_pct": 26.132404181184672, "retention12": 73.21386855502485, "turnover_share_exits": 12.589928057553957}, "Finance": {"n": 177, "early12_pct": 28.57142857142857, "retention12": 74.11976712124019, "turnover_share_exits": 5.755395683453238}, "HR/Admin": {"n": 150, "early12_pct": 25.40983606557377, "retention12": 74.3097278400932, "turnover_share_exits": 4.316546762589928}, "IT": {"n": 166, "early12_pct": 24.264705882352942, "retention12": 76.75615518945347, "turnover_share_exits": 7.194244604316546}, "Logistics": {"n": 268, "early12_pct": 31.775700934579437, "retention12": 68.32432685636762, "turnover_share_exits": 11.870503597122301}, "Operations": {"n": 587, "early12_pct": 27.931769722814497, "retention12": 71.46023366726365, "turnover_share_exits": 29.856115107913666}, "Sales": {"n": 335, "early12_pct": 34.065934065934066, "retention12": 66.54181977963243, "turnover_share_exits": 14.028776978417264}}, "exit_reasons_pct": {"Better offer": 26.8, "Pay": 22.0, "Workload": 15.8, "Manager": 11.2, "Contract end": 9.2, "Relocation": 7.5, "Personal": 7.4}, "tests": {"salary_leavers_median": -2.0, "salary_stayers_median": 2.9, "mw_p": 3.50951532857725e-16, "rank_biserial": 0.2358971888135929, "chi_dept_p": 0.24318311708774887, "cramers_v": 0.0688474609265376, "spearman_overtime_exit": 0.09736651620540067, "spearman_span_exit": 0.07396841725530695, "spearman_onboarding_exit": -0.11637064922825628}, "model": {"auc": 0.6527942430481896, "accuracy": 0.6120331950207469, "baseline": 0.7074688796680497, "precision": 0.3872549019607843, "recall": 0.5602836879432624, "odds_ratios": {"salary_vs_market_pct": 0.618049011322712, "level_Lead": 0.6622443274045949, "onboarding_score": 0.768093691297676, "overtime_hours_month": 1.3010109041177909, "level_Senior": 0.7850232695150368, "level_Manager": 0.786162633647086, "training_hours_year": 0.8007562662609612, "manager_span": 1.2319273207843446, "commute_km": 1.203764803140925, "department_IT": 0.8475561777226007}, "bands": {"Low": {"n": 192, "early12_pct": 10.416666666666668}, "Medium": {"n": 591, "early12_pct": 18.274111675126903}, "High": {"n": 1144, "early12_pct": 38.02447552447553}}, "excluded_features": ["nationality_group", "gender (not collected)"]}, "ratio_trend": [{"month": "2023-01-31", "headcount": 705, "saudi": 250, "ratio_pct": 35.46099290780142}, {"month": "2023-02-28", "headcount": 715, "saudi": 252, "ratio_pct": 35.24475524475525}, {"month": "2023-03-31", "headcount": 736, "saudi": 265, "ratio_pct": 36.005434782608695}, {"month": "2023-04-30", "headcount": 763, "saudi": 275, "ratio_pct": 36.04193971166448}, {"month": "2023-05-31", "headcount": 768, "saudi": 279, "ratio_pct": 36.328125}, {"month": "2023-06-30", "headcount": 785, "saudi": 294, "ratio_pct": 37.452229299363054}, {"month": "2023-07-31", "headcount": 817, "saudi": 299, "ratio_pct": 36.59730722154223}, {"month": "2023-08-31", "headcount": 848, "saudi": 314, "ratio_pct": 37.028301886792455}, {"month": "2023-09-30", "headcount": 875, "saudi": 320, "ratio_pct": 36.57142857142857}, {"month": "2023-10-31", "headcount": 893, "saudi": 327, "ratio_pct": 36.61814109742441}, {"month": "2023-11-30", "headcount": 917, "saudi": 341, "ratio_pct": 37.18647764449291}, {"month": "2023-12-31", "headcount": 930, "saudi": 347, "ratio_pct": 37.31182795698925}, {"month": "2024-01-31", "headcount": 953, "saudi": 351, "ratio_pct": 36.83105981112277}, {"month": "2024-02-29", "headcount": 974, "saudi": 365, "ratio_pct": 37.474332648870636}, {"month": "2024-03-31", "headcount": 992, "saudi": 373, "ratio_pct": 37.600806451612904}, {"month": "2024-04-30", "headcount": 1004, "saudi": 375, "ratio_pct": 37.35059760956175}, {"month": "2024-05-31", "headcount": 1024, "saudi": 382, "ratio_pct": 37.3046875}, {"month": "2024-06-30", "headcount": 1050, "saudi": 392, "ratio_pct": 37.333333333333336}, {"month": "2024-07-31", "headcount": 1061, "saudi": 395, "ratio_pct": 37.22902921771913}, {"month": "2024-08-31", "headcount": 1087, "saudi": 402, "ratio_pct": 36.982520699172035}, {"month": "2024-09-30", "headcount": 1120, "saudi": 415, "ratio_pct": 37.05357142857143}, {"month": "2024-10-31", "headcount": 1146, "saudi": 422, "ratio_pct": 36.82373472949389}, {"month": "2024-11-30", "headcount": 1164, "saudi": 432, "ratio_pct": 37.11340206185567}, {"month": "2024-12-31", "headcount": 1188, "saudi": 438, "ratio_pct": 36.86868686868687}, {"month": "2025-01-31", "headcount": 1200, "saudi": 445, "ratio_pct": 37.083333333333336}, {"month": "2025-02-28", "headcount": 1220, "saudi": 455, "ratio_pct": 37.295081967213115}, {"month": "2025-03-31", "headcount": 1249, "saudi": 465, "ratio_pct": 37.22978382706165}, {"month": "2025-04-30", "headcount": 1261, "saudi": 469, "ratio_pct": 37.192704203013484}, {"month": "2025-05-31", "headcount": 1300, "saudi": 479, "ratio_pct": 36.84615384615385}, {"month": "2025-06-30", "headcount": 1314, "saudi": 485, "ratio_pct": 36.91019786910198}, {"month": "2025-07-31", "headcount": 1323, "saudi": 492, "ratio_pct": 37.188208616780045}, {"month": "2025-08-31", "headcount": 1338, "saudi": 498, "ratio_pct": 37.219730941704036}, {"month": "2025-09-30", "headcount": 1364, "saudi": 507, "ratio_pct": 37.17008797653959}, {"month": "2025-10-31", "headcount": 1365, "saudi": 506, "ratio_pct": 37.06959706959707}, {"month": "2025-11-30", "headcount": 1375, "saudi": 504, "ratio_pct": 36.654545454545456}, {"month": "2025-12-31", "headcount": 1383, "saudi": 503, "ratio_pct": 36.370209689081705}], "scenarios": [{"name": "Current turnover, replacement hiring 40% Saudi", "series": [{"month": 1, "saudi": 501, "total": 1383, "ratio_pct": 36.25021138521781}, {"month": 2, "saudi": 500, "total": 1383, "ratio_pct": 36.13255843652582}, {"month": 3, "saudi": 498, "total": 1383, "ratio_pct": 36.01720500326714}, {"month": 4, "saudi": 497, "total": 1383, "ratio_pct": 35.90410614163638}, {"month": 5, "saudi": 495, "total": 1383, "ratio_pct": 35.79321778625047}, {"month": 6, "saudi": 494, "total": 1383, "ratio_pct": 35.68449673297997}, {"month": 7, "saudi": 492, "total": 1383, "ratio_pct": 35.577900622115926}, {"month": 8, "saudi": 491, "total": 1383, "ratio_pct": 35.473387921865786}, {"month": 9, "saudi": 489, "total": 1383, "ratio_pct": 35.370917912171834}, {"month": 10, "saudi": 488, "total": 1383, "ratio_pct": 35.27045066884593}, {"month": 11, "saudi": 486, "total": 1383, "ratio_pct": 35.17194704801431}, {"month": 12, "saudi": 485, "total": 1383, "ratio_pct": 35.075368670866396}], "final_ratio": 35.075368670866396}, {"name": "Improved retention (-30% exits), same hiring", "series": [{"month": 1, "saudi": 502, "total": 1383, "ratio_pct": 36.28621087637698}, {"month": 2, "saudi": 501, "total": 1383, "ratio_pct": 36.20336128770648}, {"month": 3, "saudi": 500, "total": 1383, "ratio_pct": 36.12164520003988}, {"month": 4, "saudi": 498, "total": 1383, "ratio_pct": 36.04104710546041}, {"month": 5, "saudi": 497, "total": 1383, "ratio_pct": 35.961551708221776}, {"month": 6, "saudi": 496, "total": 1383, "ratio_pct": 35.883143921845445}, {"month": 7, "saudi": 495, "total": 1383, "ratio_pct": 35.80580886625749}, {"month": 8, "saudi": 494, "total": 1383, "ratio_pct": 35.7295318649647}, {"month": 9, "saudi": 493, "total": 1383, "ratio_pct": 35.65429844226929}, {"month": 10, "saudi": 492, "total": 1383, "ratio_pct": 35.58009432052178}, {"month": 11, "saudi": 491, "total": 1383, "ratio_pct": 35.506905417411375}, {"month": 12, "saudi": 490, "total": 1383, "ratio_pct": 35.43471784329343}], "final_ratio": 35.43471784329343}, {"name": "Improved retention + 20 extra Saudi hires/month", "series": [{"month": 1, "saudi": 522, "total": 1403, "ratio_pct": 37.19446161228037}, {"month": 2, "saudi": 541, "total": 1423, "ratio_pct": 37.98324508208514}, {"month": 3, "saudi": 559, "total": 1443, "ratio_pct": 38.738200814521655}, {"month": 4, "saudi": 577, "total": 1463, "ratio_pct": 39.460877568509225}, {"month": 5, "saudi": 595, "total": 1483, "ratio_pct": 40.1527383768323}, {"month": 6, "saudi": 613, "total": 1503, "ratio_pct": 40.81516627922102}, {"month": 7, "saudi": 631, "total": 1523, "ratio_pct": 41.4494696033146}, {"month": 8, "saudi": 649, "total": 1543, "ratio_pct": 42.05688683453467}, {"month": 9, "saudi": 666, "total": 1563, "ratio_pct": 42.63859111169543}, {"month": 10, "saudi": 684, "total": 1583, "ratio_pct": 43.19569438145556}, {"month": 11, "saudi": 701, "total": 1603, "ratio_pct": 43.72925124141227}, {"month": 12, "saudi": 718, "total": 1623, "ratio_pct": 44.240262498700154}], "final_ratio": 44.240262498700154}], "illustrative_thresholds": {"Low Green (illustrative)": 30, "Mid Green (illustrative)": 35, "High Green (illustrative)": 40, "Platinum (illustrative)": 50}, "saudi_hires_needed_now": {"Low Green (illustrative)": 0, "Mid Green (illustrative)": 0, "High Green (illustrative)": 84, "Platinum (illustrative)": 377}, "monthly_exit_rates": {"saudi": 0.022727272727272724, "non_saudi": 0.014771347632537435}, "fairness": "Nationality used only for Saudization ratio accounting; excluded from risk model. Gender not collected."};
+/*DATA_END*/
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+function bars(id,labels,values,color){
+  const svg=document.getElementById(id),max=Math.max(...values)*1.15,W=500,H=300,bw=W/labels.length;let s='';
+  values.forEach((v,i)=>{const h=(H-80)*v/max,x=i*bw+10,y=H-55-h;
+    s+=`<rect x="${x}" y="${y}" width="${bw-20}" height="${h}" rx="6" fill="${color}"/>`;
+    s+=`<text x="${x+(bw-20)/2}" y="${y-6}" fill="#f1f5f9" font-size="11" text-anchor="middle">${v.toFixed(1)}%</text>`;
+    s+=`<text x="${x+(bw-20)/2}" y="${H-34}" fill="#a8bdd1" font-size="9" text-anchor="middle" transform="rotate(-18 ${x+(bw-20)/2} ${H-34})">${labels[i]}</text>`;});
+  svg.innerHTML=s;
+}
+function lines(id,series,ymin,ymax){
+  const svg=document.getElementById(id),W=500,H=300,pad=38;let s='';
+  const X=i=>pad+i*(W-pad-12)/(Math.max(...series.map(a=>a.pts.length))-1);
+  const Y=v=>H-42-(v-ymin)*(H-80)/(ymax-ymin);
+  series.forEach(a=>{s+=`<polyline fill="none" stroke="${a.color}" stroke-width="2.5" points="${a.pts.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`;
+    s+=`<text x="${pad+4}" y="${18+series.indexOf(a)*15}" fill="${a.color}" font-size="10">${a.label}</text>`;});
+  svg.innerHTML=s;
+}
+if(DATA.kpis){
+  const k=DATA.kpis;
+  document.getElementById('kpis').innerHTML=[
+    ['Turnover 2025',k.turnover_2025_pct.toFixed(1)+'%','exits ÷ avg headcount'],
+    ['Early exit <12m',k.early12_pct.toFixed(1)+'%','of hires with 12m observed'],
+    ['Saudization ratio',k.ratio_dec2025.toFixed(1)+'%','Dec 2025, simulated'],
+    ['Active headcount',fmt(k.active),fmt(k.saudi_active)+' Saudi'],
+    ['Turnover cost 2025','SAR '+fmt(k.turnover_cost_2025_sar),'50% salary scenario'],
+    ['Model ROC-AUC',DATA.model.auc.toFixed(2),'early-exit, held-out']
+  ].map(a=>`<div class="card"><div class="kpi-label">${a[0]}</div><div class="kpi-value">${a[1]}</div><div class="kpi-note">${a[2]}</div></div>`).join('');
+  const cohorts=Object.entries(DATA.cohorts);
+  lines('retChart',cohorts.map(([y,c],i)=>({label:y+' cohort',color:['#2dd4bf','#38bdf8','#fbbf24'][i%3],
+    pts:[100,c.retention['3'],c.retention['6'],c.retention['12'],c.retention['24']]})),40,102);
+  document.getElementById('retTake').textContent='Retention at 12 months: '+cohorts.map(([y,c])=>y+' '+c.retention['12'].toFixed(0)+'%').join(' · ');
+  const ds=Object.entries(DATA.department).sort((a,b)=>b[1].early12_pct-a[1].early12_pct);
+  bars('deptChart',ds.map(d=>d[0]),ds.map(d=>d[1].early12_pct),'#2dd4bf');
+  document.getElementById('deptTake').textContent='Highest early exit: '+ds[0][0]+' ('+ds[0][1].early12_pct.toFixed(1)+'%). Fix rosters, pay and onboarding there first.';
+  const hist=DATA.ratio_trend.map(r=>r.ratio_pct);
+  const scen=DATA.scenarios.map((sc,i)=>({label:'Scenario '+(i+1),color:['#fbbf24','#2dd4bf','#f472b6'][i],
+    pts:hist.concat(sc.series.map(s=>s.ratio_pct))}));
+  lines('ratioChart',[{label:'History',color:'#38bdf8',pts:hist}].concat(scen),20,55);
+  document.getElementById('ratioTake').textContent='Final ratio after 12m: '+DATA.scenarios.map(s=>s.final_ratio.toFixed(1)+'%').join(' → ');
+  document.getElementById('reasonTable').innerHTML='<table><tr><th>Reason</th><th>Share</th></tr>'+
+    Object.entries(DATA.exit_reasons_pct).map(([r,v])=>`<tr><td>${r}</td><td>${v.toFixed(1)}%</td></tr>`).join('')+'</table>';
+  const acts={Low:'Normal onboarding & annual review',Medium:'Month-3 stay interview; check pay vs market',High:'Stay interview now; pay/workload/manager action plan'};
+  document.getElementById('bandTable').innerHTML='<table><tr><th>Band</th><th>Employees</th><th>Actual early exit</th><th>HR action</th></tr>'+
+    Object.entries(DATA.model.bands).map(([b,v])=>`<tr><td>${b}</td><td>${fmt(v.n)}</td><td>${v.early12_pct.toFixed(1)}%</td><td>${acts[b]||''}</td></tr>`).join('')+'</table>';
+  document.getElementById('modelTake').textContent=`Held-out AUC ${DATA.model.auc.toFixed(2)}, precision ${DATA.model.precision.toFixed(2)}, recall ${DATA.model.recall.toFixed(2)}. Features: pay vs market, overtime, manager span, training, commute, onboarding, department, level, contract, city. Excluded: nationality, gender.`;
+  document.getElementById('scenTable').innerHTML='<table><tr><th>Scenario</th><th>Ratio after 12m</th></tr>'+
+    DATA.scenarios.map(s=>`<tr><td>${s.name}</td><td>${s.final_ratio.toFixed(1)}%</td></tr>`).join('')+
+    '</table><p class="takeaway">Saudi hires needed today to reach illustrative thresholds: '+
+    Object.entries(DATA.saudi_hires_needed_now).map(([t,n])=>t.replace(' (illustrative)','')+' +'+n).join(' · ')+'</p>';
+  document.getElementById('evidence').textContent=`Turnover ${k.turnover_2025_pct.toFixed(1)}% in 2025; early exit ${k.early12_pct.toFixed(1)}% within 12 months; leavers' median salary vs market ${DATA.tests.salary_leavers_median.toFixed(0)}% vs stayers ${DATA.tests.salary_stayers_median.toFixed(0)}%.`;
+  document.getElementById('methods').textContent=`${fmt(k.n_employees)} simulated employees. Kaplan-Meier retention, chi-square/Mann-Whitney tests with effect sizes, logistic early-exit model (process features only), monthly headcount snapshots and 12-month ratio scenarios. ${DATA.fairness}`;
+}
+</script></body></html>

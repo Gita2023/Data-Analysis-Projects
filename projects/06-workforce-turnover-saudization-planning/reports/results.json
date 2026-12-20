@@ -1,0 +1,638 @@
+{
+ "data_label": "SIMULATED HR data - no real people or company",
+ "cleaning_log": [
+  "Raw rows: 2425",
+  "After de-duplication: 2400",
+  "Imputed 35 missing salary_vs_market_pct with median",
+  "Imputed 30 missing overtime_hours_month with median",
+  "Imputed 25 missing commute_km with median",
+  "Imputed 20 missing training_hours_year with median",
+  "Fixed 8 salary x10 outliers with level median"
+ ],
+ "kpis": {
+  "n_employees": 2400,
+  "active": 1383,
+  "saudi_active": 503,
+  "ratio_dec2025": 36.370209689081705,
+  "ratio_jan2023": 35.46099290780142,
+  "turnover_2025_pct": 21.259240377262298,
+  "turnover_saudi_pct": 27.272727272727273,
+  "turnover_nonsaudi_pct": 17.725617159044923,
+  "early6_pct": 15.827711468604047,
+  "early12_pct": 29.216398546964196,
+  "median_tenure_leavers": 8.5742444152431,
+  "exits_2025": 278,
+  "turnover_cost_2025_sar": 16344054.0,
+  "turnover_ci": [
+   19.122550851340215,
+   23.5534551542629
+  ]
+ },
+ "cohorts": {
+  "2022": {
+   "n": 470,
+   "retention": {
+    "3": 91.06382978723401,
+    "6": 82.34042553191487,
+    "12": 68.29787234042558,
+    "24": 57.021276595744716
+   }
+  },
+  "2023": {
+   "n": 472,
+   "retention": {
+    "3": 92.58474576271189,
+    "6": 84.11016949152547,
+    "12": 70.55084745762717,
+    "24": 56.56779661016959
+   }
+  },
+  "2024": {
+   "n": 502,
+   "retention": {
+    "3": 92.43027888446215,
+    "6": 84.46215139442232,
+    "12": 72.11155378486058,
+    "24": 60.7032290042939
+   }
+  }
+ },
+ "department": {
+  "Customer Service": {
+   "n": 356,
+   "early12_pct": 32.081911262798634,
+   "retention12": 67.18437941163637,
+   "turnover_share_exits": 14.388489208633093
+  },
+  "Engineering": {
+   "n": 361,
+   "early12_pct": 26.132404181184672,
+   "retention12": 73.21386855502485,
+   "turnover_share_exits": 12.589928057553957
+  },
+  "Finance": {
+   "n": 177,
+   "early12_pct": 28.57142857142857,
+   "retention12": 74.11976712124019,
+   "turnover_share_exits": 5.755395683453238
+  },
+  "HR/Admin": {
+   "n": 150,
+   "early12_pct": 25.40983606557377,
+   "retention12": 74.3097278400932,
+   "turnover_share_exits": 4.316546762589928
+  },
+  "IT": {
+   "n": 166,
+   "early12_pct": 24.264705882352942,
+   "retention12": 76.75615518945347,
+   "turnover_share_exits": 7.194244604316546
+  },
+  "Logistics": {
+   "n": 268,
+   "early12_pct": 31.775700934579437,
+   "retention12": 68.32432685636762,
+   "turnover_share_exits": 11.870503597122301
+  },
+  "Operations": {
+   "n": 587,
+   "early12_pct": 27.931769722814497,
+   "retention12": 71.46023366726365,
+   "turnover_share_exits": 29.856115107913666
+  },
+  "Sales": {
+   "n": 335,
+   "early12_pct": 34.065934065934066,
+   "retention12": 66.54181977963243,
+   "turnover_share_exits": 14.028776978417264
+  }
+ },
+ "exit_reasons_pct": {
+  "Better offer": 26.8,
+  "Pay": 22.0,
+  "Workload": 15.8,
+  "Manager": 11.2,
+  "Contract end": 9.2,
+  "Relocation": 7.5,
+  "Personal": 7.4
+ },
+ "tests": {
+  "salary_leavers_median": -2.0,
+  "salary_stayers_median": 2.9,
+  "mw_p": 3.50951532857725e-16,
+  "rank_biserial": 0.2358971888135929,
+  "chi_dept_p": 0.24318311708774887,
+  "cramers_v": 0.0688474609265376,
+  "spearman_overtime_exit": 0.09736651620540067,
+  "spearman_span_exit": 0.07396841725530695,
+  "spearman_onboarding_exit": -0.11637064922825628
+ },
+ "model": {
+  "auc": 0.6527942430481896,
+  "accuracy": 0.6120331950207469,
+  "baseline": 0.7074688796680497,
+  "precision": 0.3872549019607843,
+  "recall": 0.5602836879432624,
+  "odds_ratios": {
+   "salary_vs_market_pct": 0.618049011322712,
+   "level_Lead": 0.6622443274045949,
+   "onboarding_score": 0.768093691297676,
+   "overtime_hours_month": 1.3010109041177909,
+   "level_Senior": 0.7850232695150368,
+   "level_Manager": 0.786162633647086,
+   "training_hours_year": 0.8007562662609612,
+   "manager_span": 1.2319273207843446,
+   "commute_km": 1.203764803140925,
+   "department_IT": 0.8475561777226007
+  },
+  "bands": {
+   "Low": {
+    "n": 192,
+    "early12_pct": 10.416666666666668
+   },
+   "Medium": {
+    "n": 591,
+    "early12_pct": 18.274111675126903
+   },
+   "High": {
+    "n": 1144,
+    "early12_pct": 38.02447552447553
+   }
+  },
+  "excluded_features": [
+   "nationality_group",
+   "gender (not collected)"
+  ]
+ },
+ "ratio_trend": [
+  {
+   "month": "2023-01-31",
+   "headcount": 705,
+   "saudi": 250,
+   "ratio_pct": 35.46099290780142
+  },
+  {
+   "month": "2023-02-28",
+   "headcount": 715,
+   "saudi": 252,
+   "ratio_pct": 35.24475524475525
+  },
+  {
+   "month": "2023-03-31",
+   "headcount": 736,
+   "saudi": 265,
+   "ratio_pct": 36.005434782608695
+  },
+  {
+   "month": "2023-04-30",
+   "headcount": 763,
+   "saudi": 275,
+   "ratio_pct": 36.04193971166448
+  },
+  {
+   "month": "2023-05-31",
+   "headcount": 768,
+   "saudi": 279,
+   "ratio_pct": 36.328125
+  },
+  {
+   "month": "2023-06-30",
+   "headcount": 785,
+   "saudi": 294,
+   "ratio_pct": 37.452229299363054
+  },
+  {
+   "month": "2023-07-31",
+   "headcount": 817,
+   "saudi": 299,
+   "ratio_pct": 36.59730722154223
+  },
+  {
+   "month": "2023-08-31",
+   "headcount": 848,
+   "saudi": 314,
+   "ratio_pct": 37.028301886792455
+  },
+  {
+   "month": "2023-09-30",
+   "headcount": 875,
+   "saudi": 320,
+   "ratio_pct": 36.57142857142857
+  },
+  {
+   "month": "2023-10-31",
+   "headcount": 893,
+   "saudi": 327,
+   "ratio_pct": 36.61814109742441
+  },
+  {
+   "month": "2023-11-30",
+   "headcount": 917,
+   "saudi": 341,
+   "ratio_pct": 37.18647764449291
+  },
+  {
+   "month": "2023-12-31",
+   "headcount": 930,
+   "saudi": 347,
+   "ratio_pct": 37.31182795698925
+  },
+  {
+   "month": "2024-01-31",
+   "headcount": 953,
+   "saudi": 351,
+   "ratio_pct": 36.83105981112277
+  },
+  {
+   "month": "2024-02-29",
+   "headcount": 974,
+   "saudi": 365,
+   "ratio_pct": 37.474332648870636
+  },
+  {
+   "month": "2024-03-31",
+   "headcount": 992,
+   "saudi": 373,
+   "ratio_pct": 37.600806451612904
+  },
+  {
+   "month": "2024-04-30",
+   "headcount": 1004,
+   "saudi": 375,
+   "ratio_pct": 37.35059760956175
+  },
+  {
+   "month": "2024-05-31",
+   "headcount": 1024,
+   "saudi": 382,
+   "ratio_pct": 37.3046875
+  },
+  {
+   "month": "2024-06-30",
+   "headcount": 1050,
+   "saudi": 392,
+   "ratio_pct": 37.333333333333336
+  },
+  {
+   "month": "2024-07-31",
+   "headcount": 1061,
+   "saudi": 395,
+   "ratio_pct": 37.22902921771913
+  },
+  {
+   "month": "2024-08-31",
+   "headcount": 1087,
+   "saudi": 402,
+   "ratio_pct": 36.982520699172035
+  },
+  {
+   "month": "2024-09-30",
+   "headcount": 1120,
+   "saudi": 415,
+   "ratio_pct": 37.05357142857143
+  },
+  {
+   "month": "2024-10-31",
+   "headcount": 1146,
+   "saudi": 422,
+   "ratio_pct": 36.82373472949389
+  },
+  {
+   "month": "2024-11-30",
+   "headcount": 1164,
+   "saudi": 432,
+   "ratio_pct": 37.11340206185567
+  },
+  {
+   "month": "2024-12-31",
+   "headcount": 1188,
+   "saudi": 438,
+   "ratio_pct": 36.86868686868687
+  },
+  {
+   "month": "2025-01-31",
+   "headcount": 1200,
+   "saudi": 445,
+   "ratio_pct": 37.083333333333336
+  },
+  {
+   "month": "2025-02-28",
+   "headcount": 1220,
+   "saudi": 455,
+   "ratio_pct": 37.295081967213115
+  },
+  {
+   "month": "2025-03-31",
+   "headcount": 1249,
+   "saudi": 465,
+   "ratio_pct": 37.22978382706165
+  },
+  {
+   "month": "2025-04-30",
+   "headcount": 1261,
+   "saudi": 469,
+   "ratio_pct": 37.192704203013484
+  },
+  {
+   "month": "2025-05-31",
+   "headcount": 1300,
+   "saudi": 479,
+   "ratio_pct": 36.84615384615385
+  },
+  {
+   "month": "2025-06-30",
+   "headcount": 1314,
+   "saudi": 485,
+   "ratio_pct": 36.91019786910198
+  },
+  {
+   "month": "2025-07-31",
+   "headcount": 1323,
+   "saudi": 492,
+   "ratio_pct": 37.188208616780045
+  },
+  {
+   "month": "2025-08-31",
+   "headcount": 1338,
+   "saudi": 498,
+   "ratio_pct": 37.219730941704036
+  },
+  {
+   "month": "2025-09-30",
+   "headcount": 1364,
+   "saudi": 507,
+   "ratio_pct": 37.17008797653959
+  },
+  {
+   "month": "2025-10-31",
+   "headcount": 1365,
+   "saudi": 506,
+   "ratio_pct": 37.06959706959707
+  },
+  {
+   "month": "2025-11-30",
+   "headcount": 1375,
+   "saudi": 504,
+   "ratio_pct": 36.654545454545456
+  },
+  {
+   "month": "2025-12-31",
+   "headcount": 1383,
+   "saudi": 503,
+   "ratio_pct": 36.370209689081705
+  }
+ ],
+ "scenarios": [
+  {
+   "name": "Current turnover, replacement hiring 40% Saudi",
+   "series": [
+    {
+     "month": 1,
+     "saudi": 501,
+     "total": 1383,
+     "ratio_pct": 36.25021138521781
+    },
+    {
+     "month": 2,
+     "saudi": 500,
+     "total": 1383,
+     "ratio_pct": 36.13255843652582
+    },
+    {
+     "month": 3,
+     "saudi": 498,
+     "total": 1383,
+     "ratio_pct": 36.01720500326714
+    },
+    {
+     "month": 4,
+     "saudi": 497,
+     "total": 1383,
+     "ratio_pct": 35.90410614163638
+    },
+    {
+     "month": 5,
+     "saudi": 495,
+     "total": 1383,
+     "ratio_pct": 35.79321778625047
+    },
+    {
+     "month": 6,
+     "saudi": 494,
+     "total": 1383,
+     "ratio_pct": 35.68449673297997
+    },
+    {
+     "month": 7,
+     "saudi": 492,
+     "total": 1383,
+     "ratio_pct": 35.577900622115926
+    },
+    {
+     "month": 8,
+     "saudi": 491,
+     "total": 1383,
+     "ratio_pct": 35.473387921865786
+    },
+    {
+     "month": 9,
+     "saudi": 489,
+     "total": 1383,
+     "ratio_pct": 35.370917912171834
+    },
+    {
+     "month": 10,
+     "saudi": 488,
+     "total": 1383,
+     "ratio_pct": 35.27045066884593
+    },
+    {
+     "month": 11,
+     "saudi": 486,
+     "total": 1383,
+     "ratio_pct": 35.17194704801431
+    },
+    {
+     "month": 12,
+     "saudi": 485,
+     "total": 1383,
+     "ratio_pct": 35.075368670866396
+    }
+   ],
+   "final_ratio": 35.075368670866396
+  },
+  {
+   "name": "Improved retention (-30% exits), same hiring",
+   "series": [
+    {
+     "month": 1,
+     "saudi": 502,
+     "total": 1383,
+     "ratio_pct": 36.28621087637698
+    },
+    {
+     "month": 2,
+     "saudi": 501,
+     "total": 1383,
+     "ratio_pct": 36.20336128770648
+    },
+    {
+     "month": 3,
+     "saudi": 500,
+     "total": 1383,
+     "ratio_pct": 36.12164520003988
+    },
+    {
+     "month": 4,
+     "saudi": 498,
+     "total": 1383,
+     "ratio_pct": 36.04104710546041
+    },
+    {
+     "month": 5,
+     "saudi": 497,
+     "total": 1383,
+     "ratio_pct": 35.961551708221776
+    },
+    {
+     "month": 6,
+     "saudi": 496,
+     "total": 1383,
+     "ratio_pct": 35.883143921845445
+    },
+    {
+     "month": 7,
+     "saudi": 495,
+     "total": 1383,
+     "ratio_pct": 35.80580886625749
+    },
+    {
+     "month": 8,
+     "saudi": 494,
+     "total": 1383,
+     "ratio_pct": 35.7295318649647
+    },
+    {
+     "month": 9,
+     "saudi": 493,
+     "total": 1383,
+     "ratio_pct": 35.65429844226929
+    },
+    {
+     "month": 10,
+     "saudi": 492,
+     "total": 1383,
+     "ratio_pct": 35.58009432052178
+    },
+    {
+     "month": 11,
+     "saudi": 491,
+     "total": 1383,
+     "ratio_pct": 35.506905417411375
+    },
+    {
+     "month": 12,
+     "saudi": 490,
+     "total": 1383,
+     "ratio_pct": 35.43471784329343
+    }
+   ],
+   "final_ratio": 35.43471784329343
+  },
+  {
+   "name": "Improved retention + 20 extra Saudi hires/month",
+   "series": [
+    {
+     "month": 1,
+     "saudi": 522,
+     "total": 1403,
+     "ratio_pct": 37.19446161228037
+    },
+    {
+     "month": 2,
+     "saudi": 541,
+     "total": 1423,
+     "ratio_pct": 37.98324508208514
+    },
+    {
+     "month": 3,
+     "saudi": 559,
+     "total": 1443,
+     "ratio_pct": 38.738200814521655
+    },
+    {
+     "month": 4,
+     "saudi": 577,
+     "total": 1463,
+     "ratio_pct": 39.460877568509225
+    },
+    {
+     "month": 5,
+     "saudi": 595,
+     "total": 1483,
+     "ratio_pct": 40.1527383768323
+    },
+    {
+     "month": 6,
+     "saudi": 613,
+     "total": 1503,
+     "ratio_pct": 40.81516627922102
+    },
+    {
+     "month": 7,
+     "saudi": 631,
+     "total": 1523,
+     "ratio_pct": 41.4494696033146
+    },
+    {
+     "month": 8,
+     "saudi": 649,
+     "total": 1543,
+     "ratio_pct": 42.05688683453467
+    },
+    {
+     "month": 9,
+     "saudi": 666,
+     "total": 1563,
+     "ratio_pct": 42.63859111169543
+    },
+    {
+     "month": 10,
+     "saudi": 684,
+     "total": 1583,
+     "ratio_pct": 43.19569438145556
+    },
+    {
+     "month": 11,
+     "saudi": 701,
+     "total": 1603,
+     "ratio_pct": 43.72925124141227
+    },
+    {
+     "month": 12,
+     "saudi": 718,
+     "total": 1623,
+     "ratio_pct": 44.240262498700154
+    }
+   ],
+   "final_ratio": 44.240262498700154
+  }
+ ],
+ "illustrative_thresholds": {
+  "Low Green (illustrative)": 30,
+  "Mid Green (illustrative)": 35,
+  "High Green (illustrative)": 40,
+  "Platinum (illustrative)": 50
+ },
+ "saudi_hires_needed_now": {
+  "Low Green (illustrative)": 0,
+  "Mid Green (illustrative)": 0,
+  "High Green (illustrative)": 84,
+  "Platinum (illustrative)": 377
+ },
+ "monthly_exit_rates": {
+  "saudi": 0.022727272727272724,
+  "non_saudi": 0.014771347632537435
+ },
+ "fairness": "Nationality used only for Saudization ratio accounting; excluded from risk model. Gender not collected."
+}

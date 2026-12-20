@@ -31,14 +31,14 @@ The full method is documented in [docs/A_TO_Z_PROCESS.md](docs/A_TO_Z_PROCESS.md
 | 3 | [Ramadan Retail Demand Forecasting](projects/03-ramadan-retail-demand-forecasting/) | Seasonal demand spikes cause stockouts and waste | Hijri-aware forecasting, seasonality decomposition, inventory simulation | ✅ Complete |
 | 4 | [Last-Mile Delivery SLA & Returns](projects/04-last-mile-delivery-sla-returns/) | Late deliveries, failed COD orders, costly returns | Cohort analysis, logistic regression, root-cause analysis | ✅ Complete |
 | 5 | [Saudi Real Estate Rent & Price Monitor](projects/05-saudi-real-estate-rent-price-monitor/) | Rents/prices move by city and district; decisions need evidence | Published GASTAT/REGA aggregates + calibrated simulated microdata, hedonic-adjusted indices, hedonic regression, yield analysis | ✅ Complete |
-| 6 | Workforce Turnover & Saudization Planning | Turnover destabilises Nitaqat ratios and hiring plans | Survival/logistic models, cohort analysis, scenario planning | 📋 Planned |
+| 6 | [Workforce Turnover & Saudization Planning](projects/06-workforce-turnover-saudization-planning/) | Turnover destabilises Nitaqat ratios and hiring plans | Kaplan-Meier cohorts, fairness-audited logistic model, Nitaqat scenario simulation | ✅ Complete |
 
 ## Earlier work in this repo
 
 - [Excel-Projects](Excel-Projects/) — Excel data analysis projects
 - [PowerBI-Projects](PowerBI-Projects/) — Power BI dashboards and reports
 
-The new Saudi-market projects below build on that foundation with Python, statistics and HTML dashboards.
+All six Saudi-market roadmap projects are complete. They build on that foundation with Python, statistics and HTML dashboards.
 
 ## Tech stack
 
@@ -73,7 +73,8 @@ Data-Analysis-Projects/
 │   ├── 02-auto-parts-pricing-margin-leak/
 │   ├── 03-ramadan-retail-demand-forecasting/
 │   ├── 04-last-mile-delivery-sla-returns/
-│   └── 05-saudi-real-estate-rent-price-monitor/
+│   ├── 05-saudi-real-estate-rent-price-monitor/
+│   └── 06-workforce-turnover-saudization-planning/
 └── templates/
     └── project_template/      ← reusable README, Python and dashboard templates
 ```
