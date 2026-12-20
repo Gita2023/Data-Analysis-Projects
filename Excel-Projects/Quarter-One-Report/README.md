@@ -5,7 +5,7 @@
 
 **Question:** how much did product orders grow between 2022 and 2023?
 
-**File:** `1_Quarter-One-Report .xlsx` (rename to `quarter-one-report.xlsx` pending)
+**File:** `quarter-one-report.xlsx`
 
 **Steps performed**
 
