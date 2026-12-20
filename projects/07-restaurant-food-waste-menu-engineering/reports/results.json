@@ -1,0 +1,1081 @@
+{
+ "simulated": true,
+ "period": "2025-01-01 to 2025-12-31",
+ "branches": [
+  "Riyadh",
+  "Jeddah",
+  "Dammam"
+ ],
+ "menu_items": 50,
+ "sales_rows_clean": 54710,
+ "waste_rows_clean": 5986,
+ "cleaning_log": [
+  "Raw sales rows 54778, waste rows 6011, menu items 50",
+  "Sales after de-duplication: 54718",
+  "Dropped 8 negative-unit rows",
+  "Fixed 10 unit-price x10 typos against menu price",
+  "Imputed 40 missing revenue values as units x unit price",
+  "Waste after de-duplication: 5986",
+  "Imputed 20 missing waste_kg at SAR 18/kg"
+ ],
+ "kpis": {
+  "revenue_sar": 41237915.85,
+  "food_cost_sold_sar": 15479026.2,
+  "food_cost_pct_revenue": 37.535908110157315,
+  "waste_total_sar": 1534879.6900000002,
+  "waste_per_month_sar": 127906.64083333335,
+  "waste_pct_purchases": 11.756573386000763,
+  "waste_pct_revenue": 3.7220108202922195,
+  "commission_sar": 3797387.97,
+  "gross_profit_after_food_waste_commission_sar": 20426621.990000002,
+  "gross_margin_pct": 49.53359443357999,
+  "covers": 501487,
+  "waste_per_cover_sar": 3.0606569861232695,
+  "delivery_revenue_share_pct": 32.88745265238713
+ },
+ "channels": {
+  "delivery-app": {
+   "revenue_sar": 13562100.049999999,
+   "food_cost_sar": 5090683.08404657,
+   "commission_sar": 3797387.97,
+   "margin_sar": 4674028.995953428,
+   "margin_pct": 34.463902925958934
+  },
+  "dine-in + takeaway": {
+   "revenue_sar": 27675815.800000004,
+   "food_cost_sar": 10388343.115953429,
+   "commission_sar": 0.0,
+   "margin_sar": 17287472.684046574,
+   "margin_pct": 62.46418464761776
+  }
+ },
+ "branch_table": [
+  {
+   "branch": "Dammam",
+   "waste_sar": 410039.52,
+   "waste_pct": 12.01,
+   "covers": 131102,
+   "revenue_sar": 10812332.55,
+   "waste_pct_revenue": 3.79
+  },
+  {
+   "branch": "Jeddah",
+   "waste_sar": 499339.44,
+   "waste_pct": 11.76,
+   "covers": 164883,
+   "revenue_sar": 13504029.55,
+   "waste_pct_revenue": 3.7
+  },
+  {
+   "branch": "Riyadh",
+   "waste_sar": 625500.73,
+   "waste_pct": 11.75,
+   "covers": 205502,
+   "revenue_sar": 16921553.75,
+   "waste_pct_revenue": 3.7
+  }
+ ],
+ "waste_by_reason": [
+  {
+   "waste_reason": "overproduction",
+   "cost": 442510.47,
+   "kg": 25049.0,
+   "share_pct": 28.83
+  },
+  {
+   "waste_reason": "plate waste",
+   "cost": 411202.59,
+   "kg": 23330.2,
+   "share_pct": 26.79
+  },
+  {
+   "waste_reason": "spoilage/expiry",
+   "cost": 294344.42,
+   "kg": 16552.94,
+   "share_pct": 19.18
+  },
+  {
+   "waste_reason": "prep trim",
+   "cost": 195672.73,
+   "kg": 10998.97,
+   "share_pct": 12.75
+  },
+  {
+   "waste_reason": "cancelled orders",
+   "cost": 101448.35,
+   "kg": 5765.82,
+   "share_pct": 6.61
+  },
+  {
+   "waste_reason": "storage/handling",
+   "cost": 89701.13,
+   "kg": 5060.67,
+   "share_pct": 5.84
+  }
+ ],
+ "menu_engineering": {
+  "popularity_threshold_units": 21491.918,
+  "margin_threshold_sar": 14.305890405872573,
+  "quadrants": [
+   {
+    "quadrant": "Dog",
+    "items": 10,
+    "units": 153652,
+    "revenue": 3598415.4,
+    "contribution": 1923186.46,
+    "revenue_share_pct": 8.73,
+    "contribution_share_pct": 8.76,
+    "action": "Remove or reinvent; frees prep complexity and waste"
+   },
+   {
+    "quadrant": "Plowhorse",
+    "items": 18,
+    "units": 786143,
+    "revenue": 11074903.15,
+    "contribution": 6422086.4,
+    "revenue_share_pct": 26.86,
+    "contribution_share_pct": 29.24,
+    "action": "Re-engineer cost/portion or nudge price; volume is there, margin is not"
+   },
+   {
+    "quadrant": "Puzzle",
+    "items": 10,
+    "units": 144189,
+    "revenue": 7422092.05,
+    "contribution": 3513876.65,
+    "revenue_share_pct": 18.0,
+    "contribution_share_pct": 16.0,
+    "action": "Promote, bundle, rename/reposition; margin is there, demand is not"
+   },
+   {
+    "quadrant": "Star",
+    "items": 12,
+    "units": 451153,
+    "revenue": 19142505.25,
+    "contribution": 10102352.17,
+    "revenue_share_pct": 46.42,
+    "contribution_share_pct": 46.0,
+    "action": "Protect: never stock out, feature first, test small price rises"
+   }
+  ],
+  "items": [
+   {
+    "item_id": "ITM-001",
+    "item_name": "Chicken Kabsa",
+    "category": "mains",
+    "units": 57375,
+    "revenue": 2382727.2,
+    "food_cost": 889312.5,
+    "commission": 220315.34,
+    "unit_margin_sar": 22.19,
+    "contribution_sar": 1273099.36,
+    "margin_pct": 53.43,
+    "quadrant": "Star"
+   },
+   {
+    "item_id": "ITM-003",
+    "item_name": "Chicken Mandi",
+    "category": "mains",
+    "units": 50869,
+    "revenue": 2267696.25,
+    "food_cost": 839338.5,
+    "commission": 208944.54,
+    "unit_margin_sar": 23.97,
+    "contribution_sar": 1219413.21,
+    "margin_pct": 53.77,
+    "quadrant": "Star"
+   },
+   {
+    "item_id": "ITM-012",
+    "item_name": "Chicken Shawarma Plate",
+    "category": "grills",
+    "units": 56320,
+    "revenue": 2002312.8,
+    "food_cost": 704000.0,
+    "commission": 185422.62,
+    "unit_margin_sar": 19.76,
+    "contribution_sar": 1112890.18,
+    "margin_pct": 55.58,
+    "quadrant": "Star"
+   },
+   {
+    "item_id": "ITM-002",
+    "item_name": "Lamb Kabsa",
+    "category": "mains",
+    "units": 29324,
+    "revenue": 1978851.0,
+    "food_cost": 879720.0,
+    "commission": 181802.49,
+    "unit_margin_sar": 31.28,
+    "contribution_sar": 917328.51,
+    "margin_pct": 46.36,
+    "quadrant": "Star"
+   },
+   {
+    "item_id": "ITM-007",
+    "item_name": "Chicken Biryani",
+    "category": "mains",
+    "units": 41687,
+    "revenue": 1645950.0,
+    "food_cost": 583618.0,
+    "commission": 152264.56,
+    "unit_margin_sar": 21.83,
+    "contribution_sar": 910067.44,
+    "margin_pct": 55.29,
+    "quadrant": "Star"
+   },
+   {
+    "item_id": "ITM-011",
+    "item_name": "Mixed Grill Platter",
+    "category": "grills",
+    "units": 21738,
+    "revenue": 1915070.85,
+    "food_cost": 869520.0,
+    "commission": 178268.94,
+    "unit_margin_sar": 39.9,
+    "contribution_sar": 867281.91,
+    "margin_pct": 45.29,
+    "quadrant": "Star"
+   },
+   {
+    "item_id": "ITM-047",
+    "item_name": "Chicken Burger",
+    "category": "mains",
+    "units": 42023,
+    "revenue": 1575778.3,
+    "food_cost": 609333.5,
+    "commission": 145051.4,
+    "unit_margin_sar": 19.55,
+    "contribution_sar": 821393.4,
+    "margin_pct": 52.13,
+    "quadrant": "Star"
+   },
+   {
+    "item_id": "ITM-014",
+    "item_name": "Chicken Shawarma Wrap",
+    "category": "grills",
+    "units": 71218,
+    "revenue": 1410702.0,
+    "food_cost": 498526.0,
+    "commission": 128803.08,
+    "unit_margin_sar": 11.0,
+    "contribution_sar": 783372.92,
+    "margin_pct": 55.53,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-031",
+    "item_name": "Saudi Coffee Pot",
+    "category": "beverages",
+    "units": 42576,
+    "revenue": 1056353.75,
+    "food_cost": 212880.0,
+    "commission": 97046.95,
+    "unit_margin_sar": 17.53,
+    "contribution_sar": 746426.8,
+    "margin_pct": 70.66,
+    "quadrant": "Star"
+   },
+   {
+    "item_id": "ITM-004",
+    "item_name": "Meat Haneeth",
+    "category": "mains",
+    "units": 19586,
+    "revenue": 1429783.6,
+    "food_cost": 665924.0,
+    "commission": 130706.93,
+    "unit_margin_sar": 32.33,
+    "contribution_sar": 633152.67,
+    "margin_pct": 44.28,
+    "quadrant": "Puzzle"
+   },
+   {
+    "item_id": "ITM-010",
+    "item_name": "Pasta Alfredo",
+    "category": "mains",
+    "units": 22986,
+    "revenue": 1091724.0,
+    "food_cost": 390762.0,
+    "commission": 101226.01,
+    "unit_margin_sar": 26.09,
+    "contribution_sar": 599735.99,
+    "margin_pct": 54.93,
+    "quadrant": "Star"
+   },
+   {
+    "item_id": "ITM-048",
+    "item_name": "Beef Burger",
+    "category": "mains",
+    "units": 28263,
+    "revenue": 1229472.2,
+    "food_cost": 536997.0,
+    "commission": 112448.35,
+    "unit_margin_sar": 20.52,
+    "contribution_sar": 580026.85,
+    "margin_pct": 47.18,
+    "quadrant": "Star"
+   },
+   {
+    "item_id": "ITM-042",
+    "item_name": "French Fries",
+    "category": "sides",
+    "units": 60743,
+    "revenue": 960683.2,
+    "food_cost": 303715.0,
+    "commission": 88080.15,
+    "unit_margin_sar": 9.37,
+    "contribution_sar": 568888.05,
+    "margin_pct": 59.22,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-013",
+    "item_name": "Beef Shawarma Wrap",
+    "category": "grills",
+    "units": 46618,
+    "revenue": 1107367.2,
+    "food_cost": 442871.0,
+    "commission": 101062.06,
+    "unit_margin_sar": 12.09,
+    "contribution_sar": 563434.14,
+    "margin_pct": 50.88,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-025",
+    "item_name": "Kunafa",
+    "category": "desserts",
+    "units": 35893,
+    "revenue": 993375.6,
+    "food_cost": 358930.0,
+    "commission": 92635.84,
+    "unit_margin_sar": 15.1,
+    "contribution_sar": 541809.76,
+    "margin_pct": 54.54,
+    "quadrant": "Star"
+   },
+   {
+    "item_id": "ITM-037",
+    "item_name": "Iced Spanish Latte",
+    "category": "beverages",
+    "units": 38221,
+    "revenue": 908072.4,
+    "food_cost": 286657.5,
+    "commission": 84446.53,
+    "unit_margin_sar": 14.05,
+    "contribution_sar": 536968.37,
+    "margin_pct": 59.13,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-016",
+    "item_name": "Chicken Tikka",
+    "category": "grills",
+    "units": 22099,
+    "revenue": 1003193.3,
+    "food_cost": 397782.0,
+    "commission": 92532.54,
+    "unit_margin_sar": 23.21,
+    "contribution_sar": 512878.76,
+    "margin_pct": 51.12,
+    "quadrant": "Star"
+   },
+   {
+    "item_id": "ITM-015",
+    "item_name": "Lamb Kofta",
+    "category": "grills",
+    "units": 20033,
+    "revenue": 1029072.2,
+    "food_cost": 460759.0,
+    "commission": 94350.24,
+    "unit_margin_sar": 23.66,
+    "contribution_sar": 473962.96,
+    "margin_pct": 46.06,
+    "quadrant": "Puzzle"
+   },
+   {
+    "item_id": "ITM-005",
+    "item_name": "Shrimp Sayadiyah",
+    "category": "mains",
+    "units": 14896,
+    "revenue": 914617.8,
+    "food_cost": 402192.0,
+    "commission": 84311.47,
+    "unit_margin_sar": 28.74,
+    "contribution_sar": 428114.33,
+    "margin_pct": 46.81,
+    "quadrant": "Puzzle"
+   },
+   {
+    "item_id": "ITM-032",
+    "item_name": "Mint Lemonade",
+    "category": "beverages",
+    "units": 39533,
+    "revenue": 704582.1,
+    "food_cost": 217431.5,
+    "commission": 64816.15,
+    "unit_margin_sar": 10.68,
+    "contribution_sar": 422334.45,
+    "margin_pct": 59.94,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-006",
+    "item_name": "Vegetable Biryani",
+    "category": "mains",
+    "units": 20069,
+    "revenue": 634296.0,
+    "food_cost": 200690.0,
+    "commission": 57608.77,
+    "unit_margin_sar": 18.74,
+    "contribution_sar": 375997.23,
+    "margin_pct": 59.28,
+    "quadrant": "Puzzle"
+   },
+   {
+    "item_id": "ITM-035",
+    "item_name": "Soft Drink",
+    "category": "beverages",
+    "units": 90021,
+    "revenue": 622580.7,
+    "food_cost": 198046.2,
+    "commission": 57540.42,
+    "unit_margin_sar": 4.08,
+    "contribution_sar": 366994.08,
+    "margin_pct": 58.95,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-041",
+    "item_name": "Hummus Plate",
+    "category": "sides",
+    "units": 29496,
+    "revenue": 554191.05,
+    "food_cost": 176976.0,
+    "commission": 51658.02,
+    "unit_margin_sar": 11.04,
+    "contribution_sar": 325557.03,
+    "margin_pct": 58.74,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-009",
+    "item_name": "Grilled Salmon",
+    "category": "mains",
+    "units": 9619,
+    "revenue": 752475.0,
+    "food_cost": 365522.0,
+    "commission": 69880.37,
+    "unit_margin_sar": 32.96,
+    "contribution_sar": 317072.63,
+    "margin_pct": 42.14,
+    "quadrant": "Puzzle"
+   },
+   {
+    "item_id": "ITM-049",
+    "item_name": "Caesar Salad",
+    "category": "sides",
+    "units": 17917,
+    "revenue": 603338.5,
+    "food_cost": 232921.0,
+    "commission": 54797.52,
+    "unit_margin_sar": 17.62,
+    "contribution_sar": 315619.98,
+    "margin_pct": 52.31,
+    "quadrant": "Puzzle"
+   },
+   {
+    "item_id": "ITM-017",
+    "item_name": "Falafel Wrap",
+    "category": "grills",
+    "units": 33586,
+    "revenue": 531427.2,
+    "food_cost": 167930.0,
+    "commission": 48689.36,
+    "unit_margin_sar": 9.37,
+    "contribution_sar": 314807.84,
+    "margin_pct": 59.24,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-044",
+    "item_name": "Sambosa (6 pc)",
+    "category": "sides",
+    "units": 32197,
+    "revenue": 572751.9,
+    "food_cost": 209280.5,
+    "commission": 52026.92,
+    "unit_margin_sar": 9.67,
+    "contribution_sar": 311444.48,
+    "margin_pct": 54.38,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-050",
+    "item_name": "Seafood Platter",
+    "category": "mains",
+    "units": 6021,
+    "revenue": 708829.45,
+    "food_cost": 349218.0,
+    "commission": 63684.52,
+    "unit_margin_sar": 49.15,
+    "contribution_sar": 295926.93,
+    "margin_pct": 41.75,
+    "quadrant": "Puzzle"
+   },
+   {
+    "item_id": "ITM-036",
+    "item_name": "Mineral Water",
+    "category": "beverages",
+    "units": 112560,
+    "revenue": 445564.2,
+    "food_cost": 112560.0,
+    "commission": 41093.81,
+    "unit_margin_sar": 2.59,
+    "contribution_sar": 291910.39,
+    "margin_pct": 65.51,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-019",
+    "item_name": "Foul Medames",
+    "category": "breakfast",
+    "units": 26910,
+    "revenue": 478698.3,
+    "food_cost": 148005.0,
+    "commission": 43901.14,
+    "unit_margin_sar": 10.66,
+    "contribution_sar": 286792.16,
+    "margin_pct": 59.91,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-039",
+    "item_name": "Fattoush Salad",
+    "category": "sides",
+    "units": 23107,
+    "revenue": 502669.2,
+    "food_cost": 173302.5,
+    "commission": 45905.84,
+    "unit_margin_sar": 12.27,
+    "contribution_sar": 283460.86,
+    "margin_pct": 56.39,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-038",
+    "item_name": "Karak Tea",
+    "category": "beverages",
+    "units": 33544,
+    "revenue": 398826.6,
+    "food_cost": 100632.0,
+    "commission": 36541.72,
+    "unit_margin_sar": 7.8,
+    "contribution_sar": 261652.88,
+    "margin_pct": 65.61,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-033",
+    "item_name": "Fresh Orange Juice",
+    "category": "beverages",
+    "units": 25291,
+    "revenue": 499585.0,
+    "food_cost": 202328.0,
+    "commission": 46214.56,
+    "unit_margin_sar": 9.93,
+    "contribution_sar": 251042.44,
+    "margin_pct": 50.25,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-020",
+    "item_name": "Shakshuka",
+    "category": "breakfast",
+    "units": 18381,
+    "revenue": 436377.6,
+    "food_cost": 147048.0,
+    "commission": 39179.96,
+    "unit_margin_sar": 13.61,
+    "contribution_sar": 250149.64,
+    "margin_pct": 57.32,
+    "quadrant": "Dog"
+   },
+   {
+    "item_id": "ITM-023",
+    "item_name": "Zaatar Manakish",
+    "category": "breakfast",
+    "units": 26348,
+    "revenue": 391152.75,
+    "food_cost": 105392.0,
+    "commission": 35876.4,
+    "unit_margin_sar": 9.48,
+    "contribution_sar": 249884.35,
+    "margin_pct": 63.88,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-008",
+    "item_name": "Beef Stroganoff",
+    "category": "mains",
+    "units": 9100,
+    "revenue": 523055.6,
+    "food_cost": 227500.0,
+    "commission": 47303.08,
+    "unit_margin_sar": 27.28,
+    "contribution_sar": 248252.52,
+    "margin_pct": 47.46,
+    "quadrant": "Puzzle"
+   },
+   {
+    "item_id": "ITM-040",
+    "item_name": "Tabbouleh",
+    "category": "sides",
+    "units": 20312,
+    "revenue": 402292.0,
+    "food_cost": 132028.0,
+    "commission": 37317.0,
+    "unit_margin_sar": 11.47,
+    "contribution_sar": 232947.0,
+    "margin_pct": 57.9,
+    "quadrant": "Dog"
+   },
+   {
+    "item_id": "ITM-027",
+    "item_name": "Umm Ali",
+    "category": "desserts",
+    "units": 16790,
+    "revenue": 430657.5,
+    "food_cost": 159505.0,
+    "commission": 39422.31,
+    "unit_margin_sar": 13.8,
+    "contribution_sar": 231730.19,
+    "margin_pct": 53.81,
+    "quadrant": "Dog"
+   },
+   {
+    "item_id": "ITM-045",
+    "item_name": "Lentil Soup",
+    "category": "sides",
+    "units": 22171,
+    "revenue": 373310.65,
+    "food_cost": 110855.0,
+    "commission": 35086.45,
+    "unit_margin_sar": 10.26,
+    "contribution_sar": 227369.2,
+    "margin_pct": 60.91,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-029",
+    "item_name": "Cheesecake Slice",
+    "category": "desserts",
+    "units": 14105,
+    "revenue": 446030.4,
+    "food_cost": 183365.0,
+    "commission": 41252.74,
+    "unit_margin_sar": 15.7,
+    "contribution_sar": 221412.66,
+    "margin_pct": 49.64,
+    "quadrant": "Puzzle"
+   },
+   {
+    "item_id": "ITM-022",
+    "item_name": "Cheese Fatayer",
+    "category": "breakfast",
+    "units": 27474,
+    "revenue": 379918.7,
+    "food_cost": 123633.0,
+    "commission": 35043.64,
+    "unit_margin_sar": 8.05,
+    "contribution_sar": 221242.06,
+    "margin_pct": 58.23,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-026",
+    "item_name": "Basbousa",
+    "category": "desserts",
+    "units": 21052,
+    "revenue": 374534.1,
+    "food_cost": 126312.0,
+    "commission": 34376.07,
+    "unit_margin_sar": 10.16,
+    "contribution_sar": 213846.03,
+    "margin_pct": 57.1,
+    "quadrant": "Dog"
+   },
+   {
+    "item_id": "ITM-024",
+    "item_name": "Eggs & Cheese Plate",
+    "category": "breakfast",
+    "units": 17160,
+    "revenue": 373888.9,
+    "food_cost": 128700.0,
+    "commission": 34869.28,
+    "unit_margin_sar": 12.26,
+    "contribution_sar": 210319.62,
+    "margin_pct": 56.25,
+    "quadrant": "Dog"
+   },
+   {
+    "item_id": "ITM-021",
+    "item_name": "Liver Plate (Kibdah)",
+    "category": "breakfast",
+    "units": 14845,
+    "revenue": 411160.4,
+    "food_cost": 163295.0,
+    "commission": 37809.97,
+    "unit_margin_sar": 14.15,
+    "contribution_sar": 210055.43,
+    "margin_pct": 51.09,
+    "quadrant": "Dog"
+   },
+   {
+    "item_id": "ITM-028",
+    "item_name": "Date Pudding",
+    "category": "desserts",
+    "units": 12843,
+    "revenue": 380593.5,
+    "food_cost": 141273.0,
+    "commission": 34955.76,
+    "unit_margin_sar": 15.91,
+    "contribution_sar": 204364.74,
+    "margin_pct": 53.7,
+    "quadrant": "Puzzle"
+   },
+   {
+    "item_id": "ITM-034",
+    "item_name": "Avocado Smoothie",
+    "category": "beverages",
+    "units": 13975,
+    "revenue": 387546.6,
+    "food_cost": 167700.0,
+    "commission": 36292.53,
+    "unit_margin_sar": 13.13,
+    "contribution_sar": 183554.07,
+    "margin_pct": 47.36,
+    "quadrant": "Dog"
+   },
+   {
+    "item_id": "ITM-018",
+    "item_name": "Halloumi Wrap",
+    "category": "grills",
+    "units": 13687,
+    "revenue": 351815.1,
+    "food_cost": 143713.5,
+    "commission": 32252.57,
+    "unit_margin_sar": 12.85,
+    "contribution_sar": 175849.03,
+    "margin_pct": 49.98,
+    "quadrant": "Dog"
+   },
+   {
+    "item_id": "ITM-043",
+    "item_name": "Garlic Sauce Extra",
+    "category": "sides",
+    "units": 47105,
+    "revenue": 232820.0,
+    "food_cost": 56526.0,
+    "commission": 21363.3,
+    "unit_margin_sar": 3.29,
+    "contribution_sar": 154930.7,
+    "margin_pct": 66.55,
+    "quadrant": "Plowhorse"
+   },
+   {
+    "item_id": "ITM-046",
+    "item_name": "Grilled Vegetables",
+    "category": "sides",
+    "units": 8196,
+    "revenue": 210657.2,
+    "food_cost": 81960.0,
+    "commission": 20128.5,
+    "unit_margin_sar": 13.25,
+    "contribution_sar": 108568.7,
+    "margin_pct": 51.54,
+    "quadrant": "Dog"
+   },
+   {
+    "item_id": "ITM-030",
+    "item_name": "Fruit Salad",
+    "category": "desserts",
+    "units": 9254,
+    "revenue": 219486.0,
+    "food_cost": 92540.0,
+    "commission": 20779.25,
+    "unit_margin_sar": 11.47,
+    "contribution_sar": 106166.75,
+    "margin_pct": 48.37,
+    "quadrant": "Dog"
+   }
+  ]
+ },
+ "statistics": {
+  "ramadan_waste_pct_median": 11.426218539296928,
+  "normal_waste_pct_median": 9.328357944753115,
+  "ramadan_mw_p": 6.20718670977519e-10,
+  "ramadan_effect_abs_r": 0.3992200328407225,
+  "branch_kw_p": 0.8503404328212085,
+  "branch_waste_pct_median": {
+   "Dammam": 9.655908633524398,
+   "Jeddah": 9.365521421306834,
+   "Riyadh": 9.541292250804759
+  },
+  "spearman_forecast_error_overproduction": 0.944321688511429,
+  "spearman_covers_waste": 0.5037642899302984,
+  "waste_pct_mean": 11.839074223220726,
+  "waste_pct_ci95": [
+   11.541845713857851,
+   12.215789820404153
+  ]
+ },
+ "waste_regression": {
+  "features": [
+   "covers",
+   "forecast_error_pct",
+   "ramadan",
+   "weekend",
+   "promo_share_pct",
+   "branch_Jeddah",
+   "branch_Riyadh"
+  ],
+  "coefficients_sar": {
+   "covers": 2.9970243578963682,
+   "forecast_error_pct": 33.60731045416138,
+   "ramadan": 435.58944513352986,
+   "weekend": 27.24658700834405,
+   "promo_share_pct": -0.1752998454956255,
+   "branch_Jeddah": -29.081829512699645,
+   "branch_Riyadh": -36.00951527133187
+  },
+  "intercept_sar": 30.94546116759443,
+  "test_r2": 0.7319519830824706,
+  "test_mae_sar": 264.7504446886409,
+  "baseline_mae_sar": 534.5825017201478
+ },
+ "forecast": {
+  "summary": {
+   "mean_mape_naive7": 15.60581547294214,
+   "mean_mape_weekday": 8.757957292766001,
+   "mean_mape_exp_smooth": 12.83556090365398
+  },
+  "by_item": [
+   {
+    "item_id": "ITM-036",
+    "item_name": "Mineral Water",
+    "mape_naive7": 14.85,
+    "mape_weekday": 7.05,
+    "mape_exp_smooth": 12.78
+   },
+   {
+    "item_id": "ITM-035",
+    "item_name": "Soft Drink",
+    "mape_naive7": 14.13,
+    "mape_weekday": 7.63,
+    "mape_exp_smooth": 11.34
+   },
+   {
+    "item_id": "ITM-014",
+    "item_name": "Chicken Shawarma Wrap",
+    "mape_naive7": 17.03,
+    "mape_weekday": 8.23,
+    "mape_exp_smooth": 11.53
+   },
+   {
+    "item_id": "ITM-042",
+    "item_name": "French Fries",
+    "mape_naive7": 17.56,
+    "mape_weekday": 9.47,
+    "mape_exp_smooth": 15.51
+   },
+   {
+    "item_id": "ITM-001",
+    "item_name": "Chicken Kabsa",
+    "mape_naive7": 12.13,
+    "mape_weekday": 8.87,
+    "mape_exp_smooth": 9.7
+   },
+   {
+    "item_id": "ITM-012",
+    "item_name": "Chicken Shawarma Plate",
+    "mape_naive7": 15.25,
+    "mape_weekday": 8.78,
+    "mape_exp_smooth": 13.18
+   },
+   {
+    "item_id": "ITM-003",
+    "item_name": "Chicken Mandi",
+    "mape_naive7": 16.03,
+    "mape_weekday": 9.85,
+    "mape_exp_smooth": 13.51
+   },
+   {
+    "item_id": "ITM-043",
+    "item_name": "Garlic Sauce Extra",
+    "mape_naive7": 17.93,
+    "mape_weekday": 11.5,
+    "mape_exp_smooth": 15.96
+   },
+   {
+    "item_id": "ITM-013",
+    "item_name": "Beef Shawarma Wrap",
+    "mape_naive7": 17.79,
+    "mape_weekday": 8.27,
+    "mape_exp_smooth": 13.84
+   },
+   {
+    "item_id": "ITM-031",
+    "item_name": "Saudi Coffee Pot",
+    "mape_naive7": 13.35,
+    "mape_weekday": 7.93,
+    "mape_exp_smooth": 11.01
+   }
+  ],
+  "prep_recommendations": [
+   {
+    "item_id": "ITM-036",
+    "item_name": "Mineral Water",
+    "forecast_units_next7": 2294.5,
+    "daily_forecast_avg": 327.79,
+    "residual_sd": 27.36,
+    "critical_fractile": 0.72,
+    "prep_units_per_day": 343.87,
+    "buffer_units_per_day": 16.09
+   },
+   {
+    "item_id": "ITM-035",
+    "item_name": "Soft Drink",
+    "forecast_units_next7": 1825.12,
+    "daily_forecast_avg": 260.73,
+    "residual_sd": 23.52,
+    "critical_fractile": 0.65,
+    "prep_units_per_day": 269.76,
+    "buffer_units_per_day": 9.03
+   },
+   {
+    "item_id": "ITM-014",
+    "item_name": "Chicken Shawarma Wrap",
+    "forecast_units_next7": 1516.0,
+    "daily_forecast_avg": 216.57,
+    "residual_sd": 21.6,
+    "critical_fractile": 0.61,
+    "prep_units_per_day": 222.67,
+    "buffer_units_per_day": 6.1
+   },
+   {
+    "item_id": "ITM-042",
+    "item_name": "French Fries",
+    "forecast_units_next7": 1211.62,
+    "daily_forecast_avg": 173.09,
+    "residual_sd": 21.04,
+    "critical_fractile": 0.65,
+    "prep_units_per_day": 181.31,
+    "buffer_units_per_day": 8.22
+   },
+   {
+    "item_id": "ITM-001",
+    "item_name": "Chicken Kabsa",
+    "forecast_units_next7": 1149.75,
+    "daily_forecast_avg": 164.25,
+    "residual_sd": 16.65,
+    "critical_fractile": 0.59,
+    "prep_units_per_day": 167.99,
+    "buffer_units_per_day": 3.74
+   },
+   {
+    "item_id": "ITM-012",
+    "item_name": "Chicken Shawarma Plate",
+    "forecast_units_next7": 1191.88,
+    "daily_forecast_avg": 170.27,
+    "residual_sd": 17.56,
+    "critical_fractile": 0.61,
+    "prep_units_per_day": 175.29,
+    "buffer_units_per_day": 5.02
+   },
+   {
+    "item_id": "ITM-003",
+    "item_name": "Chicken Mandi",
+    "forecast_units_next7": 1043.88,
+    "daily_forecast_avg": 149.12,
+    "residual_sd": 16.6,
+    "critical_fractile": 0.59,
+    "prep_units_per_day": 153.0,
+    "buffer_units_per_day": 3.88
+   },
+   {
+    "item_id": "ITM-043",
+    "item_name": "Garlic Sauce Extra",
+    "forecast_units_next7": 877.62,
+    "daily_forecast_avg": 125.38,
+    "residual_sd": 16.07,
+    "critical_fractile": 0.73,
+    "prep_units_per_day": 135.36,
+    "buffer_units_per_day": 9.98
+   },
+   {
+    "item_id": "ITM-013",
+    "item_name": "Beef Shawarma Wrap",
+    "forecast_units_next7": 912.88,
+    "daily_forecast_avg": 130.41,
+    "residual_sd": 13.96,
+    "critical_fractile": 0.56,
+    "prep_units_per_day": 132.51,
+    "buffer_units_per_day": 2.1
+   },
+   {
+    "item_id": "ITM-031",
+    "item_name": "Saudi Coffee Pot",
+    "forecast_units_next7": 957.75,
+    "daily_forecast_avg": 136.82,
+    "residual_sd": 13.38,
+    "critical_fractile": 0.78,
+    "prep_units_per_day": 147.06,
+    "buffer_units_per_day": 10.24
+   }
+  ]
+ },
+ "savings_scenarios": [
+  {
+   "scenario": "Cut waste by 10%",
+   "monthly_sar": 12790.664083333335,
+   "annual_sar": 153487.969,
+   "assumption": "Waste log discipline + prep quantities + expiry rotation; revenue held constant"
+  },
+  {
+   "scenario": "Cut waste by 20%",
+   "monthly_sar": 25581.32816666667,
+   "annual_sar": 306975.938,
+   "assumption": "Waste log discipline + prep quantities + expiry rotation; revenue held constant"
+  },
+  {
+   "scenario": "Cut waste by 30%",
+   "monthly_sar": 38371.99225,
+   "annual_sar": 460463.907,
+   "assumption": "Waste log discipline + prep quantities + expiry rotation; revenue held constant"
+  },
+  {
+   "scenario": "+5% price on Stars, volume -2.5% (elasticity -0.5 assumed)",
+   "monthly_sar": 56719.86055729167,
+   "annual_sar": 680638.3266875,
+   "assumption": "Illustrative elasticity; test on 2-3 items first, watch units weekly"
+  },
+  {
+   "scenario": "Delivery commission 28% -> 25%",
+   "monthly_sar": 33905.250125,
+   "annual_sar": 406863.00149999995,
+   "assumption": "Renegotiation or own-channel shift; volume held constant"
+  },
+  {
+   "scenario": "Remove/reinvent Dogs (prep complexity + waste share, est. 15% of waste)",
+   "monthly_sar": 19185.996125,
+   "annual_sar": 230231.95350000003,
+   "assumption": "10 Dog items; scenario only \u2014 measure waste by item before cutting"
+  }
+ ],
+ "analytics_fee_payback_months_at_20pct_waste_cut": {
+  "fee_3000": 0.11727303525659392,
+  "fee_5000": 0.19545505876098987,
+  "fee_8000": 0.3127280940175838
+ }
+}

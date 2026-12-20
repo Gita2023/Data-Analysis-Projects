@@ -1,0 +1,51 @@
+item_id,item_name,category,price_sar,food_cost_sar,prep_complexity,margin_pct,simulated
+ITM-001,Chicken Kabsa,mains,42,15.5,2,63.1,SIMULATED
+ITM-002,Lamb Kabsa,mains,68,30.0,2,55.9,SIMULATED
+ITM-003,Chicken Mandi,mains,45,16.5,2,63.3,SIMULATED
+ITM-004,Meat Haneeth,mains,74,34.0,3,54.1,SIMULATED
+ITM-005,Shrimp Sayadiyah,mains,62,27.0,3,56.5,SIMULATED
+ITM-006,Vegetable Biryani,mains,32,10.0,2,68.8,SIMULATED
+ITM-007,Chicken Biryani,mains,40,14.0,2,65.0,SIMULATED
+ITM-008,Beef Stroganoff,mains,58,25.0,3,56.9,SIMULATED
+ITM-009,Grilled Salmon,mains,79,38.0,3,51.9,SIMULATED
+ITM-010,Pasta Alfredo,mains,48,17.0,2,64.6,SIMULATED
+ITM-011,Mixed Grill Platter,grills,89,40.0,3,55.1,SIMULATED
+ITM-012,Chicken Shawarma Plate,grills,36,12.5,2,65.3,SIMULATED
+ITM-013,Beef Shawarma Wrap,grills,24,9.5,1,60.4,SIMULATED
+ITM-014,Chicken Shawarma Wrap,grills,20,7.0,1,65.0,SIMULATED
+ITM-015,Lamb Kofta,grills,52,23.0,2,55.8,SIMULATED
+ITM-016,Chicken Tikka,grills,46,18.0,2,60.9,SIMULATED
+ITM-017,Falafel Wrap,grills,16,5.0,1,68.8,SIMULATED
+ITM-018,Halloumi Wrap,grills,26,10.5,1,59.6,SIMULATED
+ITM-019,Foul Medames,breakfast,18,5.5,1,69.4,SIMULATED
+ITM-020,Shakshuka,breakfast,24,8.0,2,66.7,SIMULATED
+ITM-021,Liver Plate (Kibdah),breakfast,28,11.0,2,60.7,SIMULATED
+ITM-022,Cheese Fatayer,breakfast,14,4.5,1,67.9,SIMULATED
+ITM-023,Zaatar Manakish,breakfast,15,4.0,1,73.3,SIMULATED
+ITM-024,Eggs & Cheese Plate,breakfast,22,7.5,1,65.9,SIMULATED
+ITM-025,Kunafa,desserts,28,10.0,2,64.3,SIMULATED
+ITM-026,Basbousa,desserts,18,6.0,1,66.7,SIMULATED
+ITM-027,Umm Ali,desserts,26,9.5,2,63.5,SIMULATED
+ITM-028,Date Pudding,desserts,30,11.0,2,63.3,SIMULATED
+ITM-029,Cheesecake Slice,desserts,32,13.0,2,59.4,SIMULATED
+ITM-030,Fruit Salad,desserts,24,10.0,1,58.3,SIMULATED
+ITM-031,Saudi Coffee Pot,beverages,25,5.0,1,80.0,SIMULATED
+ITM-032,Mint Lemonade,beverages,18,5.5,1,69.4,SIMULATED
+ITM-033,Fresh Orange Juice,beverages,20,8.0,1,60.0,SIMULATED
+ITM-034,Avocado Smoothie,beverages,28,12.0,2,57.1,SIMULATED
+ITM-035,Soft Drink,beverages,7,2.2,1,68.6,SIMULATED
+ITM-036,Mineral Water,beverages,4,1.0,1,75.0,SIMULATED
+ITM-037,Iced Spanish Latte,beverages,24,7.5,1,68.8,SIMULATED
+ITM-038,Karak Tea,beverages,12,3.0,1,75.0,SIMULATED
+ITM-039,Fattoush Salad,sides,22,7.5,1,65.9,SIMULATED
+ITM-040,Tabbouleh,sides,20,6.5,1,67.5,SIMULATED
+ITM-041,Hummus Plate,sides,19,6.0,1,68.4,SIMULATED
+ITM-042,French Fries,sides,16,5.0,1,68.8,SIMULATED
+ITM-043,Garlic Sauce Extra,sides,5,1.2,1,76.0,SIMULATED
+ITM-044,Sambosa (6 pc),sides,18,6.5,2,63.9,SIMULATED
+ITM-045,Lentil Soup,sides,17,5.0,1,70.6,SIMULATED
+ITM-046,Grilled Vegetables,sides,26,10.0,2,61.5,SIMULATED
+ITM-047,Chicken Burger,mains,38,14.5,2,61.8,SIMULATED
+ITM-048,Beef Burger,mains,44,19.0,2,56.8,SIMULATED
+ITM-049,Caesar Salad,sides,34,13.0,2,61.8,SIMULATED
+ITM-050,Seafood Platter,mains,119,58.0,3,51.3,SIMULATED
