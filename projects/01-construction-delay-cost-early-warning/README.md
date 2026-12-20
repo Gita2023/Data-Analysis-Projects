@@ -22,7 +22,7 @@
 
 ## The problem
 
-Published research on Saudi construction delivery reports persistent overruns — one 2025 study of 222 completed projects cites 64% of projects exceeding planned time and 53% exceeding cost, with change orders, estimation accuracy, stakeholder coordination and corrective scheduling among the priority improvement areas. Project teams typically discover the overrun through monthly reports, after recovery is expensive.
+Published research on Saudi construction delivery reports persistent overruns — Alotaibi, Sohail & Soetanto (2025, *Buildings* 15(18), 3426; https://doi.org/10.3390/buildings15183426), a study of 222 completed projects, cites 64% of projects exceeding planned time and 53% exceeding cost, with change orders, estimation accuracy, stakeholder coordination and corrective scheduling among the priority improvement areas. Project teams typically discover the overrun through monthly reports, after recovery is expensive.
 
 This project builds the analysis a project-controls team actually needs: how large overruns are, which factors drive them, which differences are statistically credible, and whether a live project's risk of severe delay can be scored from midpoint indicators — early enough to intervene.
 

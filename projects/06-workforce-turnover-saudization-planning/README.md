@@ -53,7 +53,7 @@ Logistic regression predicting exit <12 months from salary-vs-market, overtime, 
 
 ## Nitaqat scenarios (illustrative thresholds)
 
-Developed Nitaqat places entities in five bands — Red, Low Green, Mid Green, High Green, Platinum — with minimum ratios set by a formula varying by economic activity and entity size (MHRSD procedural guide; the Yellow band no longer exists). Higher bands preserve visa requests, transfers and permit renewals; Red blocks them. Sources: https://rw.sa/en/knowledge/saudization-nitaqat-guide · https://www.qoyod.com/en/calculators/nitaqat-calculator/ · https://mercans.com/glossary/saudi-arabia-saudization-nitaqat/
+Developed Nitaqat places entities in five bands — Red, Low Green, Mid Green, High Green, Platinum — with minimum ratios set by a formula varying by economic activity and entity size (MHRSD Procedural Guideline, Nitaqat Mutawar Program v2.0: https://www.hrsd.gov.sa/sites/default/files/2023-06/E20210523.pdf; the Yellow band no longer exists). Higher bands preserve visa requests, transfers and permit renewals; Red blocks them. Sources: https://rw.sa/en/knowledge/saudization-nitaqat-guide · https://www.qoyod.com/en/calculators/nitaqat-calculator/ · https://mercans.com/glossary/saudi-arabia-saudization-nitaqat/
 
 Thresholds used here (Low 30%, Mid 35%, High 40%, Platinum 50%) are **illustrative only** — verify your entity's actual thresholds on Qiwa/MHRSD.
 

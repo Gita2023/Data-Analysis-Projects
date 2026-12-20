@@ -7,7 +7,7 @@ flagged there; re-verify against the primary release before operational use.
 
 ## 01 — Construction Delay & Cost Early Warning
 
-- Benchmark used for calibration: a 2025 study of 222 completed Saudi projects (~64% exceeding planned time, ~53% planned cost). **Citation not recorded in the repository: add the DOI/URL here.**
+- Benchmark used for calibration: Alotaibi, Sohail & Soetanto (2025), Modelling Project Control System Effectiveness in Saudi Arabian Construction Project Delivery, Buildings 15(18), 3426 — 222 completed Saudi projects, 64% exceeding planned time, 53% cost overruns. https://doi.org/10.3390/buildings15183426
 
 ## 02 — Auto Parts Pricing & Margin Leak
 
@@ -48,7 +48,7 @@ No external dataset. Fully simulated; see the project's data README for the gene
 
 ## 06 — Workforce Turnover & Saudization Planning
 
-- Nitaqat band structure: MHRSD procedural guide (referenced in the README). **Citation not recorded: add the exact URL.** Thresholds in the model are illustrative.
+- Nitaqat band structure: MHRSD, Procedural Guideline — Nitaqat Mutawar Program, Version 2.0 (five ranges: Red, Low Green, Medium Green, High Green, Platinum; formula-based thresholds). https://www.hrsd.gov.sa/sites/default/files/2023-06/E20210523.pdf Thresholds in the model are illustrative.
 
 ## 07 — Restaurant Food Waste & Menu Engineering
 

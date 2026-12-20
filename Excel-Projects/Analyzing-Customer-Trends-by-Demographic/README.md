@@ -11,7 +11,7 @@
 
 | File | What it is |
 |------|------------|
-| `dashboard-project-dataset.xlsx` | Course dataset and the Excel dashboard workbook |
+| `Dashboard Project Dataset .xlsx` (rename to `dashboard-project-dataset.xlsx` pending) | Course dataset and the Excel dashboard workbook |
 | `Dashboard.png` | Screenshot of the finished dashboard |
 
 **Approach (from the original notes):** analyse customer data by demographic in Excel and read preferences and behaviours across segments to guide product and campaign targeting.

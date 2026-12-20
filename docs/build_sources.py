@@ -17,11 +17,16 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = sorted(p for p in (ROOT / "projects").iterdir() if p.is_dir())
 
 MANUAL = {
-    "01": ["Benchmark used for calibration: a 2025 study of 222 completed Saudi projects "
-           "(~64% exceeding planned time, ~53% planned cost). **Citation not recorded in the "
-           "repository: add the DOI/URL here.**"],
-    "06": ["Nitaqat band structure: MHRSD procedural guide (referenced in the README). "
-           "**Citation not recorded: add the exact URL.** Thresholds in the model are illustrative."],
+    "01": ["Benchmark used for calibration: Alotaibi, Sohail & Soetanto (2025), "
+           "Modelling Project Control System Effectiveness in Saudi Arabian Construction "
+           "Project Delivery, Buildings 15(18), 3426 — 222 completed Saudi projects, "
+           "64% exceeding planned time, 53% cost overruns. "
+           "https://doi.org/10.3390/buildings15183426"],
+    "06": ["Nitaqat band structure: MHRSD, Procedural Guideline — Nitaqat Mutawar "
+           "Program, Version 2.0 (five ranges: Red, Low Green, Medium Green, High Green, "
+           "Platinum; formula-based thresholds). "
+           "https://www.hrsd.gov.sa/sites/default/files/2023-06/E20210523.pdf "
+           "Thresholds in the model are illustrative."],
     "07": ["Family-restaurant food-waste study (>=20% of served food wasted): "
            "https://doaj.org/article/4c8b014139234b4d8c07585b54ac7c8a"],
 }

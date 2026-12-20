@@ -8,7 +8,9 @@ venv/
 # Data policy: project datasets under projects/*/data/ ARE committed on purpose,
 # including a few multi-MB simulated CSVs, so reviewers can inspect the exact
 # inputs without rerunning the generators. They are reproducible from
-# data/generate_data.py (fixed seeds) and CI checks that reruns do not change
+# data/generate_data.py (fixed seeds); the prepared CI workflow
+# (docs/REPRODUCIBILITY_CI.yml, pending a workflow-scoped push) will check
+# that reruns do not change
 # reports/results.json. Everything else data-like stays out:
 data/raw/
 *.xlsx
