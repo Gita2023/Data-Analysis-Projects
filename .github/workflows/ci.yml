@@ -39,6 +39,8 @@ jobs:
           - 12-hotel-revpar-new-supply
           - 13-motor-claims-settlement-clock
           - 14-transformer-summer-overload-risk
+          - 15-saudi-labour-market-monitor
+          - 16-saudi-retail-trade-monitor
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
