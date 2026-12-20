@@ -18,7 +18,7 @@ Every project follows the same clear process, from problem to decision:
 
 **Problem → Data → Cleaning & validation → EDA → Statistics → Modelling → Evaluation → HTML dashboard → Recommendation**
 
-The full method is documented in [docs/A_TO_Z_PROCESS.md](docs/A_TO_Z_PROCESS.md), the ranked project plan is in [docs/PROJECT_ROADMAP.md](docs/PROJECT_ROADMAP.md), and Phase 2 sector research is in [docs/PROJECT_IDEAS_PHASE2.md](docs/PROJECT_IDEAS_PHASE2.md).
+The full method is documented in [docs/A_TO_Z_PROCESS.md](docs/A_TO_Z_PROCESS.md), the ranked project plan is in [docs/PROJECT_ROADMAP.md](docs/PROJECT_ROADMAP.md), and sector research for future projects is in [docs/PROJECT_IDEAS_PHASE2.md](docs/PROJECT_IDEAS_PHASE2.md).
 
 > Data honesty rule: every project uses public/open data or clearly labelled simulated data designed to mirror a real Saudi business process. Simulated data is never presented as a real company's data, and no results are invented.
 
@@ -32,14 +32,14 @@ The full method is documented in [docs/A_TO_Z_PROCESS.md](docs/A_TO_Z_PROCESS.md
 | 4 | [Last-Mile Delivery SLA & Returns](projects/04-last-mile-delivery-sla-returns/) | Late deliveries, failed COD orders, costly returns | Cohort analysis, logistic regression, root-cause analysis | ✅ Complete |
 | 5 | [Saudi Real Estate Rent & Price Monitor](projects/05-saudi-real-estate-rent-price-monitor/) | Rents/prices move by city and district; decisions need evidence | Published GASTAT/REGA aggregates + calibrated simulated microdata, hedonic-adjusted indices, hedonic regression, yield analysis | ✅ Complete |
 | 6 | [Workforce Turnover & Saudization Planning](projects/06-workforce-turnover-saudization-planning/) | Turnover destabilises Nitaqat ratios and hiring plans | Kaplan-Meier cohorts, fairness-audited logistic model, Nitaqat scenario simulation | ✅ Complete |
-| 7 | [Restaurant Food Waste & Menu Engineering](projects/07-restaurant-food-waste-menu-engineering/) | Waste, menu mix and delivery commissions leak margin invisibly | Menu-engineering matrix, waste-driver regression, demand forecasting, newsvendor prep quantities, savings scenarios | ✅ Complete (Phase 2, freelance-first) |
+| 7 | [Restaurant Food Waste & Menu Engineering](projects/07-restaurant-food-waste-menu-engineering/) | Waste, menu mix and delivery commissions leak margin invisibly | Menu-engineering matrix, waste-driver regression, demand forecasting, newsvendor prep quantities, savings scenarios | ✅ Complete |
 
 ## Earlier work in this repo
 
 - [Excel-Projects](Excel-Projects/) — Excel data analysis projects
 - [PowerBI-Projects](PowerBI-Projects/) — Power BI dashboards and reports
 
-All six Saudi-market roadmap projects are complete, plus Project 7 — the freelance-first Phase 2 build, a sellable restaurant waste & menu diagnostic. They build on that foundation with Python, statistics and HTML dashboards.
+All six Saudi-market roadmap projects are complete, plus Project 7 — a restaurant waste & menu diagnostic. They build on that foundation with Python, statistics and HTML dashboards.
 
 ## Tech stack
 

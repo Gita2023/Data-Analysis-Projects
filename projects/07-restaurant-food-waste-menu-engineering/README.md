@@ -1,6 +1,6 @@
 # Project 7 — Restaurant Food Waste & Menu Engineering
 
-**Phase 2, freelance-first.** This project doubles as a sellable service demo for Saudi
+This project doubles as a service demo for Saudi
 restaurants and cafés: an owner should see money saved, not just charts.
 See [FREELANCE_SERVICE.md](FREELANCE_SERVICE.md) for the one-page offer.
 
