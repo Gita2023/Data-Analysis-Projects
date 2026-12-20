@@ -48,7 +48,7 @@ No external dataset. Fully simulated; see the project's data README for the gene
 
 ## 06 — Workforce Turnover & Saudization Planning
 
-- Nitaqat band structure: MHRSD, Procedural Guideline — Nitaqat Mutawar Program, Version 2.0 (five ranges: Red, Low Green, Medium Green, High Green, Platinum; formula-based thresholds). https://www.hrsd.gov.sa/sites/default/files/2023-06/E20210523.pdf Thresholds in the model are illustrative.
+- Nitaqat band structure: MHRSD, Procedural Guideline — Nitaqat Mutawar Program, Version 2.0 (five ranges: Red, Low Green, Medium Green, High Green, Platinum; formula-based thresholds). https://www.hrsd.gov.sa/sites/default/files/2023-06/E20210523.pdf (URL verified live 2026-12-20). Superseded for current thresholds by the 2026 Nitaqat Mutawar phase (announced 19 Feb 2026, Apr 2026-Dec 2028; sector/year formula constants, Qiwa-documented contracts). Thresholds in the model are illustrative.
 
 ## 07 — Restaurant Food Waste & Menu Engineering
 

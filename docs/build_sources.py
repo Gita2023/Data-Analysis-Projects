@@ -26,6 +26,9 @@ MANUAL = {
            "Program, Version 2.0 (five ranges: Red, Low Green, Medium Green, High Green, "
            "Platinum; formula-based thresholds). "
            "https://www.hrsd.gov.sa/sites/default/files/2023-06/E20210523.pdf "
+           "(URL verified live 2026-12-20). Superseded for current thresholds by the "
+           "2026 Nitaqat Mutawar phase (announced 19 Feb 2026, Apr 2026-Dec 2028; "
+           "sector/year formula constants, Qiwa-documented contracts). "
            "Thresholds in the model are illustrative."],
     "07": ["Family-restaurant food-waste study (>=20% of served food wasted): "
            "https://doaj.org/article/4c8b014139234b4d8c07585b54ac7c8a"],
