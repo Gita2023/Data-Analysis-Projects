@@ -8,6 +8,6 @@
 
 ## حدود الاستنتاج
 
-Savings are labelled scenarios (a 20% waste cut ≈ SAR 307k/year under stated assumptions), never guaranteed. Menu-engineering classes depend on the simulated cost structure; rerun on real POS and waste logs.
+الوفورات سيناريوهات معنونة (خفض الهدر 20% ≈ 307 آلاف ريال سنوياً وفق الافتراضات المعلنة) وليست مضمونة. تصنيفات هندسة القائمة تعتمد على هيكل التكلفة المحاكى؛ أعد التشغيل على بيانات نقاط البيع وسجلات الهدر الفعلية.
 
 > ملاحظة منهجية: الأرقام التفصيلية والرسوم والبيانات موجودة في [README الإنجليزي](README.md) و[تقارير النتائج](reports/results.json). أي طبقة بيانات محاكاة موسومة بوضوح ولا تمثل شركة حقيقية.

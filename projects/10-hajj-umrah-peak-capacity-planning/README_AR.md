@@ -8,6 +8,6 @@
 
 ## حدود الاستنتاج
 
-Capacity arithmetic (Erlang-C) is exact given arrival assumptions; arrival profiles are simulated for a fictional cluster. No pilgrim profiling or nationality modelling is used.
+حسابات السعة (إيرلانغ-سي) دقيقة بالنسبة لافتراضات الوصول؛ أما أنماط الوصول فمحاكاة لمجمّع افتراضي. لا يُستخدم أي تنميط للحجاج أو نمذجة بحسب الجنسية.
 
 > ملاحظة منهجية: الأرقام التفصيلية والرسوم والبيانات موجودة في [README الإنجليزي](README.md) و[تقارير النتائج](reports/results.json). أي طبقة بيانات محاكاة موسومة بوضوح ولا تمثل شركة حقيقية.

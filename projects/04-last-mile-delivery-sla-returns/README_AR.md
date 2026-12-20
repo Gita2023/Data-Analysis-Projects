@@ -8,6 +8,6 @@
 
 ## حدود الاستنتاج
 
-Failure rates are simulated; the pre-dispatch scoring design and break-even test are the deliverable. A blanket prepaid discount failing under stated assumptions is a genuine negative result, not a tuning artefact.
+معدلات الفشل محاكاة؛ والمخرج الحقيقي هو تصميم تقييم المخاطر قبل الإرسال واختبار نقطة التعادل. أما فشل الخصم الشامل على الدفع المسبق تحت الافتراضات المعلنة فهو نتيجة سلبية حقيقية وليس عيباً في الضبط.
 
 > ملاحظة منهجية: الأرقام التفصيلية والرسوم والبيانات موجودة في [README الإنجليزي](README.md) و[تقارير النتائج](reports/results.json). أي طبقة بيانات محاكاة موسومة بوضوح ولا تمثل شركة حقيقية.

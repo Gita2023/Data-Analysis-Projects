@@ -1,9 +1,20 @@
-This project involves data cleaning processes applied to product sales data to calculate the increase in product orders between the years 2022 and 2023. The following operations are performed on the data:
+# Quarter One Report (Excel)
 
-1. Check for duplicate data and remove it if it exists.
-2. Standardize the product category names using an appropriate formula.
-3. Extract the month and year from the order date using the `month()` and `year()` formulas.
-4. Calculate the total before tax, which is equal to the retail price multiplied by the order quantity.
-5. Calculate the order total, which equals the total before tax plus the tax due.
-6. Calculate the total sales for Q1 (first quarter) using the `SUMIF` function with the year column as the criterion and a specified year, summing the order total in this case.
-7. Use the `SUMIFS` function, which accepts multiple ranges of criteria and multiple criteria, to calculate sales for the years 2022 and 2023 by month.
+> Archive: earlier course work on tutorial data, kept as a learning record.
+> Current portfolio work is in [`../../projects/`](../../projects/README.md).
+
+**Question:** how much did product orders grow between 2022 and 2023?
+
+**File:** `quarter-one-report.xlsx`
+
+**Steps performed**
+
+1. Check for duplicate rows and remove them.
+2. Standardise product category names with a formula.
+3. Extract month and year from the order date with `MONTH()` and `YEAR()`.
+4. Total before tax = retail price × order quantity.
+5. Order total = total before tax + tax due.
+6. Q1 total sales with `SUMIF` on the year column.
+7. Monthly sales for 2022 and 2023 with `SUMIFS` (multiple criteria).
+
+**Skills shown:** data cleaning, date functions, conditional aggregation.

@@ -8,6 +8,6 @@
 
 ## حدود الاستنتاج
 
-Win-rate and leakage figures recover the generator's price-elasticity assumptions; the repricing workflow and market-index method transfer to real quote data, the riyal amounts do not.
+أرقام نسبة الفوز وتسرب الهامش تعيد إنتاج افتراضات مرونة السعر في المولّد؛ أما أسلوب إعادة التسعير ومؤشر السوق فينتقلان إلى بيانات عروض حقيقية، بينما لا تنتقل المبالغ بالريال.
 
 > ملاحظة منهجية: الأرقام التفصيلية والرسوم والبيانات موجودة في [README الإنجليزي](README.md) و[تقارير النتائج](reports/results.json). أي طبقة بيانات محاكاة موسومة بوضوح ولا تمثل شركة حقيقية.

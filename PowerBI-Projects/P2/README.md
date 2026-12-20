@@ -1,49 +1,25 @@
-Case 1: Data Cleansing for Accurate Insights
+# P2 — Adventure Works data preparation (Power BI)
 
-Challenge:
-Adventure Works needed to analyze sales data, but the raw dataset (SalesFile.csv) contained numerous errors, including missing values, incorrect data types, and inconsistencies.
+> Archive: earlier course work on Microsoft's Adventure Works tutorial data. Not real company data.
+> Current portfolio work is in [`../../projects/`](../../projects/README.md).
 
-Approach:
-To tackle this, I utilized Power BI's Power Query Editor. My process involved:
+Three Power Query exercises, built into `Project 1.pbix`.
 
-- Cleaning: Addressing missing values to ensure completeness.
-- Correcting: Fixing incorrect data types to maintain data integrity.
-- Standardizing: Ensuring consistent formatting across the dataset.
+| Case | Challenge | What was done |
+|------|-----------|---------------|
+| 1. Cleansing | Raw sales file had missing values, wrong data types and inconsistent formats | Fixed missing values, corrected data types, standardised formats in Power Query |
+| 2. Merging | New business's sales (`OtherSales`) had to join existing sales (`AdventureWorksSales`) | Renamed matching columns, removed unneeded columns, appended the two queries |
+| 3. Joins | Sales and Product data sat in separate tables | Merged `Sales` and `Product` on `ProductKey`, keeping order date, product name, quantity and unit price |
 
-Outcome:
-With the cleaned data as a solid foundation, I developed a comprehensive Power BI report that enabled accurate and insightful sales analysis for Adventure Works.
+## Files
 
----
+The `.pbix` loads these workbooks, so they keep their original names. **Do not rename them** unless you re-point the data source in Power Query (Transform data → Data source settings).
 
- Case 2: Merging Data for Unified Reporting
+| File | Role |
+|------|------|
+| `Project 1.pbix` | The Power BI report |
+| `SalesFiles.xlsx` | Sales source for case 1 |
+| `…AdventureWorksSales.xlsx`, `…OtherSales.xlsx` | The two sales sources merged in case 2 |
+| `…Sales (1).xlsx`, `…Product (1).xlsx` | Sales and Product tables joined in case 3 |
 
-Challenge:
-After acquiring a new bicycle business, Adventure Works needed to integrate the new sales data (OtherSales.xlsx) with their existing sales data (AdventureWorksSales.xlsx).
-
-Solution:
-I created a Power BI query to seamlessly merge data from both Excel files by:
-
-- Renaming Columns: Ensuring common columns had the same names for smooth integration.
-- Cleaning Data: Removing unnecessary columns to streamline the dataset.
-
-Outcome:
-The unified dataset allowed Adventure Works to track sales comprehensively across their entire business, enhancing their reporting capabilities.
-
-
- Case 3: Unveiling Hidden Insights Through Data Joins
-
-Challenge:
-Adventure Works' sales data was fragmented across multiple tables, such as Sales and Product, making it difficult to get a complete view of their sales performance.
-
-Strategy: 
-Using Power BI's data join capabilities, I merged the Sales.xlsx and Product.xlsx tables based on the common "ProductKey" column. This process involved:
-
-- Joining Tables: Combining tables to bring together crucial sales details.
-- Enhancing Analysis: Including essential columns like Order Date, Product Name, Quantity, and Unit Price for comprehensive insights.
-
-Outcome:
-The merged data provided Adventure Works with a holistic view of their sales operations, allowing for deeper and more actionable analysis.
-
-
-These cases exemplify how Power BI can transform raw data into meaningful insights, driving better business decisions. #PowerBI #DataAnalysis #BusinessIntelligence #DataCleansing #DataIntegration #SalesAnalysis #AdventureWorks
-
+The long prefixes on some names are download identifiers from the course platform.

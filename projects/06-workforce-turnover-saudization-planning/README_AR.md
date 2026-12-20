@@ -8,6 +8,6 @@
 
 ## حدود الاستنتاج
 
-Nationality is used only for ratio accounting and excluded from the risk model. Turnover drivers recover generator assumptions; the ratio arithmetic and fairness design transfer directly.
+تُستخدم الجنسية في حساب النسب فقط وتُستبعد من نموذج المخاطر. محركات الدوران تعيد إنتاج افتراضات المولّد؛ أما حساب النسب وتصميم العدالة فينتقلان مباشرة.
 
 > ملاحظة منهجية: الأرقام التفصيلية والرسوم والبيانات موجودة في [README الإنجليزي](README.md) و[تقارير النتائج](reports/results.json). أي طبقة بيانات محاكاة موسومة بوضوح ولا تمثل شركة حقيقية.

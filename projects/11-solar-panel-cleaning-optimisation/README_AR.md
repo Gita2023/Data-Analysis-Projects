@@ -8,6 +8,6 @@
 
 ## حدود الاستنتاج
 
-Irradiance is real; soiling rates, cleaning cost and tariff are stated assumptions, and the optimum moves from 23 days at SAR 60/MWh to 9 days at SAR 300/MWh — see the sensitivity analysis before quoting a single interval.
+الإشعاع الشمسي بيانات حقيقية؛ أما معدلات التراكم وتكلفة التنظيف والتعرفة فافتراضات معلنة، ويتحرك الحد الأمثل من 23 يوماً عند 60 ريالاً/ميغاواط ساعة إلى 9 أيام عند 300 ريال/ميغاواط ساعة — راجع تحليل الحساسية قبل اقتباس فترة واحدة.
 
 > ملاحظة منهجية: الأرقام التفصيلية والرسوم والبيانات موجودة في [README الإنجليزي](README.md) و[تقارير النتائج](reports/results.json). أي طبقة بيانات محاكاة موسومة بوضوح ولا تمثل شركة حقيقية.

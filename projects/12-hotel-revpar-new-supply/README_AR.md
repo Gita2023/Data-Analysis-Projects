@@ -8,6 +8,6 @@
 
 ## حدود الاستنتاج
 
-The quarterly supply–RevPAR regression was honestly weak (p = 0.48); elasticities and 2028 figures are scenario arithmetic on a simulated panel calibrated to published anchors, not forecasts of record.
+كان انحدار العرض الفصلي على العائد لكل غرفة متاحة ضعيفاً بصدق (p = 0.48)؛ والمرونات وأرقام 2028 حسابات سيناريو على لوحة محاكاة معايَرة على نقاط ارتكاز منشورة، وليست توقعات معتمدة.
 
 > ملاحظة منهجية: الأرقام التفصيلية والرسوم والبيانات موجودة في [README الإنجليزي](README.md) و[تقارير النتائج](reports/results.json). أي طبقة بيانات محاكاة موسومة بوضوح ولا تمثل شركة حقيقية.

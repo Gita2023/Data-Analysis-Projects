@@ -8,6 +8,6 @@
 
 ## حدود الاستنتاج
 
-No published Saudi stage-level settlement distribution exists, so stage times are simulated and must not be quoted as market performance. Operations only: no fraud, pricing or driver profiling.
+لا يوجد توزيع سعودي منشور لزمن التسوية على مستوى المراحل، لذلك أزمنة المراحل محاكاة ولا يجوز نسبتها إلى أداء السوق. التحليل تشغيلي فقط: لا احتيال ولا تسعير ولا تنميط للسائقين.
 
 > ملاحظة منهجية: الأرقام التفصيلية والرسوم والبيانات موجودة في [README الإنجليزي](README.md) و[تقارير النتائج](reports/results.json). أي طبقة بيانات محاكاة موسومة بوضوح ولا تمثل شركة حقيقية.

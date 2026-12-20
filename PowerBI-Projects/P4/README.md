@@ -1,13 +1,8 @@
-Recently I've created summary tables and powerful measures to analyze  sales performance. By developing measures for Total Sales and Running Total Sales based on yearly data, So now is easy and clear to:
+# P4 — Sales measures in DAX (Power BI)
 
+> Archive: earlier course work on Microsoft's Adventure Works tutorial data. Not real company data.
+> Current portfolio work is in [`../../projects/`](../../projects/README.md).
 
+`Adventure-Works.pbix` has summary tables and two DAX measures on yearly data: **Total Sales** and **Running Total Sales**. They support year-over-year growth, sales trends and decisions based on the numbers.
 
-🔹 Track year-over-year growth
-
-🔹 Identify key sales trends
-
-🔹 Make data-driven decisions with greater confidence
-
-
-
-These insights are set to drive our strategic planning and business success
+**Limits:** tutorial data; no written findings recorded.

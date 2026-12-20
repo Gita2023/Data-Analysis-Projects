@@ -8,6 +8,6 @@
 
 ## حدود الاستنتاج
 
-Annual totals, mix and shares are published figures; the monthly port split is a labelled simulated layer reconciled to those totals. The trend model failed across the structural break (MAPE 19.6%) — reported, not hidden.
+المجاميع السنوية والتركيب والحصص أرقام منشورة؛ أما التوزيع الشهري على الموانئ فطبقة محاكاة معنونة مطابَقة لتلك المجاميع. فشل نموذج الاتجاه عبر نقطة الكسر الهيكلي (متوسط الخطأ النسبي 19.6%) — وقد أُعلن ذلك ولم يُخفَ.
 
 > ملاحظة منهجية: الأرقام التفصيلية والرسوم والبيانات موجودة في [README الإنجليزي](README.md) و[تقارير النتائج](reports/results.json). أي طبقة بيانات محاكاة موسومة بوضوح ولا تمثل شركة حقيقية.

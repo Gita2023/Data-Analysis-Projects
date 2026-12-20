@@ -8,6 +8,6 @@
 
 ## حدود الاستنتاج
 
-Read the scenario table carefully: targeted inspection 'avoids' 1.02 expected failures for SAR 325k only because the generator assumes inspection cuts failure risk by 30% — that effect is assumed, not measured. The combined programme (SAR 3.31M/year plus SAR 2.66M capex) avoids a similar 1.01 expected failures but also cuts overloaded units from 100 to 27, which inspection does not. Overload-reduction measures barely move expected failures in this generator because failures are driven mainly by age/inspection hazard, not loading alone. Treat inspection as a reliability lever whose value depends entirely on the assumed risk reduction, and capacity measures as the overload lever.
+اقرأ جدول السيناريوهات بحذر: الفحص المستهدف «يتفادى» 1.02 من الأعطال المتوقعة بتكلفة 325 ألف ريال فقط لأن المولّد يفترض أن الفحص يخفض مخاطر العطل بنسبة 30% — وهذا الأثر مفترض وليس مقيساً. أما البرنامج المشترك (3.31 مليون ريال سنوياً + 2.66 مليون ريال رأسمالية) فيتفادى 1.01 من الأعطال المتوقعة، لكنه يخفض أيضاً الوحدات المحمّلة زيادة من 100 إلى 27 وهو ما لا يحققه الفحص. إجراءات خفض الحمل لا تغيّر الأعطال المتوقعة كثيراً في هذا المولّد لأن الأعطال تحكمها أساساً مخاطر العمر والفحص لا الحمل وحده. تعامل مع الفحص كرافعة للموثوقية تتوقف قيمتها كلياً على الخفض المفترض للمخاطر، ومع إجراءات السعة كرافعة للحمل الزائد.
 
 > ملاحظة منهجية: الأرقام التفصيلية والرسوم والبيانات موجودة في [README الإنجليزي](README.md) و[تقارير النتائج](reports/results.json). أي طبقة بيانات محاكاة موسومة بوضوح ولا تمثل شركة حقيقية.

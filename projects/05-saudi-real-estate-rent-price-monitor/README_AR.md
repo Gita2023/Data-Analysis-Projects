@@ -8,6 +8,6 @@
 
 ## حدود الاستنتاج
 
-City rankings are anchored to published aggregates; hedonic R² (0.94–0.95) is optimistic because simulated prices are generated from the same attributes the model fits. Use intervals, not point estimates.
+ترتيب المدن مرتبط بالمجاميع المنشورة؛ ومعامل التحديد في نموذج الأسعار الهيدونية (0.94–0.95) متفائل لأن الأسعار المحاكاة مولّدة من الخصائص نفسها التي يتعلمها النموذج. استخدم فترات الثقة لا التقديرات النقطية.
 
 > ملاحظة منهجية: الأرقام التفصيلية والرسوم والبيانات موجودة في [README الإنجليزي](README.md) و[تقارير النتائج](reports/results.json). أي طبقة بيانات محاكاة موسومة بوضوح ولا تمثل شركة حقيقية.

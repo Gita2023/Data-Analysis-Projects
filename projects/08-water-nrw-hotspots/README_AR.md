@@ -8,6 +8,6 @@
 
 ## حدود الاستنتاج
 
-Hotspot concentration is a generator property calibrated to published loss levels; the ranking method and intervention sequencing are the transferable output. No real network data is represented.
+تركّز البؤر الساخنة خاصية في المولّد معايَرة على مستويات الفاقد المنشورة؛ والمخرج القابل للنقل هو أسلوب الترتيب وتسلسل التدخلات. لا تمثل البيانات أي شبكة حقيقية.
 
 > ملاحظة منهجية: الأرقام التفصيلية والرسوم والبيانات موجودة في [README الإنجليزي](README.md) و[تقارير النتائج](reports/results.json). أي طبقة بيانات محاكاة موسومة بوضوح ولا تمثل شركة حقيقية.

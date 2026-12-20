@@ -8,6 +8,6 @@
 
 ## حدود الاستنتاج
 
-Uplift percentages are generator assumptions; the transferable result is that Hijri-aware features beat Gregorian seasonality on held-out data. Refit on real POS history before ordering.
+نسب الارتفاع هي افتراضات في المولّد؛ والنتيجة القابلة للنقل أن المتغيرات المبنية على التقويم الهجري تتفوق على الموسمية الميلادية على بيانات الاختبار المحجوزة. أعد التقدير على سجل مبيعات نقاط البيع الحقيقي قبل بناء أي طلبية.
 
 > ملاحظة منهجية: الأرقام التفصيلية والرسوم والبيانات موجودة في [README الإنجليزي](README.md) و[تقارير النتائج](reports/results.json). أي طبقة بيانات محاكاة موسومة بوضوح ولا تمثل شركة حقيقية.

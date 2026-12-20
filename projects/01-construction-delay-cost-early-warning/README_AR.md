@@ -8,6 +8,6 @@
 
 ## حدود الاستنتاج
 
-The AUC 0.97 early-warning score is an upper bound: midpoint progress in the generator is partly derived from final delay, so a real deployment must re-estimate it on completed-project history. Driver rankings are more robust than the headline AUC.
+درجة الإنذار المبكر (AUC = 0.97) هي حدّ أعلى، لأن تقدّم المشروع عند منتصف المدة في المولّد مشتق جزئياً من التأخير النهائي، لذلك يجب إعادة تقدير النموذج على سجل مشاريع منتهية فعلية قبل أي تطبيق حقيقي. ترتيب العوامل المؤثرة أكثر متانة من قيمة AUC المعلنة.
 
 > ملاحظة منهجية: الأرقام التفصيلية والرسوم والبيانات موجودة في [README الإنجليزي](README.md) و[تقارير النتائج](reports/results.json). أي طبقة بيانات محاكاة موسومة بوضوح ولا تمثل شركة حقيقية.

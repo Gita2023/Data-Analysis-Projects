@@ -1,41 +1,20 @@
-My Latest Power BI Project
+# P3 — Adventure Works data models (Power BI)
 
+> Archive: earlier course work on Microsoft's Adventure Works tutorial data. Not real company data.
+> Current portfolio work is in [`../../projects/`](../../projects/README.md).
 
+![Data model](Data%20model.png)
 
-I recently worked on the Adventure-Works-Data dataset to answer a crucial business question: **How can we increase company sales?**
+**Question:** how can the company increase sales?
 
+Three data models were built in `Data model.pbix` to compare designs:
 
+1. **Flat schema:** everything in one table.
+2. **Star schema:** one fact table linked to dimension tables, for fast queries and simple visuals.
+3. **Snowflake schema:** normalised dimensions to reduce redundancy.
 
-I developed three data models to gain insights:
+Topics explored: top products and regions, customer purchasing patterns, and sales trends.
 
+**Files:** `Data model.pbix`, `Data model.png` (model diagram), and the two Adventure Works workbooks it loads. As in P2, keep the file names unless you re-point the data source in Power Query.
 
-
-1. Flat Schema: Simple integration of all data into one table.
-
-2. Star Schema: Central fact table linked to dimension tables for optimized queries and easy visualization.
-
-3. Snowflake Schema: Normalized dimension tables to reduce redundancy and enhance data integrity.
-
-
-
-Key Insights:
-
-- Identified top-performing products and regions.
-
-- Analyzed customer purchasing patterns for personalized strategies.
-
-- Detected sales trends for better forecasting.
-
-
-
-Recommendations:
-
-- Target marketing on high-performing regions and products.
-
-- Implement customer loyalty programs.
-
-- Adjust inventory based on seasonal trends.
-
-
-
-This project showcased the power of data-driven decision-making in driving sales growth.
+**Limits:** tutorial data; the earlier write-up listed generic recommendations (target top regions, loyalty programmes, seasonal inventory) without quantified findings, so none are repeated here.
