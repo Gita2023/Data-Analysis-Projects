@@ -1,0 +1,58 @@
+name: reproducibility
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+
+  rerun-project:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - 01-construction-delay-cost-early-warning
+          - 02-auto-parts-pricing-margin-leak
+          - 03-ramadan-retail-demand-forecasting
+          - 04-last-mile-delivery-sla-returns
+          - 05-saudi-real-estate-rent-price-monitor
+          - 06-workforce-turnover-saudization-planning
+          - 07-restaurant-food-waste-menu-engineering
+          - 08-water-nrw-hotspots
+          - 09-saudi-ports-throughput-monitor
+          - 10-hajj-umrah-peak-capacity-planning
+          - 11-solar-panel-cleaning-optimisation
+          - 12-hotel-revpar-new-supply
+          - 13-motor-claims-settlement-clock
+          - 14-transformer-summer-overload-risk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Rerun pipeline and check results do not drift
+        working-directory: projects/${{ matrix.project }}
+        run: |
+          cp reports/results.json /tmp/results_before.json
+          python data/generate_data.py
+          python notebooks/analysis.py
+          python - <<'PY'
+          import json, sys
+          before = json.load(open("/tmp/results_before.json"))
+          after = json.load(open("reports/results.json"))
+          if before != after:
+              print("results.json changed on rerun — pipeline is not reproducible")
+              sys.exit(1)
+          print("results.json identical on rerun")
+          PY

@@ -56,7 +56,7 @@ These are kept as a learning record. The fourteen projects above are the current
 - **Analysis:** Python (pandas, NumPy, SciPy, scikit-learn), SQL (SQLite KPI queries in projects 01, 02, 04 and 07 — see each project's `sql/` folder), Excel and Power BI in the archive folders
 - **Statistics:** descriptive statistics, distributions, correlation, hypothesis testing with effect sizes, confidence intervals, regression, forecasting with held-out evaluation against baselines
 - **Visualisation:** matplotlib (one consistent light style across all projects), standalone HTML/CSS/JavaScript dashboards
-- **Reproducibility:** pinned `requirements.txt` (exact versions, Python 3.12), scripted data generation with fixed seeds, deterministic SVG figures (fixed hash salt, no embedded dates), data-quality tests in `tests/`, and a GitHub Actions workflow that reruns every pipeline and fails if `results.json` changes
+- **Reproducibility:** pinned `requirements.txt` (exact versions, Python 3.12), scripted data generation with fixed seeds, deterministic SVG figures (fixed hash salt, no embedded dates), data-quality tests in `tests/`, and a prepared GitHub Actions workflow ([docs/REPRODUCIBILITY_CI.yml](docs/REPRODUCIBILITY_CI.yml)) that reruns every pipeline and fails if `results.json` changes — it needs to be added under `.github/workflows/` in the GitHub UI, because the connected GitHub app lacks workflow permission
 
 ## How to run a project
 
@@ -84,7 +84,6 @@ Data-Analysis-Projects/
 ├── docs/                      ← method, roadmap, sector research, sources
 ├── projects/                  ← 14 projects, see projects/README.md
 ├── tests/                     ← data-quality and packaging checks
-├── .github/workflows/         ← reproducibility CI
 ├── Excel-Projects/            ← earlier course work (archive)
 ├── PowerBI-Projects/          ← earlier course work (archive)
 └── templates/project_template/
