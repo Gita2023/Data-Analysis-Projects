@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" font-family="sans-serif">
+<rect width="760" height="380" fill="#ffffff"/><text x="30" y="32" font-size="17" font-weight="bold">Median daily-max check-in wait p90, minutes (simulated)</text>
+<rect x="60" y="301" width="66" height="9" fill="#b45309"/>
+<text x="93" y="293" font-size="12" text-anchor="middle">9</text>
+<text x="93" y="332" font-size="11" text-anchor="middle">Normal</text>
+<rect x="167" y="301" width="66" height="9" fill="#b45309"/>
+<text x="200" y="293" font-size="12" text-anchor="middle">8</text>
+<text x="200" y="332" font-size="11" text-anchor="middle">Ramadan early</text>
+<rect x="273" y="221" width="66" height="89" fill="#b45309"/>
+<text x="306" y="213" font-size="12" text-anchor="middle">82</text>
+<text x="306" y="332" font-size="11" text-anchor="middle">Last 10</text>
+<rect x="380" y="292" width="66" height="18" fill="#b45309"/>
+<text x="413" y="284" font-size="12" text-anchor="middle">17</text>
+<text x="413" y="332" font-size="11" text-anchor="middle">Eid</text>
+<rect x="487" y="259" width="66" height="51" fill="#b45309"/>
+<text x="520" y="251" font-size="12" text-anchor="middle">47</text>
+<text x="520" y="332" font-size="11" text-anchor="middle">Hajj build-up</text>
+<rect x="593" y="75" width="66" height="235" fill="#b45309"/>
+<text x="626" y="67" font-size="12" text-anchor="middle">216</text>
+<text x="626" y="332" font-size="11" text-anchor="middle">Hajj peak</text>
+</svg>

@@ -35,13 +35,14 @@ The full method is documented in [docs/A_TO_Z_PROCESS.md](docs/A_TO_Z_PROCESS.md
 | 7 | [Restaurant Food Waste & Menu Engineering](projects/07-restaurant-food-waste-menu-engineering/) | Waste, menu mix and delivery commissions leak margin invisibly | Menu-engineering matrix, waste-driver regression, demand forecasting, newsvendor prep quantities, savings scenarios | ✅ Complete |
 | 8 | [Water NRW Hotspots](projects/08-water-nrw-hotspots/) | Non-revenue water far above target; crews need district-level priorities | IWA water balance, Pareto hotspot ranking, driver regression, anomaly detection, intervention scenarios | ✅ Complete |
 | 9 | [Saudi Ports Throughput Monitor](projects/09-saudi-ports-throughput-monitor/) | Headline TEU growth hides volatile transshipment vs durable gateway cargo | Published Mawani aggregates + labelled simulated port layer, reconciliation, structural-break test, forecast comparison, shock scenarios | ✅ Complete |
+| 10 | [Hajj & Umrah Peak-Capacity Planning](projects/10-hajj-umrah-peak-capacity-planning/) | Ramadan/Hajj demand concentration overwhelms check-in, buses and rooms at peak hours | Published GASTAT/PEP aggregates + simulated operations, Erlang-C staffing, queue simulation, scenario analysis | ✅ Complete |
 
 ## Earlier work in this repo
 
 - [Excel-Projects](Excel-Projects/) — Excel data analysis projects
 - [PowerBI-Projects](PowerBI-Projects/) — Power BI dashboards and reports
 
-Nine projects are complete, from construction and pricing to water-network leakage and Saudi ports throughput. They build on that foundation with Python, statistics and HTML dashboards.
+Ten projects are complete, from construction and pricing to water-network leakage, Saudi ports throughput and Hajj/Umrah peak-capacity planning. They build on that foundation with Python, statistics and HTML dashboards.
 
 ## Tech stack
 
