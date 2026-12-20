@@ -57,6 +57,11 @@ def csv_sources(p):
             src = (row.get("source") or "").strip()
             if not src:
                 continue
+            # Merge near-duplicate labels for the same source
+            # (e.g. "GASTAT REPI Q1 2025 (stats.gov.sa)" vs "GASTAT REPI Q1 2025").
+            src = re.sub(r"\s*\([\w.-]+\.[a-z]{2,}\)$", "", src)
+            src = re.sub(r"\s+\d{4}-\d{2}-\d{2}$", "", src)
+            src = src.replace("REGA/Ejar", "REGA").replace("Omnia/KW Saudi Arabia", "Omnia")
             key = (src, (row.get("source_url") or "").strip(), (row.get("retrieved") or "").strip())
             seen.setdefault(key, set()).add(f.name)
     return seen

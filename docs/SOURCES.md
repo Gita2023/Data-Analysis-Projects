@@ -23,27 +23,17 @@ No external dataset. Fully simulated; see the project's data README for the gene
 
 ## 05 — Saudi Real Estate Rent & Price Monitor
 
-- GASTAT REPI Q1 2025 (stats.gov.sa) (retrieved 2026-12-20)  
-  _in published_aggregates.csv_
 - GASTAT REPI Q1 2025 (retrieved 2026-12-20)  
-  _in published_aggregates.csv_
-- GASTAT REPI Q2 2025 (stats.gov.sa) (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 - GASTAT REPI Q2 2025 (retrieved 2026-12-20)  
   _in published_aggregates.csv_
-- GASTAT REPI Q3 2025 (stats.gov.sa) (retrieved 2026-12-20)  
-  _in published_aggregates.csv_
 - GASTAT REPI Q3 2025 (retrieved 2026-12-20)  
-  _in published_aggregates.csv_
-- GASTAT REPI Q4 2025 via SPA 2026-01-20 (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 - GASTAT REPI Q4 2025 via SPA (retrieved 2026-12-20)  
   _in published_aggregates.csv_
-- REGA figures reported by Omnia/KW Saudi Arabia (retrieved 2026-12-20)  
+- REGA figures reported by Omnia (retrieved 2026-12-20)  
   _in published_aggregates.csv_
-- REGA/Ejar reported by Omnia/KW Saudi Arabia (retrieved 2026-12-20)  
-  _in published_aggregates.csv_
-- REGA/Ejar reported by Omnia (retrieved 2026-12-20)  
+- REGA reported by Omnia (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 
 ## 06 — Workforce Turnover & Saudization Planning
