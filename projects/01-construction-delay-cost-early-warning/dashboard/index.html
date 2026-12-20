@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Construction Delay &amp; Cost Early Warning — ORMITA Analytics Lab</title>
+<style>
+  :root{
+    --bg:#0b1c2c; --surface:#12293f; --surface2:#18334f; --text:#f1f5f9;
+    --muted:#a8bdd1; --accent:#2dd4bf; --accent2:#38bdf8; --warn:#fbbf24; --bad:#f87171;
+    --border:#274b6d; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:24px}
+  .wrap{max-width:1150px;margin:0 auto}
+  header{margin-bottom:18px}
+  h1{font-size:1.65rem;margin-bottom:6px}
+  .subtitle{color:var(--muted);max-width:78ch}
+  .badge{display:inline-block;background:#3a2a08;border:1px solid var(--warn);color:var(--warn);
+    border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:600;margin-top:12px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px;margin:18px 0}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+  .kpi-label{color:var(--muted);font-size:.85rem}
+  .kpi-value{font-size:1.85rem;font-weight:700;margin:4px 0}
+  .kpi-note{font-size:.85rem;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-bottom:14px}
+  h2{font-size:1.08rem;margin-bottom:10px}
+  h3{font-size:.98rem;margin:14px 0 6px;color:var(--accent)}
+  .takeaway{color:var(--accent);font-size:.93rem;margin-top:10px}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+  .wide{margin-bottom:14px}
+  ul{margin-left:20px}
+  li{margin-bottom:6px}
+  .pain{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:14px}
+  .pain .card h2{color:var(--accent2)}
+  footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
+  @media (max-width:560px){body{padding:14px}h1{font-size:1.32rem}.kpi-value{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Construction Delay &amp; Cost Early Warning</h1>
+    <p class="subtitle">Can a Saudi project-controls team see a project going late and over budget early enough to act — and where should management intervene first? Python analysis with statistics, following the A-to-Z process.</p>
+    <span class="badge">⚠ Simulated data — 160 synthetic projects, no real company data</span>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>How late do projects finish?</h2>
+      <svg id="histChart" viewBox="0 0 500 270" width="100%" role="img" aria-label="Histogram of schedule delay percent"></svg>
+      <p class="takeaway" id="histTakeaway"></p>
+    </div>
+    <div class="card">
+      <h2>Median delay by sector</h2>
+      <svg id="sectorChart" viewBox="0 0 500 270" width="100%" role="img" aria-label="Bar chart of median delay by sector"></svg>
+      <p class="takeaway" id="sectorTakeaway"></p>
+    </div>
+    <div class="card">
+      <h2>Median delay by region</h2>
+      <svg id="regionChart" viewBox="0 0 500 270" width="100%" role="img" aria-label="Bar chart of median delay by region"></svg>
+      <p class="takeaway">Small-region medians rest on few projects (Madinah n=7) — treat region as context and manage the project-level signals.</p>
+    </div>
+    <div class="card">
+      <h2>What moves with delay?</h2>
+      <svg id="corrChart" viewBox="0 0 500 300" width="100%" role="img" aria-label="Bar chart of correlations with delay"></svg>
+      <p class="takeaway">Rank correlations (Spearman). Midpoint progress is the strongest single signal — by halfway, late projects are already visibly behind.</p>
+    </div>
+  </section>
+
+  <section class="card wide">
+    <h2>Early-warning watchlist — intervene here first</h2>
+    <p class="subtitle">Ranked by expected cost at risk = severe-delay probability × contract value × median severe cost overrun. Risk bands: Low &lt;25%, Medium 25–55%, High &gt;55% probability of &gt;20% schedule overrun, scored from midpoint indicators only.</p>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Project</th><th>Region / sector</th><th>Risk</th><th>P(severe)</th><th>Progress at midpoint</th><th>Change orders / NCRs</th><th>Payment delay</th><th>Expected cost at risk</th></tr></thead>
+      <tbody id="watchTable"></tbody>
+    </table>
+    </div>
+    <p class="takeaway" id="modelTakeaway"></p>
+  </section>
+
+  <section class="pain">
+    <div class="card"><h2>Pain</h2><p id="painText"></p></div>
+    <div class="card"><h2>Evidence</h2><p id="evidenceText"></p></div>
+    <div class="card"><h2>Decision</h2><p>Score every live project at midpoint (and monthly after) from progress, SPI/CPI, change orders, NCRs, inspection pass rate, material and payment delays. Escalate High-band projects to a recovery plan within two weeks; review Medium-band monthly.</p></div>
+    <div class="card"><h2>Impact</h2><p id="impactText"></p></div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Early-warning triggers for project managers</h2>
+      <p class="subtitle">Median indicator values for projects that ended severely late (&gt;20%) vs the rest. Treat crossing the severe-side value as an escalation trigger.</p>
+      <table>
+        <thead><tr><th>Indicator (by midpoint)</th><th>Severe-delay projects</th><th>Other projects</th></tr></thead>
+        <tbody id="triggerTable"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Recommendations</h2>
+      <ul id="recommendations"></ul>
+      <h3>Methods</h3>
+      <p id="methodsText"></p>
+      <h3>Limitations</h3>
+      <p>Simulated portfolio: effect sizes reflect documented generation rules plus noise, benchmarked to published Saudi overrun rates. This proves method and decision logic, not any real contractor's performance. A real deployment needs live progress, change-order, NCR, procurement and payment data from the PMO's own systems, back-tested on completed projects before thresholds are trusted.</p>
+    </div>
+  </section>
+
+  <footer>
+    Source: simulated data generated by <code>data/generate_data.py</code> (seed 42), analysed by
+    <code>notebooks/analysis.py</code>; every number on this page is injected from
+    <code>reports/results.json</code> so dashboard and code cannot drift apart.
+    ORMITA Analytics Lab — Mohamed Sameer · Portfolio: ormita.netlify.app
+  </footer>
+</div>
+
+<script>
+/*DATA_START*/
+const DATA = {
+  "kpis": {
+    "projects": 160,
+    "on_time_rate": 0.35,
+    "on_time_ci95": [
+      0.28039680852544535,
+      0.42663730246956433
+    ],
+    "late_rate": 0.65,
+    "over_budget_rate": 0.56875,
+    "severe_delay_rate": 0.15625,
+    "median_delay_pct": 0.0496,
+    "mean_delay_pct": 0.06600874999999999,
+    "delay_pct_iqr": [
+      -0.037,
+      0.14297500000000002
+    ],
+    "delay_pct_p90": 0.25293999999999994,
+    "median_delay_days": 23.5,
+    "median_cost_overrun_pct": 0.01225,
+    "mean_cost_overrun_pct": 0.02418875,
+    "cost_at_risk_sar": 594609000.0,
+    "portfolio_contract_value_sar_capped": 13566599800.000002,
+    "risk_label_counts": {
+      "On time": 56,
+      "Minor delay": 49,
+      "Moderate delay": 30,
+      "Severe delay": 25
+    }
+  },
+  "bySector": [
+    {
+      "group": "Healthcare",
+      "projects": 11,
+      "median_delay_pct": 0.1586,
+      "median_cost_overrun_pct": 0.0904,
+      "severe_rate": 0.2727272727272727,
+      "late_rate": 1.0
+    },
+    {
+      "group": "Commercial",
+      "projects": 32,
+      "median_delay_pct": 0.1207,
+      "median_cost_overrun_pct": 0.04635,
+      "severe_rate": 0.28125,
+      "late_rate": 0.78125
+    },
+    {
+      "group": "Infrastructure",
+      "projects": 29,
+      "median_delay_pct": 0.0877,
+      "median_cost_overrun_pct": 0.0323,
+      "severe_rate": 0.1724137931034483,
+      "late_rate": 0.7241379310344828
+    },
+    {
+      "group": "Industrial",
+      "projects": 16,
+      "median_delay_pct": 0.01825,
+      "median_cost_overrun_pct": 0.00895,
+      "severe_rate": 0.25,
+      "late_rate": 0.5
+    },
+    {
+      "group": "Residential villas",
+      "projects": 52,
+      "median_delay_pct": 0.01055,
+      "median_cost_overrun_pct": 0.0011,
+      "severe_rate": 0.057692307692307696,
+      "late_rate": 0.5576923076923077
+    },
+    {
+      "group": "Education",
+      "projects": 20,
+      "median_delay_pct": 0.0015,
+      "median_cost_overrun_pct": -0.0445,
+      "severe_rate": 0.05,
+      "late_rate": 0.5
+    }
+  ],
+  "byRegion": [
+    {
+      "group": "Madinah",
+      "projects": 7,
+      "median_delay_pct": 0.1539,
+      "median_cost_overrun_pct": 0.0947,
+      "severe_rate": 0.14285714285714285,
+      "late_rate": 0.8571428571428572
+    },
+    {
+      "group": "Other",
+      "projects": 9,
+      "median_delay_pct": 0.1012,
+      "median_cost_overrun_pct": 0.0378,
+      "severe_rate": 0.1111111111111111,
+      "late_rate": 0.8888888888888888
+    },
+    {
+      "group": "Riyadh",
+      "projects": 53,
+      "median_delay_pct": 0.0588,
+      "median_cost_overrun_pct": 0.0123,
+      "severe_rate": 0.22641509433962265,
+      "late_rate": 0.7358490566037736
+    },
+    {
+      "group": "Makkah",
+      "projects": 23,
+      "median_delay_pct": 0.0273,
+      "median_cost_overrun_pct": -0.0181,
+      "severe_rate": 0.08695652173913043,
+      "late_rate": 0.6086956521739131
+    },
+    {
+      "group": "Dammam/Eastern",
+      "projects": 35,
+      "median_delay_pct": 0.0128,
+      "median_cost_overrun_pct": 0.0216,
+      "severe_rate": 0.17142857142857143,
+      "late_rate": 0.6285714285714286
+    },
+    {
+      "group": "Jeddah",
+      "projects": 33,
+      "median_delay_pct": 0.0,
+      "median_cost_overrun_pct": -0.0082,
+      "severe_rate": 0.09090909090909091,
+      "late_rate": 0.4545454545454546
+    }
+  ],
+  "byContractor": [
+    {
+      "group": "Small",
+      "projects": 54,
+      "median_delay_pct": 0.0838,
+      "median_cost_overrun_pct": 0.032799999999999996,
+      "severe_rate": 0.2777777777777778,
+      "late_rate": 0.7407407407407407
+    },
+    {
+      "group": "Medium",
+      "projects": 61,
+      "median_delay_pct": 0.0407,
+      "median_cost_overrun_pct": 0.0169,
+      "severe_rate": 0.13114754098360656,
+      "late_rate": 0.6557377049180328
+    },
+    {
+      "group": "Large",
+      "projects": 45,
+      "median_delay_pct": 0.0105,
+      "median_cost_overrun_pct": -0.0211,
+      "severe_rate": 0.044444444444444446,
+      "late_rate": 0.5333333333333333
+    }
+  ],
+  "histogram": [
+    {
+      "label": "-10 to -5%",
+      "count": 39
+    },
+    {
+      "label": "-5 to 1%",
+      "count": 22
+    },
+    {
+      "label": "1 to 6%",
+      "count": 25
+    },
+    {
+      "label": "6 to 11%",
+      "count": 26
+    },
+    {
+      "label": "11 to 17%",
+      "count": 14
+    },
+    {
+      "label": "17 to 22%",
+      "count": 12
+    },
+    {
+      "label": "22 to 27%",
+      "count": 11
+    },
+    {
+      "label": "27 to 33%",
+      "count": 5
+    },
+    {
+      "label": "33 to 38%",
+      "count": 3
+    },
+    {
+      "label": "38 to 43%",
+      "count": 1
+    },
+    {
+      "label": "43 to 49%",
+      "count": 1
+    },
+    {
+      "label": "49 to 54%",
+      "count": 1
+    }
+  ],
+  "correlations": [
+    {
+      "variable": "progress_pct_at_midpoint",
+      "label": "Progress % at midpoint",
+      "spearman_rho_delay": -0.7100523887250254,
+      "p_value": 7.568170966598875e-26
+    },
+    {
+      "variable": "spi_at_midpoint",
+      "label": "SPI at midpoint",
+      "spearman_rho_delay": -0.7097492730162684,
+      "p_value": 8.108463551087585e-26
+    },
+    {
+      "variable": "cpi_at_midpoint",
+      "label": "CPI at midpoint",
+      "spearman_rho_delay": -0.6267804287818756,
+      "p_value": 7.60123147643529e-19
+    },
+    {
+      "variable": "ncr_count",
+      "label": "NCRs",
+      "spearman_rho_delay": 0.4525310948548058,
+      "p_value": 1.881954871231798e-09
+    },
+    {
+      "variable": "inspection_pass_rate",
+      "label": "Inspection pass rate",
+      "spearman_rho_delay": -0.4365746538119352,
+      "p_value": 7.870686100652029e-09
+    },
+    {
+      "variable": "rfi_count",
+      "label": "RFIs",
+      "spearman_rho_delay": 0.41790581326516646,
+      "p_value": 3.832230483654397e-08
+    },
+    {
+      "variable": "change_orders_count",
+      "label": "Change orders",
+      "spearman_rho_delay": 0.41455796051496124,
+      "p_value": 5.0394137730899637e-08
+    },
+    {
+      "variable": "labour_shortage_flag",
+      "label": "Labour shortage",
+      "spearman_rho_delay": 0.3007065966756529,
+      "p_value": 0.00011170103891656538
+    }
+  ],
+  "regression": {
+    "target": "delay_pct",
+    "features": [
+      "design_changes_count",
+      "change_orders_count",
+      "rfi_count",
+      "ncr_count",
+      "inspection_pass_rate",
+      "material_delay_days",
+      "labour_shortage_flag",
+      "weather_delay_days",
+      "payment_delay_days"
+    ],
+    "test_r2": 0.4214954796129643,
+    "test_mae_pct_points": 8.630895606771197,
+    "baseline_mae_pct_points": 10.93625,
+    "residual_mean": -0.01379278545027714,
+    "residual_std": 0.10447340867389486,
+    "coefficients_per_1sd": [
+      {
+        "variable": "change_orders_count",
+        "label": "Change orders",
+        "coef_delay_pct_per_1sd": 0.04094963003743503
+      },
+      {
+        "variable": "material_delay_days",
+        "label": "Material delay (days)",
+        "coef_delay_pct_per_1sd": 0.03888738063002856
+      },
+      {
+        "variable": "labour_shortage_flag",
+        "label": "Labour shortage",
+        "coef_delay_pct_per_1sd": 0.031401152453775345
+      },
+      {
+        "variable": "ncr_count",
+        "label": "NCRs",
+        "coef_delay_pct_per_1sd": 0.022349964528979468
+      },
+      {
+        "variable": "inspection_pass_rate",
+        "label": "Inspection pass rate",
+        "coef_delay_pct_per_1sd": -0.019568330385016385
+      },
+      {
+        "variable": "weather_delay_days",
+        "label": "Weather delay (days)",
+        "coef_delay_pct_per_1sd": 0.009472822513841682
+      },
+      {
+        "variable": "rfi_count",
+        "label": "RFIs",
+        "coef_delay_pct_per_1sd": 0.00851093887543851
+      },
+      {
+        "variable": "payment_delay_days",
+        "label": "Payment delay (days)",
+        "coef_delay_pct_per_1sd": -0.005038919671618136
+      },
+      {
+        "variable": "design_changes_count",
+        "label": "Design changes",
+        "coef_delay_pct_per_1sd": -0.0048290369636807134
+      }
+    ]
+  },
+  "model": {
+    "target": "severe delay (delay_pct > 20%)",
+    "features_early_only": [
+      "progress_pct_at_midpoint",
+      "spi_at_midpoint",
+      "cpi_at_midpoint",
+      "design_changes_count",
+      "change_orders_count",
+      "rfi_count",
+      "ncr_count",
+      "inspection_pass_rate",
+      "material_delay_days",
+      "labour_shortage_flag",
+      "payment_delay_days"
+    ],
+    "test_projects": 40,
+    "test_severe_projects": 6,
+    "accuracy": 0.875,
+    "precision": 0.5454545454545454,
+    "recall": 1.0,
+    "roc_auc": 0.9656862745098039,
+    "confusion_matrix": {
+      "tn": 29,
+      "fp": 5,
+      "fn": 0,
+      "tp": 6
+    },
+    "baseline_accuracy_always_not_severe": 0.85,
+    "risk_band_counts": {
+      "Low": 125,
+      "High": 26,
+      "Medium": 9
+    },
+    "risk_band_thresholds": {
+      "Low": "<25%",
+      "Medium": "25-55%",
+      "High": ">55%"
+    },
+    "median_severe_cost_overrun_pct": 0.1514
+  },
+  "triggers": {
+    "progress_pct_at_midpoint": {
+      "label": "Progress % at midpoint",
+      "median_severe": 38.3,
+      "median_not_severe": 49.2
+    },
+    "spi_at_midpoint": {
+      "label": "SPI at midpoint",
+      "median_severe": 0.766,
+      "median_not_severe": 0.984
+    },
+    "cpi_at_midpoint": {
+      "label": "CPI at midpoint",
+      "median_severe": 0.919,
+      "median_not_severe": 0.999
+    },
+    "change_orders_count": {
+      "label": "Change orders",
+      "median_severe": 6.0,
+      "median_not_severe": 3.0
+    },
+    "ncr_count": {
+      "label": "NCRs",
+      "median_severe": 9.0,
+      "median_not_severe": 6.0
+    },
+    "rfi_count": {
+      "label": "RFIs",
+      "median_severe": 37.0,
+      "median_not_severe": 29.0
+    },
+    "inspection_pass_rate": {
+      "label": "Inspection pass rate",
+      "median_severe": 0.802,
+      "median_not_severe": 0.864
+    },
+    "material_delay_days": {
+      "label": "Material delay (days)",
+      "median_severe": 37.0,
+      "median_not_severe": 16.0
+    },
+    "payment_delay_days": {
+      "label": "Payment delay (days)",
+      "median_severe": 37.0,
+      "median_not_severe": 25.0
+    }
+  },
+  "watchlist": [
+    {
+      "project_id": "SIM-017",
+      "region": "Dammam/Eastern",
+      "sector": "Commercial",
+      "contractor_size": "Small",
+      "risk_band": "High",
+      "severe_delay_probability": 0.9761618970158729,
+      "delay_pct": 0.3582,
+      "cost_overrun_pct": 0.211,
+      "contract_value_sar": 235975000.0,
+      "expected_cost_at_risk_sar": 34874960.272355735,
+      "progress_pct_at_midpoint": 44.3,
+      "change_orders_count": 6,
+      "ncr_count": 9,
+      "payment_delay_days": 12.0
+    },
+    {
+      "project_id": "SIM-056",
+      "region": "Makkah",
+      "sector": "Healthcare",
+      "contractor_size": "Small",
+      "risk_band": "High",
+      "severe_delay_probability": 0.9973546215101081,
+      "delay_pct": 0.472,
+      "cost_overrun_pct": 0.3146,
+      "contract_value_sar": 199865000.0,
+      "expected_cost_at_risk_sar": 30179513.00821703,
+      "progress_pct_at_midpoint": 28.0,
+      "change_orders_count": 8,
+      "ncr_count": 16,
+      "payment_delay_days": 101.0
+    },
+    {
+      "project_id": "SIM-062",
+      "region": "Jeddah",
+      "sector": "Commercial",
+      "contractor_size": "Large",
+      "risk_band": "High",
+      "severe_delay_probability": 0.8085642755669199,
+      "delay_pct": 0.1763,
+      "cost_overrun_pct": 0.1542,
+      "contract_value_sar": 211739000.0,
+      "expected_cost_at_risk_sar": 25920375.099241577,
+      "progress_pct_at_midpoint": 40.0,
+      "change_orders_count": 9,
+      "ncr_count": 11,
+      "payment_delay_days": 46.0
+    },
+    {
+      "project_id": "SIM-156",
+      "region": "Dammam/Eastern",
+      "sector": "Commercial",
+      "contractor_size": "Small",
+      "risk_band": "High",
+      "severe_delay_probability": 0.9706287503091697,
+      "delay_pct": 0.3216,
+      "cost_overrun_pct": 0.1751,
+      "contract_value_sar": 138450000.0,
+      "expected_cost_at_risk_sar": 20345669.54271811,
+      "progress_pct_at_midpoint": 30.8,
+      "change_orders_count": 4,
+      "ncr_count": 8,
+      "payment_delay_days": 53.0
+    },
+    {
+      "project_id": "SIM-078",
+      "region": "Dammam/Eastern",
+      "sector": "Healthcare",
+      "contractor_size": "Small",
+      "risk_band": "Medium",
+      "severe_delay_probability": 0.5362543047317311,
+      "delay_pct": 0.2344,
+      "cost_overrun_pct": 0.0904,
+      "contract_value_sar": 222812000.0,
+      "expected_cost_at_risk_sar": 18089861.57368721,
+      "progress_pct_at_midpoint": 39.7,
+      "change_orders_count": 4,
+      "ncr_count": 2,
+      "payment_delay_days": 12.0
+    },
+    {
+      "project_id": "SIM-118",
+      "region": "Dammam/Eastern",
+      "sector": "Infrastructure",
+      "contractor_size": "Medium",
+      "risk_band": "High",
+      "severe_delay_probability": 0.8410496139924142,
+      "delay_pct": 0.2404,
+      "cost_overrun_pct": 0.1167,
+      "contract_value_sar": 128572000.0,
+      "expected_cost_at_risk_sar": 16371704.24889323,
+      "progress_pct_at_midpoint": 35.2,
+      "change_orders_count": 4,
+      "ncr_count": 10,
+      "payment_delay_days": 56.0
+    },
+    {
+      "project_id": "SIM-146",
+      "region": "Riyadh",
+      "sector": "Commercial",
+      "contractor_size": "Medium",
+      "risk_band": "High",
+      "severe_delay_probability": 0.9103460194285352,
+      "delay_pct": 0.1863,
+      "cost_overrun_pct": 0.1435,
+      "contract_value_sar": 101387000.0,
+      "expected_cost_at_risk_sar": 13973803.933390656,
+      "progress_pct_at_midpoint": 40.8,
+      "change_orders_count": 7,
+      "ncr_count": 7,
+      "payment_delay_days": 34.0
+    },
+    {
+      "project_id": "SIM-096",
+      "region": "Dammam/Eastern",
+      "sector": "Healthcare",
+      "contractor_size": "Small",
+      "risk_band": "High",
+      "severe_delay_probability": 0.6687545738302607,
+      "delay_pct": 0.2288,
+      "cost_overrun_pct": 0.1357,
+      "contract_value_sar": 118940000.0,
+      "expected_cost_at_risk_sar": 12042608.688321602,
+      "progress_pct_at_midpoint": 41.3,
+      "change_orders_count": 2,
+      "ncr_count": 13,
+      "payment_delay_days": 64.0
+    },
+    {
+      "project_id": "SIM-141",
+      "region": "Jeddah",
+      "sector": "Healthcare",
+      "contractor_size": "Medium",
+      "risk_band": "Medium",
+      "severe_delay_probability": 0.30131930763463827,
+      "delay_pct": 0.1763,
+      "cost_overrun_pct": 0.057,
+      "contract_value_sar": 251118000.0,
+      "expected_cost_at_risk_sar": 11455938.666841697,
+      "progress_pct_at_midpoint": 36.5,
+      "change_orders_count": 4,
+      "ncr_count": 10,
+      "payment_delay_days": 3.0
+    },
+    {
+      "project_id": "SIM-010",
+      "region": "Jeddah",
+      "sector": "Industrial",
+      "contractor_size": "Small",
+      "risk_band": "High",
+      "severe_delay_probability": 0.7507161924954988,
+      "delay_pct": 0.2359,
+      "cost_overrun_pct": 0.0562,
+      "contract_value_sar": 95081000.0,
+      "expected_cost_at_risk_sar": 10806757.32961781,
+      "progress_pct_at_midpoint": 44.2,
+      "change_orders_count": 6,
+      "ncr_count": 16,
+      "payment_delay_days": 37.0
+    },
+    {
+      "project_id": "SIM-075",
+      "region": "Riyadh",
+      "sector": "Industrial",
+      "contractor_size": "Small",
+      "risk_band": "High",
+      "severe_delay_probability": 0.9856822523964661,
+      "delay_pct": 0.5392,
+      "cost_overrun_pct": 0.3885,
+      "contract_value_sar": 53111000.0,
+      "expected_cost_at_risk_sar": 7925876.314204148,
+      "progress_pct_at_midpoint": 32.7,
+      "change_orders_count": 17,
+      "ncr_count": 13,
+      "payment_delay_days": 36.0
+    },
+    {
+      "project_id": "SIM-065",
+      "region": "Dammam/Eastern",
+      "sector": "Commercial",
+      "contractor_size": "Medium",
+      "risk_band": "High",
+      "severe_delay_probability": 0.9185919795346985,
+      "delay_pct": 0.4208,
+      "cost_overrun_pct": 0.2015,
+      "contract_value_sar": 40373000.0,
+      "expected_cost_at_risk_sar": 5614867.938048814,
+      "progress_pct_at_midpoint": 32.0,
+      "change_orders_count": 6,
+      "ncr_count": 10,
+      "payment_delay_days": 39.0
+    }
+  ],
+  "tests": {
+    "labour_shortage_mannwhitney": {
+      "n_shortage": 50,
+      "n_no_shortage": 110,
+      "median_delay_shortage": 0.10405,
+      "median_delay_no_shortage": 0.0212,
+      "U": 3780.0,
+      "p_value": 0.0001506926279453753,
+      "effect_size_rank_biserial": -0.3745454545454545
+    },
+    "sector_kruskal": {
+      "H": 22.501130931759455,
+      "p_value": 0.0004203366890803073,
+      "effect_size_epsilon_sq": 0.11364370734908737
+    },
+    "procurement_kruskal": {
+      "H": 7.384125794076405,
+      "p_value": 0.060611709240184684,
+      "effect_size_epsilon_sq": 0.02810337047484875
+    }
+  }
+};
+/*DATA_END*/
+
+const pct = (x, d = 1) => (100 * x).toFixed(d) + "%";
+const sar = x => "SAR " + Math.round(x).toLocaleString("en-US");
+const riskColor = { High: "var(--bad)", Medium: "var(--warn)", Low: "var(--accent)" };
+
+function renderKpis() {
+  const k = DATA.kpis;
+  const cards = [
+    ["Projects tracked", k.projects, "simulated Saudi portfolio"],
+    ["On time", pct(k.on_time_rate), "95% CI " + pct(k.on_time_ci95[0]) + "–" + pct(k.on_time_ci95[1])],
+    ["Median delay", pct(k.median_delay_pct), k.median_delay_days.toFixed(0) + " days; worst decile above " + pct(k.delay_pct_p90)],
+    ["Over budget", pct(k.over_budget_rate), "median cost overrun " + pct(k.median_cost_overrun_pct)],
+    ["Severe delay (>20%)", pct(k.severe_delay_rate), "early-warning target"],
+    ["Cost at risk", sar(k.cost_at_risk_sar), "sum of positive cost overruns"]
+  ];
+  document.getElementById("kpis").innerHTML = cards.map(c =>
+    `<div class="card"><div class="kpi-label">${c[0]}</div><div class="kpi-value">${c[1]}</div><div class="kpi-note">${c[2]}</div></div>`
+  ).join("");
+}
+
+function barChart(svgId, rows, valueFn, formatFn) {
+  const svg = document.getElementById(svgId);
+  const W = 500, rowH = 34, labelW = 150, right = 70;
+  const values = rows.map(valueFn);
+  const min = Math.min(0, ...values), max = Math.max(...values, 0.01);
+  const x0 = labelW + (0 - min) / (max - min) * (W - labelW - right);
+  const scale = v => labelW + (v - min) / (max - min) * (W - labelW - right);
+  svg.setAttribute("viewBox", `0 0 ${W} ${rows.length * rowH + 16}`);
+  svg.innerHTML = rows.map((r, i) => {
+    const v = valueFn(r), y = 8 + i * rowH, x = Math.min(x0, scale(v));
+    const w = Math.max(2, Math.abs(scale(v) - x0));
+    const colour = v >= 0.20 ? "var(--bad)" : v >= 0.08 ? "var(--warn)" : "var(--accent)";
+    return `<text x="${labelW - 8}" y="${y + 17}" text-anchor="end" fill="var(--muted)" font-size="12">${r.group}</text>
+      <rect x="${x}" y="${y + 3}" width="${w}" height="18" rx="4" fill="${colour}"></rect>
+      <text x="${scale(v) + (v >= 0 ? 6 : -6)}" y="${y + 17}" text-anchor="${v >= 0 ? "start" : "end"}" fill="var(--text)" font-size="12" font-weight="600">${formatFn(v)}</text>`;
+  }).join("") + `<line x1="${x0}" y1="2" x2="${x0}" y2="${rows.length * rowH + 8}" stroke="var(--border)"></line>`;
+}
+
+function histChart() {
+  const rows = DATA.histogram, svg = document.getElementById("histChart");
+  const max = Math.max(...rows.map(r => r.count), 1);
+  const base = 228, top = 18, bw = 500 / rows.length;
+  svg.innerHTML = rows.map((r, i) => {
+    const h = r.count / max * (base - top), x = i * bw + 3, y = base - h;
+    const severe = parseFloat(r.label) >= 20;
+    return `<rect x="${x}" y="${y}" width="${bw - 6}" height="${h}" rx="3" fill="${severe ? "var(--bad)" : "var(--accent2)"}"></rect>
+      <text x="${x + bw / 2 - 3}" y="${y - 5}" text-anchor="middle" fill="var(--text)" font-size="11">${r.count}</text>
+      <text x="${x + bw / 2 - 3}" y="${base + 16}" text-anchor="middle" fill="var(--muted)" font-size="9" transform="rotate(-28 ${x + bw / 2 - 3} ${base + 16})">${r.label}</text>`;
+  }).join("") + `<line x1="0" y1="${base}" x2="500" y2="${base}" stroke="var(--border)"></line>`;
+}
+
+function corrChart() {
+  const rows = DATA.correlations.map(r => ({ group: r.label, v: r.spearman_rho_delay }));
+  const svg = document.getElementById("corrChart");
+  const W = 500, rowH = 34, labelW = 175, right = 60;
+  const scale = v => labelW + (v + 1) / 2 * (W - labelW - right);
+  const x0 = scale(0);
+  svg.setAttribute("viewBox", `0 0 ${W} ${rows.length * rowH + 16}`);
+  svg.innerHTML = rows.map((r, i) => {
+    const y = 8 + i * rowH, x = Math.min(x0, scale(r.v));
+    const w = Math.max(2, Math.abs(scale(r.v) - x0));
+    return `<text x="${labelW - 8}" y="${y + 17}" text-anchor="end" fill="var(--muted)" font-size="12">${r.group}</text>
+      <rect x="${x}" y="${y + 3}" width="${w}" height="18" rx="4" fill="${r.v > 0 ? "var(--bad)" : "var(--accent)"}"></rect>
+      <text x="${scale(r.v) + (r.v >= 0 ? 6 : -6)}" y="${y + 17}" text-anchor="${r.v >= 0 ? "start" : "end"}" fill="var(--text)" font-size="12" font-weight="600">${r.v.toFixed(2)}</text>`;
+  }).join("") + `<line x1="${x0}" y1="2" x2="${x0}" y2="${rows.length * rowH + 8}" stroke="var(--border)"></line>`;
+}
+
+function renderWatchlist() {
+  document.getElementById("watchTable").innerHTML = DATA.watchlist.map(r =>
+    `<tr><td><strong>${r.project_id}</strong></td>
+     <td>${r.region}<br>${r.sector}</td>
+     <td><span class="dot" style="background:${riskColor[r.risk_band]}"></span>${r.risk_band}</td>
+     <td>${pct(r.severe_delay_probability, 0)}</td>
+     <td>${r.progress_pct_at_midpoint.toFixed(0)}% (planned 50%)</td>
+     <td>${r.change_orders_count} / ${r.ncr_count}</td>
+     <td>${Math.round(r.payment_delay_days)} days</td>
+     <td>${sar(r.expected_cost_at_risk_sar)}</td></tr>`
+  ).join("");
+}
+
+function renderTriggers() {
+  const fmt = (key, v) =>
+    key.includes("pass_rate") || key.includes("spi") || key.includes("cpi") ? v.toFixed(2)
+    : key.includes("progress") ? v.toFixed(0) + "%"
+    : key.includes("days") ? Math.round(v) + " days"
+    : v.toFixed(0);
+  document.getElementById("triggerTable").innerHTML =
+    Object.entries(DATA.triggers).map(([key, t]) =>
+      `<tr><td>${t.label}</td><td><strong>${fmt(key, t.median_severe)}</strong></td><td>${fmt(key, t.median_not_severe)}</td></tr>`
+    ).join("");
+}
+
+function renderNarrative() {
+  const k = DATA.kpis, m = DATA.model, reg = DATA.regression;
+  const mw = DATA.tests.labour_shortage_mannwhitney;
+  const topDriver = reg.coefficients_per_1sd[0];
+  document.getElementById("histTakeaway").textContent =
+    pct(k.late_rate) + " of projects finish late and " + pct(k.severe_delay_rate) +
+    " finish more than 20% late — the tail, not the average, is where money is lost.";
+  const worst = DATA.bySector[0], best = DATA.bySector[DATA.bySector.length - 1];
+  document.getElementById("sectorTakeaway").textContent =
+    worst.group + " carries the highest median delay (" + pct(worst.median_delay_pct) +
+    "); " + best.group + " the lowest (" + pct(best.median_delay_pct) + ").";
+  document.getElementById("modelTakeaway").textContent =
+    "Held-out test: ROC-AUC " + m.roc_auc.toFixed(2) + ", precision " + m.precision.toFixed(2) +
+    ", recall " + m.recall.toFixed(2) + " — the score finds most severe delays from midpoint signals alone, with false alarms a PMO can afford to review.";
+  document.getElementById("painText").textContent =
+    "Projects overrun quietly: " + pct(k.late_rate) + " late, " + pct(k.over_budget_rate) +
+    " over budget, " + sar(k.cost_at_risk_sar) + " of cost overrun across the portfolio — discovered through monthly reports after recovery is expensive.";
+  document.getElementById("evidenceText").textContent =
+    "Midpoint progress is the strongest warning signal; " + topDriver.label.toLowerCase() +
+    " is the largest regression driver (+" + (topDriver.coef_delay_pct_per_1sd * 100).toFixed(1) +
+    " delay points per +1 SD). Labour-shortage projects show median delay " +
+    pct(mw.median_delay_shortage) + " vs " + pct(mw.median_delay_no_shortage) +
+    " without (Mann-Whitney p=" + mw.p_value.toExponential(1) + ").";
+  document.getElementById("impactText").textContent =
+    "Catching severe delay at midpoint protects the cost tail: expected cost at risk concentrates in a short watchlist, so recovery effort goes to the few projects where SAR exposure is largest instead of spreading thinly across the portfolio.";
+  document.getElementById("methodsText").textContent =
+    "Cleaning with logged decisions (duplicates, median imputation, outlier flag); EDA by sector/region/contractor/procurement; Spearman correlations; Mann-Whitney and Kruskal-Wallis tests with effect sizes; Wilson confidence interval for on-time rate; linear regression for delay drivers (test R² " +
+    reg.test_r2.toFixed(2) + ", MAE " + reg.test_mae_pct_points.toFixed(1) +
+    " pts vs " + reg.baseline_mae_pct_points.toFixed(1) + " baseline); logistic-regression early-warning score from midpoint features only (no leakage), held-out evaluation; IQR anomaly flags.";
+  const t = DATA.triggers;
+  document.getElementById("recommendations").innerHTML = [
+    "Escalate when midpoint progress falls below " + t.progress_pct_at_midpoint.median_severe.toFixed(0) + "% (planned 50%) or SPI below " + t.spi_at_midpoint.median_severe.toFixed(2) + " — severe-delay projects sit there at halfway.",
+    "Freeze and price change orders early: severe projects carry a median " + t.change_orders_count.median_severe.toFixed(0) + " change orders vs " + t.change_orders_count.median_not_severe.toFixed(0) + " for the rest. Every change order gets a schedule-impact statement before approval.",
+    "Treat NCRs and inspection failures as schedule risks, not only quality records: median " + t.ncr_count.median_severe.toFixed(0) + " NCRs and " + t.inspection_pass_rate.median_severe.toFixed(2) + " first-pass rate on severe projects.",
+    "Chase payment and material delays as leading indicators (severe medians: " + Math.round(t.payment_delay_days.median_severe) + " payment-delay days, " + Math.round(t.material_delay_days.median_severe) + " material-delay days) — both starve progress before the programme shows it.",
+    "Run the watchlist weekly in the PMO meeting, ranked by expected cost at risk, with a named owner and recovery date per High-band project."
+  ].map(x => "<li>" + x + "</li>").join("");
+}
+
+renderKpis(); histChart();
+barChart("sectorChart", DATA.bySector, r => r.median_delay_pct, v => pct(v));
+barChart("regionChart", DATA.byRegion, r => r.median_delay_pct, v => pct(v));
+corrChart(); renderWatchlist(); renderTriggers(); renderNarrative();
+</script>
+</body>
+</html>
