@@ -27,7 +27,7 @@ The full method is documented in [docs/A_TO_Z_PROCESS.md](docs/A_TO_Z_PROCESS.md
 | # | Project | Saudi business problem | Core methods | Status |
 |---|---------|------------------------|--------------|--------|
 | 1 | [Construction Delay & Cost Early Warning](projects/01-construction-delay-cost-early-warning/) | Projects overrun time and budget; managers see it too late | EDA, hypothesis tests, regression, risk scoring, anomaly detection | ✅ Complete |
-| 2 | Auto Parts Pricing & Margin Leak | Wrong price vs market, cash vs credit, lost quotes | Price elasticity, segmentation, margin analysis | 📋 Planned |
+| 2 | [Auto Parts Pricing & Margin Leak](projects/02-auto-parts-pricing-margin-leak/) | Wrong price vs market, cash vs credit, lost quotes | Market price index, ABC classification, elasticity modelling, margin-leak accounting | ✅ Complete |
 | 3 | Ramadan Retail Demand Forecasting | Seasonal demand spikes cause stockouts and waste | Time-series forecasting, seasonality, inventory simulation | 📋 Planned |
 | 4 | Last-Mile Delivery SLA & Returns | Late deliveries, failed COD orders, costly returns | Cohort analysis, logistic regression, root-cause analysis | 📋 Planned |
 | 5 | Saudi Real Estate Rent & Price Monitor | Rents/prices move by city and district; decisions need evidence | Open-data ETL, index analysis, regression, geospatial views | 📋 Planned |
@@ -69,7 +69,8 @@ Data-Analysis-Projects/
 │   ├── A_TO_Z_PROCESS.md      ← the end-to-end method used in every project
 │   └── PROJECT_ROADMAP.md     ← ranked projects and why each one matters
 ├── projects/
-│   └── 01-construction-delay-cost-early-warning/
+│   ├── 01-construction-delay-cost-early-warning/
+│   └── 02-auto-parts-pricing-margin-leak/
 └── templates/
     └── project_template/      ← reusable README, Python and dashboard templates
 ```

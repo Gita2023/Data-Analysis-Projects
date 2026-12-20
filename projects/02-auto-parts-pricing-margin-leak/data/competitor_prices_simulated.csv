@@ -1,0 +1,2603 @@
+part_id,competitor_channel,competitor_price_sar,payment_terms,observed_date,competitor_in_stock
+SKU-0255,Agency / dealer,1003.7,Credit,2026-09-24,False
+SKU-0030,Aftermarket chain,497.02,Credit,2026-11-20,True
+SKU-0036,Agency / dealer,613.32,Cash,2026-11-05,True
+SKU-0330,Tashleeh (used),25.28,Cash,2026-10-06,True
+SKU-0378,Aftermarket chain,201.03,Cash,2026-09-20,True
+SKU-0300,Online marketplace,746.04,Credit,2026-12-06,True
+SKU-0347,Online marketplace,596.0,Credit,2026-12-16,True
+SKU-0075,Online marketplace,528.03,Credit,2026-07-14,True
+SKU-0123,Tashleeh (used),118.87,Cash,2026-10-07,True
+SKU-0323,Aftermarket chain,178.49,Cash,2026-07-22,True
+SKU-0265,Online marketplace,513.38,Credit,2026-07-21,True
+SKU-0264,Online marketplace,621.46,Credit,2026-08-21,True
+SKU-0026,Agency / dealer,557.97,Cash,2026-07-19,True
+SKU-0007,Agency / dealer,778.81,Credit,2026-09-08,False
+SKU-0009,Aftermarket chain,370.84,Cash,2026-11-03,True
+SKU-0027,Aftermarket chain,229.51,Cash,2026-11-01,False
+SKU-0246,Online marketplace,427.96,Cash,2026-07-12,True
+SKU-0267,Agency / dealer,86.2,Credit,2026-09-29,True
+SKU-0226,Aftermarket chain,331.38,Cash,2026-09-15,True
+SKU-0176,Online marketplace,243.17,Cash,2026-10-24,True
+SKU-0322,Agency / dealer,78.38,Cash,2026-07-27,True
+SKU-0063,Agency / dealer,390.72,Cash,2026-08-22,False
+SKU-0319,Aftermarket chain,96.47,Credit,2026-08-21,False
+SKU-0262,Tashleeh (used),245.15,Cash,2026-07-04,False
+SKU-0300,Aftermarket chain,776.42,Cash,2026-08-14,True
+SKU-0082,Online marketplace,131.48,Credit,2026-07-15,True
+SKU-0181,Online marketplace,282.81,Cash,2026-09-05,False
+SKU-0182,Online marketplace,1145.04,Cash,2026-09-26,False
+SKU-0365,Online marketplace,146.7,Cash,2026-08-08,True
+SKU-0174,Aftermarket chain,639.47,Cash,2026-09-23,True
+SKU-0082,Online marketplace,115.84,Cash,2026-11-16,True
+SKU-0215,Aftermarket chain,626.27,Credit,2026-11-19,False
+SKU-0123,Online marketplace,202.13,Credit,2026-08-21,False
+SKU-0271,Aftermarket chain,412.93,Cash,2026-12-14,True
+SKU-0244,Online marketplace,672.4,Cash,2026-07-19,True
+SKU-0234,Online marketplace,314.79,Cash,2026-11-25,False
+SKU-0279,Tashleeh (used),217.65,Credit,2026-08-01,False
+SKU-0026,Agency / dealer,461.53,Cash,2026-12-17,False
+SKU-0344,Aftermarket chain,622.24,Cash,2026-07-17,True
+SKU-0357,Tashleeh (used),300.93,Credit,2026-11-14,True
+SKU-0201,Tashleeh (used),451.61,Cash,2026-08-15,True
+SKU-0028,Agency / dealer,366.25,Cash,2026-11-01,True
+SKU-0032,Agency / dealer,1480.85,Cash,2026-07-03,True
+SKU-0159,Aftermarket chain,529.72,Cash,2026-12-14,False
+SKU-0287,Aftermarket chain,248.14,Credit,2026-09-02,True
+SKU-0241,Agency / dealer,284.51,Cash,2026-07-03,True
+SKU-0279,Aftermarket chain,440.69,Credit,2026-09-28,True
+SKU-0307,Tashleeh (used),36.89,Cash,2026-11-24,False
+SKU-0302,Online marketplace,263.94,Cash,2026-11-04,False
+SKU-0059,Aftermarket chain,226.03,Credit,2026-11-25,True
+SKU-0070,Online marketplace,84.82,Cash,2026-11-08,True
+SKU-0125,Online marketplace,812.47,Cash,2026-08-28,True
+SKU-0140,Aftermarket chain,201.77,Cash,2026-11-11,True
+SKU-0337,Tashleeh (used),167.78,Cash,2026-09-28,True
+SKU-0274,Aftermarket chain,109.54,Credit,2026-07-25,True
+SKU-0078,Agency / dealer,437.46,Cash,2026-07-07,True
+SKU-0106,Agency / dealer,612.0,Credit,2026-10-10,True
+SKU-0011,Online marketplace,,Credit,2026-09-18,True
+SKU-0372,Online marketplace,455.51,Credit,2026-09-25,False
+SKU-0029,Aftermarket chain,335.41,Cash,2026-11-25,False
+SKU-0011,Online marketplace,77.96,Credit,2026-10-12,True
+SKU-0216,Online marketplace,808.89,Credit,2026-09-08,True
+SKU-0062,Online marketplace,164.46,Credit,2026-10-15,False
+SKU-0288,Aftermarket chain,,Cash,2026-10-05,True
+SKU-0243,Agency / dealer,1295.64,Cash,2026-10-07,True
+SKU-0329,Tashleeh (used),151.06,Cash,2026-07-22,True
+SKU-0183,Online marketplace,562.29,Cash,2026-11-30,False
+SKU-0365,Tashleeh (used),84.57,Credit,2026-08-28,False
+SKU-0177,Aftermarket chain,37.51,Cash,2026-08-01,True
+SKU-0392,Tashleeh (used),109.66,Credit,2026-07-02,True
+SKU-0251,Aftermarket chain,1122.83,Cash,2026-07-29,True
+SKU-0164,Tashleeh (used),71.49,Credit,2026-12-13,True
+SKU-0119,Tashleeh (used),23.8,Cash,2026-08-02,False
+SKU-0172,Online marketplace,664.8,Credit,2026-07-08,True
+SKU-0345,Aftermarket chain,2712.12,Credit,2026-12-17,True
+SKU-0225,Aftermarket chain,72.52,Credit,2026-09-23,False
+SKU-0277,Agency / dealer,60.01,Cash,2026-12-15,True
+SKU-0104,Online marketplace,870.63,Cash,2026-07-12,True
+SKU-0182,Tashleeh (used),654.38,Cash,2026-10-13,True
+SKU-0210,Online marketplace,187.9,Cash,2026-07-04,True
+SKU-0186,Online marketplace,550.82,Credit,2026-11-16,False
+SKU-0073,Online marketplace,572.78,Cash,2026-09-17,True
+SKU-0197,Online marketplace,288.45,Credit,2026-08-12,True
+SKU-0210,Aftermarket chain,211.9,Credit,2026-10-27,True
+SKU-0395,Aftermarket chain,513.58,Cash,2026-10-30,True
+SKU-0252,Aftermarket chain,205.99,Cash,2026-10-13,True
+SKU-0126,Online marketplace,124.63,Cash,2026-07-30,True
+SKU-0313,Aftermarket chain,1146.07,Cash,2026-07-08,True
+SKU-0197,Aftermarket chain,276.33,Cash,2026-11-11,True
+SKU-0301,Agency / dealer,2945.44,Credit,2026-10-12,True
+SKU-0102,Online marketplace,308.3,Cash,2026-11-04,True
+SKU-0130,Agency / dealer,188.87,Credit,2026-08-06,True
+SKU-0140,Agency / dealer,292.92,Cash,2026-08-24,True
+SKU-0191,Agency / dealer,,Cash,2026-10-23,False
+SKU-0048,Aftermarket chain,70.8,Cash,2026-11-04,True
+SKU-0260,Aftermarket chain,744.58,Cash,2026-08-28,True
+SKU-0317,Aftermarket chain,105.31,Cash,2026-09-21,True
+SKU-0065,Aftermarket chain,721.82,Cash,2026-07-29,True
+SKU-0093,Aftermarket chain,128.4,Credit,2026-12-15,True
+SKU-0189,Aftermarket chain,745.65,Cash,2026-12-10,False
+SKU-0311,Aftermarket chain,50.96,Cash,2026-07-23,False
+SKU-0054,Agency / dealer,332.17,Cash,2026-09-09,True
+SKU-0007,Online marketplace,571.96,Cash,2026-09-03,True
+SKU-0289,Online marketplace,239.85,Cash,2026-11-04,True
+SKU-0146,Aftermarket chain,559.66,Cash,2026-11-22,True
+SKU-0223,Aftermarket chain,777.83,Cash,2026-09-04,True
+SKU-0289,Aftermarket chain,242.54,Credit,2026-11-12,True
+SKU-0096,Aftermarket chain,335.24,Cash,2026-08-23,True
+SKU-0122,Aftermarket chain,665.65,Credit,2026-09-23,False
+SKU-0106,Aftermarket chain,463.67,Cash,2026-08-16,True
+SKU-0150,Agency / dealer,477.65,Cash,2026-12-14,True
+SKU-0325,Tashleeh (used),411.95,Credit,2026-07-19,True
+SKU-0275,Aftermarket chain,376.99,Cash,2026-07-16,True
+SKU-0308,Online marketplace,,Credit,2026-12-03,True
+SKU-0371,Tashleeh (used),2039.06,Cash,2026-11-19,True
+SKU-0193,Agency / dealer,364.23,Credit,2026-10-08,True
+SKU-0317,Online marketplace,105.09,Cash,2026-09-15,True
+SKU-0337,Online marketplace,292.11,Cash,2026-08-25,True
+SKU-0257,Aftermarket chain,513.45,Cash,2026-08-09,True
+SKU-0262,Online marketplace,442.49,Credit,2026-11-26,True
+SKU-0217,Aftermarket chain,309.61,Cash,2026-11-28,True
+SKU-0376,Online marketplace,353.43,Cash,2026-07-20,True
+SKU-0027,Online marketplace,215.47,Cash,2026-12-08,True
+SKU-0290,Agency / dealer,304.0,Cash,2026-11-03,False
+SKU-0048,Tashleeh (used),37.71,Cash,2026-09-27,True
+SKU-0225,Agency / dealer,935.3,Credit,2026-10-16,False
+SKU-0368,Tashleeh (used),555.37,Credit,2026-10-17,True
+SKU-0264,Aftermarket chain,688.73,Credit,2026-08-15,True
+SKU-0129,Online marketplace,119.41,Credit,2026-08-28,True
+SKU-0298,Online marketplace,682.99,Cash,2026-07-09,True
+SKU-0326,Aftermarket chain,986.36,Credit,2026-08-31,True
+SKU-0135,Online marketplace,266.62,Cash,2026-09-17,True
+SKU-0278,Aftermarket chain,438.86,Cash,2026-11-25,True
+SKU-0324,Tashleeh (used),72.6,Cash,2026-08-31,False
+SKU-0220,Online marketplace,102.83,Cash,2026-10-12,True
+SKU-0123,Online marketplace,174.52,Cash,2026-09-08,True
+SKU-0272,Agency / dealer,758.8,Cash,2026-10-14,True
+SKU-0295,Online marketplace,,Credit,2026-08-27,False
+SKU-0299,Online marketplace,685.62,Cash,2026-11-23,False
+SKU-0102,Online marketplace,356.38,Credit,2026-11-26,True
+SKU-0147,Online marketplace,47.11,Cash,2026-07-07,True
+SKU-0192,Agency / dealer,1085.65,Credit,2026-11-24,True
+SKU-0189,Aftermarket chain,708.17,Cash,2026-07-20,True
+SKU-0089,Aftermarket chain,470.55,Credit,2026-11-08,True
+SKU-0335,Online marketplace,436.51,Credit,2026-08-05,True
+SKU-0392,Online marketplace,186.01,Cash,2026-10-27,True
+SKU-0130,Tashleeh (used),86.98,Cash,2026-09-20,True
+SKU-0082,Online marketplace,128.53,Cash,2026-12-08,False
+SKU-0355,Agency / dealer,93.44,Cash,2026-08-29,True
+SKU-0215,Online marketplace,516.82,Cash,2026-11-04,True
+SKU-0208,Online marketplace,1163.47,Credit,2026-07-08,True
+SKU-0283,Tashleeh (used),1396.73,Cash,2026-11-15,True
+SKU-0015,Aftermarket chain,134.33,Credit,2026-10-14,False
+SKU-0343,Agency / dealer,355.0,Cash,2026-11-14,False
+SKU-0171,Aftermarket chain,104.52,Credit,2026-09-18,True
+SKU-0089,Aftermarket chain,467.19,Cash,2026-09-13,True
+SKU-0043,Online marketplace,266.96,Cash,2026-11-01,False
+SKU-0021,Agency / dealer,1209.81,Cash,2026-07-01,True
+SKU-0126,Online marketplace,143.16,Cash,2026-10-30,True
+SKU-0326,Online marketplace,877.78,Credit,2026-09-02,True
+SKU-0106,Online marketplace,450.05,Cash,2026-08-19,False
+SKU-0268,Aftermarket chain,111.98,Cash,2026-11-10,True
+SKU-0199,Aftermarket chain,202.33,Credit,2026-08-16,True
+SKU-0136,Aftermarket chain,244.5,Cash,2026-07-29,False
+SKU-0270,Aftermarket chain,126.46,Cash,2026-12-09,True
+SKU-0160,Agency / dealer,770.2,Credit,2026-10-01,True
+SKU-0215,Aftermarket chain,624.0,Cash,2026-12-04,True
+SKU-0313,Online marketplace,1100.07,Credit,2026-11-10,True
+SKU-0081,Online marketplace,673.11,Cash,2026-07-23,False
+SKU-0072,Tashleeh (used),33.39,Credit,2026-11-13,True
+SKU-0067,Online marketplace,257.86,Cash,2026-12-08,True
+SKU-0063,Agency / dealer,408.16,Credit,2026-11-06,True
+SKU-0119,Aftermarket chain,46.69,Cash,2026-07-19,True
+SKU-0176,Agency / dealer,318.75,Credit,2026-12-17,True
+SKU-0307,Agency / dealer,83.73,Cash,2026-11-26,True
+SKU-0211,Aftermarket chain,615.79,Credit,2026-09-22,True
+SKU-0034,Online marketplace,38.7,Credit,2026-09-19,True
+SKU-0163,Aftermarket chain,477.17,Cash,2026-11-14,True
+SKU-0286,Aftermarket chain,75.83,Cash,2026-11-05,False
+SKU-0150,Agency / dealer,432.7,Credit,2026-10-25,False
+SKU-0263,Agency / dealer,278.74,Credit,2026-11-07,False
+SKU-0155,Aftermarket chain,224.98,Cash,2026-09-22,False
+SKU-0127,Aftermarket chain,66.9,Cash,2026-11-21,True
+SKU-0187,Tashleeh (used),57.99,Cash,2026-10-26,False
+SKU-0325,Aftermarket chain,673.5,Cash,2026-10-04,True
+SKU-0292,Agency / dealer,221.25,Cash,2026-08-18,True
+SKU-0377,Aftermarket chain,576.26,Cash,2026-09-11,True
+SKU-0101,Agency / dealer,461.0,Cash,2026-11-03,True
+SKU-0261,Tashleeh (used),241.71,Credit,2026-08-22,True
+SKU-0161,Agency / dealer,584.65,Cash,2026-07-01,True
+SKU-0160,Agency / dealer,727.77,Cash,2026-12-10,True
+SKU-0302,Agency / dealer,350.01,Credit,2026-07-07,True
+SKU-0381,Tashleeh (used),532.8,Cash,2026-09-22,False
+SKU-0355,Online marketplace,73.02,Cash,2026-12-11,True
+SKU-0060,Aftermarket chain,475.57,Credit,2026-10-04,True
+SKU-0397,Aftermarket chain,1233.7,Cash,2026-07-24,True
+SKU-0284,Aftermarket chain,1093.77,Cash,2026-08-10,True
+SKU-0045,Aftermarket chain,1694.99,Cash,2026-07-13,True
+SKU-0358,Agency / dealer,270.91,Cash,2026-10-24,True
+SKU-0101,Online marketplace,305.9,Cash,2026-11-19,True
+SKU-0026,Aftermarket chain,406.5,Cash,2026-10-26,True
+SKU-0189,Aftermarket chain,805.78,Credit,2026-09-21,False
+SKU-0169,Online marketplace,134.15,Credit,2026-12-02,False
+SKU-0165,Online marketplace,314.5,Credit,2026-07-15,True
+SKU-0193,Online marketplace,234.51,Cash,2026-10-02,True
+SKU-0391,Online marketplace,420.32,Credit,2026-11-12,True
+SKU-0262,Aftermarket chain,504.51,Credit,2026-10-25,True
+SKU-0094,Agency / dealer,106.78,Cash,2026-10-20,True
+SKU-0032,Aftermarket chain,1154.94,Cash,2026-12-08,True
+SKU-0169,Aftermarket chain,126.46,Cash,2026-07-19,True
+SKU-0388,Agency / dealer,625.6,Cash,2026-10-11,True
+SKU-0231,Aftermarket chain,74.04,Cash,2026-08-23,True
+SKU-0307,Aftermarket chain,62.5,Cash,2026-10-22,True
+SKU-0140,Online marketplace,225.7,Cash,2026-11-01,True
+SKU-0035,Agency / dealer,358.51,Cash,2026-08-13,True
+SKU-0017,Online marketplace,317.86,Credit,2026-09-12,True
+SKU-0251,Online marketplace,1061.48,Credit,2026-11-26,True
+SKU-0205,Aftermarket chain,291.85,Credit,2026-08-27,True
+SKU-0239,Aftermarket chain,158.97,Cash,2026-10-08,True
+SKU-0146,Tashleeh (used),318.16,Credit,2026-11-10,True
+SKU-0270,Online marketplace,106.86,Credit,2026-12-12,True
+SKU-0038,Agency / dealer,109.95,Credit,2026-09-29,True
+SKU-0009,Online marketplace,402.59,Credit,2026-10-02,False
+SKU-0037,Aftermarket chain,203.9,Cash,2026-07-08,True
+SKU-0328,Agency / dealer,635.1,Credit,2026-09-01,True
+SKU-0325,Tashleeh (used),369.78,Cash,2026-12-10,True
+SKU-0392,Agency / dealer,224.84,Cash,2026-12-04,False
+SKU-0035,Online marketplace,258.39,Cash,2026-08-28,True
+SKU-0218,Agency / dealer,101.54,Cash,2026-07-09,False
+SKU-0340,Agency / dealer,996.51,Cash,2026-12-07,True
+SKU-0185,Aftermarket chain,983.71,Cash,2026-12-02,True
+SKU-0101,Aftermarket chain,301.26,Credit,2026-07-28,True
+SKU-0394,Aftermarket chain,1131.92,Credit,2026-07-02,False
+SKU-0240,Aftermarket chain,135.0,Cash,2026-07-21,True
+SKU-0360,Aftermarket chain,345.24,Credit,2026-12-09,True
+SKU-0348,Online marketplace,709.66,Cash,2026-11-07,False
+SKU-0236,Agency / dealer,919.5,Cash,2026-09-09,False
+SKU-0032,Online marketplace,1086.42,Credit,2026-09-18,False
+SKU-0260,Agency / dealer,865.79,Credit,2026-07-20,True
+SKU-0117,Online marketplace,1315.55,Cash,2026-12-13,True
+SKU-0190,Tashleeh (used),575.09,Cash,2026-07-27,True
+SKU-0266,Aftermarket chain,772.48,Cash,2026-07-28,True
+SKU-0350,Tashleeh (used),36.17,Credit,2026-10-13,True
+SKU-0066,Agency / dealer,765.31,Credit,2026-10-23,True
+SKU-0166,Online marketplace,109.43,Credit,2026-09-19,True
+SKU-0184,Online marketplace,66.35,Cash,2026-08-09,True
+SKU-0105,Aftermarket chain,1475.73,Credit,2026-10-14,True
+SKU-0111,Aftermarket chain,97.36,Cash,2026-08-12,True
+SKU-0067,Aftermarket chain,299.72,Credit,2026-10-23,False
+SKU-0167,Aftermarket chain,143.68,Credit,2026-11-24,True
+SKU-0398,Aftermarket chain,137.25,Cash,2026-08-03,True
+SKU-0034,Online marketplace,41.05,Credit,2026-08-14,True
+SKU-0334,Agency / dealer,388.11,Cash,2026-10-09,True
+SKU-0347,Tashleeh (used),337.25,Cash,2026-10-22,True
+SKU-0230,Agency / dealer,257.29,Cash,2026-10-26,True
+SKU-0045,Online marketplace,1633.31,Cash,2026-09-10,True
+SKU-0346,Online marketplace,1214.61,Credit,2026-09-16,True
+SKU-0286,Aftermarket chain,83.13,Credit,2026-09-04,True
+SKU-0335,Online marketplace,487.77,Cash,2026-08-08,True
+SKU-0327,Online marketplace,1021.72,Cash,2026-08-30,False
+SKU-0320,Agency / dealer,770.31,Credit,2026-11-24,False
+SKU-0357,Aftermarket chain,533.32,Cash,2026-09-19,True
+SKU-0142,Aftermarket chain,31.41,Credit,2026-07-26,True
+SKU-0200,Online marketplace,1062.8,Cash,2026-08-19,True
+SKU-0175,Agency / dealer,1802.35,Cash,2026-09-12,True
+SKU-0168,Online marketplace,949.95,Cash,2026-10-27,True
+SKU-0120,Online marketplace,341.0,Cash,2026-07-31,True
+SKU-0249,Tashleeh (used),27.06,Credit,2026-08-18,True
+SKU-0044,Aftermarket chain,97.4,Cash,2026-08-24,True
+SKU-0393,Online marketplace,272.66,Cash,2026-12-12,True
+SKU-0126,Online marketplace,140.32,Credit,2026-10-11,False
+SKU-0143,Aftermarket chain,285.77,Cash,2026-12-07,True
+SKU-0151,Online marketplace,1152.63,Credit,2026-10-28,True
+SKU-0221,Aftermarket chain,30.65,Credit,2026-10-13,True
+SKU-0170,Aftermarket chain,659.31,Cash,2026-08-03,False
+SKU-0387,Tashleeh (used),124.13,Credit,2026-10-18,True
+SKU-0162,Tashleeh (used),533.89,Credit,2026-10-30,True
+SKU-0039,Online marketplace,569.84,Cash,2026-11-15,False
+SKU-0015,Aftermarket chain,141.67,Cash,2026-10-06,True
+SKU-0038,Aftermarket chain,70.05,Credit,2026-09-23,True
+SKU-0363,Agency / dealer,787.91,Cash,2026-09-05,True
+SKU-0079,Tashleeh (used),373.52,Cash,2026-09-16,True
+SKU-0056,Agency / dealer,3497.7,Credit,2026-11-11,True
+SKU-0167,Agency / dealer,174.22,Cash,2026-11-19,True
+SKU-0390,Aftermarket chain,379.7,Cash,2026-07-13,True
+SKU-0321,Agency / dealer,714.26,Cash,2026-11-18,False
+SKU-0306,Online marketplace,40.71,Cash,2026-11-27,True
+SKU-0359,Online marketplace,93.99,Credit,2026-09-20,True
+SKU-0206,Online marketplace,713.77,Credit,2026-09-03,False
+SKU-0267,Online marketplace,50.07,Cash,2026-07-26,True
+SKU-0223,Agency / dealer,962.11,Cash,2026-09-15,True
+SKU-0146,Tashleeh (used),288.15,Cash,2026-07-01,True
+SKU-0257,Agency / dealer,774.87,Cash,2026-08-13,False
+SKU-0306,Online marketplace,35.25,Cash,2026-09-12,True
+SKU-0063,Online marketplace,261.12,Cash,2026-10-10,True
+SKU-0352,Online marketplace,508.22,Credit,2026-07-26,True
+SKU-0308,Agency / dealer,881.69,Credit,2026-07-03,True
+SKU-0338,Agency / dealer,603.11,Cash,2026-12-08,True
+SKU-0304,Agency / dealer,187.11,Credit,2026-10-19,True
+SKU-0340,Aftermarket chain,888.62,Credit,2026-08-14,False
+SKU-0243,Aftermarket chain,991.28,Cash,2026-11-10,True
+SKU-0074,Online marketplace,1204.9,Credit,2026-08-18,False
+SKU-0135,Tashleeh (used),140.79,Cash,2026-12-08,True
+SKU-0005,Aftermarket chain,154.86,Credit,2026-11-23,True
+SKU-0116,Aftermarket chain,542.82,Cash,2026-07-30,True
+SKU-0270,Agency / dealer,194.58,Cash,2026-10-20,True
+SKU-0217,Agency / dealer,423.24,Cash,2026-10-17,True
+SKU-0205,Online marketplace,264.32,Cash,2026-09-21,False
+SKU-0382,Online marketplace,345.37,Credit,2026-07-01,True
+SKU-0259,Aftermarket chain,356.54,Cash,2026-08-06,False
+SKU-0264,Online marketplace,595.18,Cash,2026-11-17,True
+SKU-0266,Agency / dealer,1039.38,Cash,2026-08-04,True
+SKU-0371,Aftermarket chain,3355.27,Credit,2026-11-07,True
+SKU-0210,Tashleeh (used),119.0,Credit,2026-08-28,True
+SKU-0089,Agency / dealer,602.83,Cash,2026-08-05,True
+SKU-0082,Aftermarket chain,130.33,Cash,2026-12-10,False
+SKU-0368,Tashleeh (used),504.99,Cash,2026-09-17,True
+SKU-0036,Agency / dealer,632.12,Cash,2026-08-08,True
+SKU-0049,Tashleeh (used),408.02,Credit,2026-08-15,True
+SKU-0017,Tashleeh (used),175.98,Cash,2026-07-01,True
+SKU-0356,Agency / dealer,250.15,Cash,2026-07-18,False
+SKU-0243,Agency / dealer,1315.83,Credit,2026-07-07,False
+SKU-0330,Agency / dealer,56.01,Cash,2026-11-21,True
+SKU-0397,Online marketplace,1161.0,Credit,2026-09-18,False
+SKU-0158,Online marketplace,411.24,Credit,2026-07-08,True
+SKU-0038,Aftermarket chain,70.73,Cash,2026-10-31,True
+SKU-0289,Online marketplace,245.14,Credit,2026-12-03,False
+SKU-0196,Agency / dealer,1073.02,Cash,2026-09-17,True
+SKU-0322,Tashleeh (used),38.19,Cash,2026-10-21,True
+SKU-0314,Online marketplace,34.23,Cash,2026-08-16,False
+SKU-0302,Online marketplace,244.12,Cash,2026-10-08,True
+SKU-0307,Agency / dealer,90.96,Cash,2026-07-14,True
+SKU-0163,Online marketplace,420.53,Cash,2026-11-22,True
+SKU-0056,Aftermarket chain,2376.8,Credit,2026-12-16,True
+SKU-0325,Online marketplace,602.23,Cash,2026-09-07,True
+SKU-0076,Tashleeh (used),94.51,Cash,2026-10-14,True
+SKU-0176,Aftermarket chain,262.75,Cash,2026-08-07,True
+SKU-0354,Aftermarket chain,664.68,Cash,2026-07-09,True
+SKU-0089,Tashleeh (used),231.45,Cash,2026-08-12,True
+SKU-0067,Agency / dealer,386.77,Credit,2026-07-15,True
+SKU-0323,Agency / dealer,219.96,Cash,2026-12-16,False
+SKU-0253,Agency / dealer,346.18,Cash,2026-09-25,True
+SKU-0139,Online marketplace,1851.31,Cash,2026-07-17,True
+SKU-0228,Aftermarket chain,971.41,Cash,2026-08-19,True
+SKU-0064,Online marketplace,773.93,Cash,2026-10-10,True
+SKU-0253,Agency / dealer,318.89,Cash,2026-07-22,True
+SKU-0135,Online marketplace,247.58,Cash,2026-08-06,True
+SKU-0250,Tashleeh (used),128.54,Credit,2026-08-10,True
+SKU-0296,Agency / dealer,661.37,Cash,2026-09-12,True
+SKU-0284,Aftermarket chain,1163.49,Cash,2026-12-17,True
+SKU-0061,Aftermarket chain,393.36,Credit,2026-09-23,True
+SKU-0273,Tashleeh (used),81.41,Cash,2026-10-03,True
+SKU-0016,Aftermarket chain,1149.36,Credit,2026-07-21,True
+SKU-0069,Aftermarket chain,223.89,Cash,2026-12-17,False
+SKU-0257,Aftermarket chain,554.54,Credit,2026-11-07,True
+SKU-0076,Agency / dealer,197.19,Cash,2026-12-12,True
+SKU-0039,Aftermarket chain,594.17,Credit,2026-08-26,True
+SKU-0191,Aftermarket chain,1203.47,Cash,2026-09-22,True
+SKU-0144,Online marketplace,369.08,Cash,2026-08-24,True
+SKU-0116,Agency / dealer,808.9,Credit,2026-09-05,True
+SKU-0324,Agency / dealer,168.81,Cash,2026-12-05,True
+SKU-0027,Aftermarket chain,234.14,Credit,2026-11-25,True
+SKU-0074,Aftermarket chain,1307.3,Cash,2026-07-01,True
+SKU-0269,Agency / dealer,219.12,Cash,2026-07-27,True
+SKU-0392,Aftermarket chain,185.69,Credit,2026-08-26,True
+SKU-0123,Aftermarket chain,208.0,Credit,2026-08-05,True
+SKU-0101,Agency / dealer,470.0,Credit,2026-07-04,True
+SKU-0283,Online marketplace,2590.98,Cash,2026-09-21,True
+SKU-0114,Agency / dealer,1033.2,Credit,2026-12-10,True
+SKU-0334,Agency / dealer,334.77,Cash,2026-08-11,True
+SKU-0118,Aftermarket chain,141.47,Cash,2026-07-16,False
+SKU-0103,Aftermarket chain,296.38,Cash,2026-11-25,True
+SKU-0045,Agency / dealer,2402.37,Credit,2026-10-24,True
+SKU-0021,Online marketplace,,Credit,2026-10-14,True
+SKU-0234,Aftermarket chain,323.02,Cash,2026-09-28,True
+SKU-0172,Aftermarket chain,586.34,Cash,2026-12-15,True
+SKU-0181,Online marketplace,259.06,Cash,2026-09-29,False
+SKU-0200,Online marketplace,115.73,Credit,2026-10-15,False
+SKU-0072,Tashleeh (used),39.03,Cash,2026-07-09,True
+SKU-0215,Online marketplace,529.08,Cash,2026-10-20,True
+SKU-0127,Agency / dealer,72.48,Cash,2026-12-06,True
+SKU-0269,Aftermarket chain,166.66,Credit,2026-12-14,False
+SKU-0270,Aftermarket chain,135.33,Credit,2026-11-03,False
+SKU-0382,Aftermarket chain,368.21,Cash,2026-11-18,True
+SKU-0322,Online marketplace,54.67,Cash,2026-11-13,True
+SKU-0090,Aftermarket chain,388.43,Cash,2026-10-26,False
+SKU-0037,Tashleeh (used),116.3,Credit,2026-07-24,True
+SKU-0360,Aftermarket chain,378.67,Credit,2026-08-13,True
+SKU-0383,Agency / dealer,534.91,Cash,2026-08-11,False
+SKU-0118,Tashleeh (used),71.06,Cash,2026-07-16,True
+SKU-0250,Aftermarket chain,242.07,Credit,2026-09-26,True
+SKU-0345,Agency / dealer,3232.43,Cash,2026-09-26,True
+SKU-0052,Aftermarket chain,99.35,Cash,2026-09-21,True
+SKU-0289,Agency / dealer,309.35,Cash,2026-10-10,False
+SKU-0118,Online marketplace,147.06,Credit,2026-09-05,False
+SKU-0005,Aftermarket chain,173.99,Cash,2026-12-01,False
+SKU-0087,Agency / dealer,1186.9,Credit,2026-07-18,False
+SKU-0371,Tashleeh (used),1871.39,Credit,2026-07-27,True
+SKU-0096,Aftermarket chain,273.84,Cash,2026-11-20,True
+SKU-0328,Agency / dealer,690.59,Cash,2026-11-26,True
+SKU-0123,Online marketplace,217.87,Credit,2026-08-08,True
+SKU-0351,Aftermarket chain,277.01,Cash,2026-09-02,True
+SKU-0091,Aftermarket chain,214.78,Credit,2026-10-22,True
+SKU-0386,Online marketplace,853.76,Cash,2026-12-14,True
+SKU-0199,Agency / dealer,247.27,Credit,2026-07-11,True
+SKU-0396,Agency / dealer,97.17,Cash,2026-07-11,True
+SKU-0024,Online marketplace,765.32,Credit,2026-09-18,True
+SKU-0249,Online marketplace,43.9,Credit,2026-12-12,False
+SKU-0248,Tashleeh (used),122.42,Credit,2026-08-15,True
+SKU-0339,Tashleeh (used),288.4,Credit,2026-09-25,True
+SKU-0202,Aftermarket chain,583.96,Credit,2026-10-11,True
+SKU-0344,Online marketplace,470.3,Cash,2026-08-16,True
+SKU-0051,Online marketplace,228.41,Cash,2026-07-03,True
+SKU-0316,Agency / dealer,308.7,Cash,2026-07-17,True
+SKU-0067,Aftermarket chain,248.96,Credit,2026-11-08,True
+SKU-0223,Agency / dealer,,Cash,2026-09-28,True
+SKU-0380,Online marketplace,304.12,Cash,2026-11-05,True
+SKU-0386,Agency / dealer,1204.09,Credit,2026-07-06,True
+SKU-0223,Aftermarket chain,784.45,Cash,2026-11-21,True
+SKU-0054,Aftermarket chain,275.84,Cash,2026-07-11,True
+SKU-0376,Aftermarket chain,354.51,Cash,2026-08-30,True
+SKU-0032,Aftermarket chain,1041.89,Cash,2026-09-19,True
+SKU-0197,Tashleeh (used),159.22,Credit,2026-07-21,True
+SKU-0075,Tashleeh (used),263.16,Cash,2026-07-15,True
+SKU-0348,Tashleeh (used),480.1,Credit,2026-08-02,True
+SKU-0226,Online marketplace,308.82,Cash,2026-07-25,True
+SKU-0318,Tashleeh (used),690.42,Credit,2026-09-19,True
+SKU-0097,Online marketplace,,Cash,2026-11-06,True
+SKU-0204,Aftermarket chain,333.72,Cash,2026-10-23,True
+SKU-0176,Tashleeh (used),137.32,Cash,2026-12-12,True
+SKU-0009,Online marketplace,335.5,Cash,2026-10-04,True
+SKU-0095,Agency / dealer,167.49,Cash,2026-11-28,True
+SKU-0120,Aftermarket chain,423.05,Credit,2026-10-24,True
+SKU-0366,Aftermarket chain,159.81,Cash,2026-11-23,True
+SKU-0080,Online marketplace,867.71,Credit,2026-11-16,True
+SKU-0030,Online marketplace,506.59,Cash,2026-12-04,True
+SKU-0035,Aftermarket chain,288.26,Credit,2026-11-14,True
+SKU-0269,Aftermarket chain,151.32,Cash,2026-11-23,True
+SKU-0366,Tashleeh (used),,Credit,2026-10-01,True
+SKU-0158,Online marketplace,403.54,Cash,2026-10-27,True
+SKU-0147,Aftermarket chain,48.44,Credit,2026-07-26,False
+SKU-0256,Aftermarket chain,1120.14,Credit,2026-12-11,True
+SKU-0334,Online marketplace,277.6,Credit,2026-10-21,True
+SKU-0068,Agency / dealer,44.01,Cash,2026-10-06,True
+SKU-0314,Agency / dealer,48.3,Credit,2026-10-14,True
+SKU-0048,Agency / dealer,93.23,Credit,2026-07-13,False
+SKU-0079,Online marketplace,688.4,Credit,2026-07-05,True
+SKU-0397,Tashleeh (used),694.61,Credit,2026-07-10,True
+SKU-0246,Online marketplace,438.43,Credit,2026-11-03,True
+SKU-0232,Aftermarket chain,1409.3,Cash,2026-08-30,True
+SKU-0011,Online marketplace,75.84,Credit,2026-10-03,True
+SKU-0391,Tashleeh (used),258.0,Cash,2026-07-23,True
+SKU-0071,Online marketplace,746.38,Credit,2026-08-25,True
+SKU-0021,Aftermarket chain,996.62,Cash,2026-10-04,True
+SKU-0352,Agency / dealer,766.54,Credit,2026-09-21,True
+SKU-0178,Online marketplace,955.04,Credit,2026-12-08,True
+SKU-0025,Tashleeh (used),760.16,Credit,2026-12-05,True
+SKU-0242,Aftermarket chain,871.71,Credit,2026-09-20,True
+SKU-0114,Agency / dealer,1024.58,Cash,2026-09-29,True
+SKU-0035,Online marketplace,285.44,Credit,2026-08-16,True
+SKU-0299,Online marketplace,722.82,Credit,2026-07-21,True
+SKU-0361,Aftermarket chain,519.92,Cash,2026-11-01,True
+SKU-0171,Online marketplace,88.04,Cash,2026-09-12,True
+SKU-0186,Aftermarket chain,557.55,Cash,2026-12-05,True
+SKU-0074,Aftermarket chain,1289.49,Cash,2026-09-13,True
+SKU-0228,Online marketplace,998.81,Credit,2026-07-25,True
+SKU-0380,Aftermarket chain,361.65,Credit,2026-07-22,False
+SKU-0011,Online marketplace,74.92,Credit,2026-12-17,True
+SKU-0374,Agency / dealer,34.07,Credit,2026-10-01,True
+SKU-0240,Online marketplace,136.34,Cash,2026-09-19,False
+SKU-0186,Online marketplace,569.04,Cash,2026-11-25,True
+SKU-0042,Agency / dealer,678.89,Cash,2026-11-03,False
+SKU-0267,Tashleeh (used),33.47,Credit,2026-10-19,True
+SKU-0386,Online marketplace,933.43,Cash,2026-10-13,True
+SKU-0150,Agency / dealer,432.7,Credit,2026-10-25,False
+SKU-0399,Tashleeh (used),23.12,Cash,2026-07-23,True
+SKU-0019,Aftermarket chain,1096.08,Cash,2026-07-13,True
+SKU-0192,Aftermarket chain,868.35,Credit,2026-11-27,True
+SKU-0313,Aftermarket chain,1079.23,Credit,2026-08-05,True
+SKU-0049,Tashleeh (used),447.67,Cash,2026-12-05,True
+SKU-0270,Aftermarket chain,127.28,Credit,2026-10-14,True
+SKU-0099,Online marketplace,378.23,Cash,2026-12-12,False
+SKU-0362,Online marketplace,449.37,Cash,2026-07-17,False
+SKU-0300,Online marketplace,702.02,Credit,2026-08-16,True
+SKU-0142,Aftermarket chain,35.53,Cash,2026-08-11,True
+SKU-0039,Agency / dealer,720.83,Cash,2026-09-10,True
+SKU-0063,Agency / dealer,425.23,Cash,2026-08-05,True
+SKU-0367,Aftermarket chain,1533.11,Cash,2026-10-21,True
+SKU-0068,Tashleeh (used),19.84,Credit,2026-08-20,False
+SKU-0012,Aftermarket chain,203.32,Cash,2026-12-12,True
+SKU-0253,Agency / dealer,320.34,Cash,2026-07-12,True
+SKU-0305,Tashleeh (used),154.57,Cash,2026-07-20,True
+SKU-0400,Aftermarket chain,53.56,Cash,2026-10-11,True
+SKU-0346,Aftermarket chain,1058.07,Cash,2026-12-08,True
+SKU-0211,Online marketplace,544.86,Credit,2026-10-22,True
+SKU-0093,Agency / dealer,186.19,Credit,2026-10-23,True
+SKU-0264,Online marketplace,6003.1,Cash,2026-08-04,True
+SKU-0175,Online marketplace,1308.43,Cash,2026-07-22,True
+SKU-0093,Agency / dealer,177.57,Credit,2026-09-05,True
+SKU-0384,Aftermarket chain,61.68,Cash,2026-12-08,True
+SKU-0356,Online marketplace,185.88,Cash,2026-10-25,True
+SKU-0022,Aftermarket chain,58.87,Cash,2026-12-11,True
+SKU-0072,Tashleeh (used),34.16,Cash,2026-09-28,False
+SKU-0200,Agency / dealer,152.62,Cash,2026-09-14,True
+SKU-0372,Agency / dealer,594.66,Cash,2026-11-21,True
+SKU-0285,Aftermarket chain,351.85,Cash,2026-09-27,True
+SKU-0245,Online marketplace,372.16,Credit,2026-08-07,False
+SKU-0085,Aftermarket chain,378.11,Cash,2026-10-24,False
+SKU-0074,Aftermarket chain,1312.15,Cash,2026-07-05,True
+SKU-0080,Aftermarket chain,815.29,Credit,2026-12-13,True
+SKU-0100,Agency / dealer,801.9,Credit,2026-11-12,True
+SKU-0357,Online marketplace,484.82,Cash,2026-11-21,True
+SKU-0137,Online marketplace,585.68,Credit,2026-09-16,True
+SKU-0067,Tashleeh (used),140.9,Credit,2026-10-14,False
+SKU-0392,Online marketplace,184.74,Credit,2026-12-11,True
+SKU-0234,Aftermarket chain,381.91,Credit,2026-11-17,True
+SKU-0025,Online marketplace,1317.12,Cash,2026-07-07,True
+SKU-0148,Online marketplace,629.28,Cash,2026-09-25,False
+SKU-0008,Aftermarket chain,304.85,Cash,2026-07-27,True
+SKU-0309,Aftermarket chain,601.86,Credit,2026-08-16,True
+SKU-0091,Aftermarket chain,177.65,Cash,2026-12-09,True
+SKU-0008,Aftermarket chain,323.32,Cash,2026-11-04,True
+SKU-0191,Aftermarket chain,1139.04,Credit,2026-08-05,True
+SKU-0150,Online marketplace,323.12,Credit,2026-12-15,False
+SKU-0337,Aftermarket chain,297.52,Cash,2026-11-27,False
+SKU-0385,Online marketplace,77.04,Cash,2026-07-28,False
+SKU-0005,Online marketplace,148.3,Cash,2026-11-13,True
+SKU-0163,Agency / dealer,,Cash,2026-10-24,True
+SKU-0270,Aftermarket chain,130.96,Credit,2026-08-01,True
+SKU-0266,Aftermarket chain,778.63,Credit,2026-09-23,True
+SKU-0363,Online marketplace,579.7,Credit,2026-11-02,True
+SKU-0055,Online marketplace,,Cash,2026-11-28,True
+SKU-0184,Aftermarket chain,67.21,Cash,2026-09-07,False
+SKU-0194,Tashleeh (used),232.44,Cash,2026-07-29,True
+SKU-0309,Aftermarket chain,567.16,Cash,2026-07-06,True
+SKU-0216,Aftermarket chain,845.02,Credit,2026-09-02,True
+SKU-0313,Online marketplace,1124.92,Cash,2026-09-02,False
+SKU-0355,Tashleeh (used),43.71,Cash,2026-09-17,True
+SKU-0157,Agency / dealer,100.58,Cash,2026-08-29,True
+SKU-0371,Online marketplace,,Cash,2026-08-09,True
+SKU-0036,Agency / dealer,,Credit,2026-08-27,False
+SKU-0254,Online marketplace,1301.92,Cash,2026-09-15,True
+SKU-0252,Online marketplace,194.49,Cash,2026-09-06,True
+SKU-0241,Online marketplace,246.19,Credit,2026-08-20,False
+SKU-0195,Aftermarket chain,300.17,Cash,2026-12-17,True
+SKU-0053,Online marketplace,504.01,Cash,2026-07-14,False
+SKU-0371,Agency / dealer,4258.52,Credit,2026-10-26,True
+SKU-0220,Aftermarket chain,103.77,Cash,2026-12-12,True
+SKU-0373,Online marketplace,112.89,Cash,2026-08-23,False
+SKU-0109,Online marketplace,2119.2,Credit,2026-11-11,True
+SKU-0243,Aftermarket chain,991.28,Cash,2026-11-10,True
+SKU-0136,Online marketplace,256.1,Credit,2026-07-01,False
+SKU-0121,Agency / dealer,364.83,Credit,2026-11-17,True
+SKU-0134,Aftermarket chain,89.57,Cash,2026-10-02,True
+SKU-0333,Online marketplace,855.16,Credit,2026-12-16,True
+SKU-0309,Online marketplace,583.5,Credit,2026-11-27,True
+SKU-0108,Aftermarket chain,761.29,Credit,2026-10-09,True
+SKU-0174,Aftermarket chain,624.32,Cash,2026-11-13,True
+SKU-0271,Online marketplace,388.8,Cash,2026-12-16,False
+SKU-0319,Online marketplace,83.13,Cash,2026-08-21,True
+SKU-0131,Online marketplace,563.2,Cash,2026-10-30,True
+SKU-0363,Online marketplace,579.1,Cash,2026-09-13,True
+SKU-0330,Agency / dealer,59.73,Cash,2026-09-12,True
+SKU-0096,Aftermarket chain,314.74,Cash,2026-11-30,True
+SKU-0391,Aftermarket chain,459.55,Cash,2026-07-12,True
+SKU-0238,Online marketplace,842.96,Credit,2026-10-11,True
+SKU-0019,Aftermarket chain,1017.76,Cash,2026-12-14,True
+SKU-0301,Aftermarket chain,2526.32,Credit,2026-07-14,True
+SKU-0290,Tashleeh (used),131.61,Cash,2026-08-09,False
+SKU-0062,Aftermarket chain,186.23,Cash,2026-07-03,True
+SKU-0326,Agency / dealer,1104.44,Cash,2026-12-11,True
+SKU-0282,Agency / dealer,1068.06,Cash,2026-12-07,True
+SKU-0400,Online marketplace,53.95,Cash,2026-12-09,True
+SKU-0076,Agency / dealer,236.94,Cash,2026-07-27,True
+SKU-0391,Aftermarket chain,448.39,Cash,2026-12-15,True
+SKU-0052,Online marketplace,90.44,Cash,2026-12-10,False
+SKU-0291,Aftermarket chain,995.06,Credit,2026-09-27,False
+SKU-0046,Tashleeh (used),662.66,Credit,2026-07-16,True
+SKU-0110,Aftermarket chain,810.56,Cash,2026-10-10,True
+SKU-0242,Online marketplace,736.91,Cash,2026-12-06,False
+SKU-0383,Agency / dealer,634.62,Credit,2026-12-12,True
+SKU-0125,Tashleeh (used),502.57,Cash,2026-07-09,True
+SKU-0197,Online marketplace,263.88,Cash,2026-11-26,False
+SKU-0034,Agency / dealer,47.58,Cash,2026-11-20,True
+SKU-0214,Online marketplace,740.67,Credit,2026-10-28,True
+SKU-0314,Aftermarket chain,35.47,Credit,2026-08-10,True
+SKU-0222,Agency / dealer,132.68,Cash,2026-10-26,True
+SKU-0014,Agency / dealer,956.95,Cash,2026-11-27,True
+SKU-0174,Online marketplace,593.39,Credit,2026-10-07,True
+SKU-0040,Aftermarket chain,461.54,Cash,2026-12-02,True
+SKU-0095,Agency / dealer,190.49,Credit,2026-09-08,True
+SKU-0044,Aftermarket chain,85.23,Cash,2026-09-13,True
+SKU-0187,Tashleeh (used),64.22,Cash,2026-09-14,True
+SKU-0170,Agency / dealer,828.19,Cash,2026-09-15,True
+SKU-0064,Online marketplace,837.27,Cash,2026-08-23,True
+SKU-0073,Aftermarket chain,641.5,Credit,2026-07-05,False
+SKU-0134,Tashleeh (used),39.96,Cash,2026-12-13,True
+SKU-0361,Online marketplace,478.22,Credit,2026-12-06,True
+SKU-0392,Agency / dealer,225.39,Cash,2026-11-15,False
+SKU-0211,Online marketplace,584.24,Cash,2026-11-07,True
+SKU-0143,Aftermarket chain,285.2,Credit,2026-08-27,True
+SKU-0044,Aftermarket chain,97.4,Cash,2026-08-24,True
+SKU-0164,Tashleeh (used),71.86,Cash,2026-10-23,True
+SKU-0042,Tashleeh (used),284.22,Cash,2026-08-02,True
+SKU-0346,Aftermarket chain,1135.96,Credit,2026-07-03,True
+SKU-0125,Agency / dealer,1228.36,Cash,2026-11-08,True
+SKU-0343,Aftermarket chain,289.64,Credit,2026-08-07,True
+SKU-0172,Tashleeh (used),317.81,Cash,2026-12-06,True
+SKU-0004,Online marketplace,1884.06,Credit,2026-11-02,True
+SKU-0207,Aftermarket chain,91.19,Cash,2026-10-23,True
+SKU-0247,Aftermarket chain,372.89,Credit,2026-10-20,True
+SKU-0184,Tashleeh (used),39.63,Cash,2026-11-08,True
+SKU-0054,Agency / dealer,332.17,Cash,2026-09-09,True
+SKU-0180,Aftermarket chain,803.75,Credit,2026-07-14,True
+SKU-0156,Agency / dealer,1570.59,Cash,2026-11-08,True
+SKU-0126,Online marketplace,143.16,Cash,2026-10-30,True
+SKU-0136,Agency / dealer,324.22,Cash,2026-07-06,True
+SKU-0097,Agency / dealer,202.58,Cash,2026-10-31,False
+SKU-0252,Aftermarket chain,,Credit,2026-09-19,True
+SKU-0363,Tashleeh (used),373.13,Cash,2026-07-22,False
+SKU-0241,Tashleeh (used),133.48,Credit,2026-08-09,True
+SKU-0232,Agency / dealer,,Credit,2026-07-01,True
+SKU-0034,Aftermarket chain,44.2,Cash,2026-07-15,True
+SKU-0093,Online marketplace,114.32,Cash,2026-07-21,False
+SKU-0241,Agency / dealer,333.23,Credit,2026-11-18,True
+SKU-0198,Online marketplace,626.1,Cash,2026-10-22,True
+SKU-0046,Online marketplace,1142.13,Cash,2026-07-04,True
+SKU-0292,Tashleeh (used),89.29,Cash,2026-08-03,True
+SKU-0112,Online marketplace,374.27,Cash,2026-08-02,True
+SKU-0363,Aftermarket chain,669.68,Credit,2026-12-15,True
+SKU-0381,Aftermarket chain,885.29,Cash,2026-09-22,True
+SKU-0052,Agency / dealer,144.65,Cash,2026-10-19,True
+SKU-0346,Online marketplace,1045.65,Cash,2026-11-01,True
+SKU-0143,Online marketplace,244.27,Credit,2026-09-07,True
+SKU-0157,Agency / dealer,95.11,Credit,2026-12-15,True
+SKU-0122,Aftermarket chain,646.82,Credit,2026-07-19,True
+SKU-0235,Agency / dealer,1622.93,Credit,2026-07-25,True
+SKU-0385,Aftermarket chain,81.12,Credit,2026-09-29,False
+SKU-0156,Online marketplace,1301.35,Credit,2026-08-27,True
+SKU-0359,Agency / dealer,137.76,Cash,2026-08-06,True
+SKU-0111,Aftermarket chain,91.41,Cash,2026-08-26,True
+SKU-0184,Tashleeh (used),36.04,Cash,2026-10-22,True
+SKU-0029,Agency / dealer,463.64,Credit,2026-07-23,True
+SKU-0026,Aftermarket chain,406.87,Credit,2026-12-01,False
+SKU-0366,Agency / dealer,225.61,Cash,2026-10-13,False
+SKU-0103,Agency / dealer,368.46,Cash,2026-12-11,True
+SKU-0246,Agency / dealer,595.99,Cash,2026-08-15,False
+SKU-0320,Online marketplace,465.37,Cash,2026-09-12,True
+SKU-0124,Agency / dealer,120.21,Credit,2026-12-08,True
+SKU-0020,Online marketplace,300.53,Cash,2026-07-20,True
+SKU-0052,Agency / dealer,128.46,Credit,2026-10-06,True
+SKU-0303,Aftermarket chain,275.02,Credit,2026-12-14,True
+SKU-0200,Online marketplace,103.65,Cash,2026-11-15,True
+SKU-0169,Tashleeh (used),66.61,Cash,2026-11-09,True
+SKU-0047,Agency / dealer,109.57,Cash,2026-12-12,True
+SKU-0099,Aftermarket chain,403.88,Credit,2026-09-15,True
+SKU-0058,Online marketplace,632.63,Cash,2026-07-20,True
+SKU-0214,Agency / dealer,989.0,Cash,2026-07-19,True
+SKU-0375,Online marketplace,245.39,Cash,2026-08-20,True
+SKU-0164,Agency / dealer,158.62,Cash,2026-10-18,True
+SKU-0027,Tashleeh (used),139.88,Cash,2026-09-23,True
+SKU-0065,Aftermarket chain,741.39,Cash,2026-09-01,True
+SKU-0141,Aftermarket chain,63.12,Credit,2026-12-01,True
+SKU-0294,Online marketplace,281.79,Cash,2026-09-15,True
+SKU-0310,Agency / dealer,113.58,Cash,2026-11-02,True
+SKU-0155,Aftermarket chain,213.77,Credit,2026-09-03,True
+SKU-0028,Agency / dealer,343.48,Credit,2026-07-22,True
+SKU-0220,Online marketplace,100.35,Cash,2026-10-07,True
+SKU-0336,Agency / dealer,273.8,Cash,2026-07-24,True
+SKU-0276,Aftermarket chain,137.12,Cash,2026-12-16,True
+SKU-0277,Online marketplace,39.68,Credit,2026-10-12,True
+SKU-0312,Aftermarket chain,72.12,Cash,2026-08-03,True
+SKU-0255,Aftermarket chain,631.6,Cash,2026-09-24,False
+SKU-0372,Agency / dealer,561.25,Cash,2026-10-03,True
+SKU-0075,Aftermarket chain,554.33,Credit,2026-08-10,True
+SKU-0214,Online marketplace,703.52,Cash,2026-07-07,True
+SKU-0145,Agency / dealer,49.58,Cash,2026-07-10,True
+SKU-0365,Aftermarket chain,172.79,Credit,2026-09-10,True
+SKU-0252,Agency / dealer,254.0,Cash,2026-10-17,True
+SKU-0372,Online marketplace,443.43,Cash,2026-12-14,False
+SKU-0249,Aftermarket chain,44.22,Credit,2026-09-13,True
+SKU-0317,Agency / dealer,148.44,Cash,2026-07-13,True
+SKU-0018,Agency / dealer,283.44,Cash,2026-10-06,True
+SKU-0262,Agency / dealer,682.97,Credit,2026-07-03,True
+SKU-0043,Tashleeh (used),155.56,Cash,2026-10-14,True
+SKU-0355,Agency / dealer,,Cash,2026-09-27,True
+SKU-0116,Aftermarket chain,608.16,Cash,2026-12-12,True
+SKU-0309,Online marketplace,560.37,Credit,2026-11-30,True
+SKU-0379,Tashleeh (used),37.18,Cash,2026-09-05,False
+SKU-0212,Aftermarket chain,520.82,Cash,2026-11-23,True
+SKU-0377,Agency / dealer,666.5,Cash,2026-10-08,True
+SKU-0186,Aftermarket chain,531.67,Cash,2026-11-05,True
+SKU-0055,Agency / dealer,634.17,Cash,2026-09-25,True
+SKU-0229,Online marketplace,272.36,Cash,2026-10-30,False
+SKU-0087,Agency / dealer,1155.46,Cash,2026-08-14,True
+SKU-0210,Tashleeh (used),119.25,Credit,2026-08-06,True
+SKU-0185,Online marketplace,980.82,Credit,2026-09-10,False
+SKU-0378,Online marketplace,178.92,Cash,2026-09-02,True
+SKU-0345,Aftermarket chain,2590.06,Cash,2026-10-03,True
+SKU-0031,Online marketplace,1749.95,Cash,2026-07-20,True
+SKU-0369,Aftermarket chain,183.32,Cash,2026-12-15,True
+SKU-0284,Online marketplace,1209.69,Credit,2026-11-11,False
+SKU-0018,Online marketplace,,Cash,2026-07-20,True
+SKU-0043,Online marketplace,271.21,Credit,2026-10-28,True
+SKU-0090,Tashleeh (used),232.15,Cash,2026-09-23,True
+SKU-0219,Online marketplace,664.39,Cash,2026-08-27,False
+SKU-0367,Online marketplace,1657.71,Cash,2026-11-06,True
+SKU-0286,Online marketplace,60.46,Cash,2026-07-27,True
+SKU-0042,Online marketplace,528.53,Cash,2026-10-24,True
+SKU-0237,Agency / dealer,214.1,Credit,2026-09-19,True
+SKU-0320,Aftermarket chain,569.4,Cash,2026-10-29,False
+SKU-0055,Online marketplace,459.48,Cash,2026-09-07,True
+SKU-0157,Aftermarket chain,73.11,Cash,2026-07-18,True
+SKU-0138,Online marketplace,48.85,Cash,2026-07-03,True
+SKU-0254,Online marketplace,1387.8,Cash,2026-10-26,True
+SKU-0098,Online marketplace,232.13,Cash,2026-09-08,True
+SKU-0185,Aftermarket chain,1052.3,Credit,2026-08-03,True
+SKU-0260,Aftermarket chain,816.43,Credit,2026-07-17,True
+SKU-0258,Aftermarket chain,276.77,Cash,2026-08-01,False
+SKU-0044,Aftermarket chain,100.32,Credit,2026-07-24,True
+SKU-0152,Aftermarket chain,1563.89,Cash,2026-11-30,True
+SKU-0327,Tashleeh (used),640.52,Cash,2026-12-10,True
+SKU-0200,Online marketplace,134.39,Credit,2026-11-29,True
+SKU-0159,Aftermarket chain,564.63,Cash,2026-08-10,True
+SKU-0065,Online marketplace,725.94,Credit,2026-11-08,True
+SKU-0304,Online marketplace,140.46,Credit,2026-11-12,True
+SKU-0211,Online marketplace,582.84,Cash,2026-12-02,True
+SKU-0268,Aftermarket chain,117.13,Cash,2026-07-26,True
+SKU-0389,Online marketplace,117.95,Credit,2026-07-07,False
+SKU-0010,Aftermarket chain,42.72,Credit,2026-07-26,False
+SKU-0276,Aftermarket chain,139.65,Cash,2026-09-03,True
+SKU-0251,Aftermarket chain,1093.55,Credit,2026-07-10,False
+SKU-0239,Online marketplace,151.17,Cash,2026-08-25,False
+SKU-0375,Aftermarket chain,232.79,Cash,2026-11-12,True
+SKU-0035,Aftermarket chain,321.15,Credit,2026-12-17,True
+SKU-0266,Aftermarket chain,785.49,Cash,2026-07-06,True
+SKU-0128,Aftermarket chain,136.5,Cash,2026-07-22,True
+SKU-0199,Tashleeh (used),100.69,Cash,2026-10-01,True
+SKU-0235,Online marketplace,1105.19,Cash,2026-11-21,True
+SKU-0222,Online marketplace,89.79,Credit,2026-07-06,True
+SKU-0370,Online marketplace,263.07,Cash,2026-09-19,False
+SKU-0132,Aftermarket chain,746.86,Cash,2026-08-15,True
+SKU-0180,Online marketplace,756.79,Credit,2026-09-02,True
+SKU-0057,Online marketplace,59.35,Credit,2026-09-22,True
+SKU-0388,Aftermarket chain,520.01,Credit,2026-08-04,False
+SKU-0277,Agency / dealer,54.32,Cash,2026-08-13,True
+SKU-0208,Agency / dealer,1747.67,Credit,2026-10-09,True
+SKU-0045,Online marketplace,1651.47,Cash,2026-09-20,True
+SKU-0093,Agency / dealer,159.12,Cash,2026-11-24,True
+SKU-0385,Online marketplace,64.44,Cash,2026-09-02,True
+SKU-0015,Online marketplace,129.87,Cash,2026-09-02,True
+SKU-0148,Aftermarket chain,789.03,Credit,2026-07-21,True
+SKU-0115,Tashleeh (used),358.12,Cash,2026-11-26,True
+SKU-0152,Online marketplace,1311.12,Cash,2026-10-26,True
+SKU-0259,Aftermarket chain,338.67,Cash,2026-08-01,True
+SKU-0082,Online marketplace,115.79,Cash,2026-09-25,False
+SKU-0225,Online marketplace,63.15,Cash,2026-11-06,True
+SKU-0171,Online marketplace,86.37,Cash,2026-10-13,True
+SKU-0203,Agency / dealer,178.16,Credit,2026-09-14,True
+SKU-0099,Aftermarket chain,,Cash,2026-08-22,True
+SKU-0356,Aftermarket chain,195.81,Credit,2026-07-01,True
+SKU-0028,Agency / dealer,325.42,Cash,2026-09-17,True
+SKU-0234,Aftermarket chain,344.75,Cash,2026-08-06,True
+SKU-0374,Online marketplace,24.11,Cash,2026-08-24,True
+SKU-0370,Agency / dealer,406.93,Cash,2026-10-05,True
+SKU-0231,Agency / dealer,87.1,Cash,2026-10-04,True
+SKU-0162,Aftermarket chain,1191.87,Cash,2026-08-23,True
+SKU-0341,Tashleeh (used),215.64,Cash,2026-07-05,True
+SKU-0173,Aftermarket chain,708.31,Cash,2026-10-27,True
+SKU-0079,Agency / dealer,899.95,Credit,2026-09-30,True
+SKU-0214,Aftermarket chain,729.14,Cash,2026-07-31,True
+SKU-0299,Online marketplace,726.91,Cash,2026-07-06,True
+SKU-0235,Agency / dealer,1621.92,Credit,2026-07-21,True
+SKU-0338,Online marketplace,423.46,Cash,2026-09-03,False
+SKU-0094,Agency / dealer,92.63,Cash,2026-09-01,True
+SKU-0184,Online marketplace,65.98,Credit,2026-12-06,True
+SKU-0147,Agency / dealer,64.15,Cash,2026-08-22,True
+SKU-0023,Online marketplace,670.5,Cash,2026-09-10,True
+SKU-0263,Aftermarket chain,237.33,Credit,2026-09-19,True
+SKU-0228,Online marketplace,949.16,Cash,2026-10-25,True
+SKU-0366,Online marketplace,172.8,Cash,2026-11-29,True
+SKU-0316,Aftermarket chain,275.34,Credit,2026-09-11,False
+SKU-0156,Aftermarket chain,1289.35,Cash,2026-07-01,False
+SKU-0369,Aftermarket chain,185.35,Cash,2026-11-28,True
+SKU-0004,Agency / dealer,2609.03,Cash,2026-11-02,True
+SKU-0024,Aftermarket chain,931.89,Credit,2026-07-07,True
+SKU-0254,Tashleeh (used),885.43,Cash,2026-12-09,True
+SKU-0051,Aftermarket chain,278.23,Credit,2026-07-03,True
+SKU-0374,Agency / dealer,32.71,Cash,2026-10-30,True
+SKU-0388,Aftermarket chain,473.57,Cash,2026-10-31,True
+SKU-0288,Online marketplace,78.83,Cash,2026-10-01,True
+SKU-0069,Aftermarket chain,230.12,Cash,2026-10-11,True
+SKU-0398,Online marketplace,123.92,Cash,2026-10-04,True
+SKU-0242,Agency / dealer,981.42,Cash,2026-08-20,True
+SKU-0137,Aftermarket chain,623.07,Cash,2026-07-25,True
+SKU-0100,Aftermarket chain,670.05,Credit,2026-11-28,True
+SKU-0209,Agency / dealer,258.15,Cash,2026-09-09,True
+SKU-0047,Online marketplace,93.47,Cash,2026-10-10,False
+SKU-0053,Aftermarket chain,620.57,Cash,2026-11-02,False
+SKU-0085,Aftermarket chain,349.64,Cash,2026-09-13,True
+SKU-0269,Aftermarket chain,176.52,Cash,2026-08-04,False
+SKU-0225,Online marketplace,77.07,Cash,2026-09-21,True
+SKU-0188,Tashleeh (used),171.4,Cash,2026-08-23,True
+SKU-0046,Online marketplace,1045.26,Cash,2026-11-09,True
+SKU-0044,Agency / dealer,,Cash,2026-07-15,True
+SKU-0108,Online marketplace,750.45,Credit,2026-09-03,True
+SKU-0148,Online marketplace,628.22,Credit,2026-07-27,True
+SKU-0099,Online marketplace,344.14,Credit,2026-09-18,False
+SKU-0330,Tashleeh (used),26.7,Cash,2026-08-15,True
+SKU-0305,Tashleeh (used),141.24,Cash,2026-08-14,True
+SKU-0166,Aftermarket chain,133.34,Credit,2026-08-18,False
+SKU-0278,Agency / dealer,595.05,Cash,2026-08-21,True
+SKU-0234,Tashleeh (used),201.41,Cash,2026-12-11,True
+SKU-0214,Aftermarket chain,785.85,Cash,2026-07-09,False
+SKU-0297,Aftermarket chain,849.48,Cash,2026-12-01,True
+SKU-0298,Agency / dealer,850.64,Cash,2026-08-29,True
+SKU-0342,Agency / dealer,1420.05,Cash,2026-10-14,True
+SKU-0332,Tashleeh (used),272.52,Cash,2026-10-25,True
+SKU-0150,Aftermarket chain,316.62,Cash,2026-07-20,True
+SKU-0274,Aftermarket chain,107.46,Credit,2026-08-14,True
+SKU-0211,Agency / dealer,,Cash,2026-10-19,True
+SKU-0003,Aftermarket chain,888.42,Cash,2026-11-30,True
+SKU-0164,Agency / dealer,150.75,Cash,2026-10-08,True
+SKU-0126,Aftermarket chain,,Cash,2026-12-01,True
+SKU-0399,Online marketplace,36.5,Cash,2026-09-07,True
+SKU-0079,Agency / dealer,916.09,Cash,2026-07-04,True
+SKU-0063,Agency / dealer,345.81,Credit,2026-07-17,True
+SKU-0391,Aftermarket chain,412.96,Cash,2026-11-25,False
+SKU-0047,Online marketplace,89.39,Cash,2026-08-03,True
+SKU-0315,Agency / dealer,73.8,Cash,2026-12-14,True
+SKU-0363,Aftermarket chain,603.4,Cash,2026-11-01,True
+SKU-0131,Online marketplace,669.08,Cash,2026-07-02,True
+SKU-0173,Tashleeh (used),341.28,Cash,2026-12-09,True
+SKU-0235,Online marketplace,1084.77,Cash,2026-10-07,True
+SKU-0058,Tashleeh (used),336.62,Cash,2026-07-25,False
+SKU-0183,Online marketplace,574.51,Credit,2026-07-01,False
+SKU-0273,Aftermarket chain,149.96,Cash,2026-07-08,False
+SKU-0131,Online marketplace,702.12,Credit,2026-07-22,True
+SKU-0172,Aftermarket chain,730.52,Credit,2026-09-23,True
+SKU-0170,Aftermarket chain,673.66,Cash,2026-12-06,True
+SKU-0175,Agency / dealer,1709.68,Credit,2026-07-30,False
+SKU-0131,Online marketplace,599.19,Cash,2026-11-11,True
+SKU-0040,Agency / dealer,650.3,Credit,2026-10-10,True
+SKU-0160,Agency / dealer,737.04,Credit,2026-11-12,True
+SKU-0351,Online marketplace,261.39,Cash,2026-08-24,True
+SKU-0161,Online marketplace,432.11,Cash,2026-09-11,True
+SKU-0064,Aftermarket chain,979.31,Cash,2026-10-17,True
+SKU-0034,Tashleeh (used),23.73,Cash,2026-08-29,True
+SKU-0054,Aftermarket chain,252.69,Credit,2026-08-30,True
+SKU-0197,Aftermarket chain,281.44,Cash,2026-11-17,True
+SKU-0154,Online marketplace,269.41,Cash,2026-07-18,True
+SKU-0002,Aftermarket chain,38.85,Credit,2026-11-05,True
+SKU-0354,Agency / dealer,971.48,Cash,2026-09-28,False
+SKU-0048,Aftermarket chain,80.5,Cash,2026-08-13,True
+SKU-0046,Agency / dealer,1681.2,Credit,2026-12-01,True
+SKU-0065,Online marketplace,760.5,Cash,2026-09-14,True
+SKU-0017,Online marketplace,353.51,Credit,2026-11-27,False
+SKU-0251,Online marketplace,973.31,Cash,2026-08-26,False
+SKU-0019,Agency / dealer,1432.16,Cash,2026-10-17,False
+SKU-0147,Tashleeh (used),29.67,Credit,2026-11-11,True
+SKU-0268,Online marketplace,108.13,Cash,2026-09-09,True
+SKU-0146,Aftermarket chain,569.79,Cash,2026-12-02,True
+SKU-0222,Aftermarket chain,95.45,Cash,2026-09-26,True
+SKU-0299,Aftermarket chain,721.61,Cash,2026-12-16,True
+SKU-0207,Aftermarket chain,90.09,Cash,2026-12-08,False
+SKU-0018,Tashleeh (used),151.92,Credit,2026-07-05,True
+SKU-0170,Agency / dealer,837.57,Cash,2026-08-06,True
+SKU-0116,Aftermarket chain,623.72,Credit,2026-10-29,True
+SKU-0145,Aftermarket chain,40.75,Credit,2026-10-17,True
+SKU-0350,Aftermarket chain,59.34,Credit,2026-11-06,False
+SKU-0379,Online marketplace,56.35,Cash,2026-09-05,True
+SKU-0396,Online marketplace,80.32,Credit,2026-07-30,True
+SKU-0398,Aftermarket chain,129.44,Cash,2026-08-09,False
+SKU-0294,Tashleeh (used),170.78,Cash,2026-11-14,True
+SKU-0105,Online marketplace,1449.77,Credit,2026-10-19,True
+SKU-0374,Aftermarket chain,26.5,Credit,2026-09-01,True
+SKU-0227,Online marketplace,114.54,Cash,2026-09-27,True
+SKU-0343,Tashleeh (used),153.2,Credit,2026-07-22,False
+SKU-0047,Agency / dealer,114.81,Cash,2026-12-02,True
+SKU-0092,Agency / dealer,472.0,Cash,2026-12-05,False
+SKU-0072,Online marketplace,51.99,Cash,2026-11-09,True
+SKU-0284,Online marketplace,1053.44,Cash,2026-12-06,False
+SKU-0007,Agency / dealer,771.68,Cash,2026-12-12,True
+SKU-0204,Agency / dealer,445.43,Cash,2026-12-01,False
+SKU-0161,Agency / dealer,554.39,Credit,2026-07-21,True
+SKU-0086,Agency / dealer,147.26,Cash,2026-12-14,True
+SKU-0014,Agency / dealer,958.78,Cash,2026-09-19,True
+SKU-0108,Agency / dealer,974.65,Credit,2026-07-01,True
+SKU-0285,Aftermarket chain,337.13,Credit,2026-08-31,True
+SKU-0236,Online marketplace,772.33,Credit,2026-09-14,True
+SKU-0391,Aftermarket chain,481.28,Cash,2026-10-16,True
+SKU-0271,Aftermarket chain,488.64,Credit,2026-08-18,True
+SKU-0207,Agency / dealer,121.49,Credit,2026-08-04,False
+SKU-0125,Aftermarket chain,919.77,Credit,2026-09-03,False
+SKU-0335,Online marketplace,451.27,Cash,2026-10-22,False
+SKU-0046,Online marketplace,1096.05,Cash,2026-08-17,True
+SKU-0378,Agency / dealer,247.13,Cash,2026-11-26,True
+SKU-0084,Agency / dealer,405.69,Cash,2026-07-05,False
+SKU-0296,Tashleeh (used),273.28,Cash,2026-07-02,True
+SKU-0360,Agency / dealer,447.28,Cash,2026-11-05,True
+SKU-0076,Aftermarket chain,181.65,Credit,2026-10-28,True
+SKU-0055,Online marketplace,511.55,Credit,2026-07-12,True
+SKU-0366,Online marketplace,186.63,Credit,2026-12-17,True
+SKU-0200,Online marketplace,134.39,Credit,2026-11-29,True
+SKU-0042,Online marketplace,507.75,Credit,2026-12-09,True
+SKU-0123,Aftermarket chain,179.76,Cash,2026-10-31,True
+SKU-0011,Agency / dealer,96.76,Cash,2026-10-30,True
+SKU-0304,Online marketplace,143.18,Credit,2026-12-03,True
+SKU-0304,Online marketplace,145.78,Cash,2026-08-31,False
+SKU-0010,Aftermarket chain,37.56,Cash,2026-08-09,False
+SKU-0060,Agency / dealer,599.79,Credit,2026-08-14,True
+SKU-0295,Agency / dealer,866.47,Cash,2026-12-04,True
+SKU-0052,Aftermarket chain,89.01,Cash,2026-08-19,True
+SKU-0232,Online marketplace,128.95,Cash,2026-10-09,False
+SKU-0367,Aftermarket chain,1757.75,Credit,2026-12-04,False
+SKU-0077,Aftermarket chain,143.76,Credit,2026-10-23,True
+SKU-0282,Online marketplace,820.0,Cash,2026-07-16,True
+SKU-0222,Agency / dealer,127.5,Cash,2026-09-07,True
+SKU-0105,Agency / dealer,1670.19,Cash,2026-08-28,True
+SKU-0172,Online marketplace,549.88,Credit,2026-11-11,True
+SKU-0370,Agency / dealer,458.12,Credit,2026-08-13,True
+SKU-0342,Agency / dealer,1464.08,Cash,2026-11-22,True
+SKU-0256,Agency / dealer,1258.78,Cash,2026-07-14,True
+SKU-0259,Agency / dealer,477.12,Credit,2026-10-19,True
+SKU-0041,Aftermarket chain,42.21,Cash,2026-07-25,True
+SKU-0202,Agency / dealer,703.2,Cash,2026-10-29,False
+SKU-0032,Tashleeh (used),630.51,Credit,2026-09-17,False
+SKU-0115,Aftermarket chain,770.47,Credit,2026-09-07,True
+SKU-0023,Agency / dealer,936.53,Cash,2026-09-24,False
+SKU-0369,Aftermarket chain,201.68,Cash,2026-11-07,True
+SKU-0087,Online marketplace,774.47,Cash,2026-07-31,True
+SKU-0364,Agency / dealer,412.03,Cash,2026-07-02,False
+SKU-0268,Aftermarket chain,124.27,Credit,2026-11-18,True
+SKU-0057,Agency / dealer,76.14,Credit,2026-11-24,True
+SKU-0239,Aftermarket chain,163.19,Cash,2026-07-27,False
+SKU-0083,Aftermarket chain,899.43,Credit,2026-11-30,True
+SKU-0201,Tashleeh (used),406.24,Cash,2026-12-11,True
+SKU-0170,Agency / dealer,929.64,Cash,2026-08-15,True
+SKU-0151,Agency / dealer,1601.12,Cash,2026-09-14,True
+SKU-0030,Aftermarket chain,479.5,Cash,2026-08-18,True
+SKU-0088,Aftermarket chain,308.82,Cash,2026-12-07,True
+SKU-0107,Agency / dealer,202.06,Cash,2026-08-25,True
+SKU-0242,Online marketplace,824.67,Cash,2026-11-17,True
+SKU-0092,Agency / dealer,463.02,Cash,2026-11-19,True
+SKU-0080,Agency / dealer,1033.44,Cash,2026-07-13,True
+SKU-0047,Aftermarket chain,82.54,Cash,2026-08-11,True
+SKU-0094,Aftermarket chain,76.79,Credit,2026-09-11,False
+SKU-0350,Aftermarket chain,56.55,Cash,2026-10-12,True
+SKU-0269,Aftermarket chain,181.91,Cash,2026-08-13,True
+SKU-0010,Aftermarket chain,40.48,Cash,2026-09-10,True
+SKU-0091,Tashleeh (used),108.83,Credit,2026-11-11,True
+SKU-0153,Agency / dealer,444.63,Cash,2026-10-04,True
+SKU-0032,Online marketplace,1082.55,Credit,2026-08-12,True
+SKU-0075,Agency / dealer,591.76,Cash,2026-09-03,True
+SKU-0155,Aftermarket chain,219.22,Credit,2026-09-21,True
+SKU-0123,Aftermarket chain,223.88,Cash,2026-08-28,False
+SKU-0391,Aftermarket chain,463.07,Cash,2026-09-02,True
+SKU-0393,Online marketplace,246.59,Credit,2026-10-12,True
+SKU-0124,Tashleeh (used),54.23,Cash,2026-12-15,True
+SKU-0130,Aftermarket chain,135.8,Cash,2026-09-06,True
+SKU-0025,Aftermarket chain,1362.41,Cash,2026-12-01,False
+SKU-0195,Agency / dealer,387.15,Credit,2026-08-06,True
+SKU-0221,Agency / dealer,34.01,Cash,2026-07-27,True
+SKU-0081,Agency / dealer,1177.36,Credit,2026-11-30,True
+SKU-0205,Aftermarket chain,308.51,Cash,2026-08-02,True
+SKU-0140,Aftermarket chain,210.57,Cash,2026-11-27,True
+SKU-0393,Online marketplace,285.45,Cash,2026-11-08,True
+SKU-0038,Online marketplace,70.66,Cash,2026-11-03,True
+SKU-0078,Online marketplace,375.66,Credit,2026-08-01,True
+SKU-0059,Online marketplace,214.7,Credit,2026-11-19,False
+SKU-0344,Online marketplace,580.09,Cash,2026-08-09,True
+SKU-0149,Tashleeh (used),27.71,Credit,2026-10-02,True
+SKU-0362,Aftermarket chain,533.06,Cash,2026-07-21,True
+SKU-0352,Tashleeh (used),331.81,Cash,2026-08-16,True
+SKU-0188,Aftermarket chain,348.61,Cash,2026-07-24,True
+SKU-0214,Aftermarket chain,848.5,Cash,2026-11-15,True
+SKU-0318,Online marketplace,971.07,Cash,2026-11-28,False
+SKU-0326,Aftermarket chain,857.35,Cash,2026-08-21,True
+SKU-0282,Agency / dealer,1113.6,Cash,2026-12-17,False
+SKU-0004,Aftermarket chain,1814.44,Cash,2026-07-20,True
+SKU-0237,Aftermarket chain,162.56,Cash,2026-08-13,True
+SKU-0067,Tashleeh (used),136.8,Credit,2026-11-23,True
+SKU-0329,Tashleeh (used),144.94,Credit,2026-09-17,True
+SKU-0058,Aftermarket chain,636.34,Credit,2026-11-13,True
+SKU-0247,Online marketplace,387.7,Credit,2026-11-28,False
+SKU-0212,Aftermarket chain,437.63,Cash,2026-09-14,False
+SKU-0083,Aftermarket chain,,Cash,2026-08-20,True
+SKU-0249,Aftermarket chain,46.94,Credit,2026-08-04,True
+SKU-0160,Agency / dealer,751.49,Cash,2026-11-21,True
+SKU-0013,Aftermarket chain,663.73,Credit,2026-11-04,True
+SKU-0151,Agency / dealer,1583.91,Cash,2026-07-28,True
+SKU-0160,Online marketplace,512.75,Cash,2026-09-13,True
+SKU-0207,Online marketplace,85.53,Cash,2026-08-21,True
+SKU-0221,Aftermarket chain,28.26,Cash,2026-12-01,True
+SKU-0139,Aftermarket chain,2097.08,Credit,2026-08-03,True
+SKU-0367,Agency / dealer,2205.16,Credit,2026-08-20,True
+SKU-0247,Online marketplace,373.68,Credit,2026-08-31,True
+SKU-0305,Aftermarket chain,263.52,Credit,2026-08-31,True
+SKU-0140,Agency / dealer,289.83,Cash,2026-09-13,True
+SKU-0041,Online marketplace,43.01,Credit,2026-07-15,True
+SKU-0185,Agency / dealer,1253.6,Cash,2026-07-21,True
+SKU-0330,Agency / dealer,61.54,Cash,2026-09-17,True
+SKU-0335,Online marketplace,485.4,Credit,2026-12-05,True
+SKU-0366,Aftermarket chain,194.13,Credit,2026-07-02,True
+SKU-0152,Online marketplace,1433.79,Cash,2026-07-28,True
+SKU-0269,Aftermarket chain,171.06,Credit,2026-12-05,True
+SKU-0287,Tashleeh (used),,Cash,2026-09-20,False
+SKU-0347,Aftermarket chain,628.76,Cash,2026-09-15,True
+SKU-0066,Online marketplace,558.17,Cash,2026-09-18,True
+SKU-0395,Tashleeh (used),319.08,Credit,2026-08-05,True
+SKU-0356,Aftermarket chain,229.28,Credit,2026-08-20,True
+SKU-0231,Agency / dealer,84.24,Cash,2026-07-02,False
+SKU-0358,Tashleeh (used),122.38,Credit,2026-11-12,True
+SKU-0071,Aftermarket chain,757.44,Cash,2026-09-10,True
+SKU-0288,Aftermarket chain,82.38,Cash,2026-08-07,True
+SKU-0146,Online marketplace,457.17,Cash,2026-07-07,True
+SKU-0012,Agency / dealer,267.13,Credit,2026-07-11,True
+SKU-0394,Tashleeh (used),617.83,Credit,2026-08-29,True
+SKU-0204,Online marketplace,334.78,Credit,2026-12-07,False
+SKU-0006,Agency / dealer,406.74,Cash,2026-11-29,True
+SKU-0143,Online marketplace,246.27,Cash,2026-09-24,False
+SKU-0210,Aftermarket chain,214.61,Credit,2026-10-07,False
+SKU-0167,Aftermarket chain,133.54,Cash,2026-11-13,True
+SKU-0364,Tashleeh (used),164.01,Credit,2026-10-20,True
+SKU-0058,Online marketplace,610.26,Credit,2026-12-03,True
+SKU-0244,Agency / dealer,911.95,Cash,2026-07-09,True
+SKU-0306,Tashleeh (used),21.18,Credit,2026-08-31,True
+SKU-0112,Agency / dealer,483.04,Cash,2026-10-06,True
+SKU-0224,Agency / dealer,439.24,Credit,2026-09-05,True
+SKU-0107,Aftermarket chain,191.7,Credit,2026-09-11,True
+SKU-0346,Aftermarket chain,1066.36,Credit,2026-09-23,True
+SKU-0046,Aftermarket chain,1132.37,Cash,2026-11-09,True
+SKU-0032,Online marketplace,999.57,Cash,2026-11-30,True
+SKU-0281,Aftermarket chain,343.83,Credit,2026-11-29,True
+SKU-0118,Aftermarket chain,141.47,Cash,2026-07-16,False
+SKU-0179,Aftermarket chain,399.85,Credit,2026-10-27,True
+SKU-0140,Online marketplace,196.98,Credit,2026-07-26,True
+SKU-0287,Agency / dealer,290.22,Cash,2026-12-06,True
+SKU-0255,Aftermarket chain,669.64,Cash,2026-07-18,True
+SKU-0321,Agency / dealer,705.55,Credit,2026-11-17,True
+SKU-0029,Aftermarket chain,,Cash,2026-10-26,True
+SKU-0248,Aftermarket chain,201.99,Credit,2026-10-08,True
+SKU-0074,Aftermarket chain,1275.24,Cash,2026-11-20,True
+SKU-0144,Agency / dealer,580.26,Cash,2026-09-04,True
+SKU-0042,Aftermarket chain,571.1,Credit,2026-10-08,True
+SKU-0154,Online marketplace,277.32,Cash,2026-12-10,False
+SKU-0321,Tashleeh (used),317.99,Credit,2026-08-14,False
+SKU-0189,Aftermarket chain,805.54,Cash,2026-10-08,True
+SKU-0089,Tashleeh (used),263.22,Credit,2026-10-23,False
+SKU-0155,Tashleeh (used),106.06,Cash,2026-08-18,True
+SKU-0091,Tashleeh (used),105.05,Cash,2026-08-09,True
+SKU-0183,Online marketplace,583.6,Credit,2026-10-01,False
+SKU-0124,Agency / dealer,120.21,Credit,2026-12-08,True
+SKU-0238,Aftermarket chain,1002.34,Cash,2026-11-26,False
+SKU-0105,Agency / dealer,1968.66,Credit,2026-12-12,True
+SKU-0336,Aftermarket chain,206.03,Cash,2026-12-07,True
+SKU-0134,Agency / dealer,95.34,Cash,2026-10-31,True
+SKU-0069,Aftermarket chain,204.9,Cash,2026-08-20,False
+SKU-0295,Agency / dealer,,Credit,2026-07-14,False
+SKU-0381,Agency / dealer,1371.53,Cash,2026-09-28,True
+SKU-0289,Online marketplace,208.37,Cash,2026-10-18,True
+SKU-0361,Tashleeh (used),329.75,Cash,2026-09-03,True
+SKU-0045,Agency / dealer,2530.29,Credit,2026-07-18,False
+SKU-0092,Agency / dealer,519.01,Credit,2026-12-08,True
+SKU-0284,Tashleeh (used),601.64,Cash,2026-07-24,False
+SKU-0213,Tashleeh (used),296.09,Cash,2026-11-05,True
+SKU-0325,Agency / dealer,890.5,Credit,2026-11-17,True
+SKU-0288,Aftermarket chain,78.58,Cash,2026-10-17,True
+SKU-0065,Aftermarket chain,756.97,Cash,2026-11-30,True
+SKU-0082,Aftermarket chain,146.49,Credit,2026-08-27,True
+SKU-0163,Online marketplace,434.61,Cash,2026-12-06,True
+SKU-0218,Online marketplace,74.69,Cash,2026-08-12,False
+SKU-0338,Online marketplace,449.03,Cash,2026-10-23,True
+SKU-0168,Agency / dealer,1251.04,Credit,2026-11-06,True
+SKU-0294,Online marketplace,273.76,Credit,2026-12-10,True
+SKU-0226,Aftermarket chain,302.11,Cash,2026-10-23,True
+SKU-0213,Aftermarket chain,536.88,Cash,2026-09-01,True
+SKU-0259,Online marketplace,307.32,Cash,2026-10-08,True
+SKU-0359,Online marketplace,94.68,Credit,2026-07-13,True
+SKU-0238,Aftermarket chain,913.07,Cash,2026-08-23,False
+SKU-0087,Aftermarket chain,875.64,Cash,2026-11-02,True
+SKU-0315,Online marketplace,50.26,Cash,2026-08-14,True
+SKU-0331,Online marketplace,457.59,Cash,2026-10-22,True
+SKU-0120,Aftermarket chain,423.05,Credit,2026-10-24,True
+SKU-0089,Aftermarket chain,484.57,Credit,2026-09-07,True
+SKU-0053,Tashleeh (used),308.54,Credit,2026-12-16,True
+SKU-0015,Agency / dealer,171.41,Cash,2026-07-03,True
+SKU-0371,Aftermarket chain,3256.33,Cash,2026-12-15,True
+SKU-0175,Online marketplace,1369.78,Cash,2026-11-24,True
+SKU-0189,Online marketplace,702.1,Credit,2026-11-03,True
+SKU-0285,Aftermarket chain,353.7,Credit,2026-08-13,True
+SKU-0109,Online marketplace,229.52,Cash,2026-10-26,True
+SKU-0338,Aftermarket chain,518.06,Credit,2026-10-13,False
+SKU-0053,Agency / dealer,770.32,Cash,2026-08-12,True
+SKU-0182,Tashleeh (used),687.95,Credit,2026-10-03,False
+SKU-0312,Aftermarket chain,84.93,Credit,2026-08-26,True
+SKU-0268,Aftermarket chain,126.41,Cash,2026-07-30,False
+SKU-0384,Aftermarket chain,58.24,Cash,2026-12-16,True
+SKU-0171,Agency / dealer,115.02,Cash,2026-09-11,False
+SKU-0385,Aftermarket chain,68.61,Cash,2026-10-02,True
+SKU-0390,Aftermarket chain,407.18,Credit,2026-07-25,True
+SKU-0285,Aftermarket chain,374.09,Credit,2026-10-29,False
+SKU-0071,Tashleeh (used),426.83,Cash,2026-09-09,False
+SKU-0143,Aftermarket chain,273.78,Cash,2026-10-14,True
+SKU-0219,Aftermarket chain,749.5,Credit,2026-12-03,True
+SKU-0007,Agency / dealer,835.62,Credit,2026-10-25,False
+SKU-0152,Agency / dealer,2156.68,Credit,2026-11-01,False
+SKU-0337,Online marketplace,265.51,Cash,2026-11-05,True
+SKU-0238,Online marketplace,795.01,Cash,2026-08-04,True
+SKU-0007,Tashleeh (used),334.95,Cash,2026-07-11,True
+SKU-0278,Online marketplace,392.65,Cash,2026-07-08,True
+SKU-0026,Aftermarket chain,445.75,Cash,2026-08-17,True
+SKU-0298,Online marketplace,627.82,Cash,2026-08-17,True
+SKU-0181,Online marketplace,271.3,Cash,2026-10-14,True
+SKU-0338,Tashleeh (used),254.2,Cash,2026-10-14,True
+SKU-0099,Online marketplace,334.46,Cash,2026-09-19,True
+SKU-0225,Online marketplace,65.71,Credit,2026-08-26,False
+SKU-0090,Aftermarket chain,424.33,Cash,2026-10-23,True
+SKU-0259,Aftermarket chain,331.92,Cash,2026-09-16,True
+SKU-0327,Online marketplace,1075.37,Cash,2026-12-03,True
+SKU-0140,Online marketplace,190.81,Cash,2026-11-30,True
+SKU-0122,Online marketplace,667.47,Credit,2026-10-12,True
+SKU-0024,Agency / dealer,1130.37,Cash,2026-10-20,True
+SKU-0370,Aftermarket chain,312.22,Cash,2026-09-17,True
+SKU-0250,Online marketplace,207.29,Cash,2026-10-13,True
+SKU-0010,Agency / dealer,51.05,Cash,2026-09-19,True
+SKU-0133,Aftermarket chain,199.17,Cash,2026-08-18,True
+SKU-0386,Online marketplace,777.06,Cash,2026-08-28,False
+SKU-0391,Aftermarket chain,416.2,Cash,2026-11-09,True
+SKU-0162,Online marketplace,,Cash,2026-08-15,True
+SKU-0309,Tashleeh (used),390.68,Cash,2026-09-29,True
+SKU-0227,Agency / dealer,148.02,Cash,2026-08-04,True
+SKU-0188,Online marketplace,331.05,Credit,2026-08-15,False
+SKU-0166,Online marketplace,135.88,Credit,2026-10-15,True
+SKU-0009,Online marketplace,,Cash,2026-11-03,True
+SKU-0328,Aftermarket chain,520.07,Credit,2026-09-13,True
+SKU-0078,Online marketplace,343.93,Cash,2026-12-02,True
+SKU-0118,Aftermarket chain,138.02,Cash,2026-11-26,True
+SKU-0380,Online marketplace,298.42,Credit,2026-10-21,True
+SKU-0289,Aftermarket chain,230.49,Cash,2026-12-12,True
+SKU-0235,Tashleeh (used),691.98,Credit,2026-07-31,True
+SKU-0177,Aftermarket chain,39.62,Cash,2026-07-07,True
+SKU-0102,Online marketplace,308.3,Cash,2026-11-04,True
+SKU-0398,Tashleeh (used),79.66,Credit,2026-09-16,False
+SKU-0121,Aftermarket chain,240.85,Cash,2026-08-15,True
+SKU-0380,Agency / dealer,464.11,Cash,2026-07-15,True
+SKU-0363,Online marketplace,516.81,Cash,2026-07-30,False
+SKU-0169,Online marketplace,123.68,Credit,2026-07-19,True
+SKU-0340,Online marketplace,764.22,Credit,2026-09-26,True
+SKU-0200,Agency / dealer,168.74,Credit,2026-07-07,False
+SKU-0192,Aftermarket chain,884.69,Credit,2026-08-03,True
+SKU-0196,Online marketplace,808.13,Cash,2026-11-28,True
+SKU-0198,Tashleeh (used),383.97,Cash,2026-09-25,True
+SKU-0340,Agency / dealer,1039.66,Credit,2026-11-05,False
+SKU-0150,Aftermarket chain,351.19,Cash,2026-11-27,True
+SKU-0193,Online marketplace,232.19,Cash,2026-12-11,False
+SKU-0061,Tashleeh (used),224.04,Cash,2026-07-08,True
+SKU-0091,Agency / dealer,243.41,Cash,2026-07-26,True
+SKU-0148,Agency / dealer,844.11,Cash,2026-12-04,True
+SKU-0111,Aftermarket chain,89.69,Credit,2026-07-23,True
+SKU-0066,Agency / dealer,642.06,Credit,2026-10-06,True
+SKU-0045,Online marketplace,1597.63,Cash,2026-11-28,True
+SKU-0312,Agency / dealer,93.59,Cash,2026-11-02,False
+SKU-0243,Aftermarket chain,1067.86,Cash,2026-10-07,True
+SKU-0256,Aftermarket chain,1030.0,Cash,2026-09-08,True
+SKU-0180,Agency / dealer,941.76,Credit,2026-10-25,True
+SKU-0001,Agency / dealer,779.45,Cash,2026-11-25,True
+SKU-0090,Online marketplace,355.83,Cash,2026-10-15,False
+SKU-0314,Tashleeh (used),20.47,Cash,2026-08-20,True
+SKU-0051,Aftermarket chain,296.89,Credit,2026-09-20,True
+SKU-0330,Agency / dealer,56.81,Cash,2026-10-12,True
+SKU-0145,Agency / dealer,56.1,Credit,2026-08-02,True
+SKU-0040,Aftermarket chain,551.12,Credit,2026-10-09,True
+SKU-0057,Online marketplace,51.75,Cash,2026-08-15,False
+SKU-0041,Online marketplace,38.37,Cash,2026-09-24,True
+SKU-0109,Online marketplace,213.79,Cash,2026-10-27,False
+SKU-0378,Aftermarket chain,197.09,Credit,2026-07-25,True
+SKU-0037,Online marketplace,215.88,Credit,2026-11-12,True
+SKU-0257,Agency / dealer,636.19,Credit,2026-10-27,False
+SKU-0073,Aftermarket chain,688.22,Credit,2026-07-13,True
+SKU-0241,Aftermarket chain,241.82,Cash,2026-08-26,True
+SKU-0276,Online marketplace,123.88,Cash,2026-11-10,True
+SKU-0216,Aftermarket chain,859.46,Credit,2026-10-05,True
+SKU-0195,Agency / dealer,371.61,Cash,2026-09-11,True
+SKU-0226,Online marketplace,305.23,Cash,2026-10-28,True
+SKU-0280,Aftermarket chain,800.85,Credit,2026-12-11,True
+SKU-0038,Agency / dealer,105.5,Cash,2026-09-15,True
+SKU-0063,Tashleeh (used),175.68,Cash,2026-08-30,True
+SKU-0286,Online marketplace,64.21,Cash,2026-10-08,False
+SKU-0277,Aftermarket chain,39.32,Cash,2026-09-13,True
+SKU-0047,Aftermarket chain,89.02,Cash,2026-09-28,True
+SKU-0140,Agency / dealer,260.81,Cash,2026-11-29,True
+SKU-0175,Tashleeh (used),788.37,Cash,2026-10-31,True
+SKU-0393,Aftermarket chain,275.9,Cash,2026-09-16,True
+SKU-0003,Online marketplace,885.14,Cash,2026-10-29,True
+SKU-0230,Agency / dealer,283.09,Cash,2026-08-31,True
+SKU-0112,Tashleeh (used),208.43,Credit,2026-10-04,True
+SKU-0355,Agency / dealer,103.98,Cash,2026-10-28,False
+SKU-0153,Online marketplace,288.92,Cash,2026-07-04,True
+SKU-0342,Agency / dealer,1238.85,Cash,2026-11-23,True
+SKU-0326,Online marketplace,864.38,Cash,2026-11-05,True
+SKU-0055,Agency / dealer,631.79,Cash,2026-10-01,True
+SKU-0235,Aftermarket chain,1183.88,Cash,2026-07-21,True
+SKU-0028,Online marketplace,234.19,Cash,2026-08-19,True
+SKU-0153,Aftermarket chain,347.77,Cash,2026-08-07,True
+SKU-0234,Agency / dealer,396.73,Cash,2026-10-29,True
+SKU-0184,Tashleeh (used),33.11,Cash,2026-09-03,False
+SKU-0298,Online marketplace,675.03,Credit,2026-09-14,True
+SKU-0218,Agency / dealer,84.09,Credit,2026-07-13,False
+SKU-0174,Online marketplace,610.24,Credit,2026-07-01,False
+SKU-0028,Agency / dealer,353.57,Cash,2026-07-21,False
+SKU-0096,Aftermarket chain,312.75,Cash,2026-09-01,True
+SKU-0329,Aftermarket chain,256.7,Cash,2026-07-11,True
+SKU-0182,Tashleeh (used),655.36,Cash,2026-09-22,True
+SKU-0245,Online marketplace,,Cash,2026-09-20,True
+SKU-0096,Online marketplace,270.18,Credit,2026-12-14,True
+SKU-0339,Aftermarket chain,500.06,Cash,2026-11-17,True
+SKU-0155,Aftermarket chain,242.71,Credit,2026-09-13,True
+SKU-0146,Aftermarket chain,591.18,Cash,2026-07-02,True
+SKU-0056,Aftermarket chain,2521.74,Cash,2026-07-02,True
+SKU-0226,Agency / dealer,436.4,Credit,2026-10-29,True
+SKU-0092,Aftermarket chain,455.11,Credit,2026-10-30,True
+SKU-0113,Tashleeh (used),57.2,Cash,2026-07-25,True
+SKU-0310,Aftermarket chain,89.75,Cash,2026-09-10,True
+SKU-0107,Agency / dealer,257.46,Credit,2026-08-16,True
+SKU-0279,Agency / dealer,536.29,Cash,2026-07-21,True
+SKU-0021,Aftermarket chain,1086.76,Credit,2026-10-21,True
+SKU-0098,Agency / dealer,332.68,Cash,2026-10-09,True
+SKU-0051,Aftermarket chain,261.55,Credit,2026-09-06,False
+SKU-0257,Agency / dealer,708.65,Cash,2026-08-08,True
+SKU-0302,Online marketplace,268.88,Cash,2026-12-10,False
+SKU-0172,Aftermarket chain,603.07,Cash,2026-11-26,False
+SKU-0208,Aftermarket chain,1315.55,Credit,2026-07-21,True
+SKU-0300,Agency / dealer,1029.73,Credit,2026-07-24,True
+SKU-0111,Online marketplace,88.62,Cash,2026-12-17,False
+SKU-0161,Tashleeh (used),281.96,Cash,2026-08-28,True
+SKU-0221,Tashleeh (used),16.24,Credit,2026-09-23,False
+SKU-0243,Tashleeh (used),691.67,Cash,2026-10-06,True
+SKU-0373,Tashleeh (used),68.67,Credit,2026-12-08,True
+SKU-0173,Agency / dealer,972.44,Credit,2026-11-25,True
+SKU-0072,Online marketplace,,Cash,2026-11-12,False
+SKU-0188,Aftermarket chain,337.79,Credit,2026-07-24,True
+SKU-0230,Aftermarket chain,224.33,Credit,2026-08-29,True
+SKU-0400,Online marketplace,52.34,Cash,2026-07-08,True
+SKU-0312,Online marketplace,68.46,Cash,2026-07-17,True
+SKU-0172,Online marketplace,557.4,Cash,2026-09-03,True
+SKU-0296,Aftermarket chain,510.21,Credit,2026-10-15,False
+SKU-0051,Online marketplace,243.25,Cash,2026-10-14,True
+SKU-0377,Aftermarket chain,,Cash,2026-12-12,True
+SKU-0340,Online marketplace,721.09,Credit,2026-10-19,True
+SKU-0214,Tashleeh (used),465.11,Credit,2026-08-13,True
+SKU-0197,Aftermarket chain,306.01,Credit,2026-11-30,True
+SKU-0341,Aftermarket chain,352.59,Cash,2026-09-23,True
+SKU-0127,Agency / dealer,89.84,Cash,2026-11-01,True
+SKU-0166,Agency / dealer,163.69,Credit,2026-09-29,False
+SKU-0042,Online marketplace,507.69,Cash,2026-07-27,False
+SKU-0286,Aftermarket chain,77.16,Credit,2026-09-03,False
+SKU-0136,Agency / dealer,323.58,Cash,2026-11-23,True
+SKU-0016,Online marketplace,1090.59,Cash,2026-07-17,True
+SKU-0260,Agency / dealer,922.58,Cash,2026-08-08,True
+SKU-0017,Tashleeh (used),175.41,Cash,2026-07-22,True
+SKU-0221,Agency / dealer,34.96,Cash,2026-10-30,True
+SKU-0105,Aftermarket chain,1475.73,Credit,2026-10-14,True
+SKU-0249,Online marketplace,38.93,Cash,2026-11-07,False
+SKU-0230,Online marketplace,168.83,Cash,2026-10-13,True
+SKU-0327,Agency / dealer,1500.2,Cash,2026-11-29,True
+SKU-0309,Aftermarket chain,573.04,Cash,2026-12-07,False
+SKU-0390,Tashleeh (used),219.44,Credit,2026-11-15,True
+SKU-0310,Aftermarket chain,86.76,Cash,2026-08-02,True
+SKU-0236,Agency / dealer,1098.94,Credit,2026-07-02,True
+SKU-0252,Tashleeh (used),107.91,Cash,2026-09-05,True
+SKU-0111,Online marketplace,86.3,Cash,2026-11-02,True
+SKU-0011,Agency / dealer,92.71,Credit,2026-10-01,True
+SKU-0373,Tashleeh (used),69.67,Credit,2026-10-15,False
+SKU-0390,Agency / dealer,463.78,Credit,2026-11-11,True
+SKU-0074,Aftermarket chain,1377.73,Cash,2026-09-29,True
+SKU-0280,Aftermarket chain,807.88,Cash,2026-07-24,False
+SKU-0271,Online marketplace,400.11,Cash,2026-08-14,True
+SKU-0399,Online marketplace,40.93,Credit,2026-08-04,True
+SKU-0181,Tashleeh (used),148.58,Cash,2026-07-31,True
+SKU-0330,Online marketplace,45.43,Credit,2026-10-02,True
+SKU-0241,Online marketplace,211.38,Cash,2026-07-12,True
+SKU-0062,Aftermarket chain,168.12,Cash,2026-11-15,False
+SKU-0118,Aftermarket chain,131.56,Cash,2026-08-06,False
+SKU-0398,Aftermarket chain,133.29,Cash,2026-07-02,True
+SKU-0272,Agency / dealer,841.46,Cash,2026-10-10,False
+SKU-0329,Aftermarket chain,245.75,Cash,2026-11-20,True
+SKU-0298,Agency / dealer,842.17,Cash,2026-10-26,False
+SKU-0361,Aftermarket chain,567.5,Cash,2026-11-10,True
+SKU-0116,Online marketplace,578.06,Credit,2026-08-16,True
+SKU-0125,Online marketplace,945.3,Cash,2026-07-02,True
+SKU-0374,Online marketplace,23.43,Cash,2026-10-14,True
+SKU-0222,Agency / dealer,132.47,Credit,2026-09-30,True
+SKU-0338,Aftermarket chain,465.48,Cash,2026-10-23,True
+SKU-0399,Aftermarket chain,41.99,Cash,2026-08-08,True
+SKU-0022,Aftermarket chain,73.07,Credit,2026-10-05,True
+SKU-0234,Online marketplace,294.73,Cash,2026-10-30,False
+SKU-0242,Aftermarket chain,871.78,Credit,2026-08-09,True
+SKU-0108,Tashleeh (used),386.66,Cash,2026-11-05,True
+SKU-0127,Aftermarket chain,69.91,Credit,2026-10-01,False
+SKU-0295,Agency / dealer,1110.71,Credit,2026-11-24,True
+SKU-0243,Tashleeh (used),570.08,Credit,2026-10-15,False
+SKU-0288,Agency / dealer,97.16,Cash,2026-07-11,True
+SKU-0110,Online marketplace,739.49,Cash,2026-10-14,True
+SKU-0358,Tashleeh (used),107.22,Cash,2026-10-21,True
+SKU-0144,Online marketplace,431.58,Cash,2026-09-08,True
+SKU-0142,Aftermarket chain,34.59,Credit,2026-09-10,False
+SKU-0071,Aftermarket chain,761.59,Cash,2026-10-15,True
+SKU-0250,Online marketplace,210.25,Cash,2026-10-01,True
+SKU-0301,Online marketplace,2305.36,Cash,2026-11-09,False
+SKU-0206,Tashleeh (used),423.37,Cash,2026-10-20,True
+SKU-0026,Online marketplace,372.19,Cash,2026-07-24,True
+SKU-0114,Agency / dealer,984.25,Cash,2026-08-24,True
+SKU-0282,Aftermarket chain,936.0,Cash,2026-12-17,True
+SKU-0203,Online marketplace,140.88,Cash,2026-08-07,False
+SKU-0005,Agency / dealer,218.39,Credit,2026-12-09,False
+SKU-0233,Agency / dealer,1533.92,Cash,2026-11-11,True
+SKU-0256,Online marketplace,936.23,Cash,2026-08-05,True
+SKU-0155,Aftermarket chain,222.49,Credit,2026-07-22,True
+SKU-0182,Aftermarket chain,1276.18,Cash,2026-09-17,True
+SKU-0161,Aftermarket chain,500.13,Cash,2026-09-27,True
+SKU-0272,Aftermarket chain,574.07,Cash,2026-08-01,True
+SKU-0211,Online marketplace,528.41,Cash,2026-11-11,False
+SKU-0318,Online marketplace,1095.89,Cash,2026-10-11,False
+SKU-0007,Online marketplace,552.97,Cash,2026-08-16,False
+SKU-0209,Agency / dealer,265.79,Credit,2026-12-01,False
+SKU-0274,Agency / dealer,127.14,Credit,2026-08-29,True
+SKU-0286,Tashleeh (used),39.61,Cash,2026-10-04,True
+SKU-0232,Online marketplace,132.39,Cash,2026-12-10,True
+SKU-0385,Online marketplace,61.38,Cash,2026-07-13,False
+SKU-0095,Online marketplace,129.06,Cash,2026-10-23,True
+SKU-0175,Online marketplace,1460.71,Cash,2026-08-24,True
+SKU-0005,Aftermarket chain,158.66,Cash,2026-10-15,True
+SKU-0068,Tashleeh (used),19.7,Cash,2026-10-12,True
+SKU-0229,Agency / dealer,393.75,Credit,2026-09-30,True
+SKU-0266,Agency / dealer,1163.47,Cash,2026-08-20,True
+SKU-0076,Agency / dealer,239.86,Credit,2026-10-25,True
+SKU-0194,Agency / dealer,625.25,Cash,2026-08-27,True
+SKU-0201,Online marketplace,785.33,Credit,2026-07-03,True
+SKU-0317,Aftermarket chain,103.77,Cash,2026-11-26,True
+SKU-0202,Online marketplace,513.03,Credit,2026-11-12,False
+SKU-0036,Aftermarket chain,589.09,Credit,2026-12-02,True
+SKU-0086,Aftermarket chain,143.11,Credit,2026-09-27,False
+SKU-0080,Agency / dealer,1056.75,Cash,2026-10-03,True
+SKU-0400,Tashleeh (used),28.15,Cash,2026-07-06,True
+SKU-0190,Online marketplace,970.96,Cash,2026-09-25,True
+SKU-0176,Aftermarket chain,234.48,Cash,2026-07-06,True
+SKU-0112,Aftermarket chain,384.31,Cash,2026-07-26,False
+SKU-0115,Aftermarket chain,687.8,Cash,2026-11-05,True
+SKU-0358,Online marketplace,214.85,Credit,2026-08-03,True
+SKU-0009,Online marketplace,340.1,Cash,2026-10-18,True
+SKU-0099,Agency / dealer,487.78,Cash,2026-09-09,True
+SKU-0183,Aftermarket chain,612.76,Cash,2026-12-03,True
+SKU-0343,Agency / dealer,343.61,Credit,2026-07-03,False
+SKU-0092,Tashleeh (used),242.79,Credit,2026-10-22,True
+SKU-0202,Agency / dealer,745.6,Credit,2026-10-19,True
+SKU-0354,Tashleeh (used),403.31,Credit,2026-10-07,True
+SKU-0147,Agency / dealer,61.16,Cash,2026-09-27,False
+SKU-0377,Agency / dealer,,Cash,2026-11-30,True
+SKU-0192,Aftermarket chain,893.36,Cash,2026-12-03,True
+SKU-0142,Aftermarket chain,40.48,Credit,2026-09-11,False
+SKU-0198,Agency / dealer,946.96,Credit,2026-08-19,True
+SKU-0323,Online marketplace,160.62,Cash,2026-10-05,False
+SKU-0390,Online marketplace,352.89,Credit,2026-08-12,False
+SKU-0330,Aftermarket chain,46.55,Credit,2026-08-16,True
+SKU-0239,Aftermarket chain,164.54,Credit,2026-08-04,True
+SKU-0313,Aftermarket chain,1234.83,Cash,2026-09-13,True
+SKU-0321,Online marketplace,561.29,Credit,2026-09-08,True
+SKU-0111,Online marketplace,95.74,Cash,2026-07-30,True
+SKU-0159,Aftermarket chain,562.38,Credit,2026-08-12,True
+SKU-0116,Tashleeh (used),356.25,Cash,2026-11-23,False
+SKU-0308,Agency / dealer,736.76,Cash,2026-10-28,True
+SKU-0291,Agency / dealer,1256.26,Credit,2026-10-12,True
+SKU-0079,Online marketplace,596.68,Cash,2026-08-21,False
+SKU-0013,Aftermarket chain,575.17,Cash,2026-08-16,False
+SKU-0359,Tashleeh (used),52.14,Cash,2026-11-26,True
+SKU-0202,Online marketplace,460.21,Cash,2026-08-04,True
+SKU-0144,Online marketplace,410.87,Cash,2026-11-14,False
+SKU-0373,Online marketplace,116.18,Cash,2026-11-01,True
+SKU-0349,Agency / dealer,525.56,Cash,2026-08-30,False
+SKU-0023,Aftermarket chain,655.31,Cash,2026-10-14,True
+SKU-0121,Aftermarket chain,230.42,Cash,2026-10-06,True
+SKU-0050,Aftermarket chain,193.07,Cash,2026-07-13,False
+SKU-0001,Agency / dealer,721.4,Cash,2026-11-22,True
+SKU-0148,Agency / dealer,930.47,Cash,2026-10-26,True
+SKU-0268,Online marketplace,110.46,Credit,2026-07-08,True
+SKU-0115,Online marketplace,640.17,Cash,2026-10-22,True
+SKU-0143,Aftermarket chain,268.06,Cash,2026-11-02,True
+SKU-0072,Aftermarket chain,66.83,Credit,2026-08-08,True
+SKU-0028,Agency / dealer,343.1,Credit,2026-08-12,True
+SKU-0025,Online marketplace,1072.73,Credit,2026-11-16,True
+SKU-0070,Aftermarket chain,100.46,Cash,2026-12-09,True
+SKU-0075,Online marketplace,492.43,Credit,2026-07-08,True
+SKU-0193,Online marketplace,232.19,Cash,2026-12-11,False
+SKU-0177,Aftermarket chain,37.94,Cash,2026-10-04,True
+SKU-0203,Aftermarket chain,136.62,Cash,2026-11-19,True
+SKU-0373,Agency / dealer,173.1,Cash,2026-07-15,True
+SKU-0173,Aftermarket chain,698.09,Cash,2026-08-15,True
+SKU-0387,Agency / dealer,257.49,Cash,2026-11-08,True
+SKU-0294,Agency / dealer,416.75,Cash,2026-12-09,True
+SKU-0250,Tashleeh (used),122.85,Cash,2026-12-02,True
+SKU-0288,Aftermarket chain,83.74,Credit,2026-07-16,False
+SKU-0269,Agency / dealer,212.18,Cash,2026-10-30,True
+SKU-0255,Online marketplace,661.51,Cash,2026-07-30,True
+SKU-0311,Agency / dealer,58.07,Cash,2026-08-28,True
+SKU-0291,Aftermarket chain,,Cash,2026-12-12,True
+SKU-0317,Online marketplace,103.51,Cash,2026-11-16,True
+SKU-0050,Aftermarket chain,206.07,Cash,2026-07-27,True
+SKU-0068,Agency / dealer,43.68,Cash,2026-07-13,True
+SKU-0268,Agency / dealer,149.18,Cash,2026-08-18,True
+SKU-0276,Online marketplace,124.57,Cash,2026-10-01,False
+SKU-0130,Online marketplace,128.52,Cash,2026-10-28,True
+SKU-0369,Online marketplace,170.2,Cash,2026-11-18,False
+SKU-0385,Aftermarket chain,76.5,Credit,2026-07-17,False
+SKU-0220,Aftermarket chain,124.12,Credit,2026-09-30,True
+SKU-0185,Aftermarket chain,1062.8,Credit,2026-08-09,True
+SKU-0221,Online marketplace,25.52,Credit,2026-10-29,True
+SKU-0014,Online marketplace,769.69,Cash,2026-08-10,True
+SKU-0218,Online marketplace,63.42,Cash,2026-11-29,False
+SKU-0395,Agency / dealer,627.61,Credit,2026-09-10,True
+SKU-0122,Online marketplace,685.1,Credit,2026-12-17,False
+SKU-0252,Online marketplace,171.97,Cash,2026-10-01,True
+SKU-0009,Online marketplace,322.45,Credit,2026-11-30,True
+SKU-0315,Online marketplace,55.81,Cash,2026-09-18,True
+SKU-0200,Aftermarket chain,122.13,Cash,2026-10-13,False
+SKU-0284,Aftermarket chain,1181.49,Credit,2026-11-14,True
+SKU-0266,Aftermarket chain,905.28,Cash,2026-08-11,False
+SKU-0192,Online marketplace,757.83,Credit,2026-08-24,True
+SKU-0018,Aftermarket chain,269.43,Credit,2026-11-18,False
+SKU-0380,Aftermarket chain,300.64,Cash,2026-11-30,True
+SKU-0153,Online marketplace,294.13,Cash,2026-07-30,True
+SKU-0400,Aftermarket chain,51.14,Cash,2026-08-07,False
+SKU-0377,Online marketplace,503.14,Cash,2026-07-31,True
+SKU-0157,Online marketplace,67.63,Cash,2026-10-21,True
+SKU-0185,Agency / dealer,1197.58,Cash,2026-09-03,True
+SKU-0216,Online marketplace,852.46,Credit,2026-11-06,True
+SKU-0092,Aftermarket chain,385.37,Credit,2026-10-12,True
+SKU-0120,Online marketplace,416.17,Credit,2026-10-21,True
+SKU-0003,Online marketplace,802.94,Cash,2026-09-14,True
+SKU-0161,Online marketplace,430.18,Cash,2026-09-19,False
+SKU-0332,Aftermarket chain,552.58,Cash,2026-12-10,True
+SKU-0044,Aftermarket chain,85.69,Cash,2026-08-26,True
+SKU-0066,Online marketplace,467.71,Cash,2026-10-08,True
+SKU-0206,Aftermarket chain,747.05,Cash,2026-08-27,True
+SKU-0229,Aftermarket chain,305.4,Cash,2026-07-07,False
+SKU-0105,Tashleeh (used),807.51,Cash,2026-11-01,True
+SKU-0006,Agency / dealer,455.97,Credit,2026-07-18,True
+SKU-0208,Online marketplace,1267.55,Credit,2026-10-14,False
+SKU-0113,Online marketplace,101.69,Cash,2026-09-25,True
+SKU-0149,Aftermarket chain,47.47,Cash,2026-08-25,True
+SKU-0297,Online marketplace,700.87,Cash,2026-10-19,True
+SKU-0033,Aftermarket chain,54.67,Credit,2026-08-09,True
+SKU-0300,Agency / dealer,825.39,Cash,2026-09-22,False
+SKU-0180,Tashleeh (used),424.26,Credit,2026-09-17,True
+SKU-0050,Tashleeh (used),102.52,Cash,2026-11-28,True
+SKU-0088,Aftermarket chain,252.83,Cash,2026-12-07,True
+SKU-0214,Aftermarket chain,740.06,Credit,2026-08-07,True
+SKU-0169,Agency / dealer,184.11,Credit,2026-08-06,True
+SKU-0308,Tashleeh (used),327.59,Cash,2026-07-16,True
+SKU-0052,Aftermarket chain,105.75,Credit,2026-12-06,True
+SKU-0022,Aftermarket chain,57.06,Cash,2026-08-16,True
+SKU-0309,Agency / dealer,884.97,Credit,2026-10-20,False
+SKU-0324,Agency / dealer,161.99,Cash,2026-09-25,True
+SKU-0172,Agency / dealer,753.65,Credit,2026-08-10,True
+SKU-0132,Tashleeh (used),363.9,Cash,2026-07-31,True
+SKU-0150,Aftermarket chain,292.57,Cash,2026-07-03,False
+SKU-0167,Aftermarket chain,136.08,Cash,2026-10-22,True
+SKU-0023,Online marketplace,7478.5,Credit,2026-12-03,True
+SKU-0280,Agency / dealer,1080.43,Cash,2026-10-25,False
+SKU-0270,Online marketplace,115.08,Cash,2026-10-24,False
+SKU-0156,Aftermarket chain,1159.16,Cash,2026-07-02,False
+SKU-0310,Online marketplace,86.5,Credit,2026-08-31,False
+SKU-0340,Online marketplace,683.94,Credit,2026-08-29,True
+SKU-0311,Online marketplace,48.17,Cash,2026-11-10,True
+SKU-0358,Aftermarket chain,232.28,Credit,2026-09-27,True
+SKU-0382,Aftermarket chain,360.23,Cash,2026-09-06,False
+SKU-0185,Aftermarket chain,1073.6,Cash,2026-07-20,True
+SKU-0399,Online marketplace,38.46,Cash,2026-07-01,True
+SKU-0380,Aftermarket chain,337.2,Cash,2026-10-09,True
+SKU-0235,Aftermarket chain,1189.71,Credit,2026-12-04,True
+SKU-0274,Aftermarket chain,103.14,Credit,2026-08-21,True
+SKU-0300,Online marketplace,763.68,Cash,2026-10-28,True
+SKU-0137,Aftermarket chain,676.09,Credit,2026-10-15,True
+SKU-0364,Tashleeh (used),180.81,Cash,2026-12-11,False
+SKU-0147,Agency / dealer,70.92,Cash,2026-08-29,True
+SKU-0364,Aftermarket chain,352.99,Credit,2026-10-28,True
+SKU-0052,Aftermarket chain,100.25,Cash,2026-11-22,True
+SKU-0339,Online marketplace,504.76,Cash,2026-10-31,True
+SKU-0400,Online marketplace,45.85,Credit,2026-08-11,False
+SKU-0329,Agency / dealer,3365.9,Credit,2026-07-14,True
+SKU-0059,Aftermarket chain,222.71,Cash,2026-07-22,True
+SKU-0266,Online marketplace,796.58,Cash,2026-08-24,True
+SKU-0275,Agency / dealer,424.43,Cash,2026-09-17,True
+SKU-0037,Aftermarket chain,219.78,Credit,2026-11-11,True
+SKU-0315,Aftermarket chain,54.34,Cash,2026-07-30,True
+SKU-0147,Online marketplace,46.73,Cash,2026-07-03,True
+SKU-0348,Aftermarket chain,864.51,Cash,2026-12-02,True
+SKU-0047,Aftermarket chain,99.45,Credit,2026-11-26,True
+SKU-0227,Online marketplace,109.61,Credit,2026-07-09,True
+SKU-0395,Agency / dealer,688.04,Cash,2026-11-04,True
+SKU-0256,Online marketplace,926.7,Cash,2026-09-14,True
+SKU-0206,Aftermarket chain,805.71,Cash,2026-10-28,True
+SKU-0151,Aftermarket chain,1362.35,Credit,2026-12-11,True
+SKU-0226,Agency / dealer,430.61,Cash,2026-12-05,True
+SKU-0103,Aftermarket chain,298.71,Cash,2026-09-16,True
+SKU-0147,Agency / dealer,58.99,Cash,2026-08-06,True
+SKU-0056,Aftermarket chain,2912.0,Credit,2026-09-20,False
+SKU-0089,Online marketplace,428.71,Cash,2026-12-15,False
+SKU-0159,Agency / dealer,653.44,Cash,2026-07-20,False
+SKU-0129,Agency / dealer,1667.1,Cash,2026-09-02,False
+SKU-0153,Agency / dealer,517.36,Cash,2026-09-19,False
+SKU-0326,Tashleeh (used),530.3,Credit,2026-11-09,True
+SKU-0248,Online marketplace,235.95,Credit,2026-07-18,False
+SKU-0348,Aftermarket chain,851.49,Cash,2026-07-28,True
+SKU-0287,Aftermarket chain,233.71,Credit,2026-10-13,True
+SKU-0127,Tashleeh (used),,Cash,2026-12-09,True
+SKU-0222,Tashleeh (used),60.46,Cash,2026-10-30,True
+SKU-0122,Online marketplace,562.71,Cash,2026-10-14,True
+SKU-0205,Online marketplace,269.4,Cash,2026-12-02,True
+SKU-0255,Agency / dealer,880.93,Cash,2026-12-06,True
+SKU-0389,Online marketplace,101.38,Cash,2026-11-03,True
+SKU-0163,Aftermarket chain,469.17,Cash,2026-09-16,True
+SKU-0372,Aftermarket chain,519.61,Credit,2026-08-22,True
+SKU-0157,Online marketplace,65.05,Cash,2026-07-17,True
+SKU-0217,Tashleeh (used),174.17,Credit,2026-12-07,True
+SKU-0328,Online marketplace,431.83,Cash,2026-11-27,True
+SKU-0337,Aftermarket chain,278.47,Cash,2026-10-09,True
+SKU-0295,Online marketplace,737.59,Cash,2026-12-10,True
+SKU-0020,Online marketplace,296.98,Credit,2026-07-10,True
+SKU-0140,Online marketplace,179.18,Cash,2026-11-05,True
+SKU-0331,Aftermarket chain,530.8,Credit,2026-07-17,True
+SKU-0209,Aftermarket chain,186.67,Cash,2026-11-15,True
+SKU-0156,Aftermarket chain,1321.2,Credit,2026-12-12,True
+SKU-0054,Aftermarket chain,259.0,Cash,2026-11-20,True
+SKU-0156,Agency / dealer,1916.31,Credit,2026-07-16,True
+SKU-0231,Aftermarket chain,69.42,Credit,2026-12-05,True
+SKU-0106,Online marketplace,422.68,Credit,2026-10-23,True
+SKU-0129,Aftermarket chain,142.15,Cash,2026-08-04,True
+SKU-0251,Agency / dealer,1445.93,Cash,2026-10-22,True
+SKU-0153,Tashleeh (used),180.25,Cash,2026-07-29,True
+SKU-0190,Online marketplace,1081.22,Credit,2026-08-23,True
+SKU-0344,Aftermarket chain,539.49,Credit,2026-12-11,True
+SKU-0021,Online marketplace,928.75,Cash,2026-10-29,True
+SKU-0033,Tashleeh (used),31.27,Credit,2026-09-24,True
+SKU-0332,Agency / dealer,605.8,Cash,2026-10-07,True
+SKU-0292,Agency / dealer,235.72,Credit,2026-12-07,True
+SKU-0360,Aftermarket chain,392.66,Cash,2026-07-24,True
+SKU-0286,Online marketplace,77.62,Credit,2026-10-31,False
+SKU-0244,Online marketplace,635.2,Credit,2026-12-12,True
+SKU-0004,Aftermarket chain,1802.88,Cash,2026-09-02,True
+SKU-0111,Aftermarket chain,93.67,Cash,2026-11-17,True
+SKU-0179,Online marketplace,346.98,Credit,2026-09-22,True
+SKU-0247,Agency / dealer,533.38,Credit,2026-09-07,True
+SKU-0137,Online marketplace,570.53,Cash,2026-10-23,False
+SKU-0246,Agency / dealer,564.57,Credit,2026-09-26,False
+SKU-0002,Aftermarket chain,40.5,Cash,2026-09-22,True
+SKU-0293,Online marketplace,20281.9,Credit,2026-09-15,True
+SKU-0383,Aftermarket chain,,Cash,2026-07-18,True
+SKU-0285,Online marketplace,301.1,Cash,2026-11-30,True
+SKU-0204,Aftermarket chain,367.22,Credit,2026-11-08,True
+SKU-0118,Aftermarket chain,133.61,Cash,2026-10-27,True
+SKU-0098,Online marketplace,264.93,Cash,2026-11-21,True
+SKU-0290,Online marketplace,228.44,Cash,2026-09-21,False
+SKU-0246,Aftermarket chain,436.55,Cash,2026-11-03,True
+SKU-0020,Aftermarket chain,324.36,Cash,2026-11-25,True
+SKU-0132,Aftermarket chain,675.7,Cash,2026-09-20,True
+SKU-0049,Aftermarket chain,753.33,Cash,2026-09-21,True
+SKU-0285,Aftermarket chain,374.09,Credit,2026-10-29,False
+SKU-0338,Online marketplace,467.15,Credit,2026-08-08,True
+SKU-0199,Online marketplace,190.68,Credit,2026-09-17,False
+SKU-0392,Online marketplace,180.04,Credit,2026-09-02,False
+SKU-0003,Aftermarket chain,,Cash,2026-09-15,True
+SKU-0148,Online marketplace,649.56,Cash,2026-08-25,True
+SKU-0033,Tashleeh (used),27.14,Cash,2026-07-15,True
+SKU-0273,Tashleeh (used),91.25,Credit,2026-10-29,True
+SKU-0329,Agency / dealer,380.67,Credit,2026-10-12,False
+SKU-0183,Agency / dealer,723.82,Cash,2026-07-12,True
+SKU-0277,Agency / dealer,56.15,Cash,2026-08-23,True
+SKU-0368,Aftermarket chain,9597.3,Credit,2026-08-03,True
+SKU-0135,Agency / dealer,360.12,Cash,2026-09-08,True
+SKU-0080,Tashleeh (used),503.33,Cash,2026-11-26,False
+SKU-0240,Agency / dealer,181.08,Cash,2026-07-01,True
+SKU-0093,Aftermarket chain,134.54,Cash,2026-12-03,True
+SKU-0030,Aftermarket chain,531.27,Cash,2026-10-15,True
+SKU-0198,Tashleeh (used),364.52,Cash,2026-10-15,True
+SKU-0044,Aftermarket chain,85.35,Cash,2026-08-25,True
+SKU-0148,Agency / dealer,839.75,Cash,2026-08-24,True
+SKU-0396,Online marketplace,83.12,Cash,2026-07-24,False
+SKU-0384,Agency / dealer,82.93,Credit,2026-07-15,True
+SKU-0387,Tashleeh (used),90.53,Cash,2026-09-01,True
+SKU-0174,Online marketplace,533.44,Cash,2026-09-20,True
+SKU-0265,Agency / dealer,809.37,Cash,2026-07-23,True
+SKU-0085,Agency / dealer,448.95,Cash,2026-12-07,False
+SKU-0024,Agency / dealer,1080.68,Credit,2026-11-28,True
+SKU-0064,Agency / dealer,1143.89,Credit,2026-08-16,True
+SKU-0145,Online marketplace,38.77,Credit,2026-07-09,True
+SKU-0353,Online marketplace,338.56,Credit,2026-09-27,True
+SKU-0074,Online marketplace,1207.38,Cash,2026-07-07,True
+SKU-0270,Aftermarket chain,120.06,Cash,2026-10-21,True
+SKU-0277,Aftermarket chain,44.76,Credit,2026-12-05,False
+SKU-0237,Online marketplace,133.04,Cash,2026-09-03,True
+SKU-0229,Aftermarket chain,288.09,Credit,2026-08-29,True
+SKU-0086,Agency / dealer,156.33,Cash,2026-08-06,True
+SKU-0185,Aftermarket chain,1146.95,Cash,2026-09-07,False
+SKU-0059,Tashleeh (used),132.22,Cash,2026-10-04,False
+SKU-0090,Agency / dealer,533.27,Cash,2026-09-15,True
+SKU-0375,Online marketplace,208.28,Cash,2026-09-23,True
+SKU-0276,Aftermarket chain,139.68,Cash,2026-08-02,True
+SKU-0367,Aftermarket chain,2017.41,Credit,2026-11-02,True
+SKU-0128,Aftermarket chain,132.13,Credit,2026-08-13,False
+SKU-0389,Aftermarket chain,125.94,Credit,2026-11-16,True
+SKU-0156,Tashleeh (used),713.71,Cash,2026-07-19,True
+SKU-0192,Online marketplace,723.89,Cash,2026-08-22,False
+SKU-0275,Aftermarket chain,322.65,Cash,2026-11-26,True
+SKU-0104,Online marketplace,779.19,Cash,2026-11-09,True
+SKU-0359,Online marketplace,91.69,Cash,2026-12-03,False
+SKU-0022,Aftermarket chain,60.34,Cash,2026-07-08,True
+SKU-0353,Online marketplace,365.62,Cash,2026-11-17,True
+SKU-0354,Aftermarket chain,851.61,Credit,2026-11-27,True
+SKU-0064,Aftermarket chain,890.09,Cash,2026-08-30,False
+SKU-0125,Tashleeh (used),495.68,Cash,2026-12-14,False
+SKU-0321,Online marketplace,504.52,Cash,2026-08-31,False
+SKU-0096,Aftermarket chain,309.14,Credit,2026-08-13,True
+SKU-0204,Agency / dealer,458.6,Credit,2026-08-14,True
+SKU-0045,Agency / dealer,2123.6,Cash,2026-07-22,True
+SKU-0061,Tashleeh (used),238.0,Credit,2026-08-30,True
+SKU-0014,Online marketplace,758.93,Cash,2026-08-14,True
+SKU-0331,Aftermarket chain,495.97,Credit,2026-09-23,False
+SKU-0399,Agency / dealer,53.42,Cash,2026-08-25,False
+SKU-0020,Online marketplace,296.33,Cash,2026-11-02,False
+SKU-0265,Aftermarket chain,607.56,Credit,2026-11-03,True
+SKU-0264,Aftermarket chain,644.27,Credit,2026-09-13,True
+SKU-0281,Aftermarket chain,291.62,Cash,2026-09-20,False
+SKU-0218,Online marketplace,68.54,Credit,2026-07-25,True
+SKU-0333,Tashleeh (used),467.91,Credit,2026-07-24,True
+SKU-0352,Aftermarket chain,568.82,Credit,2026-08-11,True
+SKU-0183,Online marketplace,605.46,Credit,2026-10-08,True
+SKU-0113,Online marketplace,100.82,Credit,2026-09-04,True
+SKU-0204,Online marketplace,302.84,Credit,2026-11-25,True
+SKU-0364,Aftermarket chain,349.37,Cash,2026-07-18,True
+SKU-0041,Aftermarket chain,43.88,Cash,2026-10-02,True
+SKU-0299,Online marketplace,802.55,Credit,2026-07-22,True
+SKU-0336,Aftermarket chain,201.4,Credit,2026-11-14,True
+SKU-0213,Aftermarket chain,458.11,Cash,2026-09-18,True
+SKU-0352,Aftermarket chain,593.47,Cash,2026-07-27,True
+SKU-0144,Aftermarket chain,465.6,Cash,2026-07-04,True
+SKU-0390,Agency / dealer,472.67,Cash,2026-10-27,True
+SKU-0204,Agency / dealer,427.67,Credit,2026-08-17,True
+SKU-0347,Aftermarket chain,710.05,Credit,2026-11-10,True
+SKU-0315,Agency / dealer,73.05,Cash,2026-10-23,True
+SKU-0092,Tashleeh (used),198.68,Cash,2026-07-05,True
+SKU-0268,Aftermarket chain,118.64,Cash,2026-11-17,True
+SKU-0082,Aftermarket chain,130.33,Cash,2026-12-10,False
+SKU-0057,Agency / dealer,75.86,Cash,2026-11-18,True
+SKU-0051,Agency / dealer,348.91,Credit,2026-10-29,True
+SKU-0301,Tashleeh (used),1281.17,Credit,2026-08-11,True
+SKU-0381,Tashleeh (used),608.81,Cash,2026-10-21,True
+SKU-0249,Online marketplace,47.01,Credit,2026-10-12,True
+SKU-0174,Online marketplace,538.57,Cash,2026-09-11,True
+SKU-0266,Agency / dealer,1022.09,Cash,2026-12-13,True
+SKU-0224,Aftermarket chain,390.77,Cash,2026-11-29,True
+SKU-0261,Aftermarket chain,383.21,Cash,2026-11-17,True
+SKU-0143,Aftermarket chain,309.99,Credit,2026-11-03,True
+SKU-0121,Tashleeh (used),124.55,Cash,2026-11-12,True
+SKU-0357,Agency / dealer,663.51,Cash,2026-07-31,True
+SKU-0050,Aftermarket chain,187.59,Credit,2026-09-03,True
+SKU-0341,Aftermarket chain,376.93,Cash,2026-09-08,True
+SKU-0208,Online marketplace,1034.92,Credit,2026-08-29,True
+SKU-0048,Tashleeh (used),44.71,Credit,2026-09-28,True
+SKU-0252,Tashleeh (used),105.47,Cash,2026-10-23,True
+SKU-0259,Aftermarket chain,359.81,Cash,2026-11-29,True
+SKU-0329,Online marketplace,231.77,Cash,2026-09-18,True
+SKU-0003,Aftermarket chain,924.06,Cash,2026-08-19,False
+SKU-0141,Tashleeh (used),28.61,Cash,2026-11-03,True
+SKU-0026,Aftermarket chain,375.67,Cash,2026-08-15,True
+SKU-0260,Aftermarket chain,,Cash,2026-07-09,False
+SKU-0039,Agency / dealer,700.83,Cash,2026-09-05,True
+SKU-0314,Aftermarket chain,36.28,Credit,2026-08-10,True
+SKU-0108,Agency / dealer,870.57,Cash,2026-09-04,True
+SKU-0141,Agency / dealer,64.33,Cash,2026-08-19,True
+SKU-0039,Aftermarket chain,514.56,Cash,2026-10-22,True
+SKU-0132,Agency / dealer,866.14,Cash,2026-07-06,True
+SKU-0373,Aftermarket chain,130.23,Credit,2026-09-05,True
+SKU-0021,Online marketplace,1016.32,Cash,2026-12-16,True
+SKU-0244,Online marketplace,668.76,Cash,2026-12-16,True
+SKU-0048,Online marketplace,68.02,Credit,2026-10-06,True
+SKU-0102,Aftermarket chain,336.67,Cash,2026-12-04,True
+SKU-0319,Online marketplace,79.39,Cash,2026-11-08,True
+SKU-0305,Aftermarket chain,228.85,Cash,2026-08-26,True
+SKU-0087,Online marketplace,764.49,Cash,2026-10-03,True
+SKU-0021,Aftermarket chain,1035.62,Cash,2026-09-12,True
+SKU-0018,Aftermarket chain,262.53,Cash,2026-07-23,True
+SKU-0082,Tashleeh (used),71.46,Cash,2026-11-16,False
+SKU-0034,Online marketplace,36.17,Cash,2026-10-27,True
+SKU-0113,Aftermarket chain,109.12,Cash,2026-09-19,True
+SKU-0376,Tashleeh (used),186.1,Cash,2026-09-01,False
+SKU-0347,Agency / dealer,883.4,Credit,2026-11-18,True
+SKU-0222,Aftermarket chain,106.89,Cash,2026-10-26,True
+SKU-0049,Agency / dealer,893.11,Cash,2026-08-05,True
+SKU-0373,Agency / dealer,170.73,Cash,2026-09-02,True
+SKU-0205,Tashleeh (used),175.39,Credit,2026-08-21,True
+SKU-0326,Online marketplace,899.7,Credit,2026-09-02,True
+SKU-0227,Agency / dealer,153.74,Cash,2026-08-06,False
+SKU-0284,Online marketplace,1080.64,Cash,2026-12-01,True
+SKU-0364,Agency / dealer,423.63,Cash,2026-11-04,True
+SKU-0112,Online marketplace,359.15,Cash,2026-11-27,False
+SKU-0132,Aftermarket chain,701.16,Cash,2026-09-23,True
+SKU-0029,Aftermarket chain,299.11,Cash,2026-09-18,False
+SKU-0228,Online marketplace,961.64,Credit,2026-10-21,False
+SKU-0090,Online marketplace,393.52,Cash,2026-08-17,True
+SKU-0148,Agency / dealer,818.27,Cash,2026-10-06,False
+SKU-0077,Online marketplace,157.13,Credit,2026-09-21,False
+SKU-0253,Online marketplace,230.57,Cash,2026-09-18,True
+SKU-0304,Aftermarket chain,140.0,Cash,2026-09-17,True
+SKU-0301,Tashleeh (used),1364.59,Cash,2026-12-11,True
+SKU-0100,Tashleeh (used),353.11,Cash,2026-08-18,True
+SKU-0001,Online marketplace,630.15,Credit,2026-08-21,True
+SKU-0374,Agency / dealer,35.6,Cash,2026-12-14,True
+SKU-0072,Agency / dealer,86.94,Cash,2026-12-10,True
+SKU-0208,Online marketplace,1250.49,Credit,2026-11-17,False
+SKU-0001,Agency / dealer,812.76,Credit,2026-08-12,True
+SKU-0192,Tashleeh (used),455.36,Credit,2026-08-24,True
+SKU-0144,Online marketplace,463.0,Credit,2026-10-05,True
+SKU-0085,Aftermarket chain,349.87,Cash,2026-10-09,True
+SKU-0035,Aftermarket chain,296.92,Cash,2026-08-22,False
+SKU-0165,Aftermarket chain,351.45,Cash,2026-07-19,True
+SKU-0084,Agency / dealer,387.44,Cash,2026-10-04,True
+SKU-0036,Aftermarket chain,507.9,Cash,2026-10-22,False
+SKU-0141,Tashleeh (used),,Cash,2026-07-13,True
+SKU-0354,Tashleeh (used),447.0,Cash,2026-10-18,True
+SKU-0180,Aftermarket chain,842.58,Credit,2026-12-17,True
+SKU-0308,Online marketplace,681.41,Credit,2026-08-22,True
+SKU-0337,Aftermarket chain,306.86,Credit,2026-07-11,True
+SKU-0390,Aftermarket chain,380.09,Cash,2026-08-12,True
+SKU-0284,Aftermarket chain,1178.7,Credit,2026-12-13,True
+SKU-0304,Tashleeh (used),78.02,Cash,2026-08-11,True
+SKU-0131,Tashleeh (used),337.96,Cash,2026-11-14,True
+SKU-0213,Aftermarket chain,482.27,Cash,2026-08-24,False
+SKU-0369,Online marketplace,177.89,Cash,2026-08-05,True
+SKU-0300,Agency / dealer,925.93,Credit,2026-10-21,True
+SKU-0237,Agency / dealer,182.39,Cash,2026-09-04,True
+SKU-0249,Aftermarket chain,42.34,Cash,2026-10-10,False
+SKU-0377,Online marketplace,550.79,Credit,2026-09-25,True
+SKU-0042,Agency / dealer,682.68,Credit,2026-09-11,True
+SKU-0103,Aftermarket chain,353.89,Credit,2026-10-08,True
+SKU-0307,Aftermarket chain,70.97,Cash,2026-08-03,True
+SKU-0344,Agency / dealer,694.38,Cash,2026-08-22,True
+SKU-0383,Online marketplace,398.06,Cash,2026-07-01,True
+SKU-0313,Agency / dealer,1644.27,Credit,2026-08-25,True
+SKU-0047,Online marketplace,89.43,Credit,2026-08-02,True
+SKU-0229,Tashleeh (used),180.64,Credit,2026-07-16,True
+SKU-0208,Tashleeh (used),657.78,Credit,2026-10-02,True
+SKU-0358,Aftermarket chain,204.0,Cash,2026-07-20,True
+SKU-0108,Online marketplace,613.23,Cash,2026-08-19,True
+SKU-0239,Agency / dealer,207.72,Cash,2026-12-09,True
+SKU-0096,Tashleeh (used),171.34,Credit,2026-07-20,False
+SKU-0065,Agency / dealer,917.58,Cash,2026-07-03,True
+SKU-0245,Tashleeh (used),186.81,Cash,2026-10-03,True
+SKU-0092,Aftermarket chain,444.5,Cash,2026-11-01,False
+SKU-0175,Agency / dealer,1709.68,Credit,2026-07-30,False
+SKU-0216,Aftermarket chain,817.63,Cash,2026-10-16,False
+SKU-0097,Online marketplace,165.06,Cash,2026-08-20,True
+SKU-0303,Agency / dealer,437.99,Credit,2026-07-14,True
+SKU-0232,Online marketplace,127.85,Cash,2026-11-27,True
+SKU-0273,Tashleeh (used),75.65,Cash,2026-08-11,True
+SKU-0035,Agency / dealer,305.54,Cash,2026-09-20,True
+SKU-0368,Online marketplace,795.28,Cash,2026-12-09,True
+SKU-0181,Online marketplace,281.75,Credit,2026-09-11,True
+SKU-0017,Aftermarket chain,332.03,Cash,2026-11-13,True
+SKU-0300,Aftermarket chain,726.89,Cash,2026-09-07,True
+SKU-0010,Tashleeh (used),18.32,Credit,2026-09-17,True
+SKU-0221,Aftermarket chain,29.34,Cash,2026-10-28,False
+SKU-0365,Aftermarket chain,166.61,Credit,2026-12-17,True
+SKU-0005,Aftermarket chain,156.72,Credit,2026-11-13,True
+SKU-0190,Aftermarket chain,957.75,Cash,2026-11-08,True
+SKU-0337,Agency / dealer,393.9,Cash,2026-07-22,True
+SKU-0022,Aftermarket chain,62.6,Credit,2026-07-26,False
+SKU-0083,Aftermarket chain,805.69,Cash,2026-07-26,False
+SKU-0126,Online marketplace,134.07,Cash,2026-10-28,True
+SKU-0292,Online marketplace,148.77,Cash,2026-10-12,True
+SKU-0233,Tashleeh (used),679.16,Cash,2026-11-23,True
+SKU-0014,Aftermarket chain,839.52,Credit,2026-07-04,True
+SKU-0193,Agency / dealer,342.48,Credit,2026-07-08,True
+SKU-0336,Aftermarket chain,195.81,Cash,2026-07-22,False
+SKU-0259,Aftermarket chain,338.67,Cash,2026-08-01,True
+SKU-0306,Aftermarket chain,44.61,Credit,2026-11-29,True
+SKU-0287,Tashleeh (used),127.82,Cash,2026-08-11,True
+SKU-0074,Tashleeh (used),731.01,Cash,2026-11-01,True
+SKU-0256,Aftermarket chain,1041.14,Cash,2026-11-16,True
+SKU-0361,Online marketplace,558.42,Credit,2026-12-02,False
+SKU-0388,Agency / dealer,592.12,Cash,2026-09-01,True
+SKU-0115,Agency / dealer,887.44,Credit,2026-08-21,True
+SKU-0386,Online marketplace,911.62,Credit,2026-12-14,True
+SKU-0355,Tashleeh (used),42.09,Cash,2026-12-06,False
+SKU-0399,Aftermarket chain,43.54,Credit,2026-07-17,True
+SKU-0293,Agency / dealer,2589.15,Cash,2026-12-14,False
+SKU-0275,Tashleeh (used),203.57,Cash,2026-08-15,True
+SKU-0055,Tashleeh (used),273.41,Cash,2026-10-12,True
+SKU-0117,Tashleeh (used),906.62,Credit,2026-11-05,False
+SKU-0300,Aftermarket chain,816.21,Cash,2026-10-14,True
+SKU-0255,Agency / dealer,900.64,Cash,2026-11-19,False
+SKU-0159,Aftermarket chain,518.78,Cash,2026-10-06,False
+SKU-0160,Online marketplace,551.29,Cash,2026-08-01,False
+SKU-0315,Aftermarket chain,60.15,Cash,2026-10-18,False
+SKU-0207,Tashleeh (used),43.12,Cash,2026-09-15,True
+SKU-0334,Aftermarket chain,306.55,Cash,2026-11-22,False
+SKU-0281,Aftermarket chain,318.23,Cash,2026-10-18,True
+SKU-0104,Aftermarket chain,967.1,Credit,2026-08-31,True
+SKU-0055,Online marketplace,472.4,Cash,2026-11-25,True
+SKU-0357,Aftermarket chain,479.05,Cash,2026-10-09,True
+SKU-0191,Agency / dealer,1470.2,Cash,2026-11-06,True
+SKU-0012,Agency / dealer,272.31,Cash,2026-12-11,False
+SKU-0005,Online marketplace,138.73,Cash,2026-08-13,False
+SKU-0073,Online marketplace,508.81,Cash,2026-09-30,False
+SKU-0081,Aftermarket chain,883.29,Credit,2026-11-20,False
+SKU-0113,Online marketplace,98.36,Cash,2026-07-04,True
+SKU-0009,Aftermarket chain,378.48,Cash,2026-11-09,True
+SKU-0099,Online marketplace,343.28,Cash,2026-11-15,True
+SKU-0046,Tashleeh (used),712.84,Credit,2026-12-03,True
+SKU-0112,Online marketplace,382.92,Cash,2026-07-26,True
+SKU-0353,Aftermarket chain,373.28,Cash,2026-10-27,True
+SKU-0315,Aftermarket chain,59.15,Credit,2026-09-07,True
+SKU-0097,Online marketplace,150.4,Credit,2026-08-19,False
+SKU-0002,Tashleeh (used),19.57,Cash,2026-10-31,True
+SKU-0198,Agency / dealer,847.83,Cash,2026-11-19,True
+SKU-0125,Aftermarket chain,877.95,Cash,2026-12-02,True
+SKU-0163,Agency / dealer,596.73,Credit,2026-08-02,True
+SKU-0051,Online marketplace,285.35,Cash,2026-08-06,True
+SKU-0248,Online marketplace,194.07,Cash,2026-11-29,True
+SKU-0008,Agency / dealer,394.87,Credit,2026-08-28,False
+SKU-0349,Aftermarket chain,427.93,Credit,2026-11-10,True
+SKU-0017,Agency / dealer,458.14,Cash,2026-08-14,True
+SKU-0053,Online marketplace,547.38,Cash,2026-11-08,True
+SKU-0168,Agency / dealer,1199.77,Cash,2026-09-26,True
+SKU-0036,Agency / dealer,710.44,Cash,2026-11-12,True
+SKU-0033,Agency / dealer,74.49,Credit,2026-09-15,False
+SKU-0177,Aftermarket chain,42.36,Cash,2026-09-08,True
+SKU-0351,Agency / dealer,335.83,Cash,2026-08-27,False
+SKU-0296,Aftermarket chain,537.8,Credit,2026-10-12,True
+SKU-0124,Online marketplace,80.15,Cash,2026-12-07,True
+SKU-0170,Online marketplace,629.78,Cash,2026-08-14,True
+SKU-0285,Aftermarket chain,295.76,Cash,2026-12-11,True
+SKU-0271,Agency / dealer,563.6,Cash,2026-11-26,True
+SKU-0305,Aftermarket chain,225.59,Cash,2026-08-01,True
+SKU-0355,Agency / dealer,89.51,Cash,2026-07-30,True
+SKU-0395,Aftermarket chain,559.53,Credit,2026-07-11,True
+SKU-0052,Tashleeh (used),64.0,Credit,2026-11-21,True
+SKU-0081,Aftermarket chain,865.96,Credit,2026-08-12,True
+SKU-0035,Agency / dealer,403.75,Credit,2026-09-09,True
+SKU-0100,Online marketplace,612.33,Credit,2026-07-28,True
+SKU-0239,Agency / dealer,223.54,Credit,2026-11-18,True
+SKU-0353,Aftermarket chain,366.6,Cash,2026-12-13,True
+SKU-0222,Online marketplace,97.28,Credit,2026-11-02,True
+SKU-0082,Agency / dealer,176.25,Cash,2026-07-21,True
+SKU-0322,Aftermarket chain,58.56,Cash,2026-12-12,True
+SKU-0393,Aftermarket chain,269.66,Cash,2026-09-28,True
+SKU-0094,Tashleeh (used),39.08,Cash,2026-11-08,True
+SKU-0232,Aftermarket chain,161.35,Credit,2026-10-31,True
+SKU-0313,Tashleeh (used),688.71,Cash,2026-08-15,True
+SKU-0281,Online marketplace,326.13,Credit,2026-10-03,False
+SKU-0222,Online marketplace,101.01,Cash,2026-10-11,True
+SKU-0167,Tashleeh (used),76.05,Cash,2026-09-06,True
+SKU-0331,Aftermarket chain,530.23,Cash,2026-12-04,False
+SKU-0010,Aftermarket chain,,Cash,2026-08-04,True
+SKU-0105,Online marketplace,1332.63,Cash,2026-12-01,True
+SKU-0015,Aftermarket chain,125.77,Cash,2026-08-29,True
+SKU-0104,Aftermarket chain,916.74,Credit,2026-12-15,True
+SKU-0289,Aftermarket chain,248.14,Cash,2026-08-16,True
+SKU-0364,Online marketplace,347.9,Credit,2026-09-23,True
+SKU-0043,Online marketplace,312.33,Cash,2026-10-08,True
+SKU-0267,Aftermarket chain,55.31,Cash,2026-07-10,True
+SKU-0297,Agency / dealer,898.72,Cash,2026-09-07,True
+SKU-0054,Online marketplace,247.64,Cash,2026-10-26,True
+SKU-0294,Aftermarket chain,299.31,Cash,2026-09-02,True
+SKU-0239,Aftermarket chain,162.53,Cash,2026-09-26,True
+SKU-0216,Aftermarket chain,887.13,Cash,2026-07-14,True
+SKU-0324,Agency / dealer,160.3,Credit,2026-08-29,True
+SKU-0132,Aftermarket chain,703.63,Cash,2026-10-03,True
+SKU-0186,Aftermarket chain,543.8,Cash,2026-12-17,True
+SKU-0376,Aftermarket chain,330.94,Credit,2026-09-27,True
+SKU-0119,Aftermarket chain,52.15,Cash,2026-12-02,True
+SKU-0017,Agency / dealer,433.54,Credit,2026-10-30,True
+SKU-0275,Aftermarket chain,313.84,Cash,2026-07-26,True
+SKU-0007,Online marketplace,577.1,Cash,2026-07-29,True
+SKU-0274,Agency / dealer,133.29,Credit,2026-07-19,True
+SKU-0020,Agency / dealer,409.26,Cash,2026-08-09,True
+SKU-0031,Online marketplace,1489.94,Cash,2026-11-12,False
+SKU-0230,Aftermarket chain,233.84,Cash,2026-11-06,True
+SKU-0009,Aftermarket chain,354.51,Cash,2026-07-16,False
+SKU-0278,Online marketplace,419.67,Cash,2026-10-24,False
+SKU-0085,Aftermarket chain,354.54,Cash,2026-10-30,True
+SKU-0011,Online marketplace,72.39,Cash,2026-09-14,True
+SKU-0295,Aftermarket chain,678.04,Cash,2026-10-31,True
+SKU-0289,Aftermarket chain,258.69,Cash,2026-08-08,True
+SKU-0324,Aftermarket chain,134.83,Cash,2026-10-04,True
+SKU-0356,Agency / dealer,271.24,Cash,2026-07-02,True
+SKU-0400,Agency / dealer,63.05,Cash,2026-10-07,True
+SKU-0221,Aftermarket chain,27.12,Cash,2026-07-24,True
+SKU-0028,Agency / dealer,322.67,Cash,2026-07-25,False
+SKU-0021,Aftermarket chain,1055.11,Cash,2026-12-14,False
+SKU-0141,Aftermarket chain,57.02,Cash,2026-09-07,True
+SKU-0124,Aftermarket chain,101.69,Credit,2026-12-11,True
+SKU-0020,Online marketplace,279.91,Cash,2026-08-25,True
+SKU-0013,Tashleeh (used),342.61,Credit,2026-10-02,True
+SKU-0246,Tashleeh (used),238.2,Credit,2026-10-05,True
+SKU-0350,Online marketplace,55.93,Credit,2026-11-20,True
+SKU-0118,Agency / dealer,189.07,Credit,2026-11-07,False
+SKU-0084,Aftermarket chain,330.14,Cash,2026-07-25,True
+SKU-0158,Online marketplace,387.48,Cash,2026-09-13,True
+SKU-0297,Aftermarket chain,801.3,Credit,2026-07-24,True
+SKU-0153,Aftermarket chain,329.37,Cash,2026-12-13,True
+SKU-0362,Agency / dealer,847.77,Credit,2026-09-17,True
+SKU-0025,Aftermarket chain,1243.99,Credit,2026-08-04,True
+SKU-0037,Tashleeh (used),106.27,Cash,2026-10-01,True
+SKU-0206,Aftermarket chain,787.74,Cash,2026-11-15,False
+SKU-0069,Online marketplace,214.74,Cash,2026-10-21,True
+SKU-0299,Agency / dealer,1005.43,Credit,2026-08-06,True
+SKU-0134,Aftermarket chain,79.83,Cash,2026-08-12,True
+SKU-0210,Online marketplace,213.36,Credit,2026-10-16,True
+SKU-0313,Online marketplace,1072.72,Credit,2026-10-12,True
+SKU-0289,Online marketplace,216.58,Cash,2026-09-01,False
+SKU-0015,Tashleeh (used),74.28,Cash,2026-07-08,True
+SKU-0301,Online marketplace,2135.87,Cash,2026-07-23,True
+SKU-0125,Aftermarket chain,1004.75,Cash,2026-07-05,True
+SKU-0115,Agency / dealer,951.09,Cash,2026-10-12,False
+SKU-0393,Agency / dealer,407.35,Cash,2026-08-09,True
+SKU-0268,Aftermarket chain,117.08,Credit,2026-12-04,True
+SKU-0329,Agency / dealer,327.12,Cash,2026-09-07,False
+SKU-0016,Online marketplace,1110.09,Credit,2026-11-23,True
+SKU-0067,Online marketplace,261.96,Credit,2026-09-17,True
+SKU-0011,Online marketplace,65.55,Cash,2026-09-03,True
+SKU-0090,Tashleeh (used),245.32,Cash,2026-09-16,True
+SKU-0311,Agency / dealer,69.05,Cash,2026-10-07,False
+SKU-0322,Aftermarket chain,66.13,Cash,2026-09-01,False
+SKU-0189,Agency / dealer,1184.82,Credit,2026-11-28,True
+SKU-0144,Aftermarket chain,447.98,Cash,2026-11-03,True
+SKU-0205,Online marketplace,281.21,Credit,2026-08-02,True
+SKU-0375,Aftermarket chain,251.39,Credit,2026-08-16,True
+SKU-0371,Online marketplace,3163.44,Cash,2026-11-08,True
+SKU-0364,Agency / dealer,422.83,Cash,2026-07-09,True
+SKU-0286,Online marketplace,,Cash,2026-11-20,True
+SKU-0119,Aftermarket chain,45.73,Cash,2026-10-21,True
+SKU-0343,Online marketplace,279.27,Credit,2026-08-21,False
+SKU-0154,Agency / dealer,379.24,Cash,2026-11-11,True
+SKU-0059,Aftermarket chain,251.6,Cash,2026-10-01,False
+SKU-0036,Agency / dealer,686.06,Cash,2026-08-04,True
+SKU-0352,Agency / dealer,809.44,Cash,2026-10-19,True
+SKU-0040,Online marketplace,473.9,Cash,2026-07-16,True
+SKU-0206,Agency / dealer,1101.03,Cash,2026-09-25,True
+SKU-0296,Tashleeh (used),266.54,Credit,2026-11-09,True
+SKU-0307,Online marketplace,65.01,Credit,2026-10-08,True
+SKU-0018,Online marketplace,258.02,Credit,2026-07-20,True
+SKU-0067,Online marketplace,280.65,Credit,2026-07-02,True
+SKU-0105,Aftermarket chain,1477.63,Credit,2026-08-14,False
+SKU-0037,Tashleeh (used),123.63,Cash,2026-08-07,True
+SKU-0345,Tashleeh (used),1446.42,Credit,2026-09-19,True
+SKU-0244,Online marketplace,648.21,Cash,2026-10-10,True
+SKU-0123,Online marketplace,202.13,Credit,2026-08-21,False
+SKU-0015,Tashleeh (used),74.5,Credit,2026-08-31,True
+SKU-0319,Online marketplace,97.73,Credit,2026-07-19,True
+SKU-0006,Aftermarket chain,369.73,Credit,2026-10-22,True
+SKU-0354,Aftermarket chain,766.07,Cash,2026-12-11,True
+SKU-0346,Agency / dealer,1552.98,Cash,2026-10-19,True
+SKU-0371,Aftermarket chain,3619.3,Credit,2026-11-12,True
+SKU-0070,Aftermarket chain,85.39,Cash,2026-09-26,True
+SKU-0229,Online marketplace,279.75,Cash,2026-07-27,True
+SKU-0278,Agency / dealer,602.28,Cash,2026-08-31,True
+SKU-0112,Agency / dealer,546.88,Cash,2026-10-05,True
+SKU-0323,Online marketplace,189.04,Credit,2026-12-02,False
+SKU-0353,Tashleeh (used),196.81,Credit,2026-09-17,True
+SKU-0001,Aftermarket chain,692.15,Credit,2026-10-29,True
+SKU-0294,Aftermarket chain,318.6,Credit,2026-09-23,True
+SKU-0071,Aftermarket chain,801.96,Credit,2026-07-10,True
+SKU-0171,Online marketplace,105.57,Cash,2026-11-07,True
+SKU-0172,Agency / dealer,786.42,Cash,2026-10-16,True
+SKU-0317,Online marketplace,118.08,Credit,2026-07-29,True
+SKU-0013,Aftermarket chain,582.9,Cash,2026-07-24,True
+SKU-0231,Tashleeh (used),40.23,Credit,2026-08-10,True
+SKU-0326,Online marketplace,860.48,Cash,2026-09-24,True
+SKU-0105,Tashleeh (used),797.48,Cash,2026-08-06,True
+SKU-0246,Tashleeh (used),244.59,Credit,2026-10-14,True
+SKU-0345,Tashleeh (used),1315.01,Cash,2026-08-16,True
+SKU-0162,Aftermarket chain,988.44,Cash,2026-08-31,True
+SKU-0227,Aftermarket chain,106.45,Cash,2026-09-05,True
+SKU-0121,Agency / dealer,312.01,Credit,2026-10-02,True
+SKU-0293,Online marketplace,1901.35,Cash,2026-09-16,True
+SKU-0259,Online marketplace,277.33,Cash,2026-11-18,True
+SKU-0292,Aftermarket chain,132.48,Cash,2026-12-13,False
+SKU-0314,Agency / dealer,44.25,Cash,2026-07-17,True
+SKU-0073,Aftermarket chain,584.52,Cash,2026-09-05,True
+SKU-0080,Aftermarket chain,830.46,Cash,2026-11-23,True
+SKU-0128,Agency / dealer,178.06,Cash,2026-11-03,True
+SKU-0062,Aftermarket chain,191.51,Credit,2026-11-23,True
+SKU-0058,Aftermarket chain,635.95,Cash,2026-11-27,True
+SKU-0328,Agency / dealer,690.23,Credit,2026-08-03,True
+SKU-0337,Aftermarket chain,267.85,Cash,2026-10-04,True
+SKU-0017,Tashleeh (used),177.16,Cash,2026-10-18,False
+SKU-0253,Tashleeh (used),130.17,Cash,2026-10-02,True
+SKU-0301,Agency / dealer,3187.8,Credit,2026-08-04,False
+SKU-0387,Online marketplace,170.9,Cash,2026-07-26,False
+SKU-0108,Agency / dealer,910.91,Credit,2026-07-22,True
+SKU-0124,Aftermarket chain,95.43,Credit,2026-09-27,True
+SKU-0129,Agency / dealer,189.66,Credit,2026-08-29,True
+SKU-0290,Agency / dealer,324.3,Credit,2026-11-16,False
+SKU-0191,Online marketplace,1202.46,Cash,2026-11-23,True
+SKU-0010,Aftermarket chain,41.93,Cash,2026-10-25,True
+SKU-0202,Aftermarket chain,542.41,Cash,2026-10-18,True
+SKU-0133,Tashleeh (used),94.5,Cash,2026-07-19,True
+SKU-0372,Agency / dealer,594.66,Cash,2026-11-21,True
+SKU-0027,Online marketplace,223.6,Cash,2026-11-28,True
+SKU-0195,Aftermarket chain,285.57,Cash,2026-10-05,False
+SKU-0034,Aftermarket chain,39.99,Cash,2026-08-20,True
+SKU-0022,Agency / dealer,79.55,Cash,2026-10-16,True
+SKU-0170,Aftermarket chain,627.36,Cash,2026-11-09,True
+SKU-0056,Online marketplace,2310.54,Cash,2026-08-23,False
+SKU-0283,Agency / dealer,3699.47,Credit,2026-11-12,True
+SKU-0343,Agency / dealer,368.27,Cash,2026-07-29,True
+SKU-0177,Aftermarket chain,40.47,Cash,2026-09-01,True
+SKU-0389,Online marketplace,117.07,Credit,2026-12-13,True
+SKU-0352,Agency / dealer,696.64,Cash,2026-09-23,True
+SKU-0198,Aftermarket chain,707.86,Credit,2026-11-11,True
+SKU-0196,Agency / dealer,1118.47,Cash,2026-10-14,True
+SKU-0362,Agency / dealer,725.21,Cash,2026-11-28,True
+SKU-0324,Online marketplace,124.44,Cash,2026-08-09,True
+SKU-0002,Tashleeh (used),22.29,Cash,2026-10-06,True
+SKU-0070,Agency / dealer,124.71,Credit,2026-09-11,True
+SKU-0301,Aftermarket chain,2103.55,Cash,2026-08-02,True
+SKU-0285,Tashleeh (used),174.28,Cash,2026-07-29,True
+SKU-0111,Agency / dealer,121.37,Cash,2026-12-09,True
+SKU-0038,Online marketplace,79.41,Cash,2026-10-15,False
+SKU-0139,Online marketplace,1835.55,Cash,2026-11-05,True
+SKU-0251,Agency / dealer,1469.61,Cash,2026-10-26,True
+SKU-0059,Aftermarket chain,247.64,Credit,2026-08-29,True
+SKU-0198,Agency / dealer,941.8,Credit,2026-09-26,True
+SKU-0389,Aftermarket chain,134.39,Cash,2026-12-15,True
+SKU-0246,Aftermarket chain,419.96,Cash,2026-10-19,True
+SKU-0143,Agency / dealer,353.7,Cash,2026-07-11,False
+SKU-0145,Agency / dealer,52.19,Credit,2026-10-01,True
+SKU-0117,Online marketplace,1340.75,Cash,2026-09-11,True
+SKU-0114,Tashleeh (used),445.07,Credit,2026-07-14,True
+SKU-0071,Agency / dealer,926.81,Cash,2026-07-29,True
+SKU-0270,Online marketplace,123.39,Cash,2026-10-09,True
+SKU-0315,Online marketplace,51.97,Credit,2026-10-17,True
+SKU-0340,Agency / dealer,947.29,Cash,2026-07-14,True
+SKU-0189,Agency / dealer,1041.53,Cash,2026-11-29,True
+SKU-0181,Online marketplace,261.72,Cash,2026-11-17,True
+SKU-0149,Online marketplace,45.0,Credit,2026-08-03,True
+SKU-0077,Aftermarket chain,141.71,Credit,2026-07-19,True
+SKU-0301,Tashleeh (used),1272.96,Cash,2026-10-20,True
+SKU-0115,Agency / dealer,944.55,Credit,2026-12-06,True
+SKU-0007,Aftermarket chain,623.62,Cash,2026-07-26,False
+SKU-0136,Aftermarket chain,218.39,Cash,2026-10-17,False
+SKU-0084,Agency / dealer,438.85,Credit,2026-07-18,True
+SKU-0339,Tashleeh (used),270.4,Credit,2026-09-25,True
+SKU-0212,Aftermarket chain,455.57,Credit,2026-11-23,True
+SKU-0177,Aftermarket chain,45.27,Credit,2026-10-02,False
+SKU-0160,Online marketplace,569.75,Cash,2026-10-28,True
+SKU-0056,Online marketplace,2364.2,Cash,2026-08-03,False
+SKU-0104,Agency / dealer,1157.28,Cash,2026-11-24,True
+SKU-0054,Aftermarket chain,275.29,Cash,2026-09-02,True
+SKU-0151,Aftermarket chain,1315.0,Credit,2026-11-16,True
+SKU-0210,Agency / dealer,259.18,Cash,2026-10-22,True
+SKU-0160,Tashleeh (used),304.26,Credit,2026-09-07,True
+SKU-0073,Aftermarket chain,,Cash,2026-10-21,True
+SKU-0216,Aftermarket chain,928.23,Cash,2026-07-19,True
+SKU-0354,Agency / dealer,1032.09,Cash,2026-08-12,False
+SKU-0241,Tashleeh (used),135.44,Credit,2026-08-16,True
+SKU-0194,Online marketplace,429.38,Credit,2026-07-03,True
+SKU-0241,Aftermarket chain,261.15,Cash,2026-11-05,True
+SKU-0350,Online marketplace,62.35,Credit,2026-10-25,True
+SKU-0193,Online marketplace,242.59,Cash,2026-10-21,True
+SKU-0264,Aftermarket chain,665.25,Credit,2026-08-23,True
+SKU-0193,Online marketplace,219.85,Cash,2026-10-03,False
+SKU-0376,Tashleeh (used),196.89,Cash,2026-08-13,True
+SKU-0013,Online marketplace,563.36,Cash,2026-11-27,True
+SKU-0181,Online marketplace,281.46,Cash,2026-11-26,True
+SKU-0127,Agency / dealer,77.55,Cash,2026-12-11,True
+SKU-0287,Online marketplace,195.85,Cash,2026-11-10,True
+SKU-0355,Aftermarket chain,75.91,Cash,2026-12-02,True
+SKU-0021,Aftermarket chain,1092.71,Credit,2026-08-18,True
+SKU-0176,Online marketplace,256.58,Credit,2026-09-21,True
+SKU-0146,Online marketplace,549.79,Cash,2026-09-09,True
+SKU-0146,Aftermarket chain,539.84,Cash,2026-09-13,True
+SKU-0128,Aftermarket chain,131.24,Credit,2026-11-26,True
+SKU-0238,Aftermarket chain,912.72,Cash,2026-12-01,True
+SKU-0187,Tashleeh (used),52.58,Credit,2026-07-01,True
+SKU-0078,Online marketplace,364.43,Credit,2026-11-04,True
+SKU-0400,Online marketplace,50.24,Cash,2026-12-05,True
+SKU-0309,Agency / dealer,741.78,Cash,2026-08-15,True
+SKU-0303,Agency / dealer,402.3,Credit,2026-10-27,False
+SKU-0214,Aftermarket chain,767.18,Cash,2026-10-14,False
+SKU-0141,Online marketplace,48.03,Cash,2026-07-14,True
+SKU-0129,Agency / dealer,174.05,Cash,2026-10-26,True
+SKU-0395,Aftermarket chain,504.66,Cash,2026-09-08,True
+SKU-0261,Aftermarket chain,429.67,Cash,2026-12-17,True
+SKU-0347,Aftermarket chain,593.75,Cash,2026-09-01,True
+SKU-0345,Aftermarket chain,2613.97,Credit,2026-11-10,True
+SKU-0340,Online marketplace,764.22,Credit,2026-09-26,True
+SKU-0102,Agency / dealer,510.47,Credit,2026-08-01,True
+SKU-0026,Online marketplace,,Cash,2026-09-25,True
+SKU-0007,Agency / dealer,819.11,Credit,2026-08-26,True
+SKU-0388,Agency / dealer,625.94,Credit,2026-08-04,True
+SKU-0112,Aftermarket chain,316.03,Cash,2026-12-16,False
+SKU-0014,Aftermarket chain,810.42,Credit,2026-09-12,True
+SKU-0186,Agency / dealer,699.19,Cash,2026-11-28,True
+SKU-0349,Tashleeh (used),212.38,Cash,2026-12-10,True
+SKU-0284,Aftermarket chain,1184.46,Cash,2026-08-25,True
+SKU-0179,Online marketplace,373.4,Cash,2026-09-10,True
+SKU-0205,Aftermarket chain,304.68,Credit,2026-07-06,True
+SKU-0033,Agency / dealer,67.97,Credit,2026-07-06,True
+SKU-0079,Agency / dealer,890.75,Cash,2026-07-14,False
+SKU-0261,Aftermarket chain,389.17,Cash,2026-08-20,True
+SKU-0077,Online marketplace,120.63,Cash,2026-08-14,False
+SKU-0335,Aftermarket chain,516.82,Cash,2026-08-28,True
+SKU-0287,Agency / dealer,289.01,Cash,2026-09-03,True
+SKU-0215,Aftermarket chain,,Cash,2026-07-14,True
+SKU-0236,Aftermarket chain,851.77,Credit,2026-08-09,True
+SKU-0399,Agency / dealer,54.87,Credit,2026-09-25,True
+SKU-0322,Online marketplace,51.3,Cash,2026-11-18,True
+SKU-0239,Online marketplace,143.67,Credit,2026-11-11,True
+SKU-0187,Aftermarket chain,124.74,Credit,2026-11-24,True
+SKU-0221,Aftermarket chain,32.57,Credit,2026-08-08,True
+SKU-0340,Agency / dealer,964.45,Cash,2026-08-10,True
+SKU-0260,Agency / dealer,892.27,Cash,2026-09-18,True
+SKU-0185,Tashleeh (used),499.96,Cash,2026-10-12,True
+SKU-0239,Aftermarket chain,149.7,Cash,2026-10-06,True
+SKU-0149,Agency / dealer,61.04,Cash,2026-10-10,True
+SKU-0117,Agency / dealer,1778.7,Credit,2026-07-07,False
+SKU-0035,Online marketplace,277.54,Credit,2026-10-08,True
+SKU-0114,Aftermarket chain,790.34,Cash,2026-11-16,True
+SKU-0142,Aftermarket chain,35.53,Cash,2026-08-11,True
+SKU-0179,Online marketplace,390.62,Cash,2026-07-23,True
+SKU-0347,Aftermarket chain,685.33,Cash,2026-10-15,True
+SKU-0186,Agency / dealer,687.58,Cash,2026-12-02,True
+SKU-0166,Tashleeh (used),65.94,Cash,2026-10-01,False
+SKU-0165,Aftermarket chain,360.22,Cash,2026-09-17,True
+SKU-0181,Tashleeh (used),187.69,Cash,2026-11-15,True
+SKU-0232,Online marketplace,1308.6,Cash,2026-10-19,False
+SKU-0334,Agency / dealer,353.97,Cash,2026-12-08,False
+SKU-0139,Aftermarket chain,1787.92,Cash,2026-10-19,True
+SKU-0022,Tashleeh (used),35.34,Cash,2026-08-19,True
+SKU-0398,Aftermarket chain,129.62,Cash,2026-10-15,False
+SKU-0133,Tashleeh (used),106.79,Credit,2026-09-17,True
+SKU-0112,Online marketplace,384.73,Credit,2026-08-30,True
+SKU-0385,Agency / dealer,90.74,Credit,2026-07-20,True
+SKU-0040,Agency / dealer,629.03,Cash,2026-12-02,True
+SKU-0012,Agency / dealer,281.45,Cash,2026-07-20,True
+SKU-0060,Aftermarket chain,424.2,Cash,2026-08-15,True
+SKU-0344,Online marketplace,473.32,Cash,2026-07-26,False
+SKU-0379,Online marketplace,53.43,Cash,2026-10-05,True
+SKU-0060,Online marketplace,385.92,Cash,2026-07-25,False
+SKU-0211,Online marketplace,582.39,Credit,2026-07-09,True
+SKU-0299,Online marketplace,722.82,Credit,2026-07-21,True
+SKU-0295,Tashleeh (used),442.09,Cash,2026-08-15,True
+SKU-0093,Aftermarket chain,127.64,Cash,2026-08-24,True
+SKU-0327,Agency / dealer,1436.51,Credit,2026-11-25,True
+SKU-0201,Aftermarket chain,712.98,Cash,2026-11-14,True
+SKU-0283,Online marketplace,2531.66,Cash,2026-10-08,True
+SKU-0137,Agency / dealer,766.26,Cash,2026-10-19,True
+SKU-0240,Agency / dealer,188.83,Cash,2026-08-03,False
+SKU-0006,Online marketplace,328.21,Cash,2026-11-20,False
+SKU-0341,Agency / dealer,423.33,Cash,2026-09-12,True
+SKU-0333,Tashleeh (used),489.44,Cash,2026-08-30,True
+SKU-0345,Agency / dealer,3199.21,Cash,2026-08-17,True
+SKU-0152,Agency / dealer,2083.21,Cash,2026-08-29,True
+SKU-0244,Online marketplace,720.54,Credit,2026-11-08,True
+SKU-0174,Online marketplace,551.61,Cash,2026-10-11,True
+SKU-0293,Tashleeh (used),1027.2,Cash,2026-11-14,True
+SKU-0105,Aftermarket chain,1410.13,Cash,2026-09-03,True
+SKU-0114,Online marketplace,842.32,Cash,2026-07-07,True
+SKU-0063,Agency / dealer,421.09,Cash,2026-09-19,True
+SKU-0236,Aftermarket chain,808.28,Cash,2026-07-18,True
+SKU-0256,Agency / dealer,1155.45,Cash,2026-09-02,True
+SKU-0129,Aftermarket chain,128.62,Cash,2026-10-20,True
+SKU-0096,Online marketplace,277.89,Cash,2026-10-17,True
+SKU-0018,Aftermarket chain,258.12,Credit,2026-08-26,True
+SKU-0064,Online marketplace,838.28,Credit,2026-10-01,True
+SKU-0252,Agency / dealer,247.49,Credit,2026-07-23,True
+SKU-0398,Agency / dealer,157.94,Cash,2026-10-31,False
+SKU-0014,Aftermarket chain,774.1,Cash,2026-09-28,True
+SKU-0323,Agency / dealer,250.76,Credit,2026-09-05,True
+SKU-0118,Online marketplace,140.8,Credit,2026-11-24,True
+SKU-0253,Online marketplace,223.21,Cash,2026-07-11,False
+SKU-0002,Aftermarket chain,36.94,Cash,2026-07-06,True
+SKU-0044,Aftermarket chain,102.01,Credit,2026-08-07,False
+SKU-0166,Online marketplace,111.73,Cash,2026-09-03,False
+SKU-0184,Agency / dealer,77.08,Cash,2026-09-08,False
+SKU-0223,Aftermarket chain,734.3,Cash,2026-11-08,True
+SKU-0379,Aftermarket chain,62.4,Cash,2026-09-08,True
+SKU-0399,Online marketplace,37.52,Cash,2026-11-18,True
+SKU-0366,Aftermarket chain,175.2,Credit,2026-08-21,True
+SKU-0243,Aftermarket chain,987.61,Cash,2026-10-03,True
+SKU-0348,Aftermarket chain,867.38,Cash,2026-12-09,True
+SKU-0262,Aftermarket chain,503.79,Cash,2026-09-19,True
+SKU-0133,Agency / dealer,245.52,Credit,2026-10-22,True
+SKU-0141,Tashleeh (used),31.97,Cash,2026-09-11,True
+SKU-0076,Aftermarket chain,182.94,Cash,2026-10-07,True
+SKU-0276,Aftermarket chain,152.83,Cash,2026-10-07,True
+SKU-0051,Online marketplace,259.72,Cash,2026-07-20,True
+SKU-0080,Tashleeh (used),497.13,Credit,2026-09-12,False
+SKU-0209,Tashleeh (used),112.24,Credit,2026-08-03,True
+SKU-0157,Agency / dealer,86.64,Credit,2026-10-05,True
+SKU-0380,Aftermarket chain,343.2,Credit,2026-09-27,True
+SKU-0276,Online marketplace,135.19,Cash,2026-10-27,True
+SKU-0276,Online marketplace,131.5,Cash,2026-07-18,True
+SKU-0321,Agency / dealer,766.57,Cash,2026-09-20,True
+SKU-0054,Agency / dealer,320.17,Cash,2026-08-30,True
+SKU-0386,Agency / dealer,1112.03,Cash,2026-11-16,False
+SKU-0203,Aftermarket chain,150.02,Credit,2026-10-02,True
+SKU-0253,Online marketplace,253.14,Credit,2026-07-10,True
+SKU-0086,Aftermarket chain,136.71,Credit,2026-09-11,False
+SKU-0189,Agency / dealer,982.01,Cash,2026-10-14,True
+SKU-0362,Online marketplace,519.28,Credit,2026-10-28,True
+SKU-0149,Online marketplace,42.74,Cash,2026-12-01,True
+SKU-0274,Aftermarket chain,93.07,Cash,2026-11-05,True
+SKU-0333,Aftermarket chain,835.27,Credit,2026-08-15,True
+SKU-0156,Online marketplace,1169.49,Credit,2026-08-02,True
+SKU-0170,Online marketplace,659.98,Credit,2026-08-27,True
+SKU-0361,Aftermarket chain,524.99,Cash,2026-08-10,True
+SKU-0155,Agency / dealer,262.52,Credit,2026-07-09,True
+SKU-0261,Tashleeh (used),236.92,Credit,2026-08-21,False
+SKU-0023,Tashleeh (used),390.32,Cash,2026-07-16,False
+SKU-0091,Tashleeh (used),110.73,Cash,2026-11-06,True
+SKU-0229,Aftermarket chain,304.88,Cash,2026-10-16,False
+SKU-0110,Agency / dealer,1074.56,Cash,2026-08-21,True
+SKU-0187,Aftermarket chain,106.12,Credit,2026-07-07,True
+SKU-0141,Aftermarket chain,51.14,Cash,2026-11-23,False
+SKU-0075,Aftermarket chain,529.61,Credit,2026-11-07,False
+SKU-0088,Tashleeh (used),152.86,Cash,2026-11-03,True
+SKU-0176,Agency / dealer,311.09,Credit,2026-07-02,True
+SKU-0174,Aftermarket chain,666.69,Cash,2026-10-28,False
+SKU-0079,Aftermarket chain,676.0,Credit,2026-11-24,True
+SKU-0099,Agency / dealer,544.09,Credit,2026-07-27,False
+SKU-0349,Agency / dealer,486.91,Cash,2026-08-09,True
+SKU-0258,Aftermarket chain,248.11,Cash,2026-07-01,True
+SKU-0157,Aftermarket chain,69.68,Credit,2026-09-06,True
+SKU-0299,Online marketplace,797.61,Credit,2026-11-27,True
+SKU-0177,Online marketplace,37.77,Cash,2026-09-17,True
+SKU-0380,Tashleeh (used),192.54,Credit,2026-07-12,True
+SKU-0018,Aftermarket chain,237.89,Cash,2026-08-01,True
+SKU-0115,Online marketplace,757.06,Credit,2026-09-04,True
+SKU-0373,Aftermarket chain,142.55,Credit,2026-11-25,True
+SKU-0305,Agency / dealer,281.37,Cash,2026-12-03,True
+SKU-0168,Online marketplace,854.56,Credit,2026-09-21,True
+SKU-0281,Aftermarket chain,309.68,Cash,2026-09-09,True
+SKU-0129,Online marketplace,129.69,Credit,2026-07-27,True
+SKU-0018,Aftermarket chain,248.03,Cash,2026-07-09,True
+SKU-0103,Online marketplace,257.22,Credit,2026-12-10,True
+SKU-0369,Tashleeh (used),102.91,Cash,2026-09-04,True
+SKU-0363,Aftermarket chain,640.97,Credit,2026-10-19,True
+SKU-0397,Aftermarket chain,1299.96,Cash,2026-07-21,True
+SKU-0099,Online marketplace,348.7,Cash,2026-10-20,True
+SKU-0056,Online marketplace,2361.08,Cash,2026-11-17,False
+SKU-0040,Tashleeh (used),268.74,Cash,2026-10-08,True
+SKU-0008,Online marketplace,291.42,Credit,2026-07-15,True
+SKU-0154,Tashleeh (used),147.15,Credit,2026-09-15,True
+SKU-0138,Agency / dealer,61.09,Cash,2026-10-16,True
+SKU-0121,Aftermarket chain,275.8,Cash,2026-10-10,True
+SKU-0188,Agency / dealer,426.8,Credit,2026-10-19,True
+SKU-0175,Online marketplace,1387.52,Credit,2026-07-01,True
+SKU-0001,Agency / dealer,764.95,Credit,2026-11-06,True
+SKU-0248,Online marketplace,221.95,Credit,2026-12-16,True
+SKU-0167,Aftermarket chain,149.66,Cash,2026-09-15,True
+SKU-0131,Online marketplace,646.87,Cash,2026-10-16,True
+SKU-0106,Agency / dealer,629.13,Cash,2026-08-08,True
+SKU-0266,Agency / dealer,1131.19,Cash,2026-08-04,False
+SKU-0342,Online marketplace,997.9,Cash,2026-07-22,False
+SKU-0177,Aftermarket chain,42.68,Cash,2026-07-30,True
+SKU-0090,Online marketplace,376.76,Cash,2026-09-05,True
+SKU-0008,Aftermarket chain,307.78,Credit,2026-11-26,True
+SKU-0133,Tashleeh (used),109.41,Credit,2026-08-16,True
+SKU-0307,Agency / dealer,88.11,Credit,2026-10-18,True
+SKU-0283,Tashleeh (used),1249.87,Cash,2026-08-25,True
+SKU-0130,Online marketplace,122.17,Cash,2026-11-24,False
+SKU-0173,Agency / dealer,,Credit,2026-10-14,True
+SKU-0180,Aftermarket chain,746.9,Credit,2026-09-07,True
+SKU-0295,Aftermarket chain,640.74,Cash,2026-09-04,True
+SKU-0151,Aftermarket chain,1266.7,Cash,2026-08-21,True
+SKU-0061,Online marketplace,352.43,Cash,2026-11-20,True
+SKU-0004,Agency / dealer,2095.78,Cash,2026-11-23,True
+SKU-0107,Agency / dealer,226.48,Cash,2026-10-05,True
+SKU-0006,Aftermarket chain,337.41,Cash,2026-09-14,True
+SKU-0384,Online marketplace,59.39,Credit,2026-07-03,True
+SKU-0081,Online marketplace,718.12,Cash,2026-10-11,True
+SKU-0144,Aftermarket chain,479.76,Cash,2026-11-04,True
+SKU-0285,Aftermarket chain,313.87,Cash,2026-11-17,True
+SKU-0292,Online marketplace,153.02,Cash,2026-08-10,True
+SKU-0083,Online marketplace,845.94,Cash,2026-10-08,True
+SKU-0265,Online marketplace,557.32,Credit,2026-11-25,True
+SKU-0396,Aftermarket chain,75.45,Cash,2026-09-22,True
+SKU-0037,Agency / dealer,319.28,Cash,2026-11-15,True
+SKU-0123,Aftermarket chain,220.65,Cash,2026-07-22,True
+SKU-0219,Aftermarket chain,746.98,Credit,2026-10-13,True
+SKU-0023,Agency / dealer,1011.17,Cash,2026-08-20,False
+SKU-0262,Agency / dealer,592.82,Cash,2026-11-29,True
+SKU-0097,Online marketplace,167.97,Credit,2026-11-18,True
+SKU-0389,Aftermarket chain,112.17,Cash,2026-11-04,True
+SKU-0208,Agency / dealer,1566.32,Cash,2026-09-03,False
+SKU-0089,Aftermarket chain,477.12,Credit,2026-11-26,True
+SKU-0272,Agency / dealer,763.14,Credit,2026-11-23,True
+SKU-0282,Aftermarket chain,989.67,Cash,2026-12-07,True
+SKU-0321,Online marketplace,522.63,Cash,2026-10-21,True
+SKU-0020,Aftermarket chain,348.47,Credit,2026-07-07,True
+SKU-0208,Aftermarket chain,1315.55,Credit,2026-07-21,True
+SKU-0311,Agency / dealer,57.88,Cash,2026-10-26,True
+SKU-0152,Aftermarket chain,1599.5,Cash,2026-09-19,True
+SKU-0146,Aftermarket chain,569.79,Cash,2026-12-02,True
+SKU-0029,Aftermarket chain,353.28,Credit,2026-10-13,True
+SKU-0176,Tashleeh (used),142.54,Cash,2026-08-04,True
+SKU-0155,Tashleeh (used),114.48,Cash,2026-07-17,True
+SKU-0110,Agency / dealer,1106.46,Cash,2026-12-03,True
+SKU-0094,Agency / dealer,91.27,Cash,2026-11-14,True
+SKU-0027,Tashleeh (used),143.76,Credit,2026-08-24,True
+SKU-0046,Aftermarket chain,1176.69,Credit,2026-09-26,True
+SKU-0165,Aftermarket chain,376.78,Cash,2026-10-22,True
+SKU-0383,Aftermarket chain,417.69,Cash,2026-11-26,True
+SKU-0389,Tashleeh (used),71.42,Credit,2026-11-10,True
+SKU-0166,Aftermarket chain,126.09,Credit,2026-11-07,False
+SKU-0343,Online marketplace,250.43,Cash,2026-11-11,True
+SKU-0192,Aftermarket chain,892.45,Credit,2026-10-29,True
+SKU-0003,Online marketplace,779.38,Cash,2026-10-16,True
+SKU-0322,Agency / dealer,78.38,Cash,2026-07-27,True
+SKU-0085,Tashleeh (used),180.65,Cash,2026-07-02,True
+SKU-0103,Online marketplace,280.4,Cash,2026-10-31,True
+SKU-0365,Agency / dealer,195.79,Cash,2026-09-01,False
+SKU-0370,Tashleeh (used),164.49,Cash,2026-09-13,True
+SKU-0234,Online marketplace,305.91,Credit,2026-07-14,True
+SKU-0149,Tashleeh (used),22.65,Cash,2026-10-02,True
+SKU-0124,Aftermarket chain,84.79,Credit,2026-07-02,True
+SKU-0034,Aftermarket chain,38.07,Cash,2026-07-03,False
+SKU-0322,Online marketplace,62.4,Credit,2026-09-28,True
+SKU-0278,Aftermarket chain,505.45,Credit,2026-12-05,True
+SKU-0400,Aftermarket chain,54.46,Cash,2026-11-18,True
+SKU-0354,Aftermarket chain,691.19,Cash,2026-12-02,True
+SKU-0324,Tashleeh (used),81.85,Credit,2026-09-19,True
+SKU-0263,Online marketplace,173.56,Cash,2026-09-03,True
+SKU-0162,Online marketplace,1004.28,Cash,2026-10-22,False
+SKU-0072,Aftermarket chain,70.67,Credit,2026-12-16,True
+SKU-0149,Online marketplace,48.0,Cash,2026-11-13,True
+SKU-0048,Aftermarket chain,70.8,Cash,2026-11-04,True
+SKU-0100,Agency / dealer,810.78,Cash,2026-09-03,False
+SKU-0375,Tashleeh (used),136.72,Credit,2026-09-13,True
+SKU-0188,Agency / dealer,422.8,Credit,2026-10-30,True
+SKU-0179,Aftermarket chain,431.24,Credit,2026-08-05,False
+SKU-0220,Tashleeh (used),57.27,Cash,2026-11-08,True
+SKU-0366,Tashleeh (used),90.82,Cash,2026-09-22,True
+SKU-0238,Online marketplace,844.96,Cash,2026-07-19,True
+SKU-0395,Online marketplace,579.9,Credit,2026-09-24,True
+SKU-0201,Aftermarket chain,746.89,Credit,2026-10-17,False
+SKU-0389,Agency / dealer,146.31,Cash,2026-09-25,True
+SKU-0249,Agency / dealer,53.96,Credit,2026-10-03,True
+SKU-0025,Agency / dealer,1585.25,Cash,2026-11-06,True
+SKU-0264,Online marketplace,565.83,Cash,2026-09-12,True
+SKU-0149,Aftermarket chain,44.64,Cash,2026-10-14,True
+SKU-0394,Aftermarket chain,1084.7,Credit,2026-10-18,False
+SKU-0138,Agency / dealer,60.96,Cash,2026-07-27,True
+SKU-0297,Aftermarket chain,658.91,Cash,2026-12-01,True
+SKU-0291,Online marketplace,869.37,Cash,2026-08-31,True
+SKU-0343,Online marketplace,241.68,Cash,2026-07-23,True
+SKU-0015,Tashleeh (used),74.87,Cash,2026-07-16,True
+SKU-0384,Aftermarket chain,59.9,Credit,2026-10-22,True
+SKU-0038,Aftermarket chain,76.08,Cash,2026-09-12,True
+SKU-0016,Agency / dealer,1467.7,Credit,2026-09-26,False
+SKU-0224,Agency / dealer,487.06,Credit,2026-09-08,True
+SKU-0224,Tashleeh (used),231.28,Cash,2026-12-16,True
+SKU-0256,Online marketplace,841.21,Cash,2026-07-22,True
+SKU-0092,Aftermarket chain,338.35,Cash,2026-12-05,True
+SKU-0098,Online marketplace,229.41,Credit,2026-10-07,True
+SKU-0263,Online marketplace,210.88,Cash,2026-11-11,True
+SKU-0326,Aftermarket chain,925.63,Cash,2026-10-16,True
+SKU-0342,Tashleeh (used),689.25,Credit,2026-08-06,True
+SKU-0062,Agency / dealer,215.73,Credit,2026-11-28,False
+SKU-0178,Agency / dealer,1136.7,Cash,2026-12-01,True
+SKU-0351,Online marketplace,241.71,Cash,2026-11-24,True
+SKU-0261,Tashleeh (used),201.81,Cash,2026-11-25,True
+SKU-0319,Aftermarket chain,91.8,Cash,2026-07-30,True
+SKU-0386,Aftermarket chain,981.12,Credit,2026-12-11,False
+SKU-0071,Online marketplace,735.73,Credit,2026-12-15,True
+SKU-0358,Tashleeh (used),124.45,Cash,2026-12-10,False
+SKU-0206,Agency / dealer,1136.06,Cash,2026-08-27,False
+SKU-0318,Aftermarket chain,1156.65,Cash,2026-09-14,True
+SKU-0139,Online marketplace,2008.7,Credit,2026-09-16,False
+SKU-0395,Agency / dealer,704.22,Cash,2026-08-21,False
+SKU-0097,Tashleeh (used),97.56,Cash,2026-08-02,True
+SKU-0374,Agency / dealer,34.12,Cash,2026-07-24,True
+SKU-0277,Online marketplace,38.16,Cash,2026-09-27,False
+SKU-0039,Agency / dealer,752.92,Cash,2026-11-09,True
+SKU-0253,Agency / dealer,310.43,Cash,2026-07-24,True
+SKU-0223,Tashleeh (used),421.25,Credit,2026-12-05,True
+SKU-0342,Online marketplace,1061.87,Credit,2026-10-08,True
+SKU-0305,Tashleeh (used),146.73,Credit,2026-09-29,True
+SKU-0279,Online marketplace,372.61,Cash,2026-09-02,True
+SKU-0100,Tashleeh (used),373.74,Credit,2026-11-09,True
+SKU-0371,Aftermarket chain,3220.75,Cash,2026-11-16,True
+SKU-0384,Agency / dealer,74.67,Cash,2026-10-13,True
+SKU-0303,Online marketplace,272.84,Cash,2026-12-06,True
+SKU-0075,Online marketplace,478.96,Cash,2026-12-15,True
+SKU-0285,Aftermarket chain,297.3,Cash,2026-11-02,True
+SKU-0269,Aftermarket chain,161.18,Cash,2026-09-01,False
+SKU-0022,Agency / dealer,82.61,Cash,2026-10-10,True
+SKU-0238,Tashleeh (used),495.34,Credit,2026-11-03,True
+SKU-0307,Aftermarket chain,68.53,Cash,2026-07-28,False
+SKU-0212,Online marketplace,439.8,Credit,2026-08-15,True
+SKU-0397,Aftermarket chain,1340.19,Credit,2026-07-29,False
+SKU-0103,Aftermarket chain,310.03,Cash,2026-12-08,True
+SKU-0277,Agency / dealer,58.52,Credit,2026-07-13,False
+SKU-0028,Aftermarket chain,248.59,Cash,2026-11-12,True
+SKU-0177,Agency / dealer,50.75,Cash,2026-10-28,True
+SKU-0095,Online marketplace,144.05,Credit,2026-08-26,True
+SKU-0341,Aftermarket chain,383.43,Credit,2026-08-25,True
+SKU-0299,Aftermarket chain,808.63,Cash,2026-07-22,True
+SKU-0030,Online marketplace,453.7,Cash,2026-07-10,True
+SKU-0362,Online marketplace,569.84,Cash,2026-10-19,False
+SKU-0045,Online marketplace,1874.35,Cash,2026-09-11,True
+SKU-0120,Online marketplace,387.53,Cash,2026-11-11,True
+SKU-0061,Tashleeh (used),220.35,Cash,2026-10-01,True
+SKU-0019,Online marketplace,912.79,Cash,2026-08-10,True
+SKU-0031,Online marketplace,1628.94,Cash,2026-10-06,True
+SKU-0130,Aftermarket chain,145.1,Cash,2026-07-07,True
+SKU-0357,Online marketplace,503.87,Cash,2026-10-21,True
+SKU-0223,Agency / dealer,,Credit,2026-07-30,False
+SKU-0269,Agency / dealer,239.11,Cash,2026-08-14,True
+SKU-0263,Online marketplace,212.59,Cash,2026-07-27,True
+SKU-0265,Aftermarket chain,628.58,Credit,2026-10-24,True
+SKU-0394,Agency / dealer,1331.77,Cash,2026-11-20,True
+SKU-0178,Aftermarket chain,968.23,Cash,2026-10-12,True
+SKU-0258,Online marketplace,234.6,Credit,2026-11-02,True
+SKU-0272,Agency / dealer,835.85,Credit,2026-12-03,True
+SKU-0133,Aftermarket chain,174.9,Credit,2026-12-15,True
+SKU-0247,Online marketplace,386.3,Cash,2026-07-14,False
+SKU-0353,Online marketplace,360.59,Credit,2026-07-06,True
+SKU-0100,Agency / dealer,813.98,Cash,2026-07-01,True
+SKU-0001,Aftermarket chain,593.18,Credit,2026-10-14,True
+SKU-0337,Aftermarket chain,260.84,Cash,2026-11-04,False
+SKU-0109,Online marketplace,211.14,Cash,2026-11-27,True
+SKU-0254,Online marketplace,1416.29,Cash,2026-07-03,True
+SKU-0200,Online marketplace,102.99,Cash,2026-09-18,True
+SKU-0387,Agency / dealer,246.2,Cash,2026-09-04,False
+SKU-0236,Online marketplace,732.45,Cash,2026-08-19,True
+SKU-0287,Aftermarket chain,212.73,Cash,2026-09-17,True
+SKU-0176,Online marketplace,229.41,Cash,2026-10-25,True
+SKU-0392,Tashleeh (used),111.16,Credit,2026-11-10,True
+SKU-0253,Agency / dealer,317.61,Cash,2026-07-26,True
+SKU-0309,Aftermarket chain,584.58,Cash,2026-10-14,True
+SKU-0103,Agency / dealer,396.76,Cash,2026-10-17,True
+SKU-0107,Aftermarket chain,181.48,Credit,2026-11-25,True
+SKU-0194,Aftermarket chain,438.48,Cash,2026-08-02,True
+SKU-0048,Aftermarket chain,62.1,Cash,2026-09-06,False
+SKU-0101,Tashleeh (used),181.92,Cash,2026-07-09,False
+SKU-0223,Online marketplace,696.11,Cash,2026-12-08,True
+SKU-0231,Online marketplace,59.89,Cash,2026-08-09,True
+SKU-0111,Agency / dealer,120.34,Cash,2026-08-17,True
+SKU-0198,Aftermarket chain,685.59,Cash,2026-09-30,True
+SKU-0274,Agency / dealer,116.08,Cash,2026-10-31,True
+SKU-0151,Online marketplace,1120.55,Cash,2026-07-16,False
+SKU-0202,Online marketplace,487.3,Credit,2026-08-29,True
+SKU-0217,Aftermarket chain,328.81,Credit,2026-10-16,True
+SKU-0219,Aftermarket chain,754.07,Credit,2026-09-29,False
+SKU-0348,Tashleeh (used),524.48,Credit,2026-07-20,False
+SKU-0233,Tashleeh (used),686.43,Cash,2026-07-10,True
+SKU-0316,Aftermarket chain,268.86,Cash,2026-10-23,True
+SKU-0238,Aftermarket chain,992.18,Credit,2026-07-16,True
+SKU-0258,Agency / dealer,313.9,Cash,2026-07-25,True
+SKU-0210,Aftermarket chain,209.24,Cash,2026-07-03,True
+SKU-0395,Agency / dealer,632.31,Cash,2026-10-22,True
+SKU-0398,Tashleeh (used),75.12,Cash,2026-11-03,False
+SKU-0255,Aftermarket chain,693.38,Cash,2026-11-04,True
+SKU-0163,Aftermarket chain,474.51,Cash,2026-07-04,True
+SKU-0124,Aftermarket chain,84.14,Cash,2026-10-01,True
+SKU-0248,Online marketplace,193.89,Cash,2026-07-18,True
+SKU-0282,Online marketplace,808.79,Cash,2026-10-23,True
+SKU-0267,Aftermarket chain,60.11,Cash,2026-08-29,True
+SKU-0183,Agency / dealer,749.23,Credit,2026-08-27,True
+SKU-0164,Aftermarket chain,122.23,Cash,2026-07-28,True
+SKU-0084,Aftermarket chain,316.49,Cash,2026-09-09,False
+SKU-0261,Aftermarket chain,380.74,Cash,2026-10-28,True
+SKU-0391,Aftermarket chain,443.86,Cash,2026-09-29,True
+SKU-0271,Online marketplace,430.17,Credit,2026-12-08,True
+SKU-0298,Agency / dealer,870.35,Cash,2026-10-23,False
+SKU-0015,Online marketplace,124.33,Cash,2026-08-28,False
+SKU-0158,Aftermarket chain,427.5,Cash,2026-07-11,True
+SKU-0088,Online marketplace,268.17,Cash,2026-08-02,True
+SKU-0135,Aftermarket chain,283.21,Cash,2026-10-31,True
+SKU-0231,Agency / dealer,95.19,Credit,2026-08-10,True
+SKU-0291,Tashleeh (used),532.8,Credit,2026-11-26,False
+SKU-0161,Tashleeh (used),277.51,Cash,2026-08-31,True
+SKU-0032,Aftermarket chain,1201.65,Cash,2026-07-04,True
+SKU-0059,Aftermarket chain,239.03,Credit,2026-08-10,True
+SKU-0136,Aftermarket chain,225.5,Cash,2026-12-15,True
+SKU-0061,Agency / dealer,485.52,Credit,2026-11-17,True
+SKU-0390,Agency / dealer,452.11,Cash,2026-08-18,True
+SKU-0160,Aftermarket chain,651.87,Cash,2026-09-11,True
+SKU-0231,Online marketplace,63.62,Cash,2026-08-02,True
+SKU-0150,Online marketplace,329.56,Credit,2026-09-20,True
+SKU-0244,Online marketplace,662.7,Credit,2026-07-19,True
+SKU-0294,Online marketplace,280.89,Cash,2026-12-08,False
+SKU-0334,Aftermarket chain,282.71,Cash,2026-10-01,True
+SKU-0125,Tashleeh (used),560.79,Credit,2026-10-04,True
+SKU-0271,Tashleeh (used),259.17,Cash,2026-07-02,False
+SKU-0383,Online marketplace,419.2,Credit,2026-09-05,True
+SKU-0077,Aftermarket chain,137.63,Cash,2026-12-02,True
+SKU-0122,Online marketplace,611.58,Cash,2026-08-30,True
+SKU-0288,Aftermarket chain,73.73,Cash,2026-08-24,False
+SKU-0031,Online marketplace,1542.14,Credit,2026-09-08,True
+SKU-0340,Aftermarket chain,773.5,Credit,2026-07-24,True
+SKU-0324,Online marketplace,144.55,Credit,2026-08-06,True
+SKU-0354,Aftermarket chain,747.87,Cash,2026-07-19,True
+SKU-0278,Tashleeh (used),248.46,Cash,2026-10-22,True
+SKU-0057,Aftermarket chain,66.32,Cash,2026-09-19,True
+SKU-0363,Aftermarket chain,710.75,Credit,2026-11-30,True
+SKU-0064,Agency / dealer,1208.22,Cash,2026-09-20,True
+SKU-0264,Agency / dealer,907.92,Credit,2026-09-10,False
+SKU-0059,Online marketplace,211.3,Cash,2026-09-05,False
+SKU-0236,Agency / dealer,990.32,Credit,2026-11-06,True
+SKU-0180,Aftermarket chain,731.71,Cash,2026-11-30,True
+SKU-0233,Aftermarket chain,1341.04,Credit,2026-07-02,False
+SKU-0314,Online marketplace,37.6,Cash,2026-08-01,True
+SKU-0178,Agency / dealer,1124.94,Cash,2026-08-28,True
+SKU-0211,Agency / dealer,782.39,Credit,2026-07-31,True
+SKU-0010,Aftermarket chain,39.88,Cash,2026-07-17,True
+SKU-0320,Online marketplace,519.11,Credit,2026-11-21,True
+SKU-0182,Online marketplace,1190.8,Cash,2026-09-26,False
+SKU-0075,Aftermarket chain,499.52,Cash,2026-10-26,False
+SKU-0057,Agency / dealer,81.68,Credit,2026-11-03,False
+SKU-0348,Online marketplace,818.31,Credit,2026-11-07,True
+SKU-0119,Aftermarket chain,52.52,Cash,2026-09-05,False
+SKU-0353,Agency / dealer,467.62,Cash,2026-08-05,True
+SKU-0124,Aftermarket chain,95.17,Credit,2026-11-03,True
+SKU-0167,Tashleeh (used),73.32,Cash,2026-10-27,False
+SKU-0138,Agency / dealer,56.57,Cash,2026-10-25,True
+SKU-0051,Aftermarket chain,241.97,Cash,2026-08-16,False
+SKU-0364,Online marketplace,315.87,Cash,2026-11-30,True
+SKU-0158,Agency / dealer,473.66,Cash,2026-09-09,True
+SKU-0198,Aftermarket chain,607.73,Cash,2026-08-23,True
+SKU-0071,Agency / dealer,900.77,Cash,2026-10-07,True
+SKU-0127,Aftermarket chain,60.2,Cash,2026-09-07,True
+SKU-0361,Agency / dealer,722.04,Cash,2026-09-24,True
+SKU-0155,Tashleeh (used),102.8,Cash,2026-07-02,True
+SKU-0307,Agency / dealer,85.57,Cash,2026-11-12,False
+SKU-0031,Online marketplace,1416.55,Cash,2026-11-23,True
+SKU-0025,Online marketplace,1160.2,Cash,2026-09-05,False
+SKU-0245,Aftermarket chain,366.11,Cash,2026-12-04,True
+SKU-0382,Online marketplace,339.86,Credit,2026-12-05,True
+SKU-0110,Tashleeh (used),450.14,Cash,2026-07-14,True
+SKU-0234,Online marketplace,291.31,Cash,2026-07-28,True
+SKU-0175,Agency / dealer,1964.76,Cash,2026-11-30,True
+SKU-0158,Online marketplace,365.4,Credit,2026-07-13,True
+SKU-0246,Aftermarket chain,354.42,Cash,2026-12-07,True
+SKU-0302,Agency / dealer,350.06,Cash,2026-09-26,True
+SKU-0351,Agency / dealer,350.88,Cash,2026-11-16,True
+SKU-0006,Online marketplace,311.25,Credit,2026-11-23,True
+SKU-0121,Agency / dealer,343.44,Cash,2026-11-02,True
+SKU-0230,Aftermarket chain,223.16,Credit,2026-11-27,False
+SKU-0215,Online marketplace,522.51,Cash,2026-08-06,True
+SKU-0333,Online marketplace,865.02,Cash,2026-08-13,False
+SKU-0211,Aftermarket chain,656.71,Cash,2026-11-21,True
+SKU-0316,Agency / dealer,336.24,Cash,2026-07-16,True
+SKU-0036,Aftermarket chain,589.81,Cash,2026-10-16,True
+SKU-0320,Aftermarket chain,523.84,Credit,2026-11-25,True
+SKU-0367,Aftermarket chain,1679.07,Cash,2026-10-31,True
+SKU-0093,Agency / dealer,164.84,Cash,2026-11-19,True
+SKU-0379,Online marketplace,53.33,Cash,2026-09-26,True
+SKU-0201,Aftermarket chain,816.55,Credit,2026-11-28,True
+SKU-0344,Aftermarket chain,469.68,Cash,2026-11-20,True
+SKU-0321,Agency / dealer,717.67,Cash,2026-11-20,True
+SKU-0100,Tashleeh (used),359.5,Cash,2026-09-28,False
+SKU-0238,Aftermarket chain,786.1,Cash,2026-08-12,True
+SKU-0196,Online marketplace,,Cash,2026-11-02,True
+SKU-0294,Aftermarket chain,289.72,Credit,2026-08-04,False
+SKU-0088,Aftermarket chain,297.08,Cash,2026-12-08,True
+SKU-0029,Aftermarket chain,326.43,Cash,2026-11-06,True
+SKU-0280,Online marketplace,708.12,Cash,2026-09-15,True
+SKU-0152,Agency / dealer,2039.19,Credit,2026-07-31,False
+SKU-0317,Aftermarket chain,121.45,Cash,2026-11-02,True
+SKU-0398,Agency / dealer,172.78,Credit,2026-10-30,False
+SKU-0168,Agency / dealer,1259.19,Cash,2026-12-04,False
+SKU-0073,Agency / dealer,923.72,Cash,2026-12-09,True
+SKU-0117,Online marketplace,1416.89,Cash,2026-12-04,True
+SKU-0358,Online marketplace,225.2,Cash,2026-08-03,True
+SKU-0004,Aftermarket chain,1916.93,Cash,2026-07-09,True
+SKU-0071,Agency / dealer,1009.21,Cash,2026-09-28,True
+SKU-0183,Agency / dealer,759.26,Cash,2026-09-06,True
+SKU-0362,Aftermarket chain,597.07,Cash,2026-07-03,True
+SKU-0149,Agency / dealer,61.57,Cash,2026-10-24,True
+SKU-0187,Online marketplace,104.31,Credit,2026-08-07,True
+SKU-0379,Agency / dealer,72.53,Cash,2026-11-28,False
+SKU-0236,Online marketplace,687.32,Cash,2026-09-23,True
+SKU-0372,Online marketplace,390.88,Cash,2026-08-10,True
+SKU-0121,Aftermarket chain,270.94,Cash,2026-07-06,True
+SKU-0262,Online marketplace,489.28,Cash,2026-07-16,True
+SKU-0020,Agency / dealer,471.04,Credit,2026-08-01,True
+SKU-0332,Aftermarket chain,571.07,Cash,2026-12-15,True
+SKU-0231,Online marketplace,64.06,Cash,2026-08-30,True
+SKU-0050,Agency / dealer,241.57,Cash,2026-09-04,True
+SKU-0191,Online marketplace,1157.39,Cash,2026-07-07,True
+SKU-0072,Aftermarket chain,58.8,Cash,2026-07-05,True
+SKU-0338,Tashleeh (used),241.39,Cash,2026-12-01,True
+SKU-0254,Aftermarket chain,1626.7,Cash,2026-08-17,True
+SKU-0170,Online marketplace,665.52,Cash,2026-07-10,True
+SKU-0175,Aftermarket chain,1350.07,Cash,2026-07-05,True
+SKU-0200,Agency / dealer,148.31,Credit,2026-07-18,True
+SKU-0135,Agency / dealer,391.08,Credit,2026-09-09,True

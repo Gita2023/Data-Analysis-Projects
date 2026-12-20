@@ -1,0 +1,566 @@
+{
+  "meta": {
+    "project": "02 — Auto Parts Pricing & Margin Leak",
+    "data": "SIMULATED (seed 42). No real company, brand or customer is represented.",
+    "seed": 42
+  },
+  "cleaning_log": {
+    "raw_rows": {
+      "catalogue": 404,
+      "competitor": 2602,
+      "quotes": 3618
+    },
+    "catalogue_duplicates_dropped": 4,
+    "missing_stock_set_zero": 8,
+    "competitor_duplicates_dropped": 25,
+    "competitor_missing_price_dropped": 45,
+    "competitor_price_outliers_dropped": 11,
+    "quote_duplicates_dropped": 18,
+    "clean_rows": {
+      "catalogue": 400,
+      "competitor": 2521,
+      "quotes": 3600
+    }
+  },
+  "kpis": {
+    "skus": 400,
+    "competitor_observations": 2521,
+    "quotes": 3600,
+    "win_rate": 0.6061,
+    "win_rate_ci95": [
+      0.59,
+      0.622
+    ],
+    "won_revenue_sar": 2800809,
+    "won_gross_profit_sar": 706677,
+    "avg_margin_won_pct": 0.2523,
+    "discount_leakage_beyond_5pct_sar": 138843,
+    "below_floor_won_quotes": 296,
+    "below_floor_shortfall_sar": 28008,
+    "lost_quote_value_sar": 1731874,
+    "credit_price_premium": 1.0511,
+    "skus_underpriced_pct": 0.2025,
+    "skus_in_market_pct": 0.335,
+    "skus_overpriced_pct": 0.215,
+    "median_price_index": 1.042,
+    "low_evidence_index_skus": 70
+  },
+  "channel_summary": {
+    "Agency / dealer": {
+      "median_price_vs_market_cash": 1.342,
+      "observations": 594
+    },
+    "Aftermarket chain": {
+      "median_price_vs_market_cash": 1.04,
+      "observations": 889
+    },
+    "Tashleeh (used)": {
+      "median_price_vs_market_cash": 0.58,
+      "observations": 306
+    },
+    "Online marketplace": {
+      "median_price_vs_market_cash": 0.994,
+      "observations": 732
+    }
+  },
+  "price_bands": {
+    "In market (0.95–1.05)": 134,
+    "Above market (1.05–1.12)": 99,
+    "Overpriced (>1.12)": 86,
+    "Underpriced (<0.95)": 81
+  },
+  "abc_summary": {
+    "A": {
+      "skus": 84,
+      "sku_share": 0.21,
+      "margin_potential_share": 0.7,
+      "median_price_index": 1.061,
+      "stock_value_sar": 1967637
+    },
+    "B": {
+      "skus": 110,
+      "sku_share": 0.275,
+      "margin_potential_share": 0.199,
+      "median_price_index": 1.035,
+      "stock_value_sar": 792190
+    },
+    "C": {
+      "skus": 206,
+      "sku_share": 0.515,
+      "margin_potential_share": 0.101,
+      "median_price_index": 1.034,
+      "stock_value_sar": 398114
+    }
+  },
+  "statistics": {
+    "spearman_price_index_vs_won": {
+      "rho": -0.269,
+      "p": 1.1291433312537571e-60
+    },
+    "win_rate_by_quote_price_band": {
+      "<0.90": {
+        "win_rate": 0.742,
+        "quotes": 1115
+      },
+      "0.90–0.97": {
+        "win_rate": 0.639,
+        "quotes": 858
+      },
+      "0.97–1.03": {
+        "win_rate": 0.625,
+        "quotes": 658
+      },
+      "1.03–1.10": {
+        "win_rate": 0.506,
+        "quotes": 484
+      },
+      ">1.10": {
+        "win_rate": 0.311,
+        "quotes": 485
+      }
+    },
+    "mannwhitney_margin_cash_vs_credit_won": {
+      "median_cash": 0.268,
+      "median_credit": 0.257,
+      "p": 0.02793980993766299,
+      "rank_biserial_r": -0.055
+    },
+    "mannwhitney_discount_won_vs_lost": {
+      "median_won": 0.0762,
+      "median_lost": 0.0542,
+      "p": 6.63536300197322e-32,
+      "rank_biserial_r": -0.231
+    },
+    "chi_square_lost_reason_by_segment": {
+      "chi2": 192.4,
+      "p": 1.2311579450742507e-34,
+      "cramers_v": 0.213
+    },
+    "win_rate_by_terms": {
+      "Cash": {
+        "win_rate": 0.509,
+        "quotes": 1875
+      },
+      "Credit": {
+        "win_rate": 0.712,
+        "quotes": 1725
+      }
+    },
+    "win_rate_by_stock": {
+      "False": {
+        "win_rate": 0.352,
+        "quotes": 782
+      },
+      "True": {
+        "win_rate": 0.677,
+        "quotes": 2818
+      }
+    },
+    "by_segment": {
+      "Fleet": {
+        "win_rate": 0.704,
+        "quotes": 663,
+        "median_discount": 0.1038
+      },
+      "Insurer": {
+        "win_rate": 0.663,
+        "quotes": 329,
+        "median_discount": 0.0746
+      },
+      "Retail": {
+        "win_rate": 0.481,
+        "quotes": 1087,
+        "median_discount": 0.0335
+      },
+      "Workshop": {
+        "win_rate": 0.64,
+        "quotes": 1521,
+        "median_discount": 0.0766
+      }
+    }
+  },
+  "model": {
+    "held_out_roc_auc": 0.742,
+    "held_out_accuracy": 0.71,
+    "baseline_accuracy": 0.606,
+    "held_out_precision": 0.712,
+    "held_out_recall": 0.875,
+    "confusion_matrix": [
+      [
+        162,
+        193
+      ],
+      [
+        68,
+        477
+      ]
+    ],
+    "odds_ratios": {
+      "price_index_x10": 0.658,
+      "discount_x10": 1.256,
+      "credit": 2.188,
+      "stock_available": 2.589,
+      "delivery_days": 0.95,
+      "fleet": 1.01,
+      "retail": 0.787,
+      "insurer": 0.737
+    },
+    "odds_ratio_notes": {
+      "price_index_x10": "per +10% quoted price vs market",
+      "discount_x10": "per +10 points of discount (price held in index)",
+      "credit": "credit vs cash terms",
+      "stock_available": "in stock vs not",
+      "delivery_days": "per extra promised day"
+    },
+    "banded_log_log_elasticity": {
+      "elasticity": -2.72,
+      "r": -0.929,
+      "p": 0.022665566094247136,
+      "caveat": "Ecological estimate from 5 price bands; use the logistic model for quote-level decisions."
+    }
+  },
+  "lost_by_reason": {
+    "Competitor offer": {
+      "value_sar": 564859,
+      "quotes": 555,
+      "share_of_lost_value": 0.326
+    },
+    "Out of stock": {
+      "value_sar": 546736,
+      "quotes": 404,
+      "share_of_lost_value": 0.316
+    },
+    "Credit terms": {
+      "value_sar": 253710,
+      "quotes": 159,
+      "share_of_lost_value": 0.146
+    },
+    "Price too high": {
+      "value_sar": 240523,
+      "quotes": 204,
+      "share_of_lost_value": 0.139
+    },
+    "Delivery too slow": {
+      "value_sar": 126046,
+      "quotes": 96,
+      "share_of_lost_value": 0.073
+    }
+  },
+  "leak_by_category_sar": {
+    "Suspension & Steering": 35352,
+    "Electrical & Battery": 19242,
+    "Engine Parts": 19139,
+    "Filters & Service": 16334,
+    "Cooling & AC": 15607,
+    "Brakes": 14079,
+    "Body & Lighting": 12328,
+    "Tyres & Wheels": 6762
+  },
+  "leak_by_segment_sar": {
+    "Workshop": 78827,
+    "Fleet": 50543,
+    "Retail": 4923,
+    "Insurer": 4551
+  },
+  "leak_by_abc_sar": {
+    "A": 99373,
+    "B": 28551,
+    "C": 10920
+  },
+  "repricing_raise_candidates": [
+    {
+      "part_id": "SKU-0169",
+      "category": "Filters & Service",
+      "abc_class": "A",
+      "price_index": 0.86,
+      "list_price_sar": 108.17,
+      "market_cash_sar": 126.46,
+      "suggested_price_sar": 123.93,
+      "annual_demand_units": 1483,
+      "stock_qty": 606,
+      "scenario_annual_gain_sar": 19867
+    },
+    {
+      "part_id": "SKU-0254",
+      "category": "Suspension & Steering",
+      "abc_class": "B",
+      "price_index": 0.84,
+      "list_price_sar": 1172.01,
+      "market_cash_sar": 1402.05,
+      "suggested_price_sar": 1374.0,
+      "annual_demand_units": 112,
+      "stock_qty": 14,
+      "scenario_annual_gain_sar": 19230
+    },
+    {
+      "part_id": "SKU-0308",
+      "category": "Cooling & AC",
+      "abc_class": "A",
+      "price_index": 0.88,
+      "list_price_sar": 569.98,
+      "market_cash_sar": 648.31,
+      "suggested_price_sar": 635.34,
+      "annual_demand_units": 270,
+      "stock_qty": 49,
+      "scenario_annual_gain_sar": 15001
+    },
+    {
+      "part_id": "SKU-0088",
+      "category": "Filters & Service",
+      "abc_class": "A",
+      "price_index": 0.9,
+      "list_price_sar": 255.41,
+      "market_cash_sar": 282.62,
+      "suggested_price_sar": 276.97,
+      "annual_demand_units": 724,
+      "stock_qty": 31,
+      "scenario_annual_gain_sar": 13270
+    },
+    {
+      "part_id": "SKU-0391",
+      "category": "Cooling & AC",
+      "abc_class": "B",
+      "price_index": 0.83,
+      "list_price_sar": 371.98,
+      "market_cash_sar": 448.39,
+      "suggested_price_sar": 439.42,
+      "annual_demand_units": 210,
+      "stock_qty": 41,
+      "scenario_annual_gain_sar": 12038
+    },
+    {
+      "part_id": "SKU-0392",
+      "category": "Brakes",
+      "abc_class": "B",
+      "price_index": 0.86,
+      "list_price_sar": 159.35,
+      "market_cash_sar": 186.01,
+      "suggested_price_sar": 182.29,
+      "annual_demand_units": 454,
+      "stock_qty": 199,
+      "scenario_annual_gain_sar": 8852
+    },
+    {
+      "part_id": "SKU-0025",
+      "category": "Engine Parts",
+      "abc_class": "B",
+      "price_index": 0.9,
+      "list_price_sar": 1180.51,
+      "market_cash_sar": 1317.12,
+      "suggested_price_sar": 1290.78,
+      "annual_demand_units": 79,
+      "stock_qty": 2,
+      "scenario_annual_gain_sar": 7404
+    },
+    {
+      "part_id": "SKU-0378",
+      "category": "Filters & Service",
+      "abc_class": "C",
+      "price_index": 0.81,
+      "list_price_sar": 152.97,
+      "market_cash_sar": 189.97,
+      "suggested_price_sar": 186.18,
+      "annual_demand_units": 256,
+      "stock_qty": 94,
+      "scenario_annual_gain_sar": 7226
+    },
+    {
+      "part_id": "SKU-0075",
+      "category": "Brakes",
+      "abc_class": "C",
+      "price_index": 0.79,
+      "list_price_sar": 386.88,
+      "market_cash_sar": 489.24,
+      "suggested_price_sar": 479.46,
+      "annual_demand_units": 70,
+      "stock_qty": 5,
+      "scenario_annual_gain_sar": 5508
+    },
+    {
+      "part_id": "SKU-0216",
+      "category": "Cooling & AC",
+      "abc_class": "B",
+      "price_index": 0.91,
+      "list_price_sar": 807.83,
+      "market_cash_sar": 887.13,
+      "suggested_price_sar": 869.39,
+      "annual_demand_units": 98,
+      "stock_qty": 17,
+      "scenario_annual_gain_sar": 5128
+    }
+  ],
+  "repricing_cut_candidates": [
+    {
+      "part_id": "SKU-0367",
+      "category": "Engine Parts",
+      "abc_class": "A",
+      "price_index": 1.2,
+      "list_price_sar": 1986.04,
+      "market_cash_sar": 1657.71,
+      "suggested_price_sar": 1707.44,
+      "quotes": 9,
+      "win_rate": 0.444,
+      "stock_qty": 13,
+      "scenario_win_uplift_pts": 12.6,
+      "scenario_extra_margin_on_hist_quotes_sar": 1769
+    },
+    {
+      "part_id": "SKU-0266",
+      "category": "Suspension & Steering",
+      "abc_class": "A",
+      "price_index": 1.13,
+      "list_price_sar": 893.19,
+      "market_cash_sar": 791.04,
+      "suggested_price_sar": 814.77,
+      "quotes": 27,
+      "win_rate": 0.519,
+      "stock_qty": 115,
+      "scenario_win_uplift_pts": 8.7,
+      "scenario_extra_margin_on_hist_quotes_sar": 1343
+    },
+    {
+      "part_id": "SKU-0245",
+      "category": "Electrical & Battery",
+      "abc_class": "A",
+      "price_index": 1.31,
+      "list_price_sar": 479.0,
+      "market_cash_sar": 366.11,
+      "suggested_price_sar": 377.09,
+      "quotes": 15,
+      "win_rate": 0.467,
+      "stock_qty": 48,
+      "scenario_win_uplift_pts": 23.4,
+      "scenario_extra_margin_on_hist_quotes_sar": 884
+    },
+    {
+      "part_id": "SKU-0333",
+      "category": "Cooling & AC",
+      "abc_class": "A",
+      "price_index": 1.18,
+      "list_price_sar": 1021.44,
+      "market_cash_sar": 865.02,
+      "suggested_price_sar": 890.97,
+      "quotes": 10,
+      "win_rate": 0.4,
+      "stock_qty": 29,
+      "scenario_win_uplift_pts": 13.4,
+      "scenario_extra_margin_on_hist_quotes_sar": 859
+    },
+    {
+      "part_id": "SKU-0349",
+      "category": "Electrical & Battery",
+      "abc_class": "A",
+      "price_index": 1.35,
+      "list_price_sar": 547.65,
+      "market_cash_sar": 407.14,
+      "suggested_price_sar": 419.36,
+      "quotes": 7,
+      "win_rate": 0.143,
+      "stock_qty": 33,
+      "scenario_win_uplift_pts": 27.0,
+      "scenario_extra_margin_on_hist_quotes_sar": 722
+    },
+    {
+      "part_id": "SKU-0146",
+      "category": "Suspension & Steering",
+      "abc_class": "A",
+      "price_index": 1.24,
+      "list_price_sar": 685.11,
+      "market_cash_sar": 554.72,
+      "suggested_price_sar": 571.37,
+      "quotes": 5,
+      "win_rate": 0.2,
+      "stock_qty": 17,
+      "scenario_win_uplift_pts": 16.8,
+      "scenario_extra_margin_on_hist_quotes_sar": 483
+    },
+    {
+      "part_id": "SKU-0270",
+      "category": "Brakes",
+      "abc_class": "A",
+      "price_index": 1.2,
+      "list_price_sar": 145.84,
+      "market_cash_sar": 121.72,
+      "suggested_price_sar": 125.38,
+      "quotes": 41,
+      "win_rate": 0.537,
+      "stock_qty": 249,
+      "scenario_win_uplift_pts": 12.5,
+      "scenario_extra_margin_on_hist_quotes_sar": 452
+    },
+    {
+      "part_id": "SKU-0154",
+      "category": "Electrical & Battery",
+      "abc_class": "B",
+      "price_index": 1.33,
+      "list_price_sar": 364.66,
+      "market_cash_sar": 273.37,
+      "suggested_price_sar": 281.57,
+      "quotes": 6,
+      "win_rate": 0.333,
+      "stock_qty": 19,
+      "scenario_win_uplift_pts": 24.4,
+      "scenario_extra_margin_on_hist_quotes_sar": 394
+    },
+    {
+      "part_id": "SKU-0010",
+      "category": "Filters & Service",
+      "abc_class": "B",
+      "price_index": 1.42,
+      "list_price_sar": 56.97,
+      "market_cash_sar": 40.18,
+      "suggested_price_sar": 41.39,
+      "quotes": 21,
+      "win_rate": 0.048,
+      "stock_qty": 26,
+      "scenario_win_uplift_pts": 33.3,
+      "scenario_extra_margin_on_hist_quotes_sar": 347
+    },
+    {
+      "part_id": "SKU-0344",
+      "category": "Electrical & Battery",
+      "abc_class": "A",
+      "price_index": 1.13,
+      "list_price_sar": 534.19,
+      "market_cash_sar": 473.32,
+      "suggested_price_sar": 487.52,
+      "quotes": 11,
+      "win_rate": 0.455,
+      "stock_qty": 34,
+      "scenario_win_uplift_pts": 8.6,
+      "scenario_extra_margin_on_hist_quotes_sar": 325
+    }
+  ],
+  "flash_offer_gate": [
+    {
+      "rule": "Margin floor",
+      "test": "Quoted margin after discount >= 15%",
+      "why": "296 won quotes broke the floor, shortfall SAR 28,008"
+    },
+    {
+      "rule": "Price-index ceiling",
+      "test": "Quoted price index vs market cash median <= 1.10",
+      "why": "Win rate in the >1.10 band is the lowest of all bands (see win-by-band)"
+    },
+    {
+      "rule": "Discount cap by class",
+      "test": "A-class <= 8%, B <= 12%, C <= 15% without manager approval",
+      "why": "Leakage concentrates where discount exceeds the 5% standard allowance"
+    },
+    {
+      "rule": "Stock cover",
+      "test": "Flash offer only if stock cover >= 2 months or lead time <= 7 days",
+      "why": "Out-of-stock quotes win far less and create delivery promises that fail"
+    },
+    {
+      "rule": "Credit pricing",
+      "test": "Credit quotes priced at cash price x (1 + credit premium), never cash price on credit terms",
+      "why": "Observed market credit premium is 5.1%"
+    },
+    {
+      "rule": "Expiry",
+      "test": "Every flash offer carries an end date <= 14 days and a quantity cap",
+      "why": "Open-ended discounts become the new list price and reset customer expectations"
+    }
+  ]
+}
