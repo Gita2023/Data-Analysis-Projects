@@ -1,5 +1,19 @@
 # Project 6 — Workforce Turnover & Saudization Planning
 
+## At a glance
+
+**Headline finding:** Simulated turnover was 21.3%; 29.2% of leavers exited within 12 months, and retention alone barely moved the 36.4% Saudization ratio without targeted Saudi hiring (scenario: 44.2%).
+
+**Data:** Simulated. Simulated layers are labelled simulated everywhere they appear and are never presented as a real company's data.
+
+**Decision:** Fix early-exit process drivers (pay vs market, onboarding, overtime) and plan Saudi hiring against 12-month ratio scenarios with a buffer.
+
+**Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/06-workforce-turnover-saudization-planning/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/06-workforce-turnover-saudization-planning/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md)
+
+![Workforce Turnover & Saudization Planning — headline figure](reports/figures/retention_curves.svg)
+
+> **Sensitivity — what is assumed vs robust:** Nationality is used only for ratio accounting and excluded from the risk model. Turnover drivers recover generator assumptions; the ratio arithmetic and fairness design transfer directly.
+
 **Pain:** Nitaqat classification depends on the Saudi-national share of the workforce. When Saudi hires leave early, the ratio slides, visa capacity and permit renewals are threatened, and HR rehires reactively. Most companies manage this in spreadsheets, after the damage.
 
 **Evidence → Decision → Impact:** measure retention with cohorts, find the *process* drivers of early exit (pay vs market, onboarding, overtime, manager span), intervene by risk band, and plan Saudi hiring against 12-month ratio scenarios with a buffer above the band floor.

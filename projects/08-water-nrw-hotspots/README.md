@@ -1,5 +1,19 @@
 # Project 8 — Water NRW Hotspots
 
+## At a glance
+
+**Headline finding:** Non-revenue water was 30.2% of input in the simulated network; the top 10 of 84 DMAs held 43.4% of real losses, and pressure management was cheapest at SAR 0.31/m³ saved.
+
+**Data:** Simulated (context: published national figures). Simulated layers are labelled simulated everywhere they appear and are never presented as a real company's data.
+
+**Decision:** Send leak crews to the Pareto hotspot DMAs first and sequence pressure management before meter replacement.
+
+**Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/08-water-nrw-hotspots/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/08-water-nrw-hotspots/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md)
+
+![Water NRW Hotspots — headline figure](reports/figures/dma_pareto.svg)
+
+> **Sensitivity — what is assumed vs robust:** Hotspot concentration is a generator property calibrated to published loss levels; the ranking method and intervention sequencing are the transferable output. No real network data is represented.
+
 **Finding the leaks before the water is lost:** which district metered areas
 (DMAs) lose the most water, why, and where leak crews, pressure management and
 meter replacement should go first.

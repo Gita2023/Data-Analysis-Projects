@@ -29,9 +29,13 @@ The team/role that would use this analysis and the decision they make with it.
 
 Following [docs/A_TO_Z_PROCESS.md](../../docs/A_TO_Z_PROCESS.md): framing/KPIs → cleaning & validation → EDA → statistics (tests, effect sizes, confidence intervals) → modelling → evaluation vs baseline → dashboard → recommendations.
 
+## At a glance
+
+Headline finding, data type (real / mixed / simulated), decision, live-dashboard link, Arabic summary, decision memo, headline figure, and a sensitivity note: what is assumed by the generator vs robust.
+
 ## Dashboard
 
-What the HTML dashboard shows: KPI cards, charts with takeaways, filters, source/period footer. Link: `dashboard/index.html`.
+What the HTML dashboard shows: KPI cards, charts with takeaways, filters, source/period footer. Link the live GitHub Pages dashboard and the local `dashboard/index.html`.
 
 ## Findings
 
@@ -45,6 +49,6 @@ What this analysis cannot prove, and which assumption would change the recommend
 
 ```bash
 pip install -r ../../requirements.txt
-python notebooks/analysis.py   # or open the .ipynb
+python notebooks/analysis.py   # plain Python script, no Jupyter needed
 # then open dashboard/index.html in a browser
 ```

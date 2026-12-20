@@ -1,5 +1,19 @@
 # Hotel RevPAR and New Supply Absorption
 
+## At a glance
+
+**Headline finding:** 2025 simulated RevPAR was SAR 433 in Makkah, 417 in Jeddah, 392 in Riyadh and 361 in Madinah; Riyadh's supply-absorption gap was −4.5pp and its 2028 base-case RevPAR (SAR 370) fell below break-even.
+
+**Data:** Mixed: published aggregates + simulated hotel panel. Simulated layers are labelled simulated everywhere they appear and are never presented as a real company's data.
+
+**Decision:** Defend rate in supply-heavy Riyadh/Jeddah; pilgrimage markets can chase occupancy. Underwrite new supply against the absorption gap, not demand growth alone.
+
+**Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/12-hotel-revpar-new-supply/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/12-hotel-revpar-new-supply/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md)
+
+![Hotel RevPAR and New Supply Absorption — headline figure](reports/figures/revpar_trend_by_city.svg)
+
+> **Sensitivity — what is assumed vs robust:** The quarterly supply–RevPAR regression was honestly weak (p = 0.48); elasticities and 2028 figures are scenario arithmetic on a simulated panel calibrated to published anchors, not forecasts of record.
+
 **Problem:** Saudi Arabia is adding hotel rooms at a pace few markets have ever attempted, while tourist numbers keep rising. The commercial question is not "is demand growing?" — it is "which cities can absorb new rooms without giving the growth back in discounting, and should each city chase occupancy or defend rate?" National averages hide the answer: a business market absorbing an events-driven supply wave, a gateway leisure market, and two pilgrimage markets with Ramadan/Hajj seasonality behave nothing alike.
 
 **Data honesty:** published aggregates are **real** — 60 figures transcribed 2026-12-20 from GASTAT, DataSaudi and Knight Frank (primary sources opened), plus JLL 2025 city figures and a Ministry of Tourism-based analysis via secondary reporting, flagged per row for re-verification (`data/published_aggregates.csv`). The property layer is **simulated**: 64 fictional hotels in Riyadh, Jeddah, Makkah and Madinah, monthly Jan 2022 – Dec 2025 (seed 42), calibrated to published 2025 city anchors. No real hotel or operator data. See `data/README.md`.

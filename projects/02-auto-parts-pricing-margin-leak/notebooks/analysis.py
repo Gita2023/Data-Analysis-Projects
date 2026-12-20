@@ -25,6 +25,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["svg.hashsalt"] = "ormita-analytics-lab"
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -78,7 +79,7 @@ def rank_biserial(u: float, n1: int, n2: int) -> float:
 def save_fig(fig, name: str) -> None:
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
-    fig.savefig(FIGURES_DIR / name, format="svg")
+    fig.savefig(FIGURES_DIR / name, format="svg", metadata={"Date": None})
     plt.close(fig)
 
 

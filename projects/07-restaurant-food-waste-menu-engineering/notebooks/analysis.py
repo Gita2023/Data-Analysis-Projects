@@ -10,14 +10,15 @@ import numpy as np, pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+plt.rcParams["svg.hashsalt"] = "ormita-analytics-lab"
 from scipy import stats
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import r2_score, mean_absolute_error
 
 ROOT = Path(__file__).resolve().parents[1]
-plt.rcParams.update({'figure.facecolor':'#12293f','axes.facecolor':'#12293f','text.color':'#f1f5f9',
- 'axes.labelcolor':'#f1f5f9','xtick.color':'#a8bdd1','ytick.color':'#a8bdd1','axes.edgecolor':'#274b6d',
- 'savefig.facecolor':'#12293f','font.size':10})
+plt.rcParams.update({'figure.facecolor':'white','axes.facecolor':'white','text.color':'#0f2a43',
+ 'axes.labelcolor':'#0f2a43','xtick.color':'#475569','ytick.color':'#475569','axes.edgecolor':'#274b6d',
+ 'savefig.facecolor':'white','font.size':10})
 TEAL, BLUE, AMBER, RED = '#2dd4bf', '#38bdf8', '#fbbf24', '#f87171'
 FIG = ROOT/'reports/figures'; FIG.mkdir(parents=True, exist_ok=True)
 rng = np.random.default_rng(7)
@@ -224,18 +225,18 @@ results = dict(simulated=True, period='2025-01-01 to 2025-12-31', branches=['Riy
 (ROOT/'reports/results.json').write_text(json.dumps(results, indent=1))
 
 # ---------- figures (SVG) ----------
-def save(fig, name): fig.tight_layout(); fig.savefig(FIG/name, format='svg'); plt.close(fig)
+def save(fig, name): fig.tight_layout(); fig.savefig(FIG/name, format='svg', metadata={"Date": None}); plt.close(fig)
 fig, ax = plt.subplots(figsize=(7,4))
 ax.barh(reason_tbl.waste_reason[::-1], reason_tbl.cost[::-1]/1000, color=TEAL)
 ax.set_xlabel('Waste cost, SAR thousands / year'); ax.set_title('Waste cost by reason (simulated)')
-for i, v in enumerate(reason_tbl.cost[::-1]/1000): ax.text(v, i, f' {v:,.0f}k', va='center', color='#f1f5f9')
+for i, v in enumerate(reason_tbl.cost[::-1]/1000): ax.text(v, i, f' {v:,.0f}k', va='center', color='#0f2a43')
 save(fig, 'waste_by_reason.svg')
 
 fig, ax = plt.subplots(figsize=(7,4.6))
 colors = {'Star':TEAL,'Plowhorse':BLUE,'Puzzle':AMBER,'Dog':RED}
 for q, g in item.groupby('quadrant'):
     ax.scatter(g.units, g.unit_margin_sar, s=70, label=q, color=colors[q], edgecolors='white', linewidths=.5)
-ax.axvline(pop_threshold, color='#a8bdd1', ls='--'); ax.axhline(margin_threshold, color='#a8bdd1', ls='--')
+ax.axvline(pop_threshold, color='#475569', ls='--'); ax.axhline(margin_threshold, color='#475569', ls='--')
 ax.set_xlabel('Units sold / year (popularity)'); ax.set_ylabel('Contribution margin SAR / unit')
 ax.set_title('Menu engineering matrix (simulated)'); ax.legend(frameon=False)
 save(fig, 'menu_engineering_matrix.svg')

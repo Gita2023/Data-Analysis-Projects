@@ -1,10 +1,24 @@
 # 03 — Ramadan Retail Demand Forecasting
 
+## At a glance
+
+**Headline finding:** Ramadan uplift reached +84.6% for dates & Ramadan foods; a Hijri-aware calendar model cut hold-out MAPE to 13.5% vs ~29–33% for baselines.
+
+**Data:** Simulated. Simulated layers are labelled simulated everywhere they appear and are never presented as a real company's data.
+
+**Decision:** Order by category-specific Ramadan phase (pre-Ramadan, last 10 days, Eid), not by Gregorian month.
+
+**Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/03-ramadan-retail-demand-forecasting/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/03-ramadan-retail-demand-forecasting/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md)
+
+![Ramadan Retail Demand Forecasting — headline figure](reports/figures/ramadan_uplift_by_category.svg)
+
+> **Sensitivity — what is assumed vs robust:** Uplift percentages are generator assumptions; the transferable result is that Hijri-aware features beat Gregorian seasonality on held-out data. Refit on real POS history before ordering.
+
 **How big is the Ramadan surge by category, how well can next Ramadan be forecast, and what should be ordered — and when?**
 
 > ⚠ **Simulated data.** Daily category sales for a fictional Saudi retailer, 2023–2025, generated with documented rules and seed 42 ([data/README.md](data/README.md)). No real retailer is represented. Ramadan windows are approximations (real dates depend on moon sighting). Every number below is computed by [notebooks/analysis.py](notebooks/analysis.py) into [reports/results.json](reports/results.json).
 
-**Dashboard:** open [dashboard/index.html](dashboard/index.html) in any browser — standalone, works offline.
+**Dashboard:** [open the live dashboard](https://gita2023.github.io/Data-Analysis-Projects/projects/03-ramadan-retail-demand-forecasting/dashboard/) or [dashboard/index.html](dashboard/index.html) locally — standalone, works offline.
 
 ## The problem
 

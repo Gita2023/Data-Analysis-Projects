@@ -1,5 +1,19 @@
 # Project 5 — Saudi Real Estate Rent & Price Monitor
 
+## At a glance
+
+**Headline finding:** Median apartment sale price was SAR 5,150/m² in Riyadh vs SAR 3,345/m² in Jeddah (simulated microdata calibrated to published GASTAT/REGA aggregates); gross yields were 5.6–5.8%.
+
+**Data:** Mixed: published aggregates + simulated microdata. Simulated layers are labelled simulated everywhere they appear and are never presented as a real company's data.
+
+**Decision:** Negotiate inside a hedonic price interval by city × tier × type and check yield against financing cost.
+
+**Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/05-saudi-real-estate-rent-price-monitor/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/05-saudi-real-estate-rent-price-monitor/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md)
+
+![Saudi Real Estate Rent & Price Monitor — headline figure](reports/figures/gross_yield_by_city_type.svg)
+
+> **Sensitivity — what is assumed vs robust:** City rankings are anchored to published aggregates; hedonic R² (0.94–0.95) is optimistic because simulated prices are generated from the same attributes the model fits. Use intervals, not point estimates.
+
 **Pain:** rents and prices move at different speeds by city, district and
 property type, yet tenants, landlords and small investors decide on anecdotes.
 **Evidence → decision → impact:** price from SAR/m² by city × tier × type,

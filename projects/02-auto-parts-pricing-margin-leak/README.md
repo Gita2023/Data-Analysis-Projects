@@ -1,10 +1,24 @@
 # 02 — Auto Parts Pricing & Margin Leak
 
+## At a glance
+
+**Headline finding:** Only 33.5% of simulated SKUs were priced in-market; discount leakage was SAR 138,843 and lost-quote value SAR 1.73M.
+
+**Data:** Simulated. Simulated layers are labelled simulated everywhere they appear and are never presented as a real company's data.
+
+**Decision:** Reprice out-of-market SKUs first, gate flash offers on margin, and treat cash and credit as separate price lists.
+
+**SQL:** [sql/kpi_queries.sql](sql/kpi_queries.sql) (run `python sql/run_sql.py`) · **Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/02-auto-parts-pricing-margin-leak/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/02-auto-parts-pricing-margin-leak/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md)
+
+![Auto Parts Pricing & Margin Leak — headline figure](reports/figures/price_index_distribution.svg)
+
+> **Sensitivity — what is assumed vs robust:** Win-rate and leakage figures recover the generator's price-elasticity assumptions; the repricing workflow and market-index method transfer to real quote data, the riyal amounts do not.
+
 **Are we priced right against the Saudi market — and where is margin leaking through discounts, cash-vs-credit pricing and lost quotes?**
 
 > Status: ✅ Complete · Data: **clearly labelled simulated** catalogue, competitor observations and quote history (400 SKUs, 2,521 competitor observations, 3,600 quotes) · Stack: Python (pandas, SciPy, scikit-learn, matplotlib), standalone HTML dashboard
 >
-> **Dashboard:** open [`dashboard/index.html`](dashboard/index.html) in any browser — works offline, no server. Every number on it is injected by the analysis code from [`reports/results.json`](reports/results.json), so dashboard and code cannot drift apart.
+> **Dashboard:** [open the live dashboard](https://gita2023.github.io/Data-Analysis-Projects/projects/02-auto-parts-pricing-margin-leak/dashboard/) or [`dashboard/index.html`](dashboard/index.html) locally — works offline, no server. Every number on it is injected by the analysis code from [`reports/results.json`](reports/results.json), so dashboard and code cannot drift apart.
 
 ## The problem
 

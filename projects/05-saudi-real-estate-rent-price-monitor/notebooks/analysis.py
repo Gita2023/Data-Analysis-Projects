@@ -10,6 +10,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["svg.hashsalt"] = "ormita-analytics-lab"
 from scipy import stats
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import train_test_split
@@ -17,9 +18,9 @@ from sklearn.metrics import r2_score, mean_absolute_error
 
 ROOT = Path(__file__).resolve().parents[1]
 rng = np.random.default_rng(7)
-plt.rcParams.update({"figure.facecolor": "#12293f", "axes.facecolor": "#12293f",
-                     "text.color": "#f1f5f9", "axes.labelcolor": "#f1f5f9",
-                     "xtick.color": "#a8bdd1", "ytick.color": "#a8bdd1",
+plt.rcParams.update({"figure.facecolor": "white", "axes.facecolor": "white",
+                     "text.color": "#0f2a43", "axes.labelcolor": "#0f2a43",
+                     "xtick.color": "#475569", "ytick.color": "#475569",
                      "axes.edgecolor": "#274b6d", "font.size": 10})
 TEAL, BLUE, AMBER = "#2dd4bf", "#38bdf8", "#fbbf24"
 
@@ -179,7 +180,7 @@ print("\nPublished GASTAT YoY %:\n", pub)
 # Figures
 figdir = ROOT / "reports/figures"; figdir.mkdir(parents=True, exist_ok=True)
 def save(fig, name):
-    fig.tight_layout(); fig.savefig(figdir / name, format="svg"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(figdir / name, format="svg", metadata={"Date": None}); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(7, 3.6))
 cities = list(kpis)

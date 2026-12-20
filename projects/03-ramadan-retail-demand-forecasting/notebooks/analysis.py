@@ -24,6 +24,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["svg.hashsalt"] = "ormita-analytics-lab"
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -415,7 +416,7 @@ def main():
     for s, e, _ in RAMADAN_WINDOWS[:3]:
         ax.axvspan(s, e, color=AMBER, alpha=0.25)
     ax.set_ylabel("Units / week"); ax.set_title("Weekly units, Ramadan shaded (simulated)", loc="left")
-    fig.tight_layout(); fig.savefig(FIGURES_DIR / "weekly_demand_ramadan.svg", format="svg"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(FIGURES_DIR / "weekly_demand_ramadan.svg", format="svg", metadata={"Date": None}); plt.close(fig)
 
     cats_sorted = sorted(categories, key=lambda c: uplift[c]["ramadan_uplift"])
     fig, ax = plt.subplots(figsize=(7.5, 4))
@@ -423,7 +424,7 @@ def main():
     ax.barh(cats_sorted, vals, color=[TEAL if v >= 0 else RED for v in vals])
     ax.axvline(0, color=NAVY, lw=0.8); ax.set_xlabel("Ramadan median daily units vs baseline (%)")
     ax.set_title("Ramadan uplift by category (simulated)", loc="left")
-    fig.tight_layout(); fig.savefig(FIGURES_DIR / "ramadan_uplift_by_category.svg", format="svg"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(FIGURES_DIR / "ramadan_uplift_by_category.svg", format="svg", metadata={"Date": None}); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(8.5, 3.6))
     ax.plot(daily_fc.date, daily_fc.units_sold, color=SKY, label="Actual")
@@ -432,7 +433,7 @@ def main():
     ax.axvspan(pd.Timestamp("2025-03-01"), pd.Timestamp("2025-03-29"), color=AMBER, alpha=0.18)
     ax.set_ylabel("Units / day"); ax.legend(frameon=False, fontsize=8)
     ax.set_title("Ramadan 2025 hold-out: forecast vs actual (simulated)", loc="left")
-    fig.tight_layout(); fig.savefig(FIGURES_DIR / "forecast_vs_actual.svg", format="svg"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(FIGURES_DIR / "forecast_vs_actual.svg", format="svg", metadata={"Date": None}); plt.close(fig)
 
     fig, axes = plt.subplots(3, 1, figsize=(9, 5.4), sharex=True)
     axes[0].plot(daily_total.index, daily_total.values, color=SKY, lw=0.7)
@@ -443,7 +444,7 @@ def main():
     for ax in axes:
         for s, e, _ in RAMADAN_WINDOWS[:3]:
             ax.axvspan(s, e, color=AMBER, alpha=0.15)
-    fig.tight_layout(); fig.savefig(FIGURES_DIR / "decomposition.svg", format="svg"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(FIGURES_DIR / "decomposition.svg", format="svg", metadata={"Date": None}); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(8.5, 3.8))
     x = np.arange(len(categories))
@@ -452,7 +453,7 @@ def main():
     ax.set_xticks(x); ax.set_xticklabels([c.split(" &")[0] for c in categories], rotation=25, ha="right", fontsize=8)
     ax.set_ylabel("Service level (%)"); ax.set_ylim(0, 105); ax.legend(frameon=False, fontsize=8)
     ax.set_title("Inventory policy simulation, Ramadan 2025 (simulated)", loc="left")
-    fig.tight_layout(); fig.savefig(FIGURES_DIR / "inventory_service_level.svg", format="svg"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(FIGURES_DIR / "inventory_service_level.svg", format="svg", metadata={"Date": None}); plt.close(fig)
 
     # ---- Payload --------------------------------------------------------------
     payload = dict(

@@ -1,8 +1,6 @@
-pandas>=2.2
-numpy>=1.26
-matplotlib>=3.8
-seaborn>=0.13
-scipy>=1.12
-scikit-learn>=1.4
-plotly>=5.20
-jupyter>=1.0
+# Pinned to the versions the pipelines were last run and verified with (Python 3.12).
+pandas==3.1.2
+numpy==2.5.5
+matplotlib==3.11.2
+scipy==1.18.1
+scikit-learn==1.10.0

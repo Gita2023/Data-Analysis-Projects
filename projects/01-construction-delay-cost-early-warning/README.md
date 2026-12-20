@@ -1,10 +1,24 @@
 # 01 — Construction Delay & Cost Early Warning
 
+## At a glance
+
+**Headline finding:** 65.0% of simulated projects finished late and 56.9% over budget; midpoint progress was the strongest early-warning signal (Spearman ρ = −0.71).
+
+**Data:** Simulated (benchmark-calibrated). Simulated layers are labelled simulated everywhere they appear and are never presented as a real company's data.
+
+**Decision:** Review projects at midpoint against progress, change-order and material-delay triggers, not at month-end.
+
+**SQL:** [sql/kpi_queries.sql](sql/kpi_queries.sql) (run `python sql/run_sql.py`) · **Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/01-construction-delay-cost-early-warning/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/01-construction-delay-cost-early-warning/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md)
+
+![Construction Delay & Cost Early Warning — headline figure](reports/figures/delay_distribution.svg)
+
+> **Sensitivity — what is assumed vs robust:** The AUC 0.97 early-warning score is an upper bound: midpoint progress in the generator is partly derived from final delay, so a real deployment must re-estimate it on completed-project history. Driver rankings are more robust than the headline AUC.
+
 **Can we see a Saudi construction project going late and over budget early enough to act — and what drives it?**
 
 > Status: ✅ Complete · Data: **clearly labelled simulated portfolio** (160 projects), benchmarked against published Saudi construction studies · Stack: Python (pandas, SciPy, scikit-learn, matplotlib), standalone HTML dashboard
 >
-> **Dashboard:** open [`dashboard/index.html`](dashboard/index.html) in any browser — works offline, no server. Every number on it is injected by the analysis code from [`reports/results.json`](reports/results.json), so dashboard and code cannot drift apart.
+> **Dashboard:** [open the live dashboard](https://gita2023.github.io/Data-Analysis-Projects/projects/01-construction-delay-cost-early-warning/dashboard/) or [`dashboard/index.html`](dashboard/index.html) locally — works offline, no server. Every number on it is injected by the analysis code from [`reports/results.json`](reports/results.json), so dashboard and code cannot drift apart.
 
 ## The problem
 

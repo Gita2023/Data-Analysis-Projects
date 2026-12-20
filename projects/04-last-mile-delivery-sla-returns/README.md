@@ -1,5 +1,19 @@
 # Project 4 — Last-Mile Delivery SLA & Returns
 
+## At a glance
+
+**Headline finding:** On-time delivery was 62.3%; COD orders failed at 19.5% vs 6.7% prepaid, and the top 3 failure reasons caused 72% of failures.
+
+**Data:** Simulated. Simulated layers are labelled simulated everywhere they appear and are never presented as a real company's data.
+
+**Decision:** Score orders before dispatch, fix address/COD checks pre-dispatch, and price prepaid incentives by break-even — a blanket discount did not pay.
+
+**SQL:** [sql/kpi_queries.sql](sql/kpi_queries.sql) (run `python sql/run_sql.py`) · **Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/04-last-mile-delivery-sla-returns/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/04-last-mile-delivery-sla-returns/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md)
+
+![Last-Mile Delivery SLA & Returns — headline figure](reports/figures/cod_vs_prepaid.svg)
+
+> **Sensitivity — what is assumed vs robust:** Failure rates are simulated; the pre-dispatch scoring design and break-even test are the deliverable. A blanket prepaid discount failing under stated assumptions is a genuine negative result, not a tuning artefact.
+
 **Pain:** In Saudi e-commerce the last mile is where margin dies — COD refusals,
 incomplete addresses, remote zones and peak-period overload turn paid orders
 into three-attempt losses. **Evidence → decision → impact** is the frame of

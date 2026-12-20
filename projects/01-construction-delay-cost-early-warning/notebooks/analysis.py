@@ -23,6 +23,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["svg.hashsalt"] = "ormita-analytics-lab"
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -459,7 +460,7 @@ def save_figures(df: pd.DataFrame, corr: list[dict], sector_rows: list[dict]) ->
     ax.legend(frameon=False)
     fig.tight_layout()
     p = FIGURES_DIR / "delay_distribution.svg"
-    fig.savefig(p, format="svg")
+    fig.savefig(p, format="svg", metadata={"Date": None})
     plt.close(fig)
     saved.append(str(p.relative_to(PROJECT_DIR)))
 
@@ -474,7 +475,7 @@ def save_figures(df: pd.DataFrame, corr: list[dict], sector_rows: list[dict]) ->
         ax.text(v + 0.4, i, f"{v:.1f}%", va="center", fontsize=9)
     fig.tight_layout()
     p = FIGURES_DIR / "median_delay_by_sector.svg"
-    fig.savefig(p, format="svg")
+    fig.savefig(p, format="svg", metadata={"Date": None})
     plt.close(fig)
     saved.append(str(p.relative_to(PROJECT_DIR)))
 
@@ -488,7 +489,7 @@ def save_figures(df: pd.DataFrame, corr: list[dict], sector_rows: list[dict]) ->
     ax.set_title("What moves with delay? (rank correlation, simulated data)")
     fig.tight_layout()
     p = FIGURES_DIR / "delay_correlations.svg"
-    fig.savefig(p, format="svg")
+    fig.savefig(p, format="svg", metadata={"Date": None})
     plt.close(fig)
     saved.append(str(p.relative_to(PROJECT_DIR)))
 
@@ -503,7 +504,7 @@ def save_figures(df: pd.DataFrame, corr: list[dict], sector_rows: list[dict]) ->
     ax.set_title("Late projects usually cost more (red = severe delay)")
     fig.tight_layout()
     p = FIGURES_DIR / "delay_vs_cost.svg"
-    fig.savefig(p, format="svg")
+    fig.savefig(p, format="svg", metadata={"Date": None})
     plt.close(fig)
     saved.append(str(p.relative_to(PROJECT_DIR)))
     return saved

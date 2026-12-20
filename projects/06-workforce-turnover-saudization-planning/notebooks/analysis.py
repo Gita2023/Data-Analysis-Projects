@@ -10,6 +10,7 @@ import numpy as np, pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+plt.rcParams["svg.hashsalt"] = "ormita-analytics-lab"
 from scipy import stats
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
@@ -18,8 +19,8 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 
 ROOT=Path(__file__).resolve().parents[1]; END=pd.Timestamp('2025-12-31')
-plt.rcParams.update({'figure.facecolor':'#12293f','axes.facecolor':'#12293f','text.color':'#f1f5f9',
- 'axes.labelcolor':'#f1f5f9','xtick.color':'#a8bdd1','ytick.color':'#a8bdd1','axes.edgecolor':'#274b6d','savefig.facecolor':'#12293f'})
+plt.rcParams.update({'figure.facecolor':'white','axes.facecolor':'white','text.color':'#0f2a43',
+ 'axes.labelcolor':'#0f2a43','xtick.color':'#475569','ytick.color':'#475569','axes.edgecolor':'#274b6d','savefig.facecolor':'white'})
 TEAL,BLUE,AMBER='#2dd4bf','#38bdf8','#fbbf24'
 
 raw=pd.read_csv(ROOT/'data/employees_simulated.csv',parse_dates=['hire_date','exit_date'])
@@ -161,21 +162,21 @@ fig,ax=plt.subplots(figsize=(7,4))
 for y,c in cohorts.items():
     xs=[0,3,6,12,24]; ys=[100]+[c['retention'][str(t)] for t in (3,6,12,24)]
     ax.plot(xs,ys,marker='o',label=f'{y} cohort (n={c["n"]})')
-ax.set_xlabel('Months since hire'); ax.set_ylabel('Retention % (Kaplan-Meier)'); ax.legend(facecolor='#12293f'); ax.grid(alpha=.25)
-fig.tight_layout(); fig.savefig(ROOT/'reports/figures/retention_curves.svg'); plt.close(fig)
+ax.set_xlabel('Months since hire'); ax.set_ylabel('Retention % (Kaplan-Meier)'); ax.legend(facecolor='white'); ax.grid(alpha=.25)
+fig.tight_layout(); fig.savefig(ROOT/'reports/figures/retention_curves.svg', metadata={"Date": None}); plt.close(fig)
 fig,ax=plt.subplots(figsize=(7,4)); ds=sorted(dept_ret,key=lambda d:-dept_ret[d]['early12_pct'])
 ax.barh(ds,[dept_ret[d]['early12_pct'] for d in ds],color=TEAL); ax.set_xlabel('Early exit <12m %')
-fig.tight_layout(); fig.savefig(ROOT/'reports/figures/early_exit_by_department.svg'); plt.close(fig)
+fig.tight_layout(); fig.savefig(ROOT/'reports/figures/early_exit_by_department.svg', metadata={"Date": None}); plt.close(fig)
 fig,ax=plt.subplots(figsize=(7,4))
 ax.plot(range(len(snap)),snap.ratio_pct,color=BLUE,marker='o',ms=3,label='Actual (simulated history)')
 for sc,col in zip(scenarios,[AMBER,TEAL,'#f472b6']):
     ax.plot(range(len(snap)-1,len(snap)+12),[snap.ratio_pct.iloc[-1]]+[s['ratio_pct'] for s in sc['series']],'--',color=col,label=sc['name'])
-for lab,v in thresholds.items(): ax.axhline(v,color='#64748b',ls=':',lw=1); ax.text(0,v+.4,lab,fontsize=7,color='#a8bdd1')
-ax.set_ylabel('Saudization ratio %'); ax.legend(facecolor='#12293f',fontsize=7); ax.grid(alpha=.25)
-fig.tight_layout(); fig.savefig(ROOT/'reports/figures/saudization_ratio_scenarios.svg'); plt.close(fig)
+for lab,v in thresholds.items(): ax.axhline(v,color='#64748b',ls=':',lw=1); ax.text(0,v+.4,lab,fontsize=7,color='#475569')
+ax.set_ylabel('Saudization ratio %'); ax.legend(facecolor='white',fontsize=7); ax.grid(alpha=.25)
+fig.tight_layout(); fig.savefig(ROOT/'reports/figures/saudization_ratio_scenarios.svg', metadata={"Date": None}); plt.close(fig)
 fig,ax=plt.subplots(figsize=(7,4)); items=sorted(top_odds.items(),key=lambda kv:kv[1])
 ax.barh([k.replace('_',' ') for k,_ in items],[v for _,v in items],color=BLUE); ax.axvline(1,color=AMBER)
-ax.set_xlabel('Odds ratio for early exit (<12m)'); fig.tight_layout(); fig.savefig(ROOT/'reports/figures/early_exit_odds_ratios.svg'); plt.close(fig)
+ax.set_xlabel('Odds ratio for early exit (<12m)'); fig.tight_layout(); fig.savefig(ROOT/'reports/figures/early_exit_odds_ratios.svg', metadata={"Date": None}); plt.close(fig)
 
 # Dashboard injection
 dash=ROOT/'dashboard/index.html'

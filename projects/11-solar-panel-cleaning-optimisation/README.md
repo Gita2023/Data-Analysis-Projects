@@ -1,5 +1,19 @@
 # Solar Panel Cleaning Optimisation
 
+## At a glance
+
+**Headline finding:** Monthly cleaning lost 4.58% of yield to soiling (SAR 2.95M/year) at the simulated 300 MWp plant driven by real NASA POWER weather; the optimised seasonal schedule gained SAR 748,439/year vs monthly.
+
+**Data:** Mixed: real NASA POWER weather + simulated plant. Simulated layers are labelled simulated everywhere they appear and are never presented as a real company's data.
+
+**Decision:** Clean on a seasonal interval (≈11 days in spring, ≈25 in winter), not a fixed monthly calendar.
+
+**Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/11-solar-panel-cleaning-optimisation/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/11-solar-panel-cleaning-optimisation/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md)
+
+![Solar Panel Cleaning Optimisation — headline figure](reports/figures/cost_curve.svg)
+
+> **Sensitivity — what is assumed vs robust:** Irradiance is real; soiling rates, cleaning cost and tariff are stated assumptions, and the optimum moves from 23 days at SAR 60/MWh to 9 days at SAR 300/MWh — see the sensitivity analysis before quoting a single interval.
+
 **Problem:** dust soiling cuts a desert solar plant's output every day between cleans, while each wet clean costs money and scarce water. Clean too rarely and energy leaks; clean too often and water and money leak. The right interval depends on season, dust, tariff and water price — this project computes it instead of guessing a fixed calendar.
 
 **Data honesty:** irradiance, temperature, wind, humidity and rainfall are **real** NASA POWER daily data for four Saudi sites (Sakaka, Riyadh, NEOM area, Jeddah), 2023–2025, retrieved 2026-12-20 with the request URL on every row. Plant operations are **simulated** for one fictional 300 MWp plant at the Sakaka coordinates, driven by that real weather series, under stated assumptions (seed 42). No real plant or operator data. See `data/README.md`.

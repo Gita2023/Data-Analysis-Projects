@@ -17,6 +17,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["svg.hashsalt"] = "ormita-analytics-lab"
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -454,7 +455,7 @@ for i, s in enumerate(STAGES):
 ax.set_xlabel("Mean days, FNOL to payment (simulated)")
 ax.set_title("Where the settlement clock goes, by claim type")
 ax.legend(fontsize=8, loc="lower right", frameon=False)
-fig.tight_layout(); fig.savefig(FIG / "stage_clock_by_type.svg"); plt.close(fig)
+fig.tight_layout(); fig.savefig(FIG / "stage_clock_by_type.svg", metadata={"Date": None}); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(9, 4.2))
 labels = [p["stage"] for p in pareto]
@@ -466,7 +467,7 @@ ax2.set_ylim(0, 105); ax2.set_ylabel("Cumulative share of stage-days (%)")
 ax.set_ylabel("Share of all stage-days (%)")
 ax.set_title("Bottleneck Pareto: share of the settlement clock by stage (simulated)")
 plt.setp(ax.get_xticklabels(), rotation=22, ha="right", fontsize=8)
-fig.tight_layout(); fig.savefig(FIG / "bottleneck_pareto.svg"); plt.close(fig)
+fig.tight_layout(); fig.savefig(FIG / "bottleneck_pareto.svg", metadata={"Date": None}); plt.close(fig)
 
 fig, axes = plt.subplots(1, 2, figsize=(9, 4.2), sharey=True)
 for ax, key, title in [(axes[0], "by_type", "By claim type"),
@@ -479,7 +480,7 @@ for ax, key, title in [(axes[0], "by_type", "By claim type"),
     ax.legend(fontsize=8, frameon=False)
 axes[0].set_ylabel("Claims still unsettled (%)")
 fig.suptitle("Time-to-settle survival curves, Kaplan-Meier (simulated)")
-fig.tight_layout(); fig.savefig(FIG / "survival_curves.svg"); plt.close(fig)
+fig.tight_layout(); fig.savefig(FIG / "survival_curves.svg", metadata={"Date": None}); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(9, 4.2))
 seg_labels = [f"type: {t}" for t in by_type] + [f"channel: {c}" for c in by_channel]
@@ -488,7 +489,7 @@ seg_vals = [v["sla_breach_pct"] for v in by_type.values()] + \
 ax.barh(seg_labels, seg_vals, color="#b45309")
 ax.set_xlabel("SLA breach % vs stated internal targets (simulated)")
 ax.set_title("SLA breach by claim type and intake channel")
-fig.tight_layout(); fig.savefig(FIG / "sla_breach_segments.svg"); plt.close(fig)
+fig.tight_layout(); fig.savefig(FIG / "sla_breach_segments.svg", metadata={"Date": None}); plt.close(fig)
 
 # --- Assemble results, write JSON, inject dashboard ---
 results = dict(

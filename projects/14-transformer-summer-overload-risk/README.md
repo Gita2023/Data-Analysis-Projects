@@ -1,5 +1,19 @@
 # Transformer Summer Overload Risk
 
+## At a glance
+
+**Headline finding:** Simulated units overloaded at least once in summer rose from 4.6% (2023) to 16.2% (2025); the hottest decile caused 92.0% of thermal ageing.
+
+**Data:** Mixed: published aggregates + real NASA POWER temperature + simulated fleet. Simulated layers are labelled simulated everywhere they appear and are never presented as a real company's data.
+
+**Decision:** Rank units before June on last-summer loading, ageing and customers affected; uprate the chronic tail, transfer load where topology allows, inspect for failure risk.
+
+**Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/14-transformer-summer-overload-risk/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/14-transformer-summer-overload-risk/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md)
+
+![Transformer Summer Overload Risk — headline figure](reports/figures/thermal_ageing.svg)
+
+> **Sensitivity — what is assumed vs robust:** Read the scenario table carefully: targeted inspection 'avoids' 1.02 expected failures for SAR 325k only because the generator assumes inspection cuts failure risk by 30% — that effect is assumed, not measured. The combined programme (SAR 3.31M/year plus SAR 2.66M capex) avoids a similar 1.01 expected failures but also cuts overloaded units from 100 to 27, which inspection does not. Overload-reduction measures barely move expected failures in this generator because failures are driven mainly by age/inspection hazard, not loading alone. Treat inspection as a reliability lever whose value depends entirely on the assumed risk reduction, and capacity measures as the overload lever.
+
 **Problem:** Saudi summer peak is set by air conditioning, and it lands on roughly 700,000 distribution transformers. National peak grew 5.8% in 2024 and a reported 3% in 2025 — but overloads do not spread evenly across the fleet. They concentrate on a minority of units, on the hottest days, in the evening residential peak. The asset-management question is not "is the fleet loaded?" but "which transformers overload first, how much insulation life does one hot summer burn, and which intervention buys the most risk reduction per riyal — load transfer, uprating, demand response, or targeted inspection?"
 
 **Data honesty:** published aggregates are **real** — 42 figures transcribed 2026-12-20 from the Saudi Electricity Company FY2024 earnings release and GASTAT energy statistics (primary sources opened), plus Saudi Energy FY2025 results and smart-meter statements via secondary reporting, flagged per row (`data/published_aggregates.csv`). Daily temperature is **real** NASA POWER reanalysis for Riyadh, Jeddah and Dammam, 2023–2025. The transformer fleet is **simulated**: 480 fictional units (160 per city, 216.1 MVA, ~42,945 customers) simulated at daily-peak resolution 2023–2025, seed 42, driven by the real temperature series. No public unit-level Saudi transformer loading data was found, so no simulated overload, ageing or failure number may be quoted as Saudi Energy performance. See `data/README.md`.
@@ -65,6 +79,8 @@ Baseline scales summer-2025 unit peaks by +5.6% (one year of growth plus +1°C h
 | Targeted inspection top 50 (SAR 6,500/unit, −30% failure risk on treated) | 100 | 0 | **8.02** | SAR 325k | — (1.02 failures avoided) |
 | Combined (DR + uprate + transfer) | **27 (5.6%)** | **73** | 8.03 | SAR 3.31m | SAR 45,402 |
 
+**How to read this table (assumption warning).** Targeted inspection avoids 1.02 expected failures for SAR 325k, about the same failure reduction as the combined programme (1.01) at SAR 3.31M/year plus SAR 2.66M capex — but that inspection benefit is *assumed* (a 30% failure-risk reduction on treated units in the generator), not measured. The combined programme additionally cuts overloaded units from 100 to 27; inspection cuts none. Overload-reduction measures barely change expected failures here because the generator's failure hazard is driven mainly by age and inspection status, not loading alone. So: inspection is a reliability lever whose ranking collapses if the true risk reduction is smaller, and capacity measures are the overload lever. Do not quote the inspection row as evidence without field data on inspection effectiveness.
+
 The ranking is the insight: **uprating the ranked top 20 is by far the cheapest overload reduction per riyal** because risk is concentrated — but it only removes 15 of 100 overloaded units, so it cannot be the whole programme. Load transfer removes the most units per programme (48) at mid cost, *where feeder ties and neighbour headroom exist* — topology feasibility is the real constraint the simulation assumes away. Demand response is the most expensive per overloaded unit avoided at the stated price, though it also cuts system peak (value not credited here). Targeted inspection does nothing for loading and the most for expected failures per riyal — it is a reliability lever, not a capacity lever. The combined programme gets overload down to 5.6% of units; the residual 27 are the next capital cycle's list.
 
 ## Asset-management playbook
@@ -91,5 +107,6 @@ Python (pandas, NumPy, SciPy, scikit-learn, matplotlib); real open-data integrat
 python data/generate_data.py     # NASA POWER fetch + simulated fleet (seed 42)
 python notebooks/analysis.py     # cleaning, KPIs, ageing, forecast, risk model,
                                  # scenarios, figures, results.json, dashboard data
-# then open dashboard/index.html in any browser (works offline)
+# live dashboard: https://gita2023.github.io/Data-Analysis-Projects/projects/14-transformer-summer-overload-risk/dashboard/
+# or open dashboard/index.html locally (works offline)
 ```

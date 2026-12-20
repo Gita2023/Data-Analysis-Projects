@@ -1,5 +1,19 @@
 # Motor Claims Settlement Clock
 
+## At a glance
+
+**Headline finding:** Median FNOL→payment was 15.7 days (p90 30.3) in the simulated claim lifecycle; parts wait was the largest bottleneck and import-parts claims took 24.1 vs 12.5 days in-stock.
+
+**Data:** Mixed: published aggregates + simulated claim lifecycle. Simulated layers are labelled simulated everywhere they appear and are never presented as a real company's data.
+
+**Decision:** Attack parts availability and inspection-evidence quality first; the combined scenario cut median settlement to 12.2 days and SLA breach to 4.5%.
+
+**Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/13-motor-claims-settlement-clock/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/13-motor-claims-settlement-clock/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md)
+
+![Motor Claims Settlement Clock — headline figure](reports/figures/bottleneck_pareto.svg)
+
+> **Sensitivity — what is assumed vs robust:** No published Saudi stage-level settlement distribution exists, so stage times are simulated and must not be quoted as market performance. Operations only: no fraud, pricing or driver profiling.
+
 **Problem:** Saudi motor insurance is growing and losing money at the same time, and customers feel the claims process first. The operations question is not "how long does settlement take on average?" — it is "where does the clock actually stall — inspection, estimate approval, workshop queue, parts, repair or payment — and which lever buys the most cycle time per riyal?" Averages hide the answer: a glass claim, a cash-settled third-party claim and a dealer-repair own-damage claim waiting on imported parts are three different operations wearing one label.
 
 **Scope:** operations only. No fraud detection, no underwriting or pricing model, and no driver characteristics (nationality, gender, age) anywhere in the data or the model. Claim amount is used only as an operations workload band.

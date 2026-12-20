@@ -1,5 +1,19 @@
 # Hajj & Umrah Peak-Capacity Planning
 
+## At a glance
+
+**Headline finding:** Simulated peak demand reached 12,182 guests/day at Hajj vs 4,204 normal; night-shift check-in was the bottleneck (34 desks needed at 01:00 vs 18 rostered).
+
+**Data:** Mixed: published aggregates + simulated operations. Simulated layers are labelled simulated everywhere they appear and are never presented as a real company's data.
+
+**Decision:** Staff the 01:00 check-in peak or move 40% of guests to digital pre-check-in; buses were not the binding constraint.
+
+**Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/10-hajj-umrah-peak-capacity-planning/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/10-hajj-umrah-peak-capacity-planning/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md)
+
+![Hajj & Umrah Peak-Capacity Planning — headline figure](reports/figures/guests_by_period.svg)
+
+> **Sensitivity — what is assumed vs robust:** Capacity arithmetic (Erlang-C) is exact given arrival assumptions; arrival profiles are simulated for a fictional cluster. No pilgrim profiling or nationality modelling is used.
+
 **Problem:** pilgrim-service demand is extremely concentrated. Arrivals, hotel check-in desks, buses and rooms must meet waiting-time limits during Ramadan's last 10 nights and Hajj peak days without unsafe crowding or idle capacity the rest of the season. This project plans that capacity with queueing theory and simulation — serving guests safely and comfortably.
 
 **Data honesty:** published aggregates are real and sourced per row (`data/published_aggregates.csv`, retrieved 2026-12-20). Operational microdata are **simulated** for one fictional operator cluster (18,000 rooms, up to 46 desks, 18 buses) over a synthetic 75-day composite peak season. No real operator or pilgrim data. No pilgrim profiling, no nationality-based modelling — aggregate flows only. See `data/README.md`.

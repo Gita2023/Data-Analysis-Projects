@@ -1,5 +1,19 @@
 # Saudi Ports Throughput Monitor: Gateway Strength, Transshipment Risk
 
+## At a glance
+
+**Headline finding:** Published Mawani throughput was 8.32M TEU in 2025 (+10.6% YoY) but below the 2023 peak; transshipment share fell from 38.3% to 23.2% while gateway cargo grew 22.7% (2023–2025).
+
+**Data:** Mixed: published Mawani aggregates + simulated port layer. Simulated layers are labelled simulated everywhere they appear and are never presented as a real company's data.
+
+**Decision:** Plan capacity on durable gateway growth, not headline TEU, and stress-test transshipment recovery and further loss.
+
+**Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/09-saudi-ports-throughput-monitor/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/09-saudi-ports-throughput-monitor/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md)
+
+![Saudi Ports Throughput Monitor — headline figure](reports/figures/annual_teu_mix.svg)
+
+> **Sensitivity — what is assumed vs robust:** Annual totals, mix and shares are published figures; the monthly port split is a labelled simulated layer reconciled to those totals. The trend model failed across the structural break (MAPE 19.6%) — reported, not hidden.
+
 **Problem.** Mawani container volumes recovered in 2025 — but headline TEU
 growth hides mix risk. Gateway cargo (Saudi imports + exports) follows domestic
 demand; transshipment follows carrier network decisions and can leave quickly,

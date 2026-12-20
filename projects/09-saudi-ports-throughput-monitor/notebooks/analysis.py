@@ -207,15 +207,15 @@ def bar_svg(path, labels, values, title, unit="", color="#2dd4bf"):
     mx = max(values) * 1.15
     bw = (W - 40) / len(values)
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="sans-serif">',
-             f'<rect width="{W}" height="{H}" fill="#0b1c2c"/>',
-             f'<text x="20" y="22" fill="#f1f5f9" font-size="15" font-weight="bold">{title}</text>']
+             f'<rect width="{W}" height="{H}" fill="white"/>',
+             f'<text x="20" y="22" fill="#0f2a43" font-size="15" font-weight="bold">{title}</text>']
     for i, (lab, v) in enumerate(zip(labels, values)):
         h = (H - pad_b - pad_t) * v / mx
         x, y = 20 + i * bw + 5, H - pad_b - h
         parts.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{bw-10:.0f}" height="{h:.0f}" rx="4" fill="{color}"/>')
-        parts.append(f'<text x="{x+(bw-10)/2:.0f}" y="{y-6:.0f}" fill="#f1f5f9" font-size="12" text-anchor="middle">{v:,.1f}{unit}</text>')
+        parts.append(f'<text x="{x+(bw-10)/2:.0f}" y="{y-6:.0f}" fill="#0f2a43" font-size="12" text-anchor="middle">{v:,.1f}{unit}</text>')
         for j, w in enumerate(str(lab).split(" ")):
-            parts.append(f'<text x="{x+(bw-10)/2:.0f}" y="{H-pad_b+16+j*13:.0f}" fill="#a8bdd1" font-size="11" text-anchor="middle">{w}</text>')
+            parts.append(f'<text x="{x+(bw-10)/2:.0f}" y="{H-pad_b+16+j*13:.0f}" fill="#475569" font-size="11" text-anchor="middle">{w}</text>')
     parts.append("</svg>")
     Path(path).write_text("\n".join(parts), encoding="utf-8")
 
@@ -226,8 +226,8 @@ def line_svg(path, series, title):
     lo, hi = allv.min() * 0.92, allv.max() * 1.05
     n = max(len(v) for _, v, _ in series.values())
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="sans-serif">',
-             f'<rect width="{W}" height="{H}" fill="#0b1c2c"/>',
-             f'<text x="20" y="24" fill="#f1f5f9" font-size="15" font-weight="bold">{title}</text>']
+             f'<rect width="{W}" height="{H}" fill="white"/>',
+             f'<text x="20" y="24" fill="#0f2a43" font-size="15" font-weight="bold">{title}</text>']
     for k, (lab, (xs, vs, color)) in enumerate(series.items()):
         pts = " ".join(f"{pad + i*(W-2*pad)/(n-1):.0f},{H-pad-(v-lo)/(hi-lo)*(H-2*pad):.0f}"
                        for i, v in enumerate(vs))
@@ -235,7 +235,7 @@ def line_svg(path, series, title):
         parts.append(f'<text x="{pad+k*230}" y="{H-14}" fill="{color}" font-size="12">{lab}</text>')
     xs = next(iter(series.values()))[0]
     for i in range(0, n, max(1, n // 8)):
-        parts.append(f'<text x="{pad+i*(W-2*pad)/(n-1):.0f}" y="{H-pad+18}" fill="#a8bdd1" font-size="10" text-anchor="middle">{xs[i]}</text>')
+        parts.append(f'<text x="{pad+i*(W-2*pad)/(n-1):.0f}" y="{H-pad+18}" fill="#475569" font-size="10" text-anchor="middle">{xs[i]}</text>')
     parts.append("</svg>")
     Path(path).write_text("\n".join(parts), encoding="utf-8")
 
@@ -257,7 +257,7 @@ line_svg(FIG / "monthly_teu_by_port.svg", {
 nat_fc = [sum(forecast_2026[p]["monthly_teu"][i] for p in forecast_2026) / 1000 for i in range(12)]
 line_svg(FIG / "forecast_2026.svg", {
     "Actual 2025 (simulated layer)": ([f"2025-{m:02d}" for m in range(1, 13)],
-        (national.values[24:] / 1000).tolist(), "#a8bdd1"),
+        (national.values[24:] / 1000).tolist(), "#475569"),
     f"Forecast 2026 ({best_method})": ([f"2026-{m:02d}" for m in range(1, 13)], nat_fc, "#2dd4bf"),
 }, "National monthly TEU: 2025 vs 2026 forecast (thousands)")
 bar_svg(FIG / "port_share_2025.svg",

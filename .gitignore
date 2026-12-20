@@ -5,12 +5,15 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 
-# Data: keep raw/large files out of git; commit generation/download scripts instead
+# Data policy: project datasets under projects/*/data/ ARE committed on purpose,
+# including a few multi-MB simulated CSVs, so reviewers can inspect the exact
+# inputs without rerunning the generators. They are reproducible from
+# data/generate_data.py (fixed seeds) and CI checks that reruns do not change
+# reports/results.json. Everything else data-like stays out:
 data/raw/
-*.csv
-!templates/**/sample*.csv
 *.xlsx
 *.parquet
+!projects/*/data/*.csv
 
 # OS / editors
 .DS_Store

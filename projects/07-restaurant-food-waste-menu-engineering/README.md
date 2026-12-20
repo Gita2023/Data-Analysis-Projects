@@ -1,8 +1,22 @@
 # Project 7 — Restaurant Food Waste & Menu Engineering
 
+## At a glance
+
+**Headline finding:** Waste cost SAR 1.53M/year (11.8% of food purchases) in the simulated 3-branch group; 12 Star items carried 46.4% of revenue and delivery margin was 34.5% vs 62.5% dine-in/takeaway.
+
+**Data:** Simulated. Simulated layers are labelled simulated everywhere they appear and are never presented as a real company's data.
+
+**Decision:** Cut overproduction and plate waste first (56% of the waste bill), protect Stars, and reprice or re-engineer delivery-only items.
+
+**SQL:** [sql/kpi_queries.sql](sql/kpi_queries.sql) (run `python sql/run_sql.py`) · **Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/07-restaurant-food-waste-menu-engineering/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/07-restaurant-food-waste-menu-engineering/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md)
+
+![Restaurant Food Waste & Menu Engineering — headline figure](reports/figures/waste_by_reason.svg)
+
+> **Sensitivity — what is assumed vs robust:** Savings are labelled scenarios (a 20% waste cut ≈ SAR 307k/year under stated assumptions), never guaranteed. Menu-engineering classes depend on the simulated cost structure; rerun on real POS and waste logs.
+
 This project doubles as a service demo for Saudi
 restaurants and cafés: an owner should see money saved, not just charts.
-See [FREELANCE_SERVICE.md](FREELANCE_SERVICE.md) for the one-page offer.
+See [service one-pager](../../docs/RESTAURANT_ANALYTICS_SERVICE.md) for the one-page offer.
 
 > ⚠ **Simulated data.** A fictional 3-branch group (Riyadh / Jeddah / Dammam), 50 menu
 > items, 12 months of daily item sales (54,710 clean rows) and a daily waste log
@@ -15,7 +29,7 @@ Restaurant margins are thin, and three leaks hide in plain sight: food thrown aw
 menu items that sell without earning (or earn without selling), and delivery-app
 commissions quietly taking a quarter-plus of delivery revenue. A published
 family-restaurant study found ≥20% of served food wasted (source in
-`docs/PROJECT_IDEAS_PHASE2.md`). Most operators have no daily waste log by reason,
+`docs/PROJECT_IDEAS.md`). Most operators have no daily waste log by reason,
 so nobody owns the number.
 
 ## Questions

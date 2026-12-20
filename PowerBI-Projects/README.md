@@ -1,8 +1,12 @@
-Visualizing Sales Insights with Adventure Works Dataset
+# Power BI Projects (earlier course work — archive)
 
-In my Power BI project, I took on the challenge of generating interactive visualizations to communicate sales insights simply and effectively using the Adventure Works sales dataset. Here are some highlights of what I accomplished:
-- Created interactive filters with slicers for product category and payment method fields, enhancing user experience and enabling dynamic exploration of data.
-- Developed a stacked column chart to visualize Order Total by Product Size and category, providing a comprehensive view of sales performance across different product segments.
-- Crafted a donut chart to showcase Order Total share by Product Subcategory, allowing for a quick and intuitive understanding of sales distribution.
-- Built a table displaying the top 10 products by Order Total, facilitating easy identification of high-performing products.
+Earlier Power BI course dashboards, kept as a learning record. Datasets here
+are tutorial data (including Adventure Works), not real company data.
 
+- `P2/`, `P3/`, `P4/` — course dashboard projects (.pbix files with their
+  source workbooks and notes)
+
+Current portfolio work is in [`../projects/`](../projects/README.md):
+fourteen Saudi-market projects with Python, statistics, SQL and live HTML
+dashboards. A Power BI rebuild of one of those projects is the planned bridge
+between this archive and the current portfolio.

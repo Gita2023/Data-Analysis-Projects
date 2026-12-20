@@ -10,6 +10,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["svg.hashsalt"] = "ormita-analytics-lab"
 from scipy import stats
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
@@ -20,7 +21,7 @@ from sklearn.metrics import roc_auc_score, accuracy_score, precision_score, reca
 PROJECT = Path(__file__).resolve().parents[1]
 DATA, REPORTS, FIG = PROJECT/"data", PROJECT/"reports", PROJECT/"reports"/"figures"
 FIG.mkdir(parents=True, exist_ok=True)
-NAVY, TEAL, AMBER, RED, GREY = "#12293f", "#0d9488", "#d97706", "#dc2626", "#64748b"
+NAVY, TEAL, AMBER, RED, GREY = "white", "#0d9488", "#d97706", "#dc2626", "#64748b"
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": GREY, "axes.labelcolor": NAVY,
                      "text.color": NAVY, "xtick.color": NAVY, "ytick.color": NAVY})
 
@@ -31,7 +32,7 @@ def wilson(k, n, z=1.96):
     return (float(c-h), float(c+h))
 
 def save(fig, name):
-    fig.tight_layout(); fig.savefig(FIG/name, format="svg"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(FIG/name, format="svg", metadata={"Date": None}); plt.close(fig)
 
 # ---------- 1-3. Load, quality, cleaning ----------
 raw = pd.read_csv(DATA/"orders_simulated.csv", parse_dates=["order_date", "promised_date", "delivery_date"])

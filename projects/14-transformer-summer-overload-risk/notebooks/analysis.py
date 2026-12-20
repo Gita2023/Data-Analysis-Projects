@@ -19,6 +19,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["svg.hashsalt"] = "ormita-analytics-lab"
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -530,7 +531,7 @@ ax2 = ax1.twinx()
 ax2.plot(monthly_series.month, monthly_series.mean_tmax, color="#1d4ed8", lw=1.5)
 ax2.set_ylabel("Mean daily Tmax, 3 cities (C, NASA POWER real)")
 ax1.set_title("Monthly fleet peak vs temperature, 2023-2025")
-fig.tight_layout(); fig.savefig(FIG / "monthly_peak_temperature.svg"); plt.close(fig)
+fig.tight_layout(); fig.savefig(FIG / "monthly_peak_temperature.svg", metadata={"Date": None}); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(7.5, 3.6))
 ax.hist(s25.max_lf, bins=np.arange(30, 145, 5), color="#b45309", alpha=0.85,
@@ -541,7 +542,7 @@ ax.axvline(100, color="#991b1b", ls="--", label="100% rating")
 ax.set_xlabel("Daily-peak load factor (% of rating)")
 ax.set_ylabel("Transformers"); ax.legend()
 ax.set_title("Load-factor distribution: summer tail crosses rating")
-fig.tight_layout(); fig.savefig(FIG / "load_factor_distribution.svg"); plt.close(fig)
+fig.tight_layout(); fig.savefig(FIG / "load_factor_distribution.svg", metadata={"Date": None}); plt.close(fig)
 
 fig, axes = plt.subplots(1, 2, figsize=(9, 3.6), sharey=True)
 for ax, table, title in [(axes[0], by_mix, "By dominant customer mix"),
@@ -552,7 +553,7 @@ for ax, table, title in [(axes[0], by_mix, "By dominant customer mix"),
     ax.set_title(title); ax.tick_params(axis="x", rotation=20, labelsize=8)
 axes[0].set_ylabel("Median equivalent ageing hours, summer 2025")
 fig.suptitle("Thermal ageing consumed in one summer (simplified model)")
-fig.tight_layout(); fig.savefig(FIG / "thermal_ageing.svg"); plt.close(fig)
+fig.tight_layout(); fig.savefig(FIG / "thermal_ageing.svg", metadata={"Date": None}); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(8.5, 3.8))
 sc = scenarios[1:]
@@ -563,7 +564,7 @@ for i, s in enumerate(sc):
             f"SAR {s['annual_cost_sar']/1e6:.2f}m/yr", va="center", fontsize=9)
 ax.set_xlabel("Overloaded units avoided vs 2026 baseline (simulated scenario)")
 ax.set_title("Intervention scenarios: risk reduction and annual cost")
-fig.tight_layout(); fig.savefig(FIG / "scenario_risk_reduction.svg"); plt.close(fig)
+fig.tight_layout(); fig.savefig(FIG / "scenario_risk_reduction.svg", metadata={"Date": None}); plt.close(fig)
 
 (ROOT / "reports/results.json").write_text(
     json.dumps(results, indent=1, ensure_ascii=False), encoding="utf-8")

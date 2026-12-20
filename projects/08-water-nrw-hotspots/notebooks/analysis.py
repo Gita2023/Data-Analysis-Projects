@@ -15,6 +15,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["svg.hashsalt"] = "ormita-analytics-lab"
 from scipy import stats
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, r2_score
@@ -24,14 +25,14 @@ from sklearn.preprocessing import StandardScaler
 ROOT = Path(__file__).resolve().parents[1]
 plt.rcParams.update(
     {
-        "figure.facecolor": "#12293f",
-        "axes.facecolor": "#12293f",
-        "text.color": "#f1f5f9",
-        "axes.labelcolor": "#f1f5f9",
-        "xtick.color": "#a8bdd1",
-        "ytick.color": "#a8bdd1",
+        "figure.facecolor": "white",
+        "axes.facecolor": "white",
+        "text.color": "#0f2a43",
+        "axes.labelcolor": "#0f2a43",
+        "xtick.color": "#475569",
+        "ytick.color": "#475569",
         "axes.edgecolor": "#274b6d",
-        "savefig.facecolor": "#12293f",
+        "savefig.facecolor": "white",
         "font.size": 10,
     }
 )
@@ -360,7 +361,7 @@ results = dict(
 # ---------- figures (SVG) ----------
 def save(fig, name):
     fig.tight_layout()
-    fig.savefig(FIG / name, format="svg")
+    fig.savefig(FIG / name, format="svg", metadata={"Date": None})
     plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(7, 4.2))
@@ -397,7 +398,7 @@ fig, ax = plt.subplots(figsize=(7, 4.4))
 eff = effects[::-1]
 ax.barh([d["feature"] for d in eff], [d["effect"] for d in eff],
         color=[RED if d["effect"] >= 0 else TEAL for d in eff])
-ax.axvline(0, color="#a8bdd1", linewidth=1)
+ax.axvline(0, color="#475569", linewidth=1)
 ax.set_xlabel("Effect on real losses (L/connection/day per +1 SD)")
 ax.set_title("Leakage driver model — standardised effects (simulated)")
 save(fig, "driver_effects.svg")
