@@ -1,0 +1,692 @@
+{
+ "published": true,
+ "simulated_layer": true,
+ "period_published_annual": "2022-2025",
+ "cleaning_log": [
+  "Simulated port-month rows raw: 183",
+  "After de-duplication: 180",
+  "Fixed 1 TEU x10 typo(s) via port-median rule",
+  "Imputed 2 missing dwell_days with port median",
+  "Published annual residuals (total - components): [0, 0, 0, 0]",
+  "2025 monthly sum 8,306,639 vs annual 8,317,235 (diff 10,596, release revisions)",
+  "Flagged monthly residuals >1,000 TEU: [{'month': '2024-02', 'total_teu': 561484, 'residual': -40000.0}, {'month': '2025-10', 'total_teu': 709393, 'residual': 128515.0}]",
+  "Simulated annual reconciliation diff vs published: {2023: 0, 2024: 1, 2025: -3}"
+ ],
+ "kpis": {
+  "total_teu_2025": 8317235,
+  "total_yoy_2025_pct": 10.582324399512522,
+  "transshipment_teu_2025": 1927348,
+  "transshipment_share_2025_pct": 23.17294148836723,
+  "transshipment_share_2023_pct": 38.34186864455658,
+  "gateway_teu_2025": 6389887,
+  "gateway_growth_2023_2025_pct": 22.734782922699146,
+  "transshipment_change_2023_2025_pct": -40.46783156086968,
+  "monthly_trans_share_2025_mean_pct": 23.25606096413012,
+  "monthly_trans_share_2025_ci95": [
+   22.05561602077942,
+   24.408232631223704
+  ],
+  "jeddah_share_2025_pct": 51.65028461391963,
+  "dammam_share_2025_pct": 31.034519657501434,
+  "hhi_2025": 0.3747329399469869,
+  "hhi_2023": 0.4494002505050108,
+  "peak_month_2025": "2025-12",
+  "trough_month_2025": "2025-02",
+  "forecast_2026_national_teu": 8909132.23796381
+ },
+ "annual_table": [
+  {
+   "year": 2022,
+   "total_teu": 7534307,
+   "imports_teu": 2324684,
+   "exports_teu": 2238390,
+   "transshipment_teu": 2971233,
+   "gateway_teu": 4563074,
+   "transshipment_share_pct": 39.44,
+   "total_yoy_pct": NaN,
+   "trans_yoy_pct": NaN,
+   "gateway_yoy_pct": NaN,
+   "residual": 0
+  },
+  {
+   "year": 2023,
+   "total_teu": 8443746,
+   "imports_teu": 2619534,
+   "exports_teu": 2586722,
+   "transshipment_teu": 3237490,
+   "gateway_teu": 5206256,
+   "transshipment_share_pct": 38.34,
+   "total_yoy_pct": 12.07,
+   "trans_yoy_pct": 8.96,
+   "gateway_yoy_pct": 14.1,
+   "residual": 0
+  },
+  {
+   "year": 2024,
+   "total_teu": 7521306,
+   "imports_teu": 2981063,
+   "exports_teu": 2816059,
+   "transshipment_teu": 1724184,
+   "gateway_teu": 5797122,
+   "transshipment_share_pct": 22.92,
+   "total_yoy_pct": -10.92,
+   "trans_yoy_pct": -46.74,
+   "gateway_yoy_pct": 11.35,
+   "residual": 0
+  },
+  {
+   "year": 2025,
+   "total_teu": 8317235,
+   "imports_teu": 3243884,
+   "exports_teu": 3146003,
+   "transshipment_teu": 1927348,
+   "gateway_teu": 6389887,
+   "transshipment_share_pct": 23.17,
+   "total_yoy_pct": 10.58,
+   "trans_yoy_pct": 11.78,
+   "gateway_yoy_pct": 10.23,
+   "residual": 0
+  }
+ ],
+ "reconciliation": {
+  "annual_residuals": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "monthly_2025_sum": 8306639,
+  "annual_2025": 8317235,
+  "monthly_vs_annual_diff": 10596,
+  "flagged_months": [
+   {
+    "month": "2024-02",
+    "total_teu": 561484,
+    "residual": -40000.0
+   },
+   {
+    "month": "2025-10",
+    "total_teu": 709393,
+    "residual": 128515.0
+   }
+  ],
+  "simulated_annual_diff_vs_published": {
+   "2023": 0,
+   "2024": 1,
+   "2025": -3
+  }
+ },
+ "seasonal_index_2025_published": {
+  "1": 1.045,
+  "2": 0.798,
+  "3": 1.012,
+  "4": 0.904,
+  "5": 1.041,
+  "6": 1.007,
+  "7": 1.044,
+  "8": 1.084,
+  "9": 0.946,
+  "10": 1.025,
+  "11": 0.938,
+  "12": 1.156
+ },
+ "structural_break": {
+  "published_trans_share_pre_2022_23_pct": 38.88895882008545,
+  "published_trans_share_post_2024_25_pct": 23.048469498123424,
+  "simulated_jeddah_mannwhitney_p": 1.4679889931362465e-06,
+  "simulated_jeddah_rank_biserial": -1.0,
+  "simulated_jeddah_trans_share_2023_pct": 54.48965530204502,
+  "simulated_jeddah_trans_share_2024_25_pct": 35.67043431882372
+ },
+ "forecast_eval_holdout_2025": {
+  "All Mawani ports (simulated layer)": {
+   "Seasonal naive": {
+    "mape_pct": 9.57232417177936,
+    "mae_teu": 66327.08333333333
+   },
+   "Exponential smoothing (Holt + seasonal)": {
+    "mape_pct": 4.433140648971104,
+    "mae_teu": 30863.97418332491
+   },
+   "Trend + seasonality regression": {
+    "mape_pct": 19.624493247847393,
+    "mae_teu": 136224.37353705332
+   }
+  },
+  "Jeddah Islamic Port": {
+   "Seasonal naive": {
+    "mape_pct": 13.320025794082602,
+    "mae_teu": 47750.833333333336
+   },
+   "Exponential smoothing (Holt + seasonal)": {
+    "mape_pct": 5.560626208456297,
+    "mae_teu": 20135.36722453839
+   },
+   "Trend + seasonality regression": {
+    "mape_pct": 38.692845742075875,
+    "mae_teu": 138628.3489564005
+   }
+  },
+  "King Abdulaziz Port, Dammam": {
+   "Seasonal naive": {
+    "mape_pct": 9.919920261990866,
+    "mae_teu": 21792.75
+   },
+   "Exponential smoothing (Holt + seasonal)": {
+    "mape_pct": 9.347532896818684,
+    "mae_teu": 19582.446072563467
+   },
+   "Trend + seasonality regression": {
+    "mape_pct": 5.667361504442983,
+    "mae_teu": 11799.656121002785
+   }
+  }
+ },
+ "best_method": "Exponential smoothing (Holt + seasonal)",
+ "forecast_2026_by_port": {
+  "Jeddah Islamic Port": {
+   "monthly_teu": [
+    372156.97129685193,
+    311063.43627517676,
+    383727.35454839456,
+    362183.27618193266,
+    384579.8760195094,
+    376141.1058837087,
+    408628.9774116416,
+    417558.64057712996,
+    393910.79180396354,
+    411069.3065183445,
+    401319.5861924275,
+    459522.74292274425
+   ],
+   "annual_teu": 4681862.0656318255,
+   "interval80_annual": [
+    4589581.705650781,
+    4774142.42561287
+   ]
+  },
+  "Jubail Commercial Port": {
+   "monthly_teu": [
+    64582.998653473216,
+    56350.08605229834,
+    68224.11374657752,
+    64076.233478964896,
+    72114.98061914221,
+    68353.77195491637,
+    72735.12363001502,
+    72633.32499538323,
+    65495.747091912024,
+    70434.87933814722,
+    66747.71218937564,
+    78647.28341664313
+   ],
+   "annual_teu": 820396.2551668489,
+   "interval80_annual": [
+    810926.9003566201,
+    829865.6099770777
+   ]
+  },
+  "King Abdulaziz Port, Dammam": {
+   "monthly_teu": [
+    216292.35972417617,
+    186330.88994524308,
+    220640.95364241314,
+    204625.07527284586,
+    228990.79413953086,
+    219462.28161669328,
+    238783.30399789778,
+    247521.74344763297,
+    220212.8471924387,
+    224477.2721044579,
+    214676.92283112401,
+    248636.2254060323
+   ],
+   "annual_teu": 2670650.6693204865,
+   "interval80_annual": [
+    2582152.7061014273,
+    2759148.6325395457
+   ]
+  },
+  "Other Mawani ports": {
+   "monthly_teu": [
+    35684.651092960405,
+    29118.58065534531,
+    36133.42957592538,
+    33973.562660151016,
+    35749.631528120175,
+    33898.02642670742,
+    36003.07318043643,
+    37850.29145973936,
+    35559.78055323652,
+    37450.76358608602,
+    35152.616788870895,
+    40022.93709364569
+   ],
+   "annual_teu": 426597.3446012245,
+   "interval80_annual": [
+    418159.81901322445,
+    435034.8701892246
+   ]
+  },
+  "Yanbu Commercial Port": {
+   "monthly_teu": [
+    25095.68599232023,
+    21396.691903924533,
+    25971.14583254007,
+    23855.751745089143,
+    26467.14087877623,
+    25873.692995524918,
+    27056.53795085954,
+    27845.86095814558,
+    25314.708815634436,
+    26423.230585613856,
+    25484.976773114442,
+    28840.47881188174
+   ],
+   "annual_teu": 309625.9032434247,
+   "interval80_annual": [
+    303000.98553632386,
+    316250.8209505256
+   ]
+  }
+ },
+ "monthly_national_simulated": {
+  "months": [
+   "2023-01",
+   "2023-02",
+   "2023-03",
+   "2023-04",
+   "2023-05",
+   "2023-06",
+   "2023-07",
+   "2023-08",
+   "2023-09",
+   "2023-10",
+   "2023-11",
+   "2023-12",
+   "2024-01",
+   "2024-02",
+   "2024-03",
+   "2024-04",
+   "2024-05",
+   "2024-06",
+   "2024-07",
+   "2024-08",
+   "2024-09",
+   "2024-10",
+   "2024-11",
+   "2024-12",
+   "2025-01",
+   "2025-02",
+   "2025-03",
+   "2025-04",
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08",
+   "2025-09",
+   "2025-10",
+   "2025-11",
+   "2025-12"
+  ],
+  "teu": [
+   715700,
+   590686,
+   740111,
+   679739,
+   703695,
+   672784,
+   734998,
+   745824,
+   680511,
+   700808,
+   696904,
+   781986,
+   610020,
+   513539,
+   606142,
+   562081,
+   618958,
+   611505,
+   645027,
+   677682,
+   642846,
+   669671,
+   630734,
+   733102,
+   678526,
+   582023,
+   694708,
+   661825,
+   731300,
+   693873,
+   749800,
+   749842,
+   671515,
+   693004,
+   655519,
+   755297
+  ]
+ },
+ "monthly_by_port_simulated": {
+  "Jeddah Islamic Port": [
+   446825,
+   359415,
+   462750,
+   430006,
+   425049,
+   414107,
+   452775,
+   462938,
+   424499,
+   433288,
+   433556,
+   489916,
+   311596,
+   251461,
+   287333,
+   262288,
+   295718,
+   296932,
+   311182,
+   336839,
+   327219,
+   342323,
+   320177,
+   379796,
+   336165,
+   297769,
+   363211,
+   351410,
+   380055,
+   358465,
+   390243,
+   371902,
+   346395,
+   362909,
+   350627,
+   386723
+  ],
+  "Jubail Commercial Port": [
+   48477,
+   40982,
+   51117,
+   46910,
+   51393,
+   48977,
+   54079,
+   51368,
+   46439,
+   48296,
+   47817,
+   55207,
+   61241,
+   54767,
+   64050,
+   60129,
+   66853,
+   63593,
+   66645,
+   67383,
+   60452,
+   64305,
+   57246,
+   65466,
+   61541,
+   52615,
+   63191,
+   59300,
+   67657,
+   62418,
+   64201,
+   64655,
+   57371,
+   62859,
+   60100,
+   72642
+  ],
+  "King Abdulaziz Port, Dammam": [
+   170200,
+   148932,
+   175993,
+   155084,
+   177072,
+   160983,
+   178543,
+   179482,
+   162096,
+   167434,
+   168543,
+   182138,
+   176851,
+   158810,
+   192214,
+   183249,
+   195246,
+   192239,
+   205800,
+   209426,
+   197613,
+   202160,
+   194708,
+   223290,
+   222638,
+   181841,
+   210122,
+   196721,
+   225005,
+   217870,
+   235537,
+   252120,
+   209234,
+   208986,
+   188755,
+   232384
+  ],
+  "Other Mawani ports": [
+   29062,
+   23984,
+   29230,
+   27307,
+   27761,
+   27513,
+   28463,
+   29384,
+   27005,
+   30197,
+   26183,
+   31660,
+   35924,
+   27686,
+   36112,
+   33105,
+   35170,
+   32511,
+   35657,
+   36257,
+   33789,
+   35252,
+   35086,
+   37305,
+   33616,
+   28458,
+   33682,
+   32313,
+   34245,
+   31746,
+   32956,
+   36006,
+   34320,
+   34324,
+   32010,
+   36818
+  ],
+  "Yanbu Commercial Port": [
+   21136,
+   17373,
+   21021,
+   20432,
+   22420,
+   21204,
+   21138,
+   22652,
+   20472,
+   21593,
+   20805,
+   23065,
+   24408,
+   20815,
+   26433,
+   23310,
+   25971,
+   26230,
+   25743,
+   27777,
+   23773,
+   25631,
+   23517,
+   27245,
+   24566,
+   21340,
+   24502,
+   22081,
+   24338,
+   23374,
+   26863,
+   25159,
+   24195,
+   23926,
+   24027,
+   26730
+  ]
+ },
+ "port_share_pct": {
+  "2023": {
+   "Jeddah Islamic Port": 62.000017527765515,
+   "Jubail Commercial Port": 6.999997394521341,
+   "King Abdulaziz Port, Dammam": 24.000011369361417,
+   "Other Mawani ports": 3.9999900518087586,
+   "Yanbu Commercial Port": 2.9999836565429607
+  },
+  "2024": {
+   "Jeddah Islamic Port": 49.49756737758477,
+   "Jubail Commercial Port": 9.999990693106929,
+   "King Abdulaziz Port, Dammam": 31.00001103531607,
+   "Other Mawani ports": 5.502421321187927,
+   "Yanbu Commercial Port": 4.000009572804301
+  },
+  "2025": {
+   "Jeddah Islamic Port": 51.65028461391963,
+   "Jubail Commercial Port": 8.99998941955689,
+   "King Abdulaziz Port, Dammam": 31.034519657501434,
+   "Other Mawani ports": 4.815231798271348,
+   "Yanbu Commercial Port": 3.499974510750692
+  }
+ },
+ "utilisation": [
+  {
+   "port": "Jeddah Islamic Port",
+   "throughput_2025_teu": 4295874.0,
+   "stated_capacity_teu": 10200000.0,
+   "utilisation_pct": 42.11641176470588,
+   "basis": "Published throughput anchor / stated terminal capacity"
+  },
+  {
+   "port": "King Abdulaziz Port, Dammam",
+   "throughput_2025_teu": 2581213.0,
+   "stated_capacity_teu": 3800000.0,
+   "utilisation_pct": 67.92665789473685,
+   "basis": "Published throughput anchor / stated terminal capacity"
+  }
+ ],
+ "congestion_2025_simulated": [
+  {
+   "port": "Jeddah Islamic Port",
+   "berth_occupancy_pct": 55.43,
+   "max_berth_occupancy_pct": 60.5,
+   "dwell_days": 3.21,
+   "max_dwell_days": 3.81,
+   "crane_moves_hr": 27.61,
+   "truck_turnaround_hr": 1.47,
+   "risk_flag": "Within simulated thresholds"
+  },
+  {
+   "port": "Jubail Commercial Port",
+   "berth_occupancy_pct": 60.72,
+   "max_berth_occupancy_pct": 67.4,
+   "dwell_days": 4.01,
+   "max_dwell_days": 4.62,
+   "crane_moves_hr": 25.98,
+   "truck_turnaround_hr": 1.48,
+   "risk_flag": "Within simulated thresholds"
+  },
+  {
+   "port": "King Abdulaziz Port, Dammam",
+   "berth_occupancy_pct": 71.39,
+   "max_berth_occupancy_pct": 77.7,
+   "dwell_days": 5.18,
+   "max_dwell_days": 6.3,
+   "crane_moves_hr": 24.24,
+   "truck_turnaround_hr": 1.99,
+   "risk_flag": "Watch: peak-month congestion"
+  },
+  {
+   "port": "Other Mawani ports",
+   "berth_occupancy_pct": 49.31,
+   "max_berth_occupancy_pct": 52.2,
+   "dwell_days": 3.01,
+   "max_dwell_days": 3.52,
+   "crane_moves_hr": 27.59,
+   "truck_turnaround_hr": 1.02,
+   "risk_flag": "Within simulated thresholds"
+  },
+  {
+   "port": "Yanbu Commercial Port",
+   "berth_occupancy_pct": 53.63,
+   "max_berth_occupancy_pct": 59.4,
+   "dwell_days": 3.32,
+   "max_dwell_days": 4.01,
+   "crane_moves_hr": 27.84,
+   "truck_turnaround_hr": 1.29,
+   "risk_flag": "Within simulated thresholds"
+  }
+ ],
+ "occupancy_dwell_spearman": {
+  "rho": 0.6520143863511816,
+  "p": 3.6378422394493935e-23
+ },
+ "scenarios": [
+  {
+   "scenario": "Transshipment falls 10% from 2025 published level",
+   "teu_lost": 192734.80000000002,
+   "new_total_teu": 8124500.2,
+   "total_change_pct": -2.317294148836723,
+   "revenue_proxy_sar_m": 86.73066000000001,
+   "assumption": "SAR 450 per transshipment TEU handling-revenue proxy (assumption, not a tariff)"
+  },
+  {
+   "scenario": "Transshipment falls 25% from 2025 published level",
+   "teu_lost": 481837.0,
+   "new_total_teu": 7835398.0,
+   "total_change_pct": -5.793235372091807,
+   "revenue_proxy_sar_m": 216.82665,
+   "assumption": "SAR 450 per transshipment TEU handling-revenue proxy (assumption, not a tariff)"
+  },
+  {
+   "scenario": "Transshipment falls 50% from 2025 published level",
+   "teu_lost": 963674.0,
+   "new_total_teu": 7353561.0,
+   "total_change_pct": -11.586470744183615,
+   "revenue_proxy_sar_m": 433.6533,
+   "assumption": "SAR 450 per transshipment TEU handling-revenue proxy (assumption, not a tariff)"
+  },
+  {
+   "scenario": "Transshipment share recovers to 2023 published share (gateway held at 2025)",
+   "teu_lost": -2046178.3236440923,
+   "new_total_teu": 10363413.323644092,
+   "total_change_pct": 24.601665380911953,
+   "revenue_proxy_sar_m": 920.7802456398416,
+   "assumption": "SAR 450 per transshipment TEU handling-revenue proxy (assumption, not a tariff)"
+  }
+ ]
+}

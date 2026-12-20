@@ -1,0 +1,184 @@
+month,year,port,teu_simulated,transshipment_teu_simulated,gateway_teu_simulated,capacity_teu_year_assumed,berth_occupancy_pct_simulated,crane_moves_per_hour_simulated,dwell_days_simulated,truck_turnaround_hours_simulated,vessel_calls_simulated,data_layer
+2023-02,2023,Jubail Commercial Port,40982,6442,34540,1400000,49.6,26.6,3.57,1.4,13,SIMULATED operational layer calibrated to published annual totals
+2023-04,2023,Jeddah Islamic Port,430006,234309,195697,10200000,63.2,24.8,3.85,1.18,143,SIMULATED operational layer calibrated to published annual totals
+2024-11,2024,Jeddah Islamic Port,320177,116127,204050,10200000,50.1,25.9,2.87,1.08,127,SIMULATED operational layer calibrated to published annual totals
+2025-05,2025,Yanbu Commercial Port,24338,2259,22079,700000,45.8,25.7,4.01,1.37,10,SIMULATED operational layer calibrated to published annual totals
+2025-01,2025,Jeddah Islamic Port,336165,117897,218268,10200000,58.6,27.8,2.65,1.69,125,SIMULATED operational layer calibrated to published annual totals
+2024-04,2024,Jubail Commercial Port,60129,7697,52432,1400000,61.2,25.8,4.59,1.26,22,SIMULATED operational layer calibrated to published annual totals
+2023-07,2023,Jeddah Islamic Port,452775,246716,206059,10200000,61.7,25.0,4.17,1.64,178,SIMULATED operational layer calibrated to published annual totals
+2025-06,2025,Other Mawani ports,31746,4257,27489,1200000,50.5,28.9,3.12,1.15,15,SIMULATED operational layer calibrated to published annual totals
+2024-01,2024,"King Abdulaziz Port, Dammam",176851,15093,161758,3800000,68.7,25.8,3.58,1.76,67,SIMULATED operational layer calibrated to published annual totals
+2024-10,2024,Yanbu Commercial Port,25631,2187,23444,700000,53.6,26.3,3.54,1.37,10,SIMULATED operational layer calibrated to published annual totals
+2023-04,2023,Other Mawani ports,27307,4292,23015,1200000,42.9,24.8,3.1,1.38,10,SIMULATED operational layer calibrated to published annual totals
+2025-02,2025,"King Abdulaziz Port, Dammam",181841,16881,164960,3800000,65.1,26.6,3.72,1.7,67,SIMULATED operational layer calibrated to published annual totals
+2023-12,2023,"King Abdulaziz Port, Dammam",182138,19086,163052,3800000,65.9,23.8,3.98,1.28,74,SIMULATED operational layer calibrated to published annual totals
+2025-12,2025,Jubail Commercial Port,72642,9741,62901,1400000,62.3,25.9,4.26,1.4,24,SIMULATED operational layer calibrated to published annual totals
+2023-05,2023,Jeddah Islamic Port,425049,231608,193441,10200000,60.5,26.3,3.79,1.3,174,SIMULATED operational layer calibrated to published annual totals
+2023-03,2023,Yanbu Commercial Port,21021,2203,18818,700000,49.8,28.6,3.16,1.35,7,SIMULATED operational layer calibrated to published annual totals
+2025-08,2025,Other Mawani ports,36006,4828,31178,1200000,51.1,28.8,2.73,1.44,14,SIMULATED operational layer calibrated to published annual totals
+2023-05,2023,Yanbu Commercial Port,22420,2349,20071,700000,51.0,27.3,2.28,1.53,8,SIMULATED operational layer calibrated to published annual totals
+2024-06,2024,Jubail Commercial Port,63593,8141,55452,1400000,61.8,26.7,3.06,1.66,26,SIMULATED operational layer calibrated to published annual totals
+2023-04,2023,"King Abdulaziz Port, Dammam",155084,16251,138833,3800000,55.2,30.3,3.71,1.51,53,SIMULATED operational layer calibrated to published annual totals
+2025-01,2025,Jubail Commercial Port,61541,8252,53289,1400000,67.1,21.5,3.85,1.42,26,SIMULATED operational layer calibrated to published annual totals
+2023-11,2023,Jubail Commercial Port,47817,7516,40301,1400000,52.3,28.4,3.56,1.7,18,SIMULATED operational layer calibrated to published annual totals
+2024-02,2024,"King Abdulaziz Port, Dammam",158810,13553,145257,3800000,55.6,23.6,4.11,1.59,58,SIMULATED operational layer calibrated to published annual totals
+2023-11,2023,Other Mawani ports,26183,4115,22068,1200000,40.5,28.5,3.07,1.08,10,SIMULATED operational layer calibrated to published annual totals
+2024-11,2024,Other Mawani ports,35086,4491,30595,1200000,43.6,27.9,3.79,1.6,14,SIMULATED operational layer calibrated to published annual totals
+2024-08,2024,Jeddah Islamic Port,336839,122170,214669,10200000,59.0,30.2,3.62,1.23,140,SIMULATED operational layer calibrated to published annual totals
+2024-07,2024,Yanbu Commercial Port,25743,2197,23546,700000,58.6,24.5,4.54,1.11,10,SIMULATED operational layer calibrated to published annual totals
+2025-08,2025,"King Abdulaziz Port, Dammam",252120,23406,228714,3800000,73.2,21.4,5.82,2.57,91,SIMULATED operational layer calibrated to published annual totals
+2025-03,2025,Other Mawani ports,33682,4517,29165,1200000,50.2,27.4,3.18,0.99,13,SIMULATED operational layer calibrated to published annual totals
+2023-07,2023,Yanbu Commercial Port,21138,2215,18923,700000,51.1,29.1,3.15,1.38,8,SIMULATED operational layer calibrated to published annual totals
+2024-07,2024,"King Abdulaziz Port, Dammam",205800,17563,188237,3800000,67.8,24.1,4.52,2.14,92,SIMULATED operational layer calibrated to published annual totals
+2025-01,2025,"King Abdulaziz Port, Dammam",222638,20669,201969,3800000,77.7,24.2,4.85,2.29,90,SIMULATED operational layer calibrated to published annual totals
+2024-11,2024,"King Abdulaziz Port, Dammam",194708,16616,178092,3800000,66.9,26.0,4.69,1.88,73,SIMULATED operational layer calibrated to published annual totals
+2024-01,2024,Other Mawani ports,35924,4599,31325,1200000,49.3,29.5,3.35,1.48,13,SIMULATED operational layer calibrated to published annual totals
+2023-11,2023,Yanbu Commercial Port,20805,2180,18625,700000,58.9,27.6,2.73,1.22,8,SIMULATED operational layer calibrated to published annual totals
+2024-06,2024,"King Abdulaziz Port, Dammam",192239,16406,175833,3800000,64.3,23.8,4.63,2.02,77,SIMULATED operational layer calibrated to published annual totals
+2024-08,2024,Other Mawani ports,36257,4641,31616,1200000,51.1,27.2,3.43,1.02,16,SIMULATED operational layer calibrated to published annual totals
+2025-08,2025,Yanbu Commercial Port,25159,2336,22823,700000,56.2,26.8,3.54,1.09,9,SIMULATED operational layer calibrated to published annual totals
+2025-07,2025,"King Abdulaziz Port, Dammam",235537,21866,213671,3800000,77.6,21.1,5.65,1.8,84,SIMULATED operational layer calibrated to published annual totals
+2024-12,2024,Jeddah Islamic Port,379796,137751,242045,10200000,56.9,27.7,3.74,1.1,148,SIMULATED operational layer calibrated to published annual totals
+2023-12,2023,Yanbu Commercial Port,23065,2417,20648,700000,59.1,28.8,3.04,1.15,13,SIMULATED operational layer calibrated to published annual totals
+2023-06,2023,"King Abdulaziz Port, Dammam",160983,16869,144114,3800000,58.1,23.2,3.48,1.7,59,SIMULATED operational layer calibrated to published annual totals
+2023-06,2023,Yanbu Commercial Port,21204,2222,18982,700000,51.4,28.0,2.77,1.36,7,SIMULATED operational layer calibrated to published annual totals
+2023-08,2023,Jubail Commercial Port,51368,8074,43294,1400000,50.7,27.1,3.58,1.3,19,SIMULATED operational layer calibrated to published annual totals
+2024-08,2024,Yanbu Commercial Port,27777,2370,25407,700000,59.1,23.4,3.86,0.98,10,SIMULATED operational layer calibrated to published annual totals
+2023-06,2023,Jeddah Islamic Port,414107,225645,188462,10200000,63.6,29.0,3.76,1.79,132,SIMULATED operational layer calibrated to published annual totals
+2025-04,2025,Other Mawani ports,32313,4333,27980,1200000,51.0,26.6,,1.03,14,SIMULATED operational layer calibrated to published annual totals
+2025-02,2025,Jubail Commercial Port,52615,7055,45560,1400000,58.5,26.1,3.44,1.57,22,SIMULATED operational layer calibrated to published annual totals
+2025-01,2025,Yanbu Commercial Port,24566,2281,22285,700000,51.8,28.3,2.48,1.32,9,SIMULATED operational layer calibrated to published annual totals
+2025-10,2025,Yanbu Commercial Port,23926,2221,21705,700000,46.2,26.6,3.04,1.37,9,SIMULATED operational layer calibrated to published annual totals
+2023-01,2023,"King Abdulaziz Port, Dammam",170200,17835,152365,3800000,60.0,27.5,4.24,1.71,62,SIMULATED operational layer calibrated to published annual totals
+2023-03,2023,"King Abdulaziz Port, Dammam",175993,18442,157551,3800000,58.6,26.9,4.17,1.7,62,SIMULATED operational layer calibrated to published annual totals
+2023-01,2023,Jubail Commercial Port,48477,7620,40857,1400000,46.6,24.7,3.9,1.34,19,SIMULATED operational layer calibrated to published annual totals
+2024-02,2024,Other Mawani ports,27686,3544,24142,1200000,44.8,27.0,2.82,0.6,10,SIMULATED operational layer calibrated to published annual totals
+2025-03,2025,Yanbu Commercial Port,24502,2275,22227,700000,58.1,28.7,3.11,1.3,9,SIMULATED operational layer calibrated to published annual totals
+2023-09,2023,Jeddah Islamic Port,424499,231308,193191,10200000,54.2,26.8,4.22,1.25,162,SIMULATED operational layer calibrated to published annual totals
+2024-05,2024,Jeddah Islamic Port,295718,107256,188462,10200000,57.0,26.4,2.94,1.19,114,SIMULATED operational layer calibrated to published annual totals
+2023-06,2023,Other Mawani ports,27513,4325,23188,1200000,49.3,29.7,2.25,1.38,12,SIMULATED operational layer calibrated to published annual totals
+2023-04,2023,Jubail Commercial Port,46910,7373,39537,1400000,48.7,28.2,3.15,1.4,17,SIMULATED operational layer calibrated to published annual totals
+2024-03,2024,Jubail Commercial Port,64050,8199,55851,1400000,62.6,27.8,3.98,1.59,29,SIMULATED operational layer calibrated to published annual totals
+2024-06,2024,Yanbu Commercial Port,262300,2238,23992,700000,49.8,25.6,3.97,1.7,11,SIMULATED operational layer calibrated to published annual totals
+2024-04,2024,Other Mawani ports,33105,4238,28867,1200000,49.1,27.4,3.09,1.51,11,SIMULATED operational layer calibrated to published annual totals
+2024-09,2024,Jubail Commercial Port,60452,7739,52713,1400000,59.8,29.5,3.81,1.6,20,SIMULATED operational layer calibrated to published annual totals
+2025-02,2025,Jeddah Islamic Port,297769,104431,193338,10200000,44.4,30.1,3.23,1.2,111,SIMULATED operational layer calibrated to published annual totals
+2023-08,2023,Yanbu Commercial Port,22652,2374,20278,700000,48.3,26.9,2.9,1.4,8,SIMULATED operational layer calibrated to published annual totals
+2023-10,2023,Other Mawani ports,30197,4746,25451,1200000,46.2,30.4,3.44,1.21,9,SIMULATED operational layer calibrated to published annual totals
+2025-08,2025,Jubail Commercial Port,64655,8670,55985,1400000,64.6,25.5,4.09,1.42,25,SIMULATED operational layer calibrated to published annual totals
+2023-11,2023,"King Abdulaziz Port, Dammam",168543,17661,150882,3800000,61.3,23.6,4.1,1.36,64,SIMULATED operational layer calibrated to published annual totals
+2025-10,2025,Jubail Commercial Port,62859,8429,54430,1400000,57.9,26.0,3.1,1.61,19,SIMULATED operational layer calibrated to published annual totals
+2025-03,2025,Jubail Commercial Port,63191,8474,54717,1400000,56.1,30.0,4.48,1.31,26,SIMULATED operational layer calibrated to published annual totals
+2024-05,2024,Other Mawani ports,35170,4502,30668,1200000,55.0,27.4,3.99,0.95,14,SIMULATED operational layer calibrated to published annual totals
+2024-04,2024,Jeddah Islamic Port,262288,95131,167157,10200000,42.0,25.9,2.81,1.33,102,SIMULATED operational layer calibrated to published annual totals
+2025-11,2025,Jeddah Islamic Port,350627,122969,227658,10200000,57.7,29.0,,1.23,121,SIMULATED operational layer calibrated to published annual totals
+2025-03,2025,"King Abdulaziz Port, Dammam",210122,19507,190615,3800000,72.0,24.5,5.27,2.02,85,SIMULATED operational layer calibrated to published annual totals
+2025-04,2025,"King Abdulaziz Port, Dammam",196721,18263,178458,3800000,65.5,26.9,4.76,1.83,76,SIMULATED operational layer calibrated to published annual totals
+2023-10,2023,Yanbu Commercial Port,21593,2263,19330,700000,51.7,27.2,4.21,0.84,9,SIMULATED operational layer calibrated to published annual totals
+2023-12,2023,Jubail Commercial Port,55207,8678,46529,1400000,60.8,27.0,3.11,1.69,20,SIMULATED operational layer calibrated to published annual totals
+2024-06,2024,Jeddah Islamic Port,296932,107696,189236,10200000,45.2,27.3,3.48,1.25,132,SIMULATED operational layer calibrated to published annual totals
+2023-03,2023,Other Mawani ports,29230,4594,24636,1200000,41.0,26.0,2.49,1.49,14,SIMULATED operational layer calibrated to published annual totals
+2024-03,2024,Yanbu Commercial Port,26433,2256,24177,700000,60.3,27.5,3.93,1.45,10,SIMULATED operational layer calibrated to published annual totals
+2025-07,2025,Jeddah Islamic Port,390243,136863,253380,10200000,55.3,25.6,2.97,2.11,192,SIMULATED operational layer calibrated to published annual totals
+2023-08,2023,"King Abdulaziz Port, Dammam",179482,18808,160674,3800000,62.6,25.2,3.87,1.18,85,SIMULATED operational layer calibrated to published annual totals
+2024-12,2024,"King Abdulaziz Port, Dammam",223290,19056,204234,3800000,69.8,26.8,4.91,2.18,80,SIMULATED operational layer calibrated to published annual totals
+2025-09,2025,Other Mawani ports,34320,4602,29718,1200000,50.1,27.0,2.51,1.03,12,SIMULATED operational layer calibrated to published annual totals
+2024-09,2024,Jeddah Islamic Port,327219,118681,208538,10200000,62.0,25.3,2.61,1.02,115,SIMULATED operational layer calibrated to published annual totals
+2024-05,2024,"King Abdulaziz Port, Dammam",195246,16662,178584,3800000,67.7,24.6,4.9,2.03,68,SIMULATED operational layer calibrated to published annual totals
+2025-09,2025,Jeddah Islamic Port,346395,121485,224910,10200000,55.3,26.0,3.23,1.14,133,SIMULATED operational layer calibrated to published annual totals
+2023-11,2023,Jeddah Islamic Port,433556,236243,197313,10200000,65.7,26.4,4.13,1.62,180,SIMULATED operational layer calibrated to published annual totals
+2024-01,2024,Jubail Commercial Port,61241,7840,53401,1400000,62.2,25.7,4.24,1.84,23,SIMULATED operational layer calibrated to published annual totals
+2023-12,2023,Jeddah Islamic Port,489916,266953,222963,10200000,63.1,27.9,4.58,1.71,181,SIMULATED operational layer calibrated to published annual totals
+2025-03,2025,Jeddah Islamic Port,363211,127382,235829,10200000,57.5,27.3,3.14,1.72,134,SIMULATED operational layer calibrated to published annual totals
+2024-05,2024,Jubail Commercial Port,66853,8558,58295,1400000,63.7,27.6,3.84,1.62,27,SIMULATED operational layer calibrated to published annual totals
+2025-06,2025,Yanbu Commercial Port,23374,2170,21204,700000,53.9,26.0,3.32,1.49,8,SIMULATED operational layer calibrated to published annual totals
+2025-06,2025,Jeddah Islamic Port,358465,125718,232747,10200000,50.5,26.9,2.76,1.41,143,SIMULATED operational layer calibrated to published annual totals
+2023-10,2023,Jeddah Islamic Port,433288,236097,197191,10200000,65.4,27.8,4.25,1.28,187,SIMULATED operational layer calibrated to published annual totals
+2025-11,2025,Jubail Commercial Port,60100,8059,52041,1400000,60.1,27.6,3.61,1.12,27,SIMULATED operational layer calibrated to published annual totals
+2025-12,2025,"King Abdulaziz Port, Dammam",232384,21574,210810,3800000,76.1,22.0,5.17,2.21,88,SIMULATED operational layer calibrated to published annual totals
+2023-06,2023,Jubail Commercial Port,48977,7698,41279,1400000,52.9,25.0,3.6,1.13,19,SIMULATED operational layer calibrated to published annual totals
+2023-04,2023,Yanbu Commercial Port,20432,2141,18291,700000,47.3,26.7,3.4,1.29,7,SIMULATED operational layer calibrated to published annual totals
+2023-09,2023,Other Mawani ports,27005,4245,22760,1200000,37.2,30.3,2.74,0.83,11,SIMULATED operational layer calibrated to published annual totals
+2025-11,2025,Other Mawani ports,32010,4292,27718,1200000,44.8,24.3,2.97,1.25,13,SIMULATED operational layer calibrated to published annual totals
+2024-08,2024,Jubail Commercial Port,67383,8626,58757,1400000,64.9,26.4,5.48,1.57,23,SIMULATED operational layer calibrated to published annual totals
+2024-05,2024,Yanbu Commercial Port,25971,2216,23755,700000,57.3,27.5,2.96,1.27,10,SIMULATED operational layer calibrated to published annual totals
+2025-09,2025,"King Abdulaziz Port, Dammam",209234,19424,189810,3800000,71.7,27.2,5.24,1.73,89,SIMULATED operational layer calibrated to published annual totals
+2024-03,2024,"King Abdulaziz Port, Dammam",192214,16404,175810,3800000,64.8,27.0,4.15,1.39,82,SIMULATED operational layer calibrated to published annual totals
+2023-12,2023,Other Mawani ports,31660,4976,26684,1200000,45.8,30.3,2.32,0.85,12,SIMULATED operational layer calibrated to published annual totals
+2025-06,2025,"King Abdulaziz Port, Dammam",217870,20226,197644,3800000,68.2,24.3,5.25,2.13,89,SIMULATED operational layer calibrated to published annual totals
+2023-09,2023,Yanbu Commercial Port,20472,2145,18327,700000,50.1,28.7,3.56,1.27,8,SIMULATED operational layer calibrated to published annual totals
+2025-02,2025,Yanbu Commercial Port,21340,1981,19359,700000,51.8,26.6,2.86,1.17,8,SIMULATED operational layer calibrated to published annual totals
+2025-04,2025,Yanbu Commercial Port,22081,2050,20031,700000,53.6,30.2,3.25,1.24,8,SIMULATED operational layer calibrated to published annual totals
+2023-01,2023,Yanbu Commercial Port,21136,2215,18921,700000,52.3,29.0,3.88,1.01,9,SIMULATED operational layer calibrated to published annual totals
+2025-01,2025,Other Mawani ports,33616,4508,29108,1200000,43.3,28.4,3.09,0.62,11,SIMULATED operational layer calibrated to published annual totals
+2025-07,2025,Yanbu Commercial Port,26863,2494,24369,700000,56.8,29.0,3.24,1.16,11,SIMULATED operational layer calibrated to published annual totals
+2023-05,2023,Other Mawani ports,27761,4364,23397,1200000,46.3,27.4,3.82,1.14,10,SIMULATED operational layer calibrated to published annual totals
+2025-05,2025,"King Abdulaziz Port, Dammam",225005,20888,204117,3800000,72.3,21.7,6.3,2.19,79,SIMULATED operational layer calibrated to published annual totals
+2024-02,2024,Jeddah Islamic Port,251461,91204,160257,10200000,46.0,27.0,2.8,1.09,95,SIMULATED operational layer calibrated to published annual totals
+2023-01,2023,Other Mawani ports,29062,4568,24494,1200000,43.0,25.2,3.15,0.82,11,SIMULATED operational layer calibrated to published annual totals
+2023-07,2023,Jubail Commercial Port,54079,8500,45579,1400000,59.9,23.1,3.07,1.42,21,SIMULATED operational layer calibrated to published annual totals
+2025-10,2025,Other Mawani ports,34324,4603,29721,1200000,50.2,29.7,3.52,0.99,10,SIMULATED operational layer calibrated to published annual totals
+2023-02,2023,"King Abdulaziz Port, Dammam",148932,15606,133326,3800000,62.3,28.1,4.67,1.39,61,SIMULATED operational layer calibrated to published annual totals
+2024-12,2024,Jubail Commercial Port,65466,8380,57086,1400000,64.1,26.2,4.11,1.72,24,SIMULATED operational layer calibrated to published annual totals
+2024-01,2024,Yanbu Commercial Port,24408,2083,22325,700000,51.3,29.0,3.42,1.23,9,SIMULATED operational layer calibrated to published annual totals
+2023-08,2023,Other Mawani ports,29384,4619,24765,1200000,43.9,28.7,2.86,1.15,10,SIMULATED operational layer calibrated to published annual totals
+2024-04,2024,"King Abdulaziz Port, Dammam",183249,15639,167610,3800000,66.6,24.8,3.76,1.68,79,SIMULATED operational layer calibrated to published annual totals
+2025-07,2025,Other Mawani ports,32956,4419,28537,1200000,52.2,25.5,3.07,1.09,14,SIMULATED operational layer calibrated to published annual totals
+2024-07,2024,Other Mawani ports,35657,4564,31093,1200000,49.3,28.8,3.53,1.04,15,SIMULATED operational layer calibrated to published annual totals
+2023-05,2023,"King Abdulaziz Port, Dammam",177072,18555,158517,3800000,64.9,25.6,3.89,1.82,60,SIMULATED operational layer calibrated to published annual totals
+2023-09,2023,Jubail Commercial Port,46439,7299,39140,1400000,52.8,26.7,3.54,1.06,16,SIMULATED operational layer calibrated to published annual totals
+2024-09,2024,"King Abdulaziz Port, Dammam",197613,16864,180749,3800000,65.9,25.1,4.43,1.65,73,SIMULATED operational layer calibrated to published annual totals
+2024-04,2024,Yanbu Commercial Port,23310,1989,21321,700000,53.7,27.4,3.67,1.03,8,SIMULATED operational layer calibrated to published annual totals
+2025-05,2025,Jeddah Islamic Port,380055,133290,246765,10200000,55.5,26.9,3.6,1.41,185,SIMULATED operational layer calibrated to published annual totals
+2025-10,2025,"King Abdulaziz Port, Dammam",208986,19401,189585,3800000,68.2,26.5,5.15,1.63,73,SIMULATED operational layer calibrated to published annual totals
+2024-10,2024,Other Mawani ports,35252,4513,30739,1200000,48.6,26.0,3.33,1.51,14,SIMULATED operational layer calibrated to published annual totals
+2024-02,2024,Jubail Commercial Port,54767,7011,47756,1400000,60.6,24.4,3.51,1.67,20,SIMULATED operational layer calibrated to published annual totals
+2023-02,2023,Jeddah Islamic Port,359415,195844,163571,10200000,55.0,27.8,3.16,1.58,137,SIMULATED operational layer calibrated to published annual totals
+2024-06,2024,Other Mawani ports,32511,4162,28349,1200000,39.2,28.4,2.65,1.07,15,SIMULATED operational layer calibrated to published annual totals
+2025-09,2025,Yanbu Commercial Port,24195,2246,21949,700000,59.4,29.5,3.97,1.07,10,SIMULATED operational layer calibrated to published annual totals
+2024-09,2024,Other Mawani ports,33789,4325,29464,1200000,50.0,29.7,2.8,1.1,13,SIMULATED operational layer calibrated to published annual totals
+2023-07,2023,"King Abdulaziz Port, Dammam",178543,18709,159834,3800000,62.9,28.5,3.69,1.31,60,SIMULATED operational layer calibrated to published annual totals
+2025-12,2025,Other Mawani ports,36818,4937,31881,1200000,50.3,26.4,2.84,0.89,12,SIMULATED operational layer calibrated to published annual totals
+2023-07,2023,Other Mawani ports,28463,4474,23989,1200000,43.1,28.0,2.44,1.1,12,SIMULATED operational layer calibrated to published annual totals
+2025-05,2025,Other Mawani ports,34245,4592,29653,1200000,47.2,27.2,2.74,1.09,13,SIMULATED operational layer calibrated to published annual totals
+2023-05,2023,Jubail Commercial Port,51393,8078,43315,1400000,52.2,27.5,3.86,1.28,20,SIMULATED operational layer calibrated to published annual totals
+2025-08,2025,Jeddah Islamic Port,371902,130431,241471,10200000,59.7,27.8,3.81,1.55,143,SIMULATED operational layer calibrated to published annual totals
+2023-02,2023,Other Mawani ports,23984,3770,20214,1200000,41.9,26.8,3.62,1.41,15,SIMULATED operational layer calibrated to published annual totals
+2024-11,2024,Jubail Commercial Port,57246,7328,49918,1400000,63.9,26.7,3.71,1.34,22,SIMULATED operational layer calibrated to published annual totals
+2023-09,2023,"King Abdulaziz Port, Dammam",162096,16986,145110,3800000,60.9,26.6,3.93,1.75,64,SIMULATED operational layer calibrated to published annual totals
+2023-02,2023,Yanbu Commercial Port,17373,1821,15552,700000,51.1,28.7,3.62,1.3,7,SIMULATED operational layer calibrated to published annual totals
+2024-08,2024,"King Abdulaziz Port, Dammam",209426,17872,191554,3800000,64.2,25.7,5.53,1.96,77,SIMULATED operational layer calibrated to published annual totals
+2025-04,2025,Jeddah Islamic Port,351410,123244,228166,10200000,52.5,28.2,3.33,1.29,127,SIMULATED operational layer calibrated to published annual totals
+2023-10,2023,Jubail Commercial Port,48296,7591,40705,1400000,52.0,28.0,3.09,1.76,16,SIMULATED operational layer calibrated to published annual totals
+2023-08,2023,Jeddah Islamic Port,462938,252253,210685,10200000,57.5,24.8,3.69,1.78,204,SIMULATED operational layer calibrated to published annual totals
+2024-03,2024,Jeddah Islamic Port,287333,104215,183118,10200000,42.8,27.0,3.77,1.57,123,SIMULATED operational layer calibrated to published annual totals
+2023-01,2023,Yanbu Commercial Port,21136,2215,18921,700000,52.3,29.0,3.88,1.01,9,SIMULATED operational layer calibrated to published annual totals
+2025-02,2025,Other Mawani ports,28458,3816,24642,1200000,50.8,30.9,3.31,0.72,11,SIMULATED operational layer calibrated to published annual totals
+2024-02,2024,Yanbu Commercial Port,20815,1776,19039,700000,46.2,26.4,2.76,1.26,8,SIMULATED operational layer calibrated to published annual totals
+2024-03,2024,Other Mawani ports,36112,4623,31489,1200000,49.5,28.3,4.11,1.3,16,SIMULATED operational layer calibrated to published annual totals
+2024-09,2024,Yanbu Commercial Port,23773,2029,21744,700000,49.4,25.5,3.31,0.89,9,SIMULATED operational layer calibrated to published annual totals
+2024-10,2024,Jeddah Islamic Port,342323,124160,218163,10200000,48.9,28.0,3.69,1.26,131,SIMULATED operational layer calibrated to published annual totals
+2024-07,2024,Jubail Commercial Port,66645,8531,58114,1400000,60.9,25.6,5.02,1.64,24,SIMULATED operational layer calibrated to published annual totals
+2025-10,2025,Jeddah Islamic Port,362909,127276,235633,10200000,60.5,28.2,2.39,1.55,126,SIMULATED operational layer calibrated to published annual totals
+2024-01,2024,Jeddah Islamic Port,311596,113015,198581,10200000,47.7,27.8,3.53,1.21,103,SIMULATED operational layer calibrated to published annual totals
+2023-03,2023,Jeddah Islamic Port,462750,252151,210599,10200000,60.3,27.7,4.25,1.11,181,SIMULATED operational layer calibrated to published annual totals
+2024-07,2024,Jeddah Islamic Port,311182,112865,198317,10200000,46.9,29.0,3.64,1.23,123,SIMULATED operational layer calibrated to published annual totals
+2025-07,2025,Jubail Commercial Port,64201,8609,55592,1400000,67.4,23.5,4.32,1.69,28,SIMULATED operational layer calibrated to published annual totals
+2024-10,2024,"King Abdulaziz Port, Dammam",202160,17252,184908,3800000,66.6,25.8,4.73,1.64,92,SIMULATED operational layer calibrated to published annual totals
+2023-03,2023,Jubail Commercial Port,51117,8035,43082,1400000,52.2,27.8,3.53,1.76,20,SIMULATED operational layer calibrated to published annual totals
+2025-11,2025,"King Abdulaziz Port, Dammam",188755,17523,171232,3800000,69.1,24.5,5.01,1.74,68,SIMULATED operational layer calibrated to published annual totals
+2025-12,2025,Yanbu Commercial Port,26730,2482,24248,700000,58.5,27.1,3.94,1.31,10,SIMULATED operational layer calibrated to published annual totals
+2024-10,2024,Jubail Commercial Port,64305,8232,56073,1400000,69.5,29.4,3.31,1.52,22,SIMULATED operational layer calibrated to published annual totals
+2025-05,2025,Jubail Commercial Port,67657,9073,58584,1400000,59.9,24.9,4.14,1.58,29,SIMULATED operational layer calibrated to published annual totals
+2025-11,2025,Yanbu Commercial Port,24027,2231,21796,700000,51.5,29.6,3.07,1.58,10,SIMULATED operational layer calibrated to published annual totals
+2024-12,2024,Other Mawani ports,37305,4775,32530,1200000,52.3,31.8,3.18,1.16,14,SIMULATED operational layer calibrated to published annual totals
+2025-06,2025,Jubail Commercial Port,62418,8370,54048,1400000,59.4,26.9,3.9,1.58,23,SIMULATED operational layer calibrated to published annual totals
+2025-07,2025,"King Abdulaziz Port, Dammam",235537,21866,213671,3800000,77.6,21.1,5.65,1.8,84,SIMULATED operational layer calibrated to published annual totals
+2025-02,2025,Other Mawani ports,28458,3816,24642,1200000,50.8,30.9,3.31,0.72,11,SIMULATED operational layer calibrated to published annual totals
+2024-12,2024,Yanbu Commercial Port,27245,2325,24920,700000,57.1,29.9,2.96,1.4,11,SIMULATED operational layer calibrated to published annual totals
+2025-04,2025,Jubail Commercial Port,59300,7952,51348,1400000,59.3,27.1,4.62,1.43,22,SIMULATED operational layer calibrated to published annual totals
+2023-10,2023,"King Abdulaziz Port, Dammam",167434,17545,149889,3800000,65.7,28.3,4.2,1.83,71,SIMULATED operational layer calibrated to published annual totals
+2023-01,2023,Jeddah Islamic Port,446825,243474,203351,10200000,65.2,26.0,3.28,1.54,165,SIMULATED operational layer calibrated to published annual totals
+2025-12,2025,Jeddah Islamic Port,386723,135628,251095,10200000,57.7,27.5,3.8,1.29,146,SIMULATED operational layer calibrated to published annual totals
+2025-09,2025,Jubail Commercial Port,57371,7693,49678,1400000,56.0,26.7,4.29,1.64,22,SIMULATED operational layer calibrated to published annual totals
+2024-11,2024,Yanbu Commercial Port,23517,2007,21510,700000,53.9,26.9,3.72,1.3,8,SIMULATED operational layer calibrated to published annual totals
