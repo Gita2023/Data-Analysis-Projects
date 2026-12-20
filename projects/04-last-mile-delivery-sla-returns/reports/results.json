@@ -1,0 +1,532 @@
+{
+ "kpis": {
+  "orders": 12000,
+  "period": "2025-01-01 to 2025-12-31",
+  "on_time_pct": 62.3,
+  "on_time_ci": [
+   61.4,
+   63.1
+  ],
+  "first_attempt_pct": 69.2,
+  "failed_pct": 11.4,
+  "late_pct": 26.4,
+  "return_rate_delivered_pct": 11.1,
+  "cod_share_pct": 36.3,
+  "median_delivery_days": 2.0,
+  "cost_per_successful_sar": 36.21,
+  "total_delivery_cost_sar": 342289.0,
+  "total_return_cost_sar": 22595.0,
+  "extra_attempt_cost_sar": 53874.0,
+  "failed_order_value_sar": 464384.0,
+  "cod_failed_pct": 19.5,
+  "prepaid_failed_pct": 6.7,
+  "cod_first_fail_pct": 42.2,
+  "prepaid_first_fail_pct": 24.3,
+  "cod_on_time_pct": 53.3,
+  "prepaid_on_time_pct": 67.4
+ },
+ "cleaning_log": [
+  "raw rows 12040",
+  "duplicates removed -> 12000",
+  "negative distances set missing: 11",
+  "address_quality_score: 60 missing -> median imputed",
+  "distance_km: 11 missing -> median imputed",
+  "order_value_sar: 25 missing -> median imputed",
+  "payment_method: 34 missing -> 'Unknown' (excluded from payment tests)"
+ ],
+ "by_city": [
+  {
+   "city": "Smaller cities",
+   "orders": 1173,
+   "on_time": 56.8,
+   "failed": 16.5,
+   "first_ok": 60.9,
+   "avg_cost": 39.1
+  },
+  {
+   "city": "Madinah",
+   "orders": 816,
+   "on_time": 62.4,
+   "failed": 10.8,
+   "first_ok": 71.0,
+   "avg_cost": 27.1
+  },
+  {
+   "city": "Riyadh",
+   "orders": 4597,
+   "on_time": 62.8,
+   "failed": 10.6,
+   "first_ok": 69.3,
+   "avg_cost": 27.3
+  },
+  {
+   "city": "Jeddah",
+   "orders": 2639,
+   "on_time": 62.8,
+   "failed": 11.1,
+   "first_ok": 70.2,
+   "avg_cost": 27.9
+  },
+  {
+   "city": "Dammam/Khobar",
+   "orders": 1696,
+   "on_time": 62.9,
+   "failed": 11.0,
+   "first_ok": 70.9,
+   "avg_cost": 27.0
+  },
+  {
+   "city": "Makkah",
+   "orders": 1079,
+   "on_time": 63.5,
+   "failed": 10.6,
+   "first_ok": 71.7,
+   "avg_cost": 27.4
+  }
+ ],
+ "by_zone": [
+  {
+   "zone_type": "remote",
+   "orders": 1504,
+   "on_time": 45.5,
+   "failed": 20.9,
+   "first_ok": 50.8,
+   "avg_cost": 59.9
+  },
+  {
+   "zone_type": "suburban",
+   "orders": 4002,
+   "on_time": 64.6,
+   "failed": 10.4,
+   "first_ok": 68.4,
+   "avg_cost": 30.6
+  },
+  {
+   "zone_type": "urban",
+   "orders": 6494,
+   "on_time": 64.7,
+   "failed": 9.7,
+   "first_ok": 74.0,
+   "avg_cost": 19.9
+  }
+ ],
+ "by_courier": [
+  {
+   "courier": "Courier C",
+   "orders": 2336,
+   "on_time": 60.0,
+   "failed": 13.0,
+   "first_ok": 65.8,
+   "avg_cost": 28.9
+  },
+  {
+   "courier": "Courier B",
+   "orders": 3301,
+   "on_time": 62.0,
+   "failed": 11.5,
+   "first_ok": 68.3,
+   "avg_cost": 28.8
+  },
+  {
+   "courier": "Courier A",
+   "orders": 4188,
+   "on_time": 63.0,
+   "failed": 10.8,
+   "first_ok": 70.4,
+   "avg_cost": 28.4
+  },
+  {
+   "courier": "In-house fleet",
+   "orders": 2175,
+   "on_time": 63.6,
+   "failed": 10.4,
+   "first_ok": 72.3,
+   "avg_cost": 28.0
+  }
+ ],
+ "by_payment": [
+  {
+   "payment_method": "COD",
+   "orders": 4358,
+   "on_time": 53.3,
+   "failed": 19.5,
+   "first_ok": 57.8,
+   "avg_cost": 31.8
+  },
+  {
+   "payment_method": "BNPL",
+   "orders": 913,
+   "on_time": 66.2,
+   "failed": 6.8,
+   "first_ok": 74.2,
+   "avg_cost": 27.1
+  },
+  {
+   "payment_method": "Card",
+   "orders": 1361,
+   "on_time": 66.9,
+   "failed": 6.5,
+   "first_ok": 75.7,
+   "avg_cost": 26.8
+  },
+  {
+   "payment_method": "mada",
+   "orders": 2879,
+   "on_time": 67.3,
+   "failed": 6.8,
+   "first_ok": 76.3,
+   "avg_cost": 26.4
+  },
+  {
+   "payment_method": "Apple Pay",
+   "orders": 2455,
+   "on_time": 68.2,
+   "failed": 6.7,
+   "first_ok": 75.7,
+   "avg_cost": 26.6
+  },
+  {
+   "payment_method": "Unknown",
+   "orders": 34,
+   "on_time": 70.6,
+   "failed": 11.8,
+   "first_ok": 76.5,
+   "avg_cost": 30.0
+  }
+ ],
+ "cohort_month": [
+  {
+   "month": "2025-01",
+   "orders": 961,
+   "on_time_pct": 62.5,
+   "failed_pct": 11.1,
+   "return_pct": 10.2
+  },
+  {
+   "month": "2025-02",
+   "orders": 861,
+   "on_time_pct": 69.0,
+   "failed_pct": 10.0,
+   "return_pct": 10.6
+  },
+  {
+   "month": "2025-03",
+   "orders": 1508,
+   "on_time_pct": 48.5,
+   "failed_pct": 13.2,
+   "return_pct": 11.1
+  },
+  {
+   "month": "2025-04",
+   "orders": 875,
+   "on_time_pct": 64.1,
+   "failed_pct": 11.7,
+   "return_pct": 9.7
+  },
+  {
+   "month": "2025-05",
+   "orders": 952,
+   "on_time_pct": 67.3,
+   "failed_pct": 11.2,
+   "return_pct": 7.4
+  },
+  {
+   "month": "2025-06",
+   "orders": 934,
+   "on_time_pct": 64.1,
+   "failed_pct": 12.8,
+   "return_pct": 8.7
+  },
+  {
+   "month": "2025-07",
+   "orders": 944,
+   "on_time_pct": 63.8,
+   "failed_pct": 9.4,
+   "return_pct": 8.9
+  },
+  {
+   "month": "2025-08",
+   "orders": 947,
+   "on_time_pct": 64.5,
+   "failed_pct": 10.3,
+   "return_pct": 10.6
+  },
+  {
+   "month": "2025-09",
+   "orders": 980,
+   "on_time_pct": 63.2,
+   "failed_pct": 10.3,
+   "return_pct": 11.6
+  },
+  {
+   "month": "2025-10",
+   "orders": 959,
+   "on_time_pct": 66.5,
+   "failed_pct": 10.5,
+   "return_pct": 9.4
+  },
+  {
+   "month": "2025-11",
+   "orders": 1147,
+   "on_time_pct": 60.2,
+   "failed_pct": 11.9,
+   "return_pct": 9.1
+  },
+  {
+   "month": "2025-12",
+   "orders": 932,
+   "on_time_pct": 62.6,
+   "failed_pct": 12.6,
+   "return_pct": 10.6
+  }
+ ],
+ "cohort_segment": [
+  {
+   "customer_segment": "new",
+   "orders": 4924,
+   "on_time": 58.0,
+   "failed": 16.6,
+   "first_ok": 63.2,
+   "avg_cost": 29.6
+  },
+  {
+   "customer_segment": "repeat",
+   "orders": 7076,
+   "on_time": 65.2,
+   "failed": 7.7,
+   "first_ok": 73.4,
+   "avg_cost": 27.8
+  }
+ ],
+ "failure_pareto": [
+  {
+   "reason": "Wrong/incomplete address",
+   "count": 1181,
+   "share_pct": 32.0,
+   "cum_pct": 32.0,
+   "cost_sar": 43024.0
+  },
+  {
+   "reason": "Refused COD payment",
+   "count": 742,
+   "share_pct": 20.1,
+   "cum_pct": 52.1,
+   "cost_sar": 27145.0
+  },
+  {
+   "reason": "Customer unavailable",
+   "count": 736,
+   "share_pct": 19.9,
+   "cum_pct": 72.0,
+   "cost_sar": 19622.0
+  },
+  {
+   "reason": "Phone unreachable",
+   "count": 466,
+   "share_pct": 12.6,
+   "cum_pct": 84.6,
+   "cost_sar": 12798.0
+  },
+  {
+   "reason": "Access/security gate",
+   "count": 406,
+   "share_pct": 11.0,
+   "cum_pct": 95.6,
+   "cost_sar": 10971.0
+  },
+  {
+   "reason": "Damaged in transit",
+   "count": 161,
+   "share_pct": 4.4,
+   "cum_pct": 100.0,
+   "cost_sar": 4369.0
+  }
+ ],
+ "return_pareto": [
+  {
+   "reason": "Fit/size",
+   "count": 422,
+   "share_pct": 35.7,
+   "cum_pct": 35.7,
+   "cost_sar": 7955.0
+  },
+  {
+   "reason": "Changed mind",
+   "count": 280,
+   "share_pct": 23.7,
+   "cum_pct": 59.3,
+   "cost_sar": 5405.0
+  },
+  {
+   "reason": "Arrived late",
+   "count": 206,
+   "share_pct": 17.4,
+   "cum_pct": 76.8,
+   "cost_sar": 3933.0
+  },
+  {
+   "reason": "Damaged",
+   "count": 141,
+   "share_pct": 11.9,
+   "cum_pct": 88.7,
+   "cost_sar": 2593.0
+  },
+  {
+   "reason": "Wrong item",
+   "count": 134,
+   "share_pct": 11.3,
+   "cum_pct": 100.0,
+   "cost_sar": 2710.0
+  }
+ ],
+ "statistics": {
+  "chi2_cod_vs_failed": {
+   "chi2": 445.6,
+   "p": 6.596611789805643e-99,
+   "cramers_v": 0.193
+  },
+  "mw_delivery_days_cod_vs_prepaid": {
+   "median_a": 2.0,
+   "median_b": 2.0,
+   "p": 2.1243662175370112e-17,
+   "rank_biserial_r": -0.097
+  },
+  "mw_delivery_days_urban_vs_remote": {
+   "median_a": 1.0,
+   "median_b": 4.0,
+   "p": 0.0,
+   "rank_biserial_r": 0.931
+  },
+  "spearman_distance_cost": {
+   "rho": 0.673
+  },
+  "spearman_attempts_cost": {
+   "rho": 0.605
+  }
+ },
+ "model": {
+  "target": "failed OR late (not on time)",
+  "test_n": 3000,
+  "roc_auc": 0.752,
+  "accuracy": 0.717,
+  "baseline_accuracy": 0.623,
+  "precision": 0.667,
+  "recall": 0.498,
+  "top_odds_ratios": [
+   {
+    "feature": "zone_type_urban",
+    "odds_ratio": 0.15
+   },
+   {
+    "feature": "sla_days",
+    "odds_ratio": 0.27
+   },
+   {
+    "feature": "zone_type_suburban",
+    "odds_ratio": 0.3
+   },
+   {
+    "feature": "is_peak_period",
+    "odds_ratio": 1.74
+   },
+   {
+    "feature": "payment_method_COD",
+    "odds_ratio": 1.37
+   },
+   {
+    "feature": "address_quality_score",
+    "odds_ratio": 0.81
+   },
+   {
+    "feature": "weight_band_small",
+    "odds_ratio": 0.89
+   },
+   {
+    "feature": "weight_band_medium",
+    "odds_ratio": 0.9
+   },
+   {
+    "feature": "address_complete",
+    "odds_ratio": 0.92
+   },
+   {
+    "feature": "category_Electronics",
+    "odds_ratio": 1.07
+   }
+  ],
+  "risk_bands": [
+   {
+    "risk_band": "Low (<20%)",
+    "orders": 3089,
+    "problem_pct": 13.2,
+    "failed_pct": 6.2,
+    "avg_cost": 24.9
+   },
+   {
+    "risk_band": "Medium (20-40%)",
+    "orders": 3939,
+    "problem_pct": 29.9,
+    "failed_pct": 8.6,
+    "avg_cost": 26.2
+   },
+   {
+    "risk_band": "High (>40%)",
+    "orders": 4972,
+    "problem_pct": 59.2,
+    "failed_pct": 16.8,
+    "avg_cost": 32.6
+   }
+  ]
+ },
+ "scenarios": [
+  {
+   "intervention": "Address verification (WhatsApp pin + landmark) for incomplete addresses",
+   "targeted_orders": 5054,
+   "problem_orders_in_target": 2268,
+   "assumed_relative_reduction_pct": 25,
+   "avoided_problem_orders": 567,
+   "gross_saving_sar": 21880,
+   "intervention_cost_sar": 7581,
+   "net_saving_sar": 14299,
+   "break_even_reduction_pct": 8.7,
+   "assumption": "25% fewer problem orders in target group; SAR 1.5/order"
+  },
+  {
+   "intervention": "COD confirmation call/message before dispatch",
+   "targeted_orders": 4358,
+   "problem_orders_in_target": 2036,
+   "assumed_relative_reduction_pct": 20,
+   "avoided_problem_orders": 407,
+   "gross_saving_sar": 15714,
+   "intervention_cost_sar": 8716,
+   "net_saving_sar": 6998,
+   "break_even_reduction_pct": 11.1,
+   "assumption": "20% fewer problem orders among COD; SAR 2/order"
+  },
+  {
+   "intervention": "High-risk dispatch playbook (call + window change) for High band",
+   "targeted_orders": 4972,
+   "problem_orders_in_target": 2943,
+   "assumed_relative_reduction_pct": 22,
+   "avoided_problem_orders": 647,
+   "gross_saving_sar": 24985,
+   "intervention_cost_sar": 14916,
+   "net_saving_sar": 10069,
+   "break_even_reduction_pct": 13.1,
+   "assumption": "22% fewer problem orders in High band; SAR 3/order"
+  },
+  {
+   "intervention": "Prepaid incentive: shift 10% of COD to prepaid at 2% discount",
+   "targeted_orders": 435,
+   "problem_orders_in_target": 2036,
+   "assumed_relative_reduction_pct": null,
+   "avoided_problem_orders": 61,
+   "gross_saving_sar": 2366,
+   "intervention_cost_sar": 3050,
+   "net_saving_sar": -684,
+   "break_even_reduction_pct": null,
+   "assumption": "10% of COD shift to prepaid problem rate; 2% discount on shifted orders"
+  }
+ ],
+ "avg_problem_extra_cost_sar": 38.59
+}

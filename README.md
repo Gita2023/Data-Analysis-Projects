@@ -29,7 +29,7 @@ The full method is documented in [docs/A_TO_Z_PROCESS.md](docs/A_TO_Z_PROCESS.md
 | 1 | [Construction Delay & Cost Early Warning](projects/01-construction-delay-cost-early-warning/) | Projects overrun time and budget; managers see it too late | EDA, hypothesis tests, regression, risk scoring, anomaly detection | ✅ Complete |
 | 2 | [Auto Parts Pricing & Margin Leak](projects/02-auto-parts-pricing-margin-leak/) | Wrong price vs market, cash vs credit, lost quotes | Market price index, ABC classification, elasticity modelling, margin-leak accounting | ✅ Complete |
 | 3 | [Ramadan Retail Demand Forecasting](projects/03-ramadan-retail-demand-forecasting/) | Seasonal demand spikes cause stockouts and waste | Hijri-aware forecasting, seasonality decomposition, inventory simulation | ✅ Complete |
-| 4 | Last-Mile Delivery SLA & Returns | Late deliveries, failed COD orders, costly returns | Cohort analysis, logistic regression, root-cause analysis | 📋 Planned |
+| 4 | [Last-Mile Delivery SLA & Returns](projects/04-last-mile-delivery-sla-returns/) | Late deliveries, failed COD orders, costly returns | Cohort analysis, logistic regression, root-cause analysis | ✅ Complete |
 | 5 | Saudi Real Estate Rent & Price Monitor | Rents/prices move by city and district; decisions need evidence | Open-data ETL, index analysis, regression, geospatial views | 📋 Planned |
 | 6 | Workforce Turnover & Saudization Planning | Turnover destabilises Nitaqat ratios and hiring plans | Survival/logistic models, cohort analysis, scenario planning | 📋 Planned |
 
@@ -71,7 +71,8 @@ Data-Analysis-Projects/
 ├── projects/
 │   ├── 01-construction-delay-cost-early-warning/
 │   ├── 02-auto-parts-pricing-margin-leak/
-│   └── 03-ramadan-retail-demand-forecasting/
+│   ├── 03-ramadan-retail-demand-forecasting/
+│   └── 04-last-mile-delivery-sla-returns/
 └── templates/
     └── project_template/      ← reusable README, Python and dashboard templates
 ```

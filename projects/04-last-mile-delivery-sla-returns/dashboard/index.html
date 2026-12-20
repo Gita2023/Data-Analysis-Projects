@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Last-Mile Delivery SLA &amp; Returns — ORMITA Analytics Lab</title>
+<style>
+  :root{--bg:#0b1c2c;--surface:#12293f;--surface2:#18334f;--text:#f1f5f9;--muted:#a8bdd1;
+    --accent:#2dd4bf;--accent2:#38bdf8;--warn:#fbbf24;--bad:#f87171;--border:#274b6d;--radius:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:24px}
+  .wrap{max-width:1150px;margin:0 auto} header{margin-bottom:18px}
+  h1{font-size:1.65rem;margin-bottom:6px} .subtitle{color:var(--muted);max-width:80ch}
+  .badge{display:inline-block;background:#3a2a08;border:1px solid var(--warn);color:var(--warn);
+    border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:600;margin-top:12px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin:18px 0}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+  .kpi-label{color:var(--muted);font-size:.85rem}.kpi-value{font-size:1.8rem;font-weight:700;margin:4px 0}
+  .kpi-note{font-size:.85rem;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-bottom:14px}
+  h2{font-size:1.08rem;margin-bottom:10px} h3{font-size:.98rem;margin:14px 0 6px;color:var(--accent)}
+  .takeaway{color:var(--accent);font-size:.93rem;margin-top:10px}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--muted);font-weight:600} .wide{margin-bottom:14px}
+  ul{margin-left:20px} li{margin-bottom:6px}
+  .pain{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:14px}
+  .pain .card h2{color:var(--accent2)}
+  footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
+  @media (max-width:560px){body{padding:14px}h1{font-size:1.32rem}.kpi-value{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Last-Mile Delivery SLA &amp; Returns</h1>
+    <p class="subtitle">In Saudi e-commerce the last mile is where margin dies: COD refusals, incomplete addresses, remote zones and peak-period overload. Which orders will fail or arrive late — before dispatch — and what should operations do about each risk band?</p>
+    <span class="badge">⚠ Simulated data — fictional Saudi e-commerce operation, 2025 orders; no real company data</span>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid">
+    <div class="card"><h2>On-time % by city</h2>
+      <svg id="cityChart" viewBox="0 0 500 300" width="100%" role="img" aria-label="On-time percentage by city"></svg>
+      <p class="takeaway" id="cityTakeaway"></p></div>
+    <div class="card"><h2>On-time % by zone</h2>
+      <svg id="zoneChart" viewBox="0 0 500 300" width="100%" role="img" aria-label="On-time percentage by zone"></svg>
+      <p class="takeaway" id="zoneTakeaway"></p></div>
+    <div class="card"><h2>First-attempt failure reasons (Pareto)</h2>
+      <svg id="paretoChart" viewBox="0 0 500 300" width="100%" role="img" aria-label="Failure reason Pareto"></svg>
+      <p class="takeaway" id="paretoTakeaway"></p></div>
+    <div class="card"><h2>COD vs prepaid outcomes</h2>
+      <svg id="codChart" viewBox="0 0 500 300" width="100%" role="img" aria-label="COD versus prepaid outcomes"></svg>
+      <p class="takeaway" id="codTakeaway"></p></div>
+  </section>
+
+  <section class="card wide"><h2>Return reasons and cost</h2><div id="returnTable"></div>
+    <p class="takeaway" id="returnTakeaway"></p></section>
+
+  <section class="card wide"><h2>Early-warning risk bands → dispatch actions</h2><div id="bandTable"></div>
+    <p class="takeaway" id="modelTakeaway"></p></section>
+
+  <section class="card wide"><h2>Intervention scenarios (assumptions labelled — scenarios, not promises)</h2>
+    <div id="scenarioTable"></div></section>
+
+  <section class="pain">
+    <div class="card"><h2>Pain</h2><p id="painText"></p></div>
+    <div class="card"><h2>Evidence</h2><p id="evidenceText"></p></div>
+    <div class="card"><h2>Decision</h2><p id="decisionText"></p></div>
+    <div class="card"><h2>Impact</h2><p id="impactText"></p></div>
+  </section>
+
+  <section class="card wide"><h2>Dispatch playbook</h2><ul id="playbook"></ul></section>
+
+  <section class="card wide"><h2>Methods &amp; limitations</h2><div id="methods"></div></section>
+
+  <footer>ORMITA Analytics Lab · Project 4 · Python (pandas, SciPy, scikit-learn) + standalone HTML dashboard ·
+  Simulated data generated with a fixed seed — see the project README and data dictionary on GitHub.</footer>
+</div>
+<script>
+/*DATA_START*/
+const DATA = {"kpis": {"orders": 12000, "period": "2025-01-01 to 2025-12-31", "on_time_pct": 62.3, "on_time_ci": [61.4, 63.1], "first_attempt_pct": 69.2, "failed_pct": 11.4, "late_pct": 26.4, "return_rate_delivered_pct": 11.1, "cod_share_pct": 36.3, "median_delivery_days": 2.0, "cost_per_successful_sar": 36.21, "total_delivery_cost_sar": 342289.0, "total_return_cost_sar": 22595.0, "extra_attempt_cost_sar": 53874.0, "failed_order_value_sar": 464384.0, "cod_failed_pct": 19.5, "prepaid_failed_pct": 6.7, "cod_first_fail_pct": 42.2, "prepaid_first_fail_pct": 24.3, "cod_on_time_pct": 53.3, "prepaid_on_time_pct": 67.4}, "cleaning_log": ["raw rows 12040", "duplicates removed -> 12000", "negative distances set missing: 11", "address_quality_score: 60 missing -> median imputed", "distance_km: 11 missing -> median imputed", "order_value_sar: 25 missing -> median imputed", "payment_method: 34 missing -> 'Unknown' (excluded from payment tests)"], "by_city": [{"city": "Smaller cities", "orders": 1173, "on_time": 56.8, "failed": 16.5, "first_ok": 60.9, "avg_cost": 39.1}, {"city": "Madinah", "orders": 816, "on_time": 62.4, "failed": 10.8, "first_ok": 71.0, "avg_cost": 27.1}, {"city": "Riyadh", "orders": 4597, "on_time": 62.8, "failed": 10.6, "first_ok": 69.3, "avg_cost": 27.3}, {"city": "Jeddah", "orders": 2639, "on_time": 62.8, "failed": 11.1, "first_ok": 70.2, "avg_cost": 27.9}, {"city": "Dammam/Khobar", "orders": 1696, "on_time": 62.9, "failed": 11.0, "first_ok": 70.9, "avg_cost": 27.0}, {"city": "Makkah", "orders": 1079, "on_time": 63.5, "failed": 10.6, "first_ok": 71.7, "avg_cost": 27.4}], "by_zone": [{"zone_type": "remote", "orders": 1504, "on_time": 45.5, "failed": 20.9, "first_ok": 50.8, "avg_cost": 59.9}, {"zone_type": "suburban", "orders": 4002, "on_time": 64.6, "failed": 10.4, "first_ok": 68.4, "avg_cost": 30.6}, {"zone_type": "urban", "orders": 6494, "on_time": 64.7, "failed": 9.7, "first_ok": 74.0, "avg_cost": 19.9}], "by_courier": [{"courier": "Courier C", "orders": 2336, "on_time": 60.0, "failed": 13.0, "first_ok": 65.8, "avg_cost": 28.9}, {"courier": "Courier B", "orders": 3301, "on_time": 62.0, "failed": 11.5, "first_ok": 68.3, "avg_cost": 28.8}, {"courier": "Courier A", "orders": 4188, "on_time": 63.0, "failed": 10.8, "first_ok": 70.4, "avg_cost": 28.4}, {"courier": "In-house fleet", "orders": 2175, "on_time": 63.6, "failed": 10.4, "first_ok": 72.3, "avg_cost": 28.0}], "by_payment": [{"payment_method": "COD", "orders": 4358, "on_time": 53.3, "failed": 19.5, "first_ok": 57.8, "avg_cost": 31.8}, {"payment_method": "BNPL", "orders": 913, "on_time": 66.2, "failed": 6.8, "first_ok": 74.2, "avg_cost": 27.1}, {"payment_method": "Card", "orders": 1361, "on_time": 66.9, "failed": 6.5, "first_ok": 75.7, "avg_cost": 26.8}, {"payment_method": "mada", "orders": 2879, "on_time": 67.3, "failed": 6.8, "first_ok": 76.3, "avg_cost": 26.4}, {"payment_method": "Apple Pay", "orders": 2455, "on_time": 68.2, "failed": 6.7, "first_ok": 75.7, "avg_cost": 26.6}, {"payment_method": "Unknown", "orders": 34, "on_time": 70.6, "failed": 11.8, "first_ok": 76.5, "avg_cost": 30.0}], "cohort_month": [{"month": "2025-01", "orders": 961, "on_time_pct": 62.5, "failed_pct": 11.1, "return_pct": 10.2}, {"month": "2025-02", "orders": 861, "on_time_pct": 69.0, "failed_pct": 10.0, "return_pct": 10.6}, {"month": "2025-03", "orders": 1508, "on_time_pct": 48.5, "failed_pct": 13.2, "return_pct": 11.1}, {"month": "2025-04", "orders": 875, "on_time_pct": 64.1, "failed_pct": 11.7, "return_pct": 9.7}, {"month": "2025-05", "orders": 952, "on_time_pct": 67.3, "failed_pct": 11.2, "return_pct": 7.4}, {"month": "2025-06", "orders": 934, "on_time_pct": 64.1, "failed_pct": 12.8, "return_pct": 8.7}, {"month": "2025-07", "orders": 944, "on_time_pct": 63.8, "failed_pct": 9.4, "return_pct": 8.9}, {"month": "2025-08", "orders": 947, "on_time_pct": 64.5, "failed_pct": 10.3, "return_pct": 10.6}, {"month": "2025-09", "orders": 980, "on_time_pct": 63.2, "failed_pct": 10.3, "return_pct": 11.6}, {"month": "2025-10", "orders": 959, "on_time_pct": 66.5, "failed_pct": 10.5, "return_pct": 9.4}, {"month": "2025-11", "orders": 1147, "on_time_pct": 60.2, "failed_pct": 11.9, "return_pct": 9.1}, {"month": "2025-12", "orders": 932, "on_time_pct": 62.6, "failed_pct": 12.6, "return_pct": 10.6}], "cohort_segment": [{"customer_segment": "new", "orders": 4924, "on_time": 58.0, "failed": 16.6, "first_ok": 63.2, "avg_cost": 29.6}, {"customer_segment": "repeat", "orders": 7076, "on_time": 65.2, "failed": 7.7, "first_ok": 73.4, "avg_cost": 27.8}], "failure_pareto": [{"reason": "Wrong/incomplete address", "count": 1181, "share_pct": 32.0, "cum_pct": 32.0, "cost_sar": 43024.0}, {"reason": "Refused COD payment", "count": 742, "share_pct": 20.1, "cum_pct": 52.1, "cost_sar": 27145.0}, {"reason": "Customer unavailable", "count": 736, "share_pct": 19.9, "cum_pct": 72.0, "cost_sar": 19622.0}, {"reason": "Phone unreachable", "count": 466, "share_pct": 12.6, "cum_pct": 84.6, "cost_sar": 12798.0}, {"reason": "Access/security gate", "count": 406, "share_pct": 11.0, "cum_pct": 95.6, "cost_sar": 10971.0}, {"reason": "Damaged in transit", "count": 161, "share_pct": 4.4, "cum_pct": 100.0, "cost_sar": 4369.0}], "return_pareto": [{"reason": "Fit/size", "count": 422, "share_pct": 35.7, "cum_pct": 35.7, "cost_sar": 7955.0}, {"reason": "Changed mind", "count": 280, "share_pct": 23.7, "cum_pct": 59.3, "cost_sar": 5405.0}, {"reason": "Arrived late", "count": 206, "share_pct": 17.4, "cum_pct": 76.8, "cost_sar": 3933.0}, {"reason": "Damaged", "count": 141, "share_pct": 11.9, "cum_pct": 88.7, "cost_sar": 2593.0}, {"reason": "Wrong item", "count": 134, "share_pct": 11.3, "cum_pct": 100.0, "cost_sar": 2710.0}], "statistics": {"chi2_cod_vs_failed": {"chi2": 445.6, "p": 6.596611789805643e-99, "cramers_v": 0.193}, "mw_delivery_days_cod_vs_prepaid": {"median_a": 2.0, "median_b": 2.0, "p": 2.1243662175370112e-17, "rank_biserial_r": -0.097}, "mw_delivery_days_urban_vs_remote": {"median_a": 1.0, "median_b": 4.0, "p": 0.0, "rank_biserial_r": 0.931}, "spearman_distance_cost": {"rho": 0.673}, "spearman_attempts_cost": {"rho": 0.605}}, "model": {"target": "failed OR late (not on time)", "test_n": 3000, "roc_auc": 0.752, "accuracy": 0.717, "baseline_accuracy": 0.623, "precision": 0.667, "recall": 0.498, "top_odds_ratios": [{"feature": "zone_type_urban", "odds_ratio": 0.15}, {"feature": "sla_days", "odds_ratio": 0.27}, {"feature": "zone_type_suburban", "odds_ratio": 0.3}, {"feature": "is_peak_period", "odds_ratio": 1.74}, {"feature": "payment_method_COD", "odds_ratio": 1.37}, {"feature": "address_quality_score", "odds_ratio": 0.81}, {"feature": "weight_band_small", "odds_ratio": 0.89}, {"feature": "weight_band_medium", "odds_ratio": 0.9}, {"feature": "address_complete", "odds_ratio": 0.92}, {"feature": "category_Electronics", "odds_ratio": 1.07}], "risk_bands": [{"risk_band": "Low (<20%)", "orders": 3089, "problem_pct": 13.2, "failed_pct": 6.2, "avg_cost": 24.9}, {"risk_band": "Medium (20-40%)", "orders": 3939, "problem_pct": 29.9, "failed_pct": 8.6, "avg_cost": 26.2}, {"risk_band": "High (>40%)", "orders": 4972, "problem_pct": 59.2, "failed_pct": 16.8, "avg_cost": 32.6}]}, "scenarios": [{"intervention": "Address verification (WhatsApp pin + landmark) for incomplete addresses", "targeted_orders": 5054, "problem_orders_in_target": 2268, "assumed_relative_reduction_pct": 25, "avoided_problem_orders": 567, "gross_saving_sar": 21880, "intervention_cost_sar": 7581, "net_saving_sar": 14299, "break_even_reduction_pct": 8.7, "assumption": "25% fewer problem orders in target group; SAR 1.5/order"}, {"intervention": "COD confirmation call/message before dispatch", "targeted_orders": 4358, "problem_orders_in_target": 2036, "assumed_relative_reduction_pct": 20, "avoided_problem_orders": 407, "gross_saving_sar": 15714, "intervention_cost_sar": 8716, "net_saving_sar": 6998, "break_even_reduction_pct": 11.1, "assumption": "20% fewer problem orders among COD; SAR 2/order"}, {"intervention": "High-risk dispatch playbook (call + window change) for High band", "targeted_orders": 4972, "problem_orders_in_target": 2943, "assumed_relative_reduction_pct": 22, "avoided_problem_orders": 647, "gross_saving_sar": 24985, "intervention_cost_sar": 14916, "net_saving_sar": 10069, "break_even_reduction_pct": 13.1, "assumption": "22% fewer problem orders in High band; SAR 3/order"}, {"intervention": "Prepaid incentive: shift 10% of COD to prepaid at 2% discount", "targeted_orders": 435, "problem_orders_in_target": 2036, "assumed_relative_reduction_pct": null, "avoided_problem_orders": 61, "gross_saving_sar": 2366, "intervention_cost_sar": 3050, "net_saving_sar": -684, "break_even_reduction_pct": null, "assumption": "10% of COD shift to prepaid problem rate; 2% discount on shifted orders"}], "avg_problem_extra_cost_sar": 38.59};
+/*DATA_END*/
+const fmt = n => Number(n).toLocaleString("en-US");
+const sar = n => "SAR " + fmt(Math.round(n));
+const K = DATA.kpis;
+const kpis = [
+  ["On-time", K.on_time_pct + "%", "95% CI " + K.on_time_ci[0] + "–" + K.on_time_ci[1] + "% · " + fmt(K.orders) + " orders"],
+  ["First-attempt success", K.first_attempt_pct + "%", "failed ultimately " + K.failed_pct + "% · late " + K.late_pct + "%"],
+  ["Return rate", K.return_rate_delivered_pct + "%", "of delivered · return cost " + sar(K.total_return_cost_sar)],
+  ["Cost / successful delivery", sar(K.cost_per_successful_sar), "total delivery cost " + sar(K.total_delivery_cost_sar)],
+  ["COD share", K.cod_share_pct + "%", "COD failed " + K.cod_failed_pct + "% vs prepaid " + K.prepaid_failed_pct + "%"],
+  ["Extra-attempt cost", sar(K.extra_attempt_cost_sar), "failed order value " + sar(K.failed_order_value_sar)],
+];
+document.getElementById("kpis").innerHTML = kpis.map(k =>
+  `<div class="card"><div class="kpi-label">${k[0]}</div><div class="kpi-value">${k[1]}</div><div class="kpi-note">${k[2]}</div></div>`).join("");
+
+function barChart(id, rows, labelKey, valueKey, color) {
+  const svg = document.getElementById(id), W = 500, H = 300, pad = 46;
+  const max = Math.max(...rows.map(r => r[valueKey])) * 1.15;
+  const bw = (W - pad - 10) / rows.length;
+  let s = "";
+  rows.forEach((r, i) => {
+    const h = (H - 70) * r[valueKey] / max, x = pad + i * bw + 6, y = H - 42 - h;
+    s += `<rect x="${x}" y="${y}" width="${bw - 12}" height="${h}" rx="5" fill="${color}"/>`;
+    s += `<text x="${x + (bw - 12) / 2}" y="${y - 6}" fill="#f1f5f9" font-size="12" text-anchor="middle">${r[valueKey]}</text>`;
+    const label = String(r[labelKey]).replace("Dammam/Khobar", "Dammam").replace("Smaller cities", "Smaller");
+    s += `<text x="${x + (bw - 12) / 2}" y="${H - 24}" fill="#a8bdd1" font-size="11" text-anchor="middle">${label}</text>`;
+  });
+  svg.innerHTML = s;
+}
+const byCity = [...DATA.by_city].sort((a, b) => b.on_time - a.on_time);
+barChart("cityChart", byCity, "city", "on_time", "#2dd4bf");
+document.getElementById("cityTakeaway").textContent =
+  `Best ${byCity[0].city} ${byCity[0].on_time}% on-time; weakest ${byCity[byCity.length-1].city} ${byCity[byCity.length-1].on_time}%. City alone is not the lever — zone, address quality and payment mix sit underneath it.`;
+const zoneOrder = {urban: 0, suburban: 1, remote: 2};
+const byZone = [...DATA.by_zone].sort((a, b) => zoneOrder[a.zone_type] - zoneOrder[b.zone_type]);
+barChart("zoneChart", byZone, "zone_type", "on_time", "#38bdf8");
+document.getElementById("zoneTakeaway").textContent =
+  `Remote orders average ${sar(byZone[2].avg_cost)} delivery cost vs ${sar(byZone[0].avg_cost)} urban, with ${byZone[2].failed}% ultimately failed. Remote needs a different promise and price, not the same SLA.`;
+barChart("paretoChart", DATA.failure_pareto.map(r => ({reason: r.reason.split(" ")[0], share_pct: r.share_pct})),
+         "reason", "share_pct", "#fbbf24");
+const top2 = DATA.failure_pareto.slice(0, 2);
+document.getElementById("paretoTakeaway").textContent =
+  `${top2[0].reason} (${top2[0].share_pct}%) and ${top2[1].reason} (${top2[1].share_pct}%) drive most first-attempt failures — both are fixable before dispatch with confirmation and address verification.`;
+barChart("codChart", [
+  {k: "COD on-time", v: K.cod_on_time_pct}, {k: "Prepaid on-time", v: K.prepaid_on_time_pct},
+  {k: "COD failed", v: K.cod_failed_pct}, {k: "Prepaid failed", v: K.prepaid_failed_pct}],
+  "k", "v", "#f87171");
+document.getElementById("codTakeaway").textContent =
+  `COD first-attempt failure ${K.cod_first_fail_pct}% vs prepaid ${K.prepaid_first_fail_pct}%. COD is not free — price it, confirm it, or incentivise prepaid.`;
+
+document.getElementById("returnTable").innerHTML =
+  "<table><tr><th>Return reason</th><th>Count</th><th>Share</th><th>Cumulative</th><th>Return cost</th></tr>" +
+  DATA.return_pareto.map(r => `<tr><td>${r.reason}</td><td>${fmt(r.count)}</td><td>${r.share_pct}%</td><td>${r.cum_pct}%</td><td>${sar(r.cost_sar)}</td></tr>`).join("") + "</table>";
+document.getElementById("returnTakeaway").textContent =
+  `Top return reason: ${DATA.return_pareto[0].reason} (${DATA.return_pareto[0].share_pct}%). Fashion fit/size and late arrivals are operational choices, not customer whims.`;
+
+const actions = ["Standard dispatch", "WhatsApp confirmation + address pin check",
+                 "Call before dispatch, fix address/window, consider prepaid incentive or hold"];
+document.getElementById("bandTable").innerHTML =
+  "<table><tr><th>Risk band</th><th>Orders</th><th>Actual problem %</th><th>Failed %</th><th>Avg cost</th><th>Dispatch action</th></tr>" +
+  DATA.model.risk_bands.map((b, i) => `<tr><td>${b.risk_band}</td><td>${fmt(b.orders)}</td><td>${b.problem_pct}%</td><td>${b.failed_pct}%</td><td>${sar(b.avg_cost)}</td><td>${actions[i] || actions[2]}</td></tr>`).join("") + "</table>";
+document.getElementById("modelTakeaway").textContent =
+  `Logistic model (pre-dispatch features only): ROC-AUC ${DATA.model.roc_auc}, recall ${DATA.model.recall}, precision ${DATA.model.precision} on held-out orders. Top drivers: ` +
+  DATA.model.top_odds_ratios.slice(0, 4).map(o => `${o.feature} OR ${o.odds_ratio}`).join("; ") + ".";
+
+document.getElementById("scenarioTable").innerHTML =
+  "<table><tr><th>Intervention</th><th>Targeted</th><th>Avoided problems</th><th>Gross saving</th><th>Cost</th><th>Net</th><th>Break-even</th></tr>" +
+  DATA.scenarios.map(s => `<tr><td>${s.intervention}<br><small>${s.assumption}</small></td><td>${fmt(s.targeted_orders)}</td><td>${fmt(s.avoided_problem_orders)}</td><td>${sar(s.gross_saving_sar)}</td><td>${sar(s.intervention_cost_sar)}</td><td><strong>${sar(s.net_saving_sar)}</strong></td><td>${s.break_even_reduction_pct === null ? "—" : s.break_even_reduction_pct + "%"}</td></tr>`).join("") + "</table>";
+
+document.getElementById("painText").textContent =
+  `Only ${K.on_time_pct}% on-time and ${K.first_attempt_pct}% first-attempt success; extra attempts alone cost ${sar(K.extra_attempt_cost_sar)} and failed orders strand ${sar(K.failed_order_value_sar)} of order value.`;
+document.getElementById("evidenceText").textContent =
+  `COD, incomplete addresses, remote zones and peak periods concentrate the failures. ${top2[0].reason} and ${top2[1].reason} dominate the Pareto; the risk model separates bands cleanly before dispatch.`;
+document.getElementById("decisionText").textContent =
+  "Score every order pre-dispatch. Low: ship. Medium: WhatsApp confirmation and address pin. High: call, fix address/window, incentivise prepaid — or hold rather than burn three attempts.";
+document.getElementById("impactText").textContent =
+  `Scenario net savings range ${sar(Math.min(...DATA.scenarios.map(s => s.net_saving_sar)))} to ${sar(Math.max(...DATA.scenarios.map(s => s.net_saving_sar)))} per year at these volumes, each with a stated break-even — test one intervention on one city first.`;
+
+document.getElementById("playbook").innerHTML = [
+  "No dispatch for High-band COD orders with incomplete address until confirmed by call/WhatsApp.",
+  "Address pin + landmark mandatory for remote zones; incomplete address = automatic Medium band minimum.",
+  "Peak periods (Ramadan evenings, White Friday, payday): extend promised SLA honestly instead of breaching silently.",
+  "Two failed attempts maximum, then customer contact and reschedule — a third blind attempt rarely pays.",
+  "Prepaid incentive targeted at COD customers in High band, not blanket discounts.",
+  "Courier scorecard weekly: first-attempt success and on-time by city/zone, adjusted for order mix.",
+  "Returns: fit/size guidance for fashion, late-arrival returns tracked back to SLA breaches.",
+].map(x => `<li>${x}</li>`).join("");
+
+document.getElementById("methods").innerHTML =
+  `<p>Cleaning: ${DATA.cleaning_log.join("; ")}.</p>
+   <p>Statistics: chi-square payment vs failure (Cramér's V ${DATA.statistics.chi2_cod_vs_failed.cramers_v}), Mann-Whitney delivery-days tests with rank-biserial effect sizes, Wilson confidence interval for on-time rate, Spearman correlations for cost drivers. Model uses pre-dispatch features only — no leakage from attempts or outcomes.</p>
+   <p>Limitations: simulated data with documented causal assumptions; intervention savings are scenarios with stated effect sizes and unit costs, not measured results. A real deployment needs live address-quality scoring, courier capacity data, and an A/B test of each intervention before scaling.</p>`;
+</script>
+</body>
+</html>
