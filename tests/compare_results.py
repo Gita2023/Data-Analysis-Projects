@@ -5,6 +5,10 @@ Usage: python tests/compare_results.py before.json after.json
 Different CPUs/BLAS builds change the last 1-2 digits of floats (seen in
 project 03), so floats are compared with a 1e-9 relative tolerance; everything
 else (keys, strings, ints, list lengths) must match exactly.
+
+Retrieval-date fields (keys named "retrieved" or ending "_retrieved") are
+ignored: pipelines stamp them with the run date, so they legitimately change
+when CI reruns on a later day (seen in project 11 on 2026-12-21).
 """
 import json
 import math
@@ -15,6 +19,8 @@ def diff(a, b, path="", out=None):
     out = [] if out is None else out
     if isinstance(a, dict) and isinstance(b, dict):
         for k in sorted(set(a) | set(b)):
+            if k == "retrieved" or k.endswith("_retrieved"):
+                continue
             if k not in a or k not in b:
                 out.append(f"{path}/{k}: key missing")
             else:
