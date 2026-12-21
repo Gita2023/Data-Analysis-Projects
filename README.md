@@ -8,6 +8,8 @@ By **Mohamed Sameer** — Data Analyst / Power BI Developer based in Saudi Arabi
 - IBM Data Analyst Professional Certificate
 - 15+ years in civil engineering, inspection and operations in Saudi Arabia and Sudan — the domain edge behind the construction and operations projects here
 - Portfolio: [ORMITA Analytics Solutions](https://ormita.netlify.app)
+- Engineering services & container-home plans: [ORMITA Engineering](https://ormita.netlify.app/engineering.html)
+- Arabic guide: [Power BI dashboards in Saudi Arabia](https://ormita.netlify.app/power-bi-dashboards-saudi-guide.html)
 - LinkedIn: [Mohamed Sameer](https://www.linkedin.com/in/mohamedssameer)
 - **Live dashboards:** [https://gita2023.github.io/Data-Analysis-Projects/](https://gita2023.github.io/Data-Analysis-Projects/)
 
