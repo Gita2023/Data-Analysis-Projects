@@ -135,12 +135,160 @@ kpis = {
     "next_quarter_seasonal_naive_saudi_unemployment": round(next_seasonal, 2),
 }
 
+# --- statistics block (existing published/real rows only; no causal claim) ---
+# Deterministic: bootstrap seed 42, 10,000 resamples. Small samples are
+# reported with their n and wide/undefined intervals rather than dressed up.
+from scipy import stats as _stats
+
+def _r(v, nd=4):
+    if v is None:
+        return None
+    v = float(v)
+    if not np.isfinite(v):
+        return None
+    if nd == 6 and 0 < abs(v) < 1e-6:  # keep tiny p-values, never print p=0
+        return float(f"{v:.2e}")
+    return round(v, nd)
+
+def _describe(values, unit):
+    a = np.asarray(values, dtype=float)
+    return {"n": int(len(a)), "unit": unit, "mean": _r(a.mean()),
+            "median": _r(np.median(a)),
+            "sd": _r(a.std(ddof=1)) if len(a) > 1 else None,
+            "min": _r(a.min()), "q1": _r(np.percentile(a, 25)),
+            "q3": _r(np.percentile(a, 75)), "max": _r(a.max()),
+            "range": _r(a.max() - a.min()),
+            "cv_pct": _r(a.std(ddof=1) / a.mean() * 100) if len(a) > 1 and abs(a.mean()) > 1e-6 else None,
+            "first": _r(a[0]), "last": _r(a[-1]),
+            "change_first_to_last": _r(a[-1] - a[0])}
+
+def _ols(values, x_label, y_unit):
+    y = np.asarray(values, dtype=float); x = np.arange(len(y), dtype=float)
+    fit = _stats.linregress(x, y)
+    if len(y) > 2 and np.isfinite(fit.stderr):
+        crit = float(_stats.t.ppf(0.975, len(y) - 2))
+        ci = [_r(fit.slope - crit * fit.stderr), _r(fit.slope + crit * fit.stderr)]
+    else:
+        ci = [None, None]
+    return {"n": int(len(y)), "x": x_label, "y_unit": y_unit,
+            "slope_per_step": _r(fit.slope), "intercept": _r(fit.intercept),
+            "slope_se": _r(fit.stderr), "slope_95_ci": ci,
+            "p_value": _r(fit.pvalue, 6), "r_squared": _r(fit.rvalue ** 2),
+            "reading": "Descriptive trend over the observed window only; "
+                       "not a forecast and not evidence of cause."}
+
+def _rank_trend(values):
+    y = np.asarray(values, dtype=float); x = np.arange(len(y), dtype=float)
+    rho = _stats.spearmanr(x, y); tau = _stats.kendalltau(x, y)
+    s_stat = int(sum(np.sign(y[j] - y[i]) for i in range(len(y))
+                     for j in range(i + 1, len(y))))
+    return {"n": int(len(y)), "spearman_rho_vs_time": _r(rho.statistic),
+            "spearman_p": _r(rho.pvalue, 6),
+            "mann_kendall_S": s_stat, "kendall_tau_b": _r(tau.statistic),
+            "mann_kendall_p": _r(tau.pvalue, 6),
+            "reading": "Rank/monotonic check that does not assume linearity; "
+                       "small n means low power, so a large p is not proof of no change."}
+
+def _pair(x_values, y_values, x_name, y_name):
+    x = np.asarray(x_values, dtype=float); y = np.asarray(y_values, dtype=float)
+    pear = _stats.pearsonr(x, y); spear = _stats.spearmanr(x, y)
+    def fisher(r):
+        if len(x) <= 3 or not np.isfinite(r) or abs(r) > 0.9999:
+            return [None, None]
+        z, se = np.arctanh(r), 1 / np.sqrt(len(x) - 3)
+        return [_r(np.tanh(z - 1.96 * se)), _r(np.tanh(z + 1.96 * se))]
+    return {"n": int(len(x)), "x": x_name, "y": y_name,
+            "pearson_r": _r(pear.statistic), "pearson_p": _r(pear.pvalue, 6),
+            "pearson_fisher_95_ci": fisher(pear.statistic),
+            "spearman_rho": _r(spear.statistic), "spearman_p": _r(spear.pvalue, 6),
+            "spearman_fisher_approx_95_ci": fisher(spear.statistic),
+            "reading": "Association in the observed aggregate points only; "
+                       "shared time trends can inflate it. No causal reading."}
+
+def _bootstrap_mean(values, label, unit, seed=42, resamples=10000):
+    a = np.asarray(values, dtype=float)
+    rng = np.random.default_rng(seed)
+    means = rng.choice(a, size=(resamples, len(a)), replace=True).mean(axis=1)
+    return {"label": label, "n": int(len(a)), "unit": unit, "mean": _r(a.mean()),
+            "bootstrap_95_ci_percentile": [_r(np.percentile(means, 2.5)),
+                                           _r(np.percentile(means, 97.5))],
+            "seed": seed, "resamples": resamples,
+            "reading": "Resampling the observed points only; it cannot create "
+                       "information the published sample does not contain."}
+
+def _wilcoxon(a_values, b_values, a_name, b_name, unit):
+    a = np.asarray(a_values, dtype=float); b = np.asarray(b_values, dtype=float)
+    diff = a - b
+    test = _stats.wilcoxon(a, b) if np.any(diff != 0) else None
+    ranks = _stats.rankdata(np.abs(diff[diff != 0]))
+    signed = ranks * np.sign(diff[diff != 0])
+    rb = float(signed.sum() / ranks.sum()) if len(ranks) else None
+    return {"test": "Wilcoxon signed-rank (paired)", "n_pairs": int(len(a)),
+            "a": a_name, "b": b_name, "unit": unit,
+            "mean_a": _r(a.mean()), "mean_b": _r(b.mean()),
+            "mean_difference_a_minus_b": _r(diff.mean()),
+            "median_difference": _r(np.median(diff)),
+            "statistic": _r(test.statistic) if test else None,
+            "p_value": _r(test.pvalue, 6) if test else None,
+            "effect_size_cohen_dz": _r(diff.mean() / diff.std(ddof=1)) if len(diff) > 1 and diff.std(ddof=1) else None,
+            "effect_size_matched_rank_biserial": _r(rb),
+            "reading": "Paired comparison across the observed periods/items; "
+                       "effect size is reported because p alone hides magnitude at small n."}
+
+def _cagr(first, last, years):
+    return _r(((last / first) ** (1 / years) - 1) * 100) if first > 0 and last > 0 and years else None
+
+
+_gap = (saudi_u_f - saudi_u_m).values.astype(float)
+statistics = {
+ "basis": "9 published quarters. Every inferential number carries that n; participation and employment-ratio slopes exclude zero while unemployment does not, and even it is descriptive, not causal.",
+ "descriptive": {
+   "saudi_unemployment_pct": _describe(saudi_u, "%"),
+   "saudi_participation_pct": _describe(saudi_p, "%"),
+   "saudi_employment_ratio_pct": _describe(saudi_e, "%"),
+   "saudi_gender_unemployment_gap_pp": _describe(_gap, "pp, female minus male")},
+ "ols_trend": {
+   "saudi_unemployment": _ols(saudi_u, "quarter step, 2024Q2-2026Q2", "pp per quarter"),
+   "saudi_participation": _ols(saudi_p, "quarter step, 2024Q2-2026Q2", "pp per quarter"),
+   "saudi_employment_ratio": _ols(saudi_e, "quarter step, 2024Q2-2026Q2", "pp per quarter")},
+ "rank_trend": {"saudi_unemployment": _rank_trend(saudi_u),
+                "saudi_participation": _rank_trend(saudi_p)},
+ "pair_correlation": {
+   "participation_vs_unemployment_levels": _pair(saudi_p, saudi_u, "Saudi participation %", "Saudi unemployment %"),
+   "participation_vs_unemployment_quarterly_changes": _pair(saudi_p.diff().dropna(), saudi_u.diff().dropna(), "Change in participation, pp", "Change in unemployment, pp")},
+ "group_test": _wilcoxon(saudi_u_f, saudi_u_m, "Saudi female unemployment", "Saudi male unemployment", "pp"),
+ "bootstrap": {"mean_saudi_unemployment": _bootstrap_mean(saudi_u, "Mean Saudi unemployment, 9 quarters", "%"),
+               "mean_gender_gap": _bootstrap_mean(_gap, "Mean female-male unemployment gap, 9 quarters", "pp")},
+ "growth_decomposition": {
+   "cagr_note": "Rates in percent: CAGR is not meaningful, so change is decomposed in percentage points instead.",
+   **decomp,
+   "identity_check_max_abs_error_pp": kpis["identity_max_abs_error_pp"],
+   "annualised_participation_change_pp": _r((saudi_p.iloc[-1] - saudi_p.iloc[0]) / 2, 3),
+   "reading": "Employment ratio = participation x (1 - unemployment). The participation fall more than explains the employment-ratio fall; lower unemployment offset only part of it. Arithmetic, not causation."},
+ "interpretation": [
+   "Participation fell on a clear descriptive trend; unemployment's slope CI includes zero, so 'unemployment is trending down' overstates 9 quarters.",
+   "Participation-unemployment correlation is weak and sign-flips between levels and changes, with a Fisher CI spanning zero: no mechanical link is claimed.",
+   "Female unemployment exceeded male in every quarter (paired effect very large); the gap narrowed but remains the widest structural fact in the table."],
+}
+
+method_stages = [
+ {"stage": 1, "name": "Frame the decision", "detail": 'Is Saudi labour-market progress real if unemployment falls while fewer Saudis participate or work?'},
+ {"stage": 2, "name": "Audit every row", "detail": '243 rows = 9 quarters x 27 indicator cells; source URL and flags on every row; 2026Q2 secondary-flagged.'},
+ {"stage": 3, "name": "Validate and reconcile", "detail": "Schema, source URL and primary/secondary + press-only flags asserted in code; derived figures labelled derived and computed only from published values."},
+ {"stage": 4, "name": "Describe before modelling", "detail": 'Unemployment, participation, employment ratio and gender gap summarised; identity employment = participation x (1-unemployment) reconciled (max error in KPIs).'},
+ {"stage": 5, "name": "Trend and association", "detail": 'OLS with 95% CI, p and R-squared plus Spearman/Mann-Kendall for each headline rate; participation-unemployment Pearson/Spearman with Fisher CIs in levels and changes.'},
+ {"stage": 6, "name": "Group test and bootstrap", "detail": 'Paired Wilcoxon female vs male unemployment across 9 quarters with Cohen dz / rank-biserial effect; seeded bootstrap means.'},
+ {"stage": 7, "name": "Decide, then state limits", "detail": 'Report the trio (unemployment, participation, employment ratio) together. Sources and limitations last.'},
+]
+
 def ser(s): return [float(v) for v in s]
 results = {
     "published": True,
     "simulated_layer": False,
     "period": f"{quarters[0]} to {quarters[-1]}",
     "kpis": kpis,
+    "statistics": statistics,
+    "method_stages": method_stages,
     "series": {
         "quarters": quarters,
         "saudi_unemployment": ser(saudi_u),
@@ -153,6 +301,8 @@ results = {
         "saudi_female_participation": ser(saudi_p_f),
         "saudi_male_participation": ser(saudi_p_m),
     },
+    "sources": (df.groupby(["source", "source_url", "source_type", "press_only"])
+                  .size().reset_index(name="rows").to_dict("records")),
     "table": [
         {"quarter": q,
          "saudi_unemployment": float(saudi_u[q]),
@@ -215,6 +365,19 @@ ax.set_ylabel("Percentage points, 2024Q2 to 2026Q2")
 ax.set_title("Why the Saudi employment ratio fell: participation, not unemployment (real)")
 ax.grid(axis="y", alpha=.25)
 save(fig, "employment_decomposition.svg")
+
+# 5 NEW: gender unemployment gap by quarter
+fig, ax = plt.subplots(figsize=(8.5, 4.2))
+ax.bar(x, _gap, color=RED, alpha=.75, width=.6)
+ax.plot(x, _gap, color=NAVY, marker="o", lw=2)
+for i, v in enumerate(_gap):
+    ax.text(i, v + .18, f"{v:.1f}", ha="center", fontsize=9)
+ax.set_xticks(x, quarters, rotation=35, ha="right")
+ax.set_ylabel("Female minus male unemployment (pp)")
+ax.set_title("The Saudi gender unemployment gap narrowed, from 8.8 pp to 4.8 pp\n(female rate above male in all 9 published quarters)")
+ax.grid(axis="y", alpha=.25)
+save(fig, "gender_gap_trend.svg")
+
 
 # --- dashboard injection ---
 dash = ROOT / "dashboard" / "index.html"

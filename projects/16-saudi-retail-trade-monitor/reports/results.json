@@ -68,6 +68,312 @@
       "naive_mae_pp": 3.7
     }
   },
+  "statistics": {
+    "basis": "5 published quarters of YoY growth rates. Slopes describe this short window; with n=5 every interval is wide and no forecast or cause is claimed.",
+    "descriptive": {
+      "general_revenue_yoy_pct": {
+        "n": 5,
+        "unit": "% YoY",
+        "mean": 7.7,
+        "median": 7.3,
+        "sd": 4.3468,
+        "min": 3.2,
+        "q1": 4.0,
+        "q3": 10.5,
+        "max": 13.5,
+        "range": 10.3,
+        "cv_pct": 56.4524,
+        "first": 13.5,
+        "last": 4.0,
+        "change_first_to_last": -9.5
+      },
+      "retail_revenue_yoy_pct": {
+        "n": 5,
+        "unit": "% YoY",
+        "mean": 9.86,
+        "median": 9.6,
+        "sd": 5.5288,
+        "min": 3.9,
+        "q1": 5.2,
+        "q3": 13.6,
+        "max": 17.0,
+        "range": 13.1,
+        "cv_pct": 56.0734,
+        "first": 17.0,
+        "last": 3.9,
+        "change_first_to_last": -13.1
+      },
+      "retail_ecommerce_yoy_pct": {
+        "n": 5,
+        "unit": "% YoY",
+        "mean": 20.72,
+        "median": 18.4,
+        "sd": 11.6618,
+        "min": 6.6,
+        "q1": 13.4,
+        "q3": 31.3,
+        "max": 33.9,
+        "range": 27.3,
+        "cv_pct": 56.2827,
+        "first": 33.9,
+        "last": 6.6,
+        "change_first_to_last": -27.3
+      },
+      "retail_ecommerce_premium_pp": {
+        "n": 5,
+        "unit": "pp",
+        "mean": 10.86,
+        "median": 8.8,
+        "sd": 6.3477,
+        "min": 2.7,
+        "q1": 8.2,
+        "q3": 16.9,
+        "max": 17.7,
+        "range": 15.0,
+        "cv_pct": 58.4501,
+        "first": 16.9,
+        "last": 2.7,
+        "change_first_to_last": -14.2
+      }
+    },
+    "ols_trend": {
+      "general_revenue_yoy": {
+        "n": 5,
+        "x": "quarter step, 2025Q3-2026Q3",
+        "y_unit": "pp per quarter",
+        "slope_per_step": -2.63,
+        "intercept": 12.96,
+        "slope_se": 0.4623,
+        "slope_95_ci": [
+          -4.1012,
+          -1.1588
+        ],
+        "p_value": 0.010765,
+        "r_squared": 0.9152,
+        "reading": "Descriptive trend over the observed window only; not a forecast and not evidence of cause."
+      },
+      "retail_ecommerce_premium": {
+        "n": 5,
+        "x": "quarter step, 2025Q3-2026Q3",
+        "y_unit": "pp per quarter",
+        "slope_per_step": -3.79,
+        "intercept": 18.44,
+        "slope_se": 0.7644,
+        "slope_95_ci": [
+          -6.2228,
+          -1.3572
+        ],
+        "p_value": 0.015753,
+        "r_squared": 0.8912,
+        "reading": "Descriptive trend over the observed window only; not a forecast and not evidence of cause."
+      },
+      "retail_ecommerce_yoy": {
+        "n": 5,
+        "x": "quarter step, 2025Q3-2026Q3",
+        "y_unit": "pp per quarter",
+        "slope_per_step": -7.25,
+        "intercept": 35.22,
+        "slope_se": 0.7824,
+        "slope_95_ci": [
+          -9.7398,
+          -4.7602
+        ],
+        "p_value": 0.002659,
+        "r_squared": 0.9662,
+        "reading": "Descriptive trend over the observed window only; not a forecast and not evidence of cause."
+      }
+    },
+    "rank_trend": {
+      "general_revenue_yoy": {
+        "n": 5,
+        "spearman_rho_vs_time": -0.9,
+        "spearman_p": 0.037386,
+        "mann_kendall_S": -8,
+        "kendall_tau_b": -0.8,
+        "mann_kendall_p": 0.083333,
+        "reading": "Rank/monotonic check that does not assume linearity; small n means low power, so a large p is not proof of no change."
+      },
+      "retail_ecommerce_premium": {
+        "n": 5,
+        "spearman_rho_vs_time": -0.9,
+        "spearman_p": 0.037386,
+        "mann_kendall_S": -8,
+        "kendall_tau_b": -0.8,
+        "mann_kendall_p": 0.083333,
+        "reading": "Rank/monotonic check that does not assume linearity; small n means low power, so a large p is not proof of no change."
+      }
+    },
+    "pair_correlation": {
+      "retail_ecommerce_vs_retail_revenue": {
+        "n": 5,
+        "x": "Retail revenue YoY %",
+        "y": "Retail e-commerce YoY %",
+        "pearson_r": 0.9792,
+        "pearson_p": 0.003585,
+        "pearson_fisher_95_ci": [
+          0.7125,
+          0.9987
+        ],
+        "spearman_rho": 1.0,
+        "spearman_p": 1.4e-24,
+        "spearman_fisher_approx_95_ci": [
+          null,
+          null
+        ],
+        "reading": "Association in the observed aggregate points only; shared time trends can inflate it. No causal reading."
+      },
+      "general_revenue_vs_automobile": {
+        "n": 5,
+        "x": "General revenue YoY %",
+        "y": "Automobile sales YoY %",
+        "pearson_r": 0.9044,
+        "pearson_p": 0.034972,
+        "pearson_fisher_95_ci": [
+          0.1095,
+          0.9937
+        ],
+        "spearman_rho": 0.9,
+        "spearman_p": 0.037386,
+        "spearman_fisher_approx_95_ci": [
+          0.0861,
+          0.9934
+        ],
+        "reading": "Association in the observed aggregate points only; shared time trends can inflate it. No causal reading."
+      }
+    },
+    "group_test": {
+      "test": "Wilcoxon signed-rank (paired)",
+      "n_pairs": 5,
+      "a": "Retail revenue YoY",
+      "b": "Wholesale revenue YoY",
+      "unit": "pp",
+      "mean_a": 9.86,
+      "mean_b": 6.02,
+      "mean_difference_a_minus_b": 3.84,
+      "median_difference": 4.1,
+      "statistic": 0.0,
+      "p_value": 0.0625,
+      "effect_size_cohen_dz": 3.2022,
+      "effect_size_matched_rank_biserial": 1.0,
+      "reading": "Paired comparison across the observed periods/items; effect size is reported because p alone hides magnitude at small n."
+    },
+    "bootstrap": {
+      "mean_ecommerce_premium": {
+        "label": "Mean retail e-commerce premium, 5 quarters",
+        "n": 5,
+        "unit": "pp",
+        "mean": 10.86,
+        "bootstrap_95_ci_percentile": [
+          6.12,
+          15.64
+        ],
+        "seed": 42,
+        "resamples": 10000,
+        "reading": "Resampling the observed points only; it cannot create information the published sample does not contain."
+      },
+      "mean_general_revenue_yoy": {
+        "label": "Mean general revenue YoY, 5 quarters",
+        "n": 5,
+        "unit": "% YoY",
+        "mean": 7.7,
+        "bootstrap_95_ci_percentile": [
+          4.34,
+          11.06
+        ],
+        "seed": 42,
+        "resamples": 10000,
+        "reading": "Resampling the observed points only; it cannot create information the published sample does not contain."
+      }
+    },
+    "growth_decomposition": {
+      "cagr_note": "Inputs are already YoY growth rates, so CAGR would compound a rate; change is decomposed in pp instead.",
+      "premium_change_pp": -14.2,
+      "ecommerce_yoy_change_pp": -27.3,
+      "retail_revenue_yoy_change_pp": -13.1,
+      "check_ecommerce_minus_revenue_pp": -14.2,
+      "general_revenue_yoy_change_pp": -9.5,
+      "reading": "Premium change = e-commerce growth change minus retail revenue growth change. E-commerce cooled faster, so the premium narrowed even though it stayed positive."
+    },
+    "interpretation": [
+      "Cooling is consistent across OLS and rank trend, but 5 quarters and preliminary values make the slope a window description, not a trajectory.",
+      "Retail e-commerce and retail revenue growth move together almost perfectly in rank terms; both cooling together is not evidence one causes the other.",
+      "Retail revenue growth beat wholesale in all 5 quarters; at n=5 the smallest possible Wilcoxon p is 0.0625, so effect size carries the message."
+    ]
+  },
+  "method_stages": [
+    {
+      "stage": 1,
+      "name": "Frame the decision",
+      "detail": "Is Saudi retail growth cooling, is e-commerce still pulling away, and is pay growth cooling with revenue?"
+    },
+    {
+      "stage": 2,
+      "name": "Audit every row",
+      "detail": "61 rows with source URL and flags; absent general e-commerce/compensation cells for 2025Q3-Q4 left absent, never estimated; 2026Q2 secondary-flagged."
+    },
+    {
+      "stage": 3,
+      "name": "Validate and reconcile",
+      "detail": "Schema, source URL and primary/secondary + press-only flags asserted in code; derived figures labelled derived and computed only from published values."
+    },
+    {
+      "stage": 4,
+      "name": "Describe before modelling",
+      "detail": "General/retail revenue, retail e-commerce and the e-commerce premium summarised over 5 quarters before modelling."
+    },
+    {
+      "stage": 5,
+      "name": "Trend and association",
+      "detail": "OLS with 95% CI, p and R-squared plus Spearman/Mann-Kendall on growth and premium; Pearson/Spearman with Fisher CIs for e-commerce vs revenue."
+    },
+    {
+      "stage": 6,
+      "name": "Group test and bootstrap",
+      "detail": "Paired Wilcoxon retail vs wholesale revenue growth with Cohen dz / rank-biserial effect; seeded bootstrap means."
+    },
+    {
+      "stage": 7,
+      "name": "Decide, then state limits",
+      "detail": "Budget on the cooled pace and watch compensation vs revenue next bulletin. Sources and limitations last."
+    }
+  ],
+  "sources": [
+    {
+      "source": "GASTAT Wholesale and Retail Trade Statistics Q1 2026",
+      "source_url": "https://www.stats.gov.sa/documents/20117/2435267/WR_T._Q1_2026_EN.pdf_fixed_14796610/615507b2-563d-c979-518d-4d11a9d52657?t=1780157645252",
+      "source_type": "primary",
+      "press_only": "false",
+      "rows": 13
+    },
+    {
+      "source": "GASTAT Wholesale and Retail Trade Statistics Q2 2026 (secondary reproduction)",
+      "source_url": "https://ent.news/2026/08/307.pdf",
+      "source_type": "secondary",
+      "press_only": "false",
+      "rows": 13
+    },
+    {
+      "source": "GASTAT Wholesale and Retail Trade Statistics Q3 2025",
+      "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Wholesale+and+Retail+Trade+Statistics-Q3-+2025+EN.pdf/b93b2a7a-482c-0c7d-28a3-1f047904cd77",
+      "source_type": "primary",
+      "press_only": "false",
+      "rows": 11
+    },
+    {
+      "source": "GASTAT Wholesale and Retail Trade Statistics Q3 2026",
+      "source_url": "https://www.stats.gov.sa/documents/20117/2435267/WR+T+Q3+2026+EN.pdf/e7918ab3-982c-32e8-dfdf-51e2f6492005?t=1795943101323",
+      "source_type": "primary",
+      "press_only": "false",
+      "rows": 13
+    },
+    {
+      "source": "GASTAT Wholesale and Retail Trade Statistics Q4 2025",
+      "source_url": "https://stats.gov.sa/documents/20117/2435267/WR_T._Q4_2025_EN.pdf_fixed_11995404/f8a629ee-c924-79c9-2b73-dce554ab4bb1?t=1772106316761",
+      "source_type": "primary",
+      "press_only": "false",
+      "rows": 11
+    }
+  ],
   "series": {
     "automobile_sales_yoy": {
       "general": [

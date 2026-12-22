@@ -1,63 +1,77 @@
-# 15 — Saudi Labour Market Monitor
+# 15 — Saudi Labour Market Monitor: Unemployment Down, Participation Down Too
 
 ## At a glance
 
-**Headline finding:** Saudi unemployment fell from 7.1% (2024Q2) to 6.5% (2026Q2), but Saudi labour-force participation fell further — from a 51.5% peak (2024Q3) to 48.7% — so the Saudi employment-to-population ratio dropped 1.7 pp to 45.5%. The employment ratio fell because participation fell, so the lower unemployment rate does not mean more Saudis are working.
+## Problem and decision
 
-**Data:** Fully real published data, no simulated layer. GASTAT Labour Force Survey Table 1, 2024Q2–2026Q2: 243 rows (216 primary from GASTAT PDFs on stats.gov.sa, 27 secondary for 2026Q2 — see the plain statement below). Every row carries a source URL, a primary/secondary flag and a `press_only` flag (0 press-only rows: the secondary quarter reproduces the full bulletin).
+**Problem.** Headline Saudi unemployment blends Saudi nationals, non-Saudi residents and the total population — and the unemployment rate alone can improve while fewer Saudis are working. This monitor keeps unemployment, participation and the employment ratio on the same page.
 
-**Decision:** Judge Saudi labour-market progress on the employment-to-population ratio and participation together, not the unemployment rate alone; a falling unemployment rate with falling participation is not the same win.
+**Headline finding.** Saudi unemployment fell 7.1% (2024Q2) → 6.5% (2026Q2), but Saudi participation fell from a 51.5% peak (2024Q3) to 48.7%, and the Saudi employment-to-population ratio dropped 1.7 pp to 45.5%. Decomposition: participation effect −1.95 pp, unemployment effect +0.29 pp.
 
-**SQL:** [sql/kpi_queries.sql](sql/kpi_queries.sql) (run `python sql/run_sql.py`) · **Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/15-saudi-labour-market-monitor/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/15-saudi-labour-market-monitor/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md)
+**Decision.** Report progress as a trio — unemployment, participation, employment ratio — and treat falling unemployment with falling participation as a warning to investigate, not a win to announce.
 
-![Saudi Labour Market Monitor — headline figure](reports/figures/unemployment_by_nationality.svg)
+**Live dashboard:** https://gita2023.github.io/Data-Analysis-Projects/projects/15-saudi-labour-market-monitor/dashboard/ · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md) · **SQL:** [sql/kpi_queries.sql](sql/kpi_queries.sql)
 
-> **Sensitivity — what is assumed vs robust:** Nothing here is simulated, so there are no generator assumptions to recover. The fragile parts are survey noise (rates published to one decimal from a ~96,000-dwelling quarterly sample (bulletin methodology section: "a sample size of about 96,000 dwellings per quarter")), bulletin revisions between releases, and the 2026Q2 rows, which are secondary-flagged. Trend slopes over nine quarters are descriptive, not causal.
+![Unemployment by nationality](reports/figures/unemployment_by_nationality.svg)
 
-**Problem.** Saudi unemployment headlines mix three different labour markets: Saudi nationals (6.5% in 2026Q2), non-Saudi residents (1.3%), and the blended total (3.0%). Policy and hiring decisions aimed at Saudization need the Saudi series — and need participation and the employment ratio beside it, because the unemployment rate can fall while fewer Saudis are actually working.
+## Findings
 
-**Data honesty — plain statement on sources.** 2024Q2–2026Q1 rows are transcribed from the primary GASTAT Labor Market Statistics bulletin PDFs on stats.gov.sa. **2026Q2 figures are only available here from a secondary reproduction of the GASTAT bulletin** (the primary PDF was not retrievable from stats.gov.sa at retrieval on 2026-12-20); those 27 rows are flagged `source_type = secondary` in the CSV and should be re-verified against the primary release before operational use. Rechecked 2026-12-20: the secondary PDF URL opens live and reproduces the full bulletin including Table 1 and methodology; the primary release page exists at https://www.stats.gov.sa/en/w/labor-market-statistics-q2-of-2026 (released 30 September 2026) but its PDF was still not directly retrievable, and the 2026Q2 headline figures corroborate press reporting of the same release (e.g. https://www.argaam.com/en/article/articledetail/id/1940210). Each quarter is taken from the latest bulletin containing it, because bulletins occasionally revise earlier quarters.
-
-## Findings (published data)
-
-| Quarter | Saudi unemp. | Total unemp. | Saudi participation | Saudi employment ratio | Saudi female unemp. | Saudi male unemp. |
-|---|---:|---:|---:|---:|---:|---:|
-| 2024Q2 | 7.1% | 3.3% | 50.8% | 47.2% | 12.8% | 4.0% |
-| 2024Q3 | 7.8% | 3.7% | 51.5% | 47.4% | 13.6% | 4.7% |
-| 2024Q4 | 7.0% | 3.5% | 51.1% | 47.5% | 11.9% | 4.3% |
-| 2025Q1 | 6.3% | 2.8% | 51.3% | 48.0% | 10.5% | 4.0% |
-| 2025Q2 | 6.8% | 3.2% | 49.2% | 45.9% | 11.3% | 4.3% |
-| 2025Q3 | 7.5% | 3.4% | 49.0% | 45.3% | 12.1% | 5.0% |
-| 2025Q4 | 7.2% | 3.5% | 49.5% | 45.9% | 10.3% | 5.6% |
-| 2026Q1 | 6.4% | 3.1% | 49.0% | 45.8% | 9.0% | 4.9% |
-| 2026Q2 | 6.5% | 3.0% | 48.7% | 45.5% | 9.6% | 4.8% |
-
-- **The denominator story.** Decomposing the Saudi employment ratio change 2024Q2 → 2026Q2 (−1.70 pp) via the identity employment = participation × (1 − unemployment): the participation fall contributed **−1.95 pp**, the unemployment fall offset **+0.29 pp** (residual is rounding in the published one-decimal rates; identity check across all 81 population/sex/quarter cells: mean abs error 0.036 pp, max 0.096 pp).
-- **Participation trend is the statistically clear one.** Saudi participation trend −0.36 pp/quarter (p = 0.003, OLS on 9 quarters); Saudi unemployment trend −0.08 pp/quarter (p = 0.23) — indistinguishable from flat once the Q3 seasonal spikes are in the window.
-- **Seasonality dominates the unemployment wiggle.** Mean Saudi unemployment by quarter-of-year: Q1 6.35%, Q2 6.80%, Q3 7.65%, Q4 7.10% (only 2–3 observations per quarter — indicative, not a seasonal adjustment). Both Q3s in the window are the local maxima (7.8%, 7.5%).
-- **Gender gap narrowing from a high level.** Saudi female unemployment 12.8% → 9.6%; the gap to Saudi males narrowed to 4.8 pp. But Saudi female participation also eased (35.4% → 33.7%), and the participation gap remains 30.2 pp.
-- **Forecast check, honestly weak.** Holding out 2026Q1–Q2: seasonal-naive MAE 0.20 pp beats trend (0.57 pp) and naive (0.75 pp) — with two holdout points that is a hint about seasonality, not a validated model. No single next-quarter forecast is quoted: two holdout points cannot support one, and the gap between methods is the honest uncertainty statement.
-- **Correlation is not the story.** Participation vs unemployment correlation is +0.26 in levels and −0.12 in quarterly differences (n = 9 / 8) — neither supports a mechanical "participation down ⇒ unemployment down" reading at this frequency; the decomposition above is arithmetic, not causation.
+- **Participation is the clear trend; unemployment's is not established.** Participation OLS −0.357 pp/quarter (95% CI −0.55 to −0.17); unemployment −0.083 pp/quarter with CI including zero. Saudi unemployment range 6.3% (2025Q1) to 7.8% (2024Q3); total 3.0% and non-Saudi 1.3% in 2026Q2.
+- **The decomposition settles the argument.** Employment ratio = participation × (1 − unemployment), reconciled to max error 0.096 pp across all 27 cells per quarter. The participation fall more than explains the employment-ratio fall.
+- **Gender gap narrowed, still widest fact.** Female unemployment 12.8% → 9.6%, male 4.8% in 2026Q2; gap 8.8 pp → 4.8 pp, above zero in all 9 quarters. Participation gap 30.2 pp in 2026Q2 (female 33.7%, male 63.9%).
+- **Seasonality hint, honestly weak.** Seasonal means: Q1 6.35%, Q2 6.80%, Q3 7.65%, Q4 7.10%. Holdout 2026Q1–Q2: seasonal-naive MAE 0.20 pp beats trend 0.57 pp and naive 0.75 pp — two points, a hint not a validated model. No single next-quarter forecast is quoted (trend 6.54% vs seasonal-naive 7.5% is the honest uncertainty).
+- **Correlation is not the story.** Participation vs unemployment +0.26 in levels, −0.12 in quarterly differences — neither supports a mechanical reading.
 
 ![Saudi participation and employment ratio](reports/figures/saudi_participation_employment.svg)
 
-![Saudi gender unemployment gap](reports/figures/saudi_gender_gap.svg)
+![Gender unemployment gap by quarter](reports/figures/gender_gap_trend.svg)
 
 ![Employment-ratio decomposition](reports/figures/employment_decomposition.svg)
 
-## Limitations
+## How the analysis was done
 
-- Nine quarters is short: trend p-values and seasonal means are fragile, and no causal claim is made about why participation fell.
-- Rates are published to one decimal; changes of 0.1 pp are within rounding plus survey error. GASTAT does not publish standard errors in the bulletin table used here.
-- 2026Q2 rows are secondary-flagged (see data honesty above). If the primary bulletin revises them, rerun `data/generate_data.py` after updating the transcription.
-- Labour Force Survey estimates (household survey, ILO definitions, age 15+) are not the same as register-based employment counts; GASTAT warns the two do not match in level.
-- No wage, hours, region or sector breakdown in this project — Table 1 only, by design, so every row stays traceable to one published table.
+1. **Frame the decision.** Is Saudi labour-market progress real if unemployment falls while fewer Saudis participate or work?
+2. **Audit every row.** 243 rows = 9 quarters x 27 indicator cells; source URL and flags on every row; 2026Q2 secondary-flagged.
+3. **Validate and reconcile.** Schema, source URL and primary/secondary + press-only flags asserted in code; derived figures labelled derived and computed only from published values.
+4. **Describe before modelling.** Unemployment, participation, employment ratio and gender gap summarised; identity employment = participation x (1-unemployment) reconciled (max error in KPIs).
+5. **Trend and association.** OLS with 95% CI, p and R-squared plus Spearman/Mann-Kendall for each headline rate; participation-unemployment Pearson/Spearman with Fisher CIs in levels and changes.
+6. **Group test and bootstrap.** Paired Wilcoxon female vs male unemployment across 9 quarters with Cohen dz / rank-biserial effect; seeded bootstrap means.
+7. **Decide, then state limits.** Report the trio (unemployment, participation, employment ratio) together. Sources and limitations last.
 
-## Skills demonstrated
+## Statistics
 
-Real published-data transcription with per-row source URLs and primary/secondary flags; identity/decomposition analysis; trend and correlation testing with honest significance; seasonal-naive vs trend forecast evaluation on a holdout; SQL KPI queries against the published CSV; standalone offline HTML dashboard; Arabic summary; reproducible pipeline with no simulated layer.
+9 published quarters. Every inferential number carries that n; participation and employment-ratio slopes exclude zero while unemployment does not, and even it is descriptive, not causal. Full machine-readable block: `statistics` and `method_stages` in [reports/results.json](reports/results.json). Association is never presented as causation.
 
-## Source list
+| Test / measure | Result | How to read it |
+|---|---|---|
+| Descriptive — Saudi unemployment (n=9) | mean 6.96%, median 7.0%, SD 0.51, range 6.3–7.8% | One-decimal rates; 0.1 pp moves are within rounding + survey error |
+| OLS trend — participation | slope -0.357 pp/qtr, 95% CI [-0.55, -0.17], p = 0.003, R² = 0.74 | Clear descriptive trend; not a cause, not a forecast |
+| OLS trend — unemployment | slope -0.083 pp/qtr, 95% CI [-0.23, 0.06], p = 0.225, R² = 0.20 | CI includes zero: no established trend claim from 9 quarters |
+| Spearman / Mann–Kendall — participation | rho = -0.82 (p = 0.007), MK S = -23, tau = -0.65 (p = 0.016) | Rank check confirms decline without linearity assumption |
+| Pearson + Spearman — participation vs unemployment | r = 0.26, Fisher 95% CI [-0.49, 0.79]; rho = 0.23 | Weak, spans zero, sign flips in changes: no mechanical link |
+| Group test — female vs male (paired n=9) | Wilcoxon p = 0.004, mean gap 6.61 pp, Cohen dz = 3.77, rank-biserial = 1.00 | Female rate higher every quarter; effect size shows scale |
+| Bootstrap — mean gender gap | mean 6.61 pp, 95% CI [5.51, 7.68] (seed 42) | Even the interval's low end is a wide gap |
+| Decomposition (pp, not CAGR) | participation -1.95, unemployment +0.29, net -1.70 | Rates decompose in pp; identity max error 0.096 pp |
+
+## Recommendations
+
+1. **Publish the trio every quarter** — unemployment, participation, employment ratio, same page, same size.
+2. **Investigate the participation fall** with microdata/register cuts by age, sex and region; Table 1 aggregates cannot locate who left.
+3. **Keep the gender lens on:** track the unemployment gap and female participation together.
+
+## Run it
+
+```bash
+python data/generate_data.py     # writes the published CSV from transcribed GASTAT values
+python notebooks/analysis.py     # KPIs, statistics, decomposition, figures, results.json
+python sql/run_sql.py            # SQL KPI queries against the published CSV
+```
+
+Skills demonstrated: real published-data transcription with per-row source URLs and primary/secondary + press-only flags; descriptive statistics, OLS trend with 95% CI/p/R², Spearman/Mann–Kendall, Pearson/Spearman with Fisher CIs, paired/group tests with effect sizes, seeded bootstrap, growth decomposition; SQL KPI queries; standalone offline dashboard with no external scripts; Arabic summary; reproducible pipeline.
+
+## Sources & limitations
+
+**Fully real data, no simulated layer.** Every row carries one source URL, a primary/secondary flag (`source_type`) and a press-only flag (`press_only`); derived figures are arithmetic on published values and labelled derived. Period: 2024Q2 to 2026Q2.
 
 - GASTAT Labor Market Statistics Q2 2025, Table 1 — https://www.stats.gov.sa/documents/20117/2435273/LMS+Q2_2025_EN.pdf/c596f7f3-bfce-007a-b0ed-83792da1654f (primary)
 - GASTAT Labor Market Statistics Q3 2025, Table 1 — https://stats.gov.sa/documents/d/guest/lms-q3_2025-en-pdf (primary)
@@ -65,12 +79,10 @@ Real published-data transcription with per-row source URLs and primary/secondary
 - GASTAT Labor Market Statistics Q1 2026, Table 1 — https://stats.gov.sa/documents/20117/2435273/Labor+Market+Statistics-+Q1+2026-EN+1.pdf/30ff8f67-d121-d9f8-4740-c68d394c38f9?t=1782815866165 (primary)
 - GASTAT Labor Market Statistics Q2 2026, Table 1, via secondary reproduction of the bulletin — https://ent.news/2026/09/1325.pdf (secondary; primary PDF not retrievable from stats.gov.sa at retrieval)
 
-## Run it
+### Limitations
 
-```bash
-python data/generate_data.py     # writes the published CSV from transcribed GASTAT values
-python notebooks/analysis.py     # trends, decomposition, forecast check, figures, results.json
-python sql/run_sql.py            # SQL KPI queries against the published CSV
-# live dashboard: https://gita2023.github.io/Data-Analysis-Projects/projects/15-saudi-labour-market-monitor/dashboard/
-# or open dashboard/index.html locally (works offline)
-```
+- Nine quarters is short: trend p-values and seasonal means are fragile, and no causal claim is made about why participation fell.
+- Rates are published to one decimal; changes of 0.1 pp are within rounding plus survey error. GASTAT does not publish standard errors in the bulletin table used here.
+- 2026Q2 rows are secondary-flagged (primary PDF not retrievable at retrieval). Re-verify against the primary bulletin before operational use.
+- Labour Force Survey estimates (household survey, ILO definitions, age 15+, ~96,000 dwellings/quarter) are not register-based employment counts; GASTAT warns the two do not match in level.
+- No wage, hours, region or sector breakdown — Table 1 only, by design, so every row stays traceable to one published table.

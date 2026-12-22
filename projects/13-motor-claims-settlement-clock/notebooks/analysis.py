@@ -119,11 +119,162 @@ kpis["claims_per_insured_vehicle_growth_pct_derived_rounded"] = pct_change(
     kpis["claims_chart_per_insured_vehicle_sar_derived_rounded"]["2025"],
     kpis["claims_chart_per_insured_vehicle_sar_derived_rounded"]["2024"])
 
+# --- statistics block (existing published/real rows only; no causal claim) ---
+# Deterministic: bootstrap seed 42, 10,000 resamples. Small samples are
+# reported with their n and wide/undefined intervals rather than dressed up.
+from scipy import stats as _stats
+
+def _r(v, nd=4):
+    if v is None:
+        return None
+    v = float(v)
+    if not np.isfinite(v):
+        return None
+    if nd == 6 and 0 < abs(v) < 1e-6:  # keep tiny p-values, never print p=0
+        return float(f"{v:.2e}")
+    return round(v, nd)
+
+def _describe(values, unit):
+    a = np.asarray(values, dtype=float)
+    return {"n": int(len(a)), "unit": unit, "mean": _r(a.mean()),
+            "median": _r(np.median(a)),
+            "sd": _r(a.std(ddof=1)) if len(a) > 1 else None,
+            "min": _r(a.min()), "q1": _r(np.percentile(a, 25)),
+            "q3": _r(np.percentile(a, 75)), "max": _r(a.max()),
+            "range": _r(a.max() - a.min()),
+            "cv_pct": _r(a.std(ddof=1) / a.mean() * 100) if len(a) > 1 and abs(a.mean()) > 1e-6 else None,
+            "first": _r(a[0]), "last": _r(a[-1]),
+            "change_first_to_last": _r(a[-1] - a[0])}
+
+def _ols(values, x_label, y_unit):
+    y = np.asarray(values, dtype=float); x = np.arange(len(y), dtype=float)
+    fit = _stats.linregress(x, y)
+    if len(y) > 2 and np.isfinite(fit.stderr):
+        crit = float(_stats.t.ppf(0.975, len(y) - 2))
+        ci = [_r(fit.slope - crit * fit.stderr), _r(fit.slope + crit * fit.stderr)]
+    else:
+        ci = [None, None]
+    return {"n": int(len(y)), "x": x_label, "y_unit": y_unit,
+            "slope_per_step": _r(fit.slope), "intercept": _r(fit.intercept),
+            "slope_se": _r(fit.stderr), "slope_95_ci": ci,
+            "p_value": _r(fit.pvalue, 6), "r_squared": _r(fit.rvalue ** 2),
+            "reading": "Descriptive trend over the observed window only; "
+                       "not a forecast and not evidence of cause."}
+
+def _rank_trend(values):
+    y = np.asarray(values, dtype=float); x = np.arange(len(y), dtype=float)
+    rho = _stats.spearmanr(x, y); tau = _stats.kendalltau(x, y)
+    s_stat = int(sum(np.sign(y[j] - y[i]) for i in range(len(y))
+                     for j in range(i + 1, len(y))))
+    return {"n": int(len(y)), "spearman_rho_vs_time": _r(rho.statistic),
+            "spearman_p": _r(rho.pvalue, 6),
+            "mann_kendall_S": s_stat, "kendall_tau_b": _r(tau.statistic),
+            "mann_kendall_p": _r(tau.pvalue, 6),
+            "reading": "Rank/monotonic check that does not assume linearity; "
+                       "small n means low power, so a large p is not proof of no change."}
+
+def _pair(x_values, y_values, x_name, y_name):
+    x = np.asarray(x_values, dtype=float); y = np.asarray(y_values, dtype=float)
+    pear = _stats.pearsonr(x, y); spear = _stats.spearmanr(x, y)
+    def fisher(r):
+        if len(x) <= 3 or not np.isfinite(r) or abs(r) > 0.9999:
+            return [None, None]
+        z, se = np.arctanh(r), 1 / np.sqrt(len(x) - 3)
+        return [_r(np.tanh(z - 1.96 * se)), _r(np.tanh(z + 1.96 * se))]
+    return {"n": int(len(x)), "x": x_name, "y": y_name,
+            "pearson_r": _r(pear.statistic), "pearson_p": _r(pear.pvalue, 6),
+            "pearson_fisher_95_ci": fisher(pear.statistic),
+            "spearman_rho": _r(spear.statistic), "spearman_p": _r(spear.pvalue, 6),
+            "spearman_fisher_approx_95_ci": fisher(spear.statistic),
+            "reading": "Association in the observed aggregate points only; "
+                       "shared time trends can inflate it. No causal reading."}
+
+def _bootstrap_mean(values, label, unit, seed=42, resamples=10000):
+    a = np.asarray(values, dtype=float)
+    rng = np.random.default_rng(seed)
+    means = rng.choice(a, size=(resamples, len(a)), replace=True).mean(axis=1)
+    return {"label": label, "n": int(len(a)), "unit": unit, "mean": _r(a.mean()),
+            "bootstrap_95_ci_percentile": [_r(np.percentile(means, 2.5)),
+                                           _r(np.percentile(means, 97.5))],
+            "seed": seed, "resamples": resamples,
+            "reading": "Resampling the observed points only; it cannot create "
+                       "information the published sample does not contain."}
+
+def _wilcoxon(a_values, b_values, a_name, b_name, unit):
+    a = np.asarray(a_values, dtype=float); b = np.asarray(b_values, dtype=float)
+    diff = a - b
+    test = _stats.wilcoxon(a, b) if np.any(diff != 0) else None
+    ranks = _stats.rankdata(np.abs(diff[diff != 0]))
+    signed = ranks * np.sign(diff[diff != 0])
+    rb = float(signed.sum() / ranks.sum()) if len(ranks) else None
+    return {"test": "Wilcoxon signed-rank (paired)", "n_pairs": int(len(a)),
+            "a": a_name, "b": b_name, "unit": unit,
+            "mean_a": _r(a.mean()), "mean_b": _r(b.mean()),
+            "mean_difference_a_minus_b": _r(diff.mean()),
+            "median_difference": _r(np.median(diff)),
+            "statistic": _r(test.statistic) if test else None,
+            "p_value": _r(test.pvalue, 6) if test else None,
+            "effect_size_cohen_dz": _r(diff.mean() / diff.std(ddof=1)) if len(diff) > 1 and diff.std(ddof=1) else None,
+            "effect_size_matched_rank_biserial": _r(rb),
+            "reading": "Paired comparison across the observed periods/items; "
+                       "effect size is reported because p alone hides magnitude at small n."}
+
+def _cagr(first, last, years):
+    return _r(((last / first) ** (1 / years) - 1) * 100) if first > 0 and last > 0 and years else None
+
+
+_comb = [comb24, comb25, comb_q1]
+_ci = list(kpis["complaint_intensity_2025_per_10000_active_insured"].values())
+statistics = {
+ "basis": "Existing published aggregates only. n is tiny (2 annual points, 1 quarter), so intervals are wide or undefined by design; that honesty is the finding about what public data can support.",
+ "descriptive": {
+   "net_combined_ratio_pct_2024_2025_2026Q1": _describe(_comb, "%"),
+   "complaint_intensity_2025_by_line": _describe(_ci, "per 10,000 active insured"),
+   "gwp_per_insured_vehicle_sar": _describe(list(kpis["gwp_per_insured_vehicle_sar_derived_rounded"].values()), "SAR derived, rounded inputs"),
+   "claims_per_insured_vehicle_sar": _describe(list(kpis["claims_chart_per_insured_vehicle_sar_derived_rounded"].values()), "SAR derived, rounded inputs")},
+ "ols_trend": {"net_combined_ratio": _ols(_comb, "observed period step (2024, 2025, 2026-Q1; unequal spacing)", "% per step")},
+ "rank_trend": {"net_combined_ratio": _rank_trend(_comb)},
+ "pair_correlation": {"gwp_vs_claims_chart_2024_2025": _pair([gwp24, gwp25], [cl24, cl25], "Motor GWP SAR bn", "Motor claims chart SAR bn")},
+ "group_test": _wilcoxon([get(2025, "Motor gross claims ratio"), get(2025, "Motor attributable expense ratio"), comb25],
+                         [get(2024, "Motor gross claims ratio"), get(2024, "Motor attributable expense ratio"), comb24],
+                         "2025 published ratios", "2024 published ratios", "pp"),
+ "bootstrap": {"mean_net_combined_ratio": _bootstrap_mean(_comb, "Mean net combined ratio, 3 observed periods", "%"),
+               "mean_complaint_intensity_across_lines": _bootstrap_mean(_ci, "Mean complaint intensity across 3 lines, 2025", "per 10,000")},
+ "growth_decomposition": {
+   "cagr_note": "One annual interval only, so CAGR equals the one-year growth rate; no multi-year CAGR is claimed.",
+   "gwp_2024_2025_pct": _cagr(gwp24, gwp25, 1),
+   "claims_chart_2024_2025_pct": _cagr(cl24, cl25, 1),
+   "insured_vehicles_2024_2025_pct": _cagr(veh24, veh25, 1),
+   "combined_ratio_change_pp": _r(comb25 - comb24, 2),
+   "gross_claims_ratio_change_pp": _r(get(2025, "Motor gross claims ratio") - get(2024, "Motor gross claims ratio"), 2),
+   "expense_ratio_change_pp": _r(get(2025, "Motor attributable expense ratio") - get(2024, "Motor attributable expense ratio"), 2),
+   "arithmetic_residual_pp": _r((comb25 - comb24) - (get(2025, "Motor gross claims ratio") - get(2024, "Motor gross claims ratio")) - (get(2025, "Motor attributable expense ratio") - get(2024, "Motor attributable expense ratio")), 2),
+   "claims_per_vehicle_growth_pct": kpis["claims_per_insured_vehicle_growth_pct_derived_rounded"],
+   "gwp_per_vehicle_growth_pct": kpis["gwp_per_insured_vehicle_growth_pct_derived_rounded"],
+   "reading": "Both published component ratios rose; the residual is arithmetic only because the published ratios are not forced into an identity here. Claims per insured vehicle grew faster than premium per vehicle (derived, rounded inputs)."},
+ "interpretation": [
+   "The 2025 jump above 100% is a published fact; a trend through 3 unequal periods is not statistically established (OLS CI spans zero by a wide margin).",
+   "With n=2, GWP-vs-claims correlation is mechanically +1 and its Fisher CI is undefined; it is reported to show why no association claim is made.",
+   "All 3 published ratios rose in 2025 (paired effect large), but 3 items cannot yield a small Wilcoxon p-value."],
+}
+
+method_stages = [
+ {"stage": 1, "name": "Frame the decision", "detail": 'Can public data locate a settlement bottleneck, or only size motor-line pressure and state the deadline rules?'},
+ {"stage": 2, "name": "Audit every row", "detail": '45 rows checked for one source URL, source_type and press_only; press-only Najm and secondary deadline rows kept labelled and out of headline ratios.'},
+ {"stage": 3, "name": "Validate and reconcile", "detail": "Schema, source URL and primary/secondary + press-only flags asserted in code; derived figures labelled derived and computed only from published values."},
+ {"stage": 4, "name": "Describe before modelling", "detail": 'Combined ratio, complaint intensity and derived per-vehicle amounts summarised with n, median, spread and first-to-last change.'},
+ {"stage": 5, "name": "Trend and association", "detail": 'OLS + Spearman/Mann-Kendall on the 3 observed combined-ratio periods; GWP-claims pair shown with undefined Fisher CI at n=2.'},
+ {"stage": 6, "name": "Group test and bootstrap", "detail": 'Paired Wilcoxon across the 3 published ratios (2025 vs 2024) with Cohen dz and rank-biserial effect; seeded bootstrap of observed means.'},
+ {"stage": 7, "name": "Decide, then state limits", "detail": 'Recommend an internal claim-level investigation; sources and limitations are stated last, after the decision.'},
+]
+
 results = {
     "published": True,
     "simulated_layer": False,
     "period": "2024-2025 annual, 2026-Q1 pulse, plus dated settlement rules",
     "kpis": kpis,
+    "statistics": statistics,
+    "method_stages": method_stages,
     "sources": (df.groupby(["source", "source_url", "source_type", "press_only"])
                   .size().reset_index(name="rows").to_dict("records")),
     "table": df.to_dict("records"),
@@ -199,6 +350,21 @@ axes[1].grid(axis="x", alpha=.25)
 for i, v in enumerate(rv):
     axes[1].text(v + .7, i, f"{v:.0f}d", va="center")
 save(fig, "complaints_and_clocks.svg")
+
+# 5 NEW: decomposition of the 2024->2025 combined-ratio jump
+fig, ax = plt.subplots(figsize=(8.5, 4.2))
+_dec = statistics["growth_decomposition"]
+_labels = ["Gross claims\nratio", "Expense\nratio", "Arithmetic\nresidual", "Combined\nratio change"]
+_vals = [_dec["gross_claims_ratio_change_pp"], _dec["expense_ratio_change_pp"],
+         _dec["arithmetic_residual_pp"], _dec["combined_ratio_change_pp"]]
+ax.bar(_labels, _vals, color=[RED, AMBER, GREY, NAVY], width=.55)
+for i, v in enumerate(_vals):
+    ax.text(i, v + .5, f"{v:+.1f} pp", ha="center", fontweight="bold")
+ax.set_ylabel("Percentage points, 2024 to 2025")
+ax.set_title("What moved the combined ratio? Both published components rose\n(residual is arithmetic only, not an accounting identity)")
+ax.grid(axis="y", alpha=.25)
+save(fig, "combined_ratio_decomposition.svg")
+
 
 dash = ROOT / "dashboard" / "index.html"
 html = dash.read_text(encoding="utf-8")

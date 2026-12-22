@@ -73,6 +73,222 @@
   "gwp_per_insured_vehicle_growth_pct_derived_rounded": 5.0,
   "claims_per_insured_vehicle_growth_pct_derived_rounded": 14.5
  },
+ "statistics": {
+  "basis": "Existing published aggregates only. n is tiny (2 annual points, 1 quarter), so intervals are wide or undefined by design; that honesty is the finding about what public data can support.",
+  "descriptive": {
+   "net_combined_ratio_pct_2024_2025_2026Q1": {
+    "n": 3,
+    "unit": "%",
+    "mean": 99.0,
+    "median": 102.5,
+    "sd": 10.4971,
+    "min": 87.2,
+    "q1": 94.85,
+    "q3": 104.9,
+    "max": 107.3,
+    "range": 20.1,
+    "cv_pct": 10.6032,
+    "first": 87.2,
+    "last": 102.5,
+    "change_first_to_last": 15.3
+   },
+   "complaint_intensity_2025_by_line": {
+    "n": 3,
+    "unit": "per 10,000 active insured",
+    "mean": 9.2667,
+    "median": 9.0,
+    "sd": 3.0089,
+    "min": 6.4,
+    "q1": 7.7,
+    "q3": 10.7,
+    "max": 12.4,
+    "range": 6.0,
+    "cv_pct": 32.4699,
+    "first": 12.4,
+    "last": 6.4,
+    "change_first_to_last": -6.0
+   },
+   "gwp_per_insured_vehicle_sar": {
+    "n": 2,
+    "unit": "SAR derived, rounded inputs",
+    "mean": 1384.0,
+    "median": 1384.0,
+    "sd": 48.0833,
+    "min": 1350.0,
+    "q1": 1367.0,
+    "q3": 1401.0,
+    "max": 1418.0,
+    "range": 68.0,
+    "cv_pct": 3.4742,
+    "first": 1350.0,
+    "last": 1418.0,
+    "change_first_to_last": 68.0
+   },
+   "claims_per_insured_vehicle_sar": {
+    "n": 2,
+    "unit": "SAR derived, rounded inputs",
+    "mean": 1030.5,
+    "median": 1030.5,
+    "sd": 98.2878,
+    "min": 961.0,
+    "q1": 995.75,
+    "q3": 1065.25,
+    "max": 1100.0,
+    "range": 139.0,
+    "cv_pct": 9.5379,
+    "first": 961.0,
+    "last": 1100.0,
+    "change_first_to_last": 139.0
+   }
+  },
+  "ols_trend": {
+   "net_combined_ratio": {
+    "n": 3,
+    "x": "observed period step (2024, 2025, 2026-Q1; unequal spacing)",
+    "y_unit": "% per step",
+    "slope_per_step": 7.65,
+    "intercept": 91.35,
+    "slope_se": 7.188,
+    "slope_95_ci": [
+     -83.6823,
+     98.9823
+    ],
+    "p_value": 0.480185,
+    "r_squared": 0.5311,
+    "reading": "Descriptive trend over the observed window only; not a forecast and not evidence of cause."
+   }
+  },
+  "rank_trend": {
+   "net_combined_ratio": {
+    "n": 3,
+    "spearman_rho_vs_time": 0.5,
+    "spearman_p": 0.666667,
+    "mann_kendall_S": 1,
+    "kendall_tau_b": 0.3333,
+    "mann_kendall_p": 1.0,
+    "reading": "Rank/monotonic check that does not assume linearity; small n means low power, so a large p is not proof of no change."
+   }
+  },
+  "pair_correlation": {
+   "gwp_vs_claims_chart_2024_2025": {
+    "n": 2,
+    "x": "Motor GWP SAR bn",
+    "y": "Motor claims chart SAR bn",
+    "pearson_r": 1.0,
+    "pearson_p": 1.0,
+    "pearson_fisher_95_ci": [
+     null,
+     null
+    ],
+    "spearman_rho": 1.0,
+    "spearman_p": null,
+    "spearman_fisher_approx_95_ci": [
+     null,
+     null
+    ],
+    "reading": "Association in the observed aggregate points only; shared time trends can inflate it. No causal reading."
+   }
+  },
+  "group_test": {
+   "test": "Wilcoxon signed-rank (paired)",
+   "n_pairs": 3,
+   "a": "2025 published ratios",
+   "b": "2024 published ratios",
+   "unit": "pp",
+   "mean_a": 71.2,
+   "mean_b": 57.8667,
+   "mean_difference_a_minus_b": 13.3333,
+   "median_difference": 13.6,
+   "statistic": 0.0,
+   "p_value": 0.25,
+   "effect_size_cohen_dz": 1.9313,
+   "effect_size_matched_rank_biserial": 1.0,
+   "reading": "Paired comparison across the observed periods/items; effect size is reported because p alone hides magnitude at small n."
+  },
+  "bootstrap": {
+   "mean_net_combined_ratio": {
+    "label": "Mean net combined ratio, 3 observed periods",
+    "n": 3,
+    "unit": "%",
+    "mean": 99.0,
+    "bootstrap_95_ci_percentile": [
+     87.2,
+     107.3
+    ],
+    "seed": 42,
+    "resamples": 10000,
+    "reading": "Resampling the observed points only; it cannot create information the published sample does not contain."
+   },
+   "mean_complaint_intensity_across_lines": {
+    "label": "Mean complaint intensity across 3 lines, 2025",
+    "n": 3,
+    "unit": "per 10,000",
+    "mean": 9.2667,
+    "bootstrap_95_ci_percentile": [
+     6.4,
+     12.4
+    ],
+    "seed": 42,
+    "resamples": 10000,
+    "reading": "Resampling the observed points only; it cannot create information the published sample does not contain."
+   }
+  },
+  "growth_decomposition": {
+   "cagr_note": "One annual interval only, so CAGR equals the one-year growth rate; no multi-year CAGR is claimed.",
+   "gwp_2024_2025_pct": 12.2302,
+   "claims_chart_2024_2025_pct": 22.2222,
+   "insured_vehicles_2024_2025_pct": 6.7961,
+   "combined_ratio_change_pp": 20.1,
+   "gross_claims_ratio_change_pp": 13.6,
+   "expense_ratio_change_pp": 6.3,
+   "arithmetic_residual_pp": 0.2,
+   "claims_per_vehicle_growth_pct": 14.5,
+   "gwp_per_vehicle_growth_pct": 5.0,
+   "reading": "Both published component ratios rose; the residual is arithmetic only because the published ratios are not forced into an identity here. Claims per insured vehicle grew faster than premium per vehicle (derived, rounded inputs)."
+  },
+  "interpretation": [
+   "The 2025 jump above 100% is a published fact; a trend through 3 unequal periods is not statistically established (OLS CI spans zero by a wide margin).",
+   "With n=2, GWP-vs-claims correlation is mechanically +1 and its Fisher CI is undefined; it is reported to show why no association claim is made.",
+   "All 3 published ratios rose in 2025 (paired effect large), but 3 items cannot yield a small Wilcoxon p-value."
+  ]
+ },
+ "method_stages": [
+  {
+   "stage": 1,
+   "name": "Frame the decision",
+   "detail": "Can public data locate a settlement bottleneck, or only size motor-line pressure and state the deadline rules?"
+  },
+  {
+   "stage": 2,
+   "name": "Audit every row",
+   "detail": "45 rows checked for one source URL, source_type and press_only; press-only Najm and secondary deadline rows kept labelled and out of headline ratios."
+  },
+  {
+   "stage": 3,
+   "name": "Validate and reconcile",
+   "detail": "Schema, source URL and primary/secondary + press-only flags asserted in code; derived figures labelled derived and computed only from published values."
+  },
+  {
+   "stage": 4,
+   "name": "Describe before modelling",
+   "detail": "Combined ratio, complaint intensity and derived per-vehicle amounts summarised with n, median, spread and first-to-last change."
+  },
+  {
+   "stage": 5,
+   "name": "Trend and association",
+   "detail": "OLS + Spearman/Mann-Kendall on the 3 observed combined-ratio periods; GWP-claims pair shown with undefined Fisher CI at n=2."
+  },
+  {
+   "stage": 6,
+   "name": "Group test and bootstrap",
+   "detail": "Paired Wilcoxon across the 3 published ratios (2025 vs 2024) with Cohen dz and rank-biserial effect; seeded bootstrap of observed means."
+  },
+  {
+   "stage": 7,
+   "name": "Decide, then state limits",
+   "detail": "Recommend an internal claim-level investigation; sources and limitations are stated last, after the decision."
+  }
+ ],
  "sources": [
   {
    "source": "Atlas Magazine reporting Najm Insurance Services CEO statement",

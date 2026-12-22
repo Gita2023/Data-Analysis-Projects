@@ -101,6 +101,273 @@
   },
   "forecast": null
  },
+ "statistics": {
+  "basis": "NASA POWER daily rows (3,288) support real distributional statistics; annual fleet/peak aggregates (2 primary points) do not support trend inference and none is claimed for them.",
+  "descriptive": {
+   "daily_tmax_dammam_2023_2025": {
+    "n": 1096,
+    "unit": "degC",
+    "mean": 33.277,
+    "median": 33.74,
+    "sd": 8.1396,
+    "min": 15.67,
+    "q1": 25.8975,
+    "q3": 40.93,
+    "max": 46.82,
+    "range": 31.15,
+    "cv_pct": 24.46,
+    "first": 21.45,
+    "last": 18.25,
+    "change_first_to_last": -3.2
+   },
+   "daily_tmax_jeddah_2023_2025": {
+    "n": 1096,
+    "unit": "degC",
+    "mean": 36.6306,
+    "median": 37.235,
+    "sd": 5.0033,
+    "min": 23.66,
+    "q1": 32.43,
+    "q3": 41.0425,
+    "max": 48.1,
+    "range": 24.44,
+    "cv_pct": 13.6588,
+    "first": 29.26,
+    "last": 28.92,
+    "change_first_to_last": -0.34
+   },
+   "daily_tmax_riyadh_2023_2025": {
+    "n": 1096,
+    "unit": "degC",
+    "mean": 34.156,
+    "median": 34.74,
+    "sd": 8.8651,
+    "min": 13.88,
+    "q1": 26.7,
+    "q3": 42.615,
+    "max": 47.83,
+    "range": 33.95,
+    "cv_pct": 25.9547,
+    "first": 18.12,
+    "last": 19.79,
+    "change_first_to_last": 1.67
+   },
+   "summer_daily_tmax_dammam": {
+    "n": 366,
+    "unit": "degC, Jun-Sep",
+    "mean": 41.9731,
+    "median": 42.195,
+    "sd": 1.9674,
+    "min": 36.13,
+    "q1": 40.53,
+    "q3": 43.3,
+    "max": 46.82,
+    "range": 10.69,
+    "cv_pct": 4.6873,
+    "first": 37.6,
+    "last": 38.68,
+    "change_first_to_last": 1.08
+   },
+   "summer_daily_tmax_jeddah": {
+    "n": 366,
+    "unit": "degC, Jun-Sep",
+    "mean": 41.6255,
+    "median": 41.765,
+    "sd": 1.8422,
+    "min": 33.59,
+    "q1": 40.5825,
+    "q3": 42.6575,
+    "max": 48.1,
+    "range": 14.51,
+    "cv_pct": 4.4256,
+    "first": 40.87,
+    "last": 41.15,
+    "change_first_to_last": 0.28
+   },
+   "summer_daily_tmax_riyadh": {
+    "n": 366,
+    "unit": "degC, Jun-Sep",
+    "mean": 43.6305,
+    "median": 43.91,
+    "sd": 1.8402,
+    "min": 38.78,
+    "q1": 42.3925,
+    "q3": 44.99,
+    "max": 47.83,
+    "range": 9.05,
+    "cv_pct": 4.2177,
+    "first": 40.09,
+    "last": 39.23,
+    "change_first_to_last": -0.86
+   },
+   "riyadh_monthly_tmax_anomaly": {
+    "n": 36,
+    "unit": "degC vs calendar-month mean",
+    "mean": 0.0,
+    "median": -0.0817,
+    "sd": 1.2963,
+    "min": -2.4301,
+    "q1": -0.8175,
+    "q3": 0.6141,
+    "max": 3.9666,
+    "range": 6.3967,
+    "cv_pct": null,
+    "first": -2.2482,
+    "last": -0.9838,
+    "change_first_to_last": 1.2644
+   }
+  },
+  "ols_trend": {
+   "riyadh_monthly_tmax_anomaly_36m": {
+    "n": 36,
+    "x": "month step, Jan 2023-Dec 2025, deseasonalised",
+    "y_unit": "degC per month",
+    "slope_per_step": -0.0022,
+    "intercept": 0.0383,
+    "slope_se": 0.0211,
+    "slope_95_ci": [
+     -0.0451,
+     0.0407
+    ],
+    "p_value": 0.917951,
+    "r_squared": 0.0003,
+    "reading": "Descriptive trend over the observed window only; not a forecast and not evidence of cause."
+   }
+  },
+  "rank_trend": {
+   "riyadh_monthly_tmax_anomaly_36m": {
+    "n": 36,
+    "spearman_rho_vs_time": -0.1555,
+    "spearman_p": 0.365243,
+    "mann_kendall_S": -78,
+    "kendall_tau_b": -0.1238,
+    "mann_kendall_p": 0.288041,
+    "reading": "Rank/monotonic check that does not assume linearity; small n means low power, so a large p is not proof of no change."
+   }
+  },
+  "pair_correlation": {
+   "riyadh_monthly_tmax_vs_humidity": {
+    "n": 36,
+    "x": "Monthly mean daily Tmax, Riyadh",
+    "y": "Monthly mean relative humidity %",
+    "pearson_r": -0.9169,
+    "pearson_p": 4.07e-15,
+    "pearson_fisher_95_ci": [
+     -0.9571,
+     -0.8419
+    ],
+    "spearman_rho": -0.9081,
+    "spearman_p": 2.08e-14,
+    "spearman_fisher_approx_95_ci": [
+     -0.9525,
+     -0.826
+    ],
+    "reading": "Association in the observed aggregate points only; shared time trends can inflate it. No causal reading."
+   },
+   "riyadh_daily_tmax_vs_humidity": {
+    "n": 1096,
+    "x": "Daily Tmax, Riyadh",
+    "y": "Daily relative humidity %",
+    "pearson_r": -0.81,
+    "pearson_p": 8.12e-256,
+    "pearson_fisher_95_ci": [
+     -0.8294,
+     -0.7886
+    ],
+    "spearman_rho": -0.8545,
+    "spearman_p": 1.52e-313,
+    "spearman_fisher_approx_95_ci": [
+     -0.8698,
+     -0.8377
+    ],
+    "reading": "Association in the observed aggregate points only; shared time trends can inflate it. No causal reading."
+   }
+  },
+  "group_test": {
+   "test": "Kruskal-Wallis, summer (Jun-Sep) daily Tmax by city",
+   "groups": {
+    "Dammam": 366,
+    "Jeddah": 366,
+    "Riyadh": 366
+   },
+   "statistic_H": 200.1496,
+   "p_value": 3.45e-44,
+   "effect_size_epsilon_squared": 0.1825,
+   "summer_median_tmax_c": {
+    "Dammam": 42.2,
+    "Jeddah": 41.77,
+    "Riyadh": 43.91
+   },
+   "reading": "City heat exposure differs materially in summer; daily rows are autocorrelated, so treat the p-value as screening evidence, not 1,098 independent trials."
+  },
+  "bootstrap": {
+   "riyadh_summer_monthly_mean_tmax": {
+    "label": "Riyadh Jun-Sep monthly mean Tmax (12 months)",
+    "n": 12,
+    "unit": "degC",
+    "mean": 43.6152,
+    "bootstrap_95_ci_percentile": [
+     42.8331,
+     44.3155
+    ],
+    "seed": 42,
+    "resamples": 10000,
+    "reading": "Resampling the observed points only; it cannot create information the published sample does not contain."
+   }
+  },
+  "growth_decomposition": {
+   "cagr_note": "One primary annual interval (2023-2024); CAGR equals that one-year growth. 2025 press-only values are excluded from this block.",
+   "transformers_2023_2024_pct": 8.0188,
+   "capacity_2023_2024_pct": 7.7139,
+   "network_km_2023_2024_pct": 5.2497,
+   "log_capacity_growth": 0.0743,
+   "log_count_contribution": 0.0771,
+   "log_avg_size_contribution": -0.0028,
+   "reading": "Capacity growth was almost entirely more units, not bigger units: log decomposition splits capacity into count plus average-size contributions."
+  },
+  "interpretation": [
+   "No deseasonalised Riyadh warming trend is detectable over 36 months (OLS slope near zero, CI spans zero); three summers cannot settle a climate trend.",
+   "Hotter Riyadh months are much drier (strong negative Tmax-humidity association); this is weather structure, not a load or overload effect.",
+   "Summer heat exposure is city-specific, which is exactly why fleet totals cannot rank individual transformer risk."
+  ]
+ },
+ "method_stages": [
+  {
+   "stage": 1,
+   "name": "Frame the decision",
+   "detail": "Where does summer heat stress concentrate, and can public fleet totals say which transformers overload? (They cannot.)"
+  },
+  {
+   "stage": 2,
+   "name": "Audit every row",
+   "detail": "42 aggregate rows audited by source_type/press_only; 3,288 NASA POWER daily rows checked per city (1,096 each) with per-row API URLs."
+  },
+  {
+   "stage": 3,
+   "name": "Validate and reconcile",
+   "detail": "Schema, source URL and primary/secondary + press-only flags asserted in code; derived figures labelled derived and computed only from published values."
+  },
+  {
+   "stage": 4,
+   "name": "Describe before modelling",
+   "detail": "Daily and summer Tmax distributions by city (median, quartiles, extremes) before any test; fleet scale kept as published totals."
+  },
+  {
+   "stage": 5,
+   "name": "Trend and association",
+   "detail": "OLS + Spearman/Mann-Kendall on 36 deseasonalised Riyadh monthly anomalies; Tmax-humidity Pearson/Spearman with Fisher CIs, monthly and daily."
+  },
+  {
+   "stage": 6,
+   "name": "Group test and bootstrap",
+   "detail": "Kruskal-Wallis across cities for summer daily Tmax with epsilon-squared effect; seeded bootstrap over 12 summer monthly means."
+  },
+  {
+   "stage": 7,
+   "name": "Decide, then state limits",
+   "detail": "Use for heat-exposure screening and capacity context; unit decisions need operator loading data. Sources and limitations last."
+  }
+ ],
  "monthly_mean_tmax_c_2023_2025": {
   "Riyadh": [
    21.36,
@@ -180,6 +447,13 @@
    "source_type": "secondary",
    "press_only": "true",
    "rows": 8
+  },
+  {
+   "source": "NASA POWER Daily API (MERRA2/SYN1DEG reanalysis), per-city API URLs on every daily row",
+   "source_url": "https://power.larc.nasa.gov/",
+   "source_type": "primary",
+   "press_only": "false",
+   "rows": 3288
   }
  ],
  "table": [

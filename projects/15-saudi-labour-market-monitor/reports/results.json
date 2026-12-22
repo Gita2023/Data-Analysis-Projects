@@ -72,6 +72,275 @@
   "next_quarter_trend_forecast_saudi_unemployment": 6.54,
   "next_quarter_seasonal_naive_saudi_unemployment": 7.5
  },
+ "statistics": {
+  "basis": "9 published quarters. Every inferential number carries that n; participation and employment-ratio slopes exclude zero while unemployment does not, and even it is descriptive, not causal.",
+  "descriptive": {
+   "saudi_unemployment_pct": {
+    "n": 9,
+    "unit": "%",
+    "mean": 6.9556,
+    "median": 7.0,
+    "sd": 0.5077,
+    "min": 6.3,
+    "q1": 6.5,
+    "q3": 7.2,
+    "max": 7.8,
+    "range": 1.5,
+    "cv_pct": 7.2995,
+    "first": 7.1,
+    "last": 6.5,
+    "change_first_to_last": -0.6
+   },
+   "saudi_participation_pct": {
+    "n": 9,
+    "unit": "%",
+    "mean": 50.0111,
+    "median": 49.5,
+    "sd": 1.1385,
+    "min": 48.7,
+    "q1": 49.0,
+    "q3": 51.1,
+    "max": 51.5,
+    "range": 2.8,
+    "cv_pct": 2.2764,
+    "first": 50.8,
+    "last": 48.7,
+    "change_first_to_last": -2.1
+   },
+   "saudi_employment_ratio_pct": {
+    "n": 9,
+    "unit": "%",
+    "mean": 46.5,
+    "median": 45.9,
+    "sd": 1.0124,
+    "min": 45.3,
+    "q1": 45.8,
+    "q3": 47.4,
+    "max": 48.0,
+    "range": 2.7,
+    "cv_pct": 2.1773,
+    "first": 47.2,
+    "last": 45.5,
+    "change_first_to_last": -1.7
+   },
+   "saudi_gender_unemployment_gap_pp": {
+    "n": 9,
+    "unit": "pp, female minus male",
+    "mean": 6.6111,
+    "median": 7.0,
+    "sd": 1.7553,
+    "min": 4.1,
+    "q1": 4.8,
+    "q3": 7.6,
+    "max": 8.9,
+    "range": 4.8,
+    "cv_pct": 26.5509,
+    "first": 8.8,
+    "last": 4.8,
+    "change_first_to_last": -4.0
+   }
+  },
+  "ols_trend": {
+   "saudi_unemployment": {
+    "n": 9,
+    "x": "quarter step, 2024Q2-2026Q2",
+    "y_unit": "pp per quarter",
+    "slope_per_step": -0.0833,
+    "intercept": 7.2889,
+    "slope_se": 0.0626,
+    "slope_95_ci": [
+     -0.2313,
+     0.0647
+    ],
+    "p_value": 0.224799,
+    "r_squared": 0.202,
+    "reading": "Descriptive trend over the observed window only; not a forecast and not evidence of cause."
+   },
+   "saudi_participation": {
+    "n": 9,
+    "x": "quarter step, 2024Q2-2026Q2",
+    "y_unit": "pp per quarter",
+    "slope_per_step": -0.3567,
+    "intercept": 51.4378,
+    "slope_se": 0.0807,
+    "slope_95_ci": [
+     -0.5475,
+     -0.1658
+    ],
+    "p_value": 0.003085,
+    "r_squared": 0.7361,
+    "reading": "Descriptive trend over the observed window only; not a forecast and not evidence of cause."
+   },
+   "saudi_employment_ratio": {
+    "n": 9,
+    "x": "quarter step, 2024Q2-2026Q2",
+    "y_unit": "pp per quarter",
+    "slope_per_step": -0.2917,
+    "intercept": 47.6667,
+    "slope_se": 0.0859,
+    "slope_95_ci": [
+     -0.4947,
+     -0.0887
+    ],
+    "p_value": 0.011486,
+    "r_squared": 0.6225,
+    "reading": "Descriptive trend over the observed window only; not a forecast and not evidence of cause."
+   }
+  },
+  "rank_trend": {
+   "saudi_unemployment": {
+    "n": 9,
+    "spearman_rho_vs_time": -0.3667,
+    "spearman_p": 0.33174,
+    "mann_kendall_S": -10,
+    "kendall_tau_b": -0.2778,
+    "mann_kendall_p": 0.358488,
+    "reading": "Rank/monotonic check that does not assume linearity; small n means low power, so a large p is not proof of no change."
+   },
+   "saudi_participation": {
+    "n": 9,
+    "spearman_rho_vs_time": -0.8201,
+    "spearman_p": 0.006788,
+    "mann_kendall_S": -23,
+    "kendall_tau_b": -0.648,
+    "mann_kendall_p": 0.015906,
+    "reading": "Rank/monotonic check that does not assume linearity; small n means low power, so a large p is not proof of no change."
+   }
+  },
+  "pair_correlation": {
+   "participation_vs_unemployment_levels": {
+    "n": 9,
+    "x": "Saudi participation %",
+    "y": "Saudi unemployment %",
+    "pearson_r": 0.2561,
+    "pearson_p": 0.505885,
+    "pearson_fisher_95_ci": [
+     -0.4916,
+     0.7865
+    ],
+    "spearman_rho": 0.2343,
+    "spearman_p": 0.543967,
+    "spearman_fisher_approx_95_ci": [
+     -0.509,
+     0.7775
+    ],
+    "reading": "Association in the observed aggregate points only; shared time trends can inflate it. No causal reading."
+   },
+   "participation_vs_unemployment_quarterly_changes": {
+    "n": 8,
+    "x": "Change in participation, pp",
+    "y": "Change in unemployment, pp",
+    "pearson_r": -0.115,
+    "pearson_p": 0.786232,
+    "pearson_fisher_95_ci": [
+     -0.7582,
+     0.6417
+    ],
+    "spearman_rho": 0.3615,
+    "spearman_p": 0.378964,
+    "spearman_fisher_approx_95_ci": [
+     -0.4605,
+     0.8497
+    ],
+    "reading": "Association in the observed aggregate points only; shared time trends can inflate it. No causal reading."
+   }
+  },
+  "group_test": {
+   "test": "Wilcoxon signed-rank (paired)",
+   "n_pairs": 9,
+   "a": "Saudi female unemployment",
+   "b": "Saudi male unemployment",
+   "unit": "pp",
+   "mean_a": 11.2333,
+   "mean_b": 4.6222,
+   "mean_difference_a_minus_b": 6.6111,
+   "median_difference": 7.0,
+   "statistic": 0.0,
+   "p_value": 0.003906,
+   "effect_size_cohen_dz": 3.7664,
+   "effect_size_matched_rank_biserial": 1.0,
+   "reading": "Paired comparison across the observed periods/items; effect size is reported because p alone hides magnitude at small n."
+  },
+  "bootstrap": {
+   "mean_saudi_unemployment": {
+    "label": "Mean Saudi unemployment, 9 quarters",
+    "n": 9,
+    "unit": "%",
+    "mean": 6.9556,
+    "bootstrap_95_ci_percentile": [
+     6.6556,
+     7.2778
+    ],
+    "seed": 42,
+    "resamples": 10000,
+    "reading": "Resampling the observed points only; it cannot create information the published sample does not contain."
+   },
+   "mean_gender_gap": {
+    "label": "Mean female-male unemployment gap, 9 quarters",
+    "n": 9,
+    "unit": "pp",
+    "mean": 6.6111,
+    "bootstrap_95_ci_percentile": [
+     5.5111,
+     7.6778
+    ],
+    "seed": 42,
+    "resamples": 10000,
+    "reading": "Resampling the observed points only; it cannot create information the published sample does not contain."
+   }
+  },
+  "growth_decomposition": {
+   "cagr_note": "Rates in percent: CAGR is not meaningful, so change is decomposed in percentage points instead.",
+   "employment_ratio_change_pp": -1.7,
+   "participation_effect_pp": -1.95,
+   "unemployment_effect_pp": 0.29,
+   "identity_check_max_abs_error_pp": 0.096,
+   "annualised_participation_change_pp": -1.05,
+   "reading": "Employment ratio = participation x (1 - unemployment). The participation fall more than explains the employment-ratio fall; lower unemployment offset only part of it. Arithmetic, not causation."
+  },
+  "interpretation": [
+   "Participation fell on a clear descriptive trend; unemployment's slope CI includes zero, so 'unemployment is trending down' overstates 9 quarters.",
+   "Participation-unemployment correlation is weak and sign-flips between levels and changes, with a Fisher CI spanning zero: no mechanical link is claimed.",
+   "Female unemployment exceeded male in every quarter (paired effect very large); the gap narrowed but remains the widest structural fact in the table."
+  ]
+ },
+ "method_stages": [
+  {
+   "stage": 1,
+   "name": "Frame the decision",
+   "detail": "Is Saudi labour-market progress real if unemployment falls while fewer Saudis participate or work?"
+  },
+  {
+   "stage": 2,
+   "name": "Audit every row",
+   "detail": "243 rows = 9 quarters x 27 indicator cells; source URL and flags on every row; 2026Q2 secondary-flagged."
+  },
+  {
+   "stage": 3,
+   "name": "Validate and reconcile",
+   "detail": "Schema, source URL and primary/secondary + press-only flags asserted in code; derived figures labelled derived and computed only from published values."
+  },
+  {
+   "stage": 4,
+   "name": "Describe before modelling",
+   "detail": "Unemployment, participation, employment ratio and gender gap summarised; identity employment = participation x (1-unemployment) reconciled (max error in KPIs)."
+  },
+  {
+   "stage": 5,
+   "name": "Trend and association",
+   "detail": "OLS with 95% CI, p and R-squared plus Spearman/Mann-Kendall for each headline rate; participation-unemployment Pearson/Spearman with Fisher CIs in levels and changes."
+  },
+  {
+   "stage": 6,
+   "name": "Group test and bootstrap",
+   "detail": "Paired Wilcoxon female vs male unemployment across 9 quarters with Cohen dz / rank-biserial effect; seeded bootstrap means."
+  },
+  {
+   "stage": 7,
+   "name": "Decide, then state limits",
+   "detail": "Report the trio (unemployment, participation, employment ratio) together. Sources and limitations last."
+  }
+ ],
  "series": {
   "quarters": [
    "2024Q2",
@@ -184,6 +453,43 @@
    63.9
   ]
  },
+ "sources": [
+  {
+   "source": "GASTAT Labor Market Statistics Q1 2026, Table 1",
+   "source_url": "https://stats.gov.sa/documents/20117/2435273/Labor+Market+Statistics-+Q1+2026-EN+1.pdf/30ff8f67-d121-d9f8-4740-c68d394c38f9?t=1782815866165",
+   "source_type": "primary",
+   "press_only": "false",
+   "rows": 81
+  },
+  {
+   "source": "GASTAT Labor Market Statistics Q2 2025, Table 1",
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435273/LMS+Q2_2025_EN.pdf/c596f7f3-bfce-007a-b0ed-83792da1654f",
+   "source_type": "primary",
+   "press_only": "false",
+   "rows": 54
+  },
+  {
+   "source": "GASTAT Labor Market Statistics Q2 2026, Table 1, via secondary reproduction of the bulletin (primary PDF not retrievable from stats.gov.sa at retrieval)",
+   "source_url": "https://ent.news/2026/09/1325.pdf",
+   "source_type": "secondary",
+   "press_only": "false",
+   "rows": 27
+  },
+  {
+   "source": "GASTAT Labor Market Statistics Q3 2025, Table 1",
+   "source_url": "https://stats.gov.sa/documents/d/guest/lms-q3_2025-en-pdf",
+   "source_type": "primary",
+   "press_only": "false",
+   "rows": 27
+  },
+  {
+   "source": "GASTAT Labor Market Statistics Q4 2025, Table 1",
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435273/LMS_Q4_2025_PR_EN_Press_Release.pdf_fixed_13014555/0864f377-d570-e8bd-a899-114b41ae572e?version=1.0&t=1774932615506&download=true",
+   "source_type": "primary",
+   "press_only": "false",
+   "rows": 54
+  }
+ ],
  "table": [
   {
    "quarter": "2024Q2",

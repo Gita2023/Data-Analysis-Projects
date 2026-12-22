@@ -1,93 +1,174 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saudi Labour Market Monitor — ORMITA Analytics Lab</title>
-<style>
-:root{--bg:#0b1c2c;--surface:#12293f;--text:#f1f5f9;--muted:#a8bdd1;--accent:#2dd4bf;--accent2:#38bdf8;--warn:#fbbf24;--bad:#f87171;--border:#274b6d;--radius:14px}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:24px}
-.wrap{max-width:1150px;margin:0 auto}h1{font-size:1.65rem;margin-bottom:6px}
-.subtitle{color:var(--muted);max-width:92ch}
-.badge{display:inline-block;background:#06281f;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:600;margin-top:12px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin:18px 0}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
-.kpi-label{color:var(--muted);font-size:.85rem}.kpi-value{font-size:1.55rem;font-weight:700;margin:4px 0}
-.kpi-note{font-size:.85rem;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-bottom:14px}
-h2{font-size:1.08rem;margin-bottom:10px}.takeaway{color:var(--accent);font-size:.93rem;margin-top:10px}
-table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--border)}
-th{color:var(--muted)}.wide{margin-bottom:14px}
-footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
-@media(max-width:560px){body{padding:14px}h1{font-size:1.32rem}}
-</style></head><body><div class="wrap">
-<header><h1>Saudi Labour Market Monitor: Unemployment Down, Participation Down Too</h1>
-<p class="subtitle">Fully real data: GASTAT Labour Force Survey Table 1, 2024Q2–2026Q2. Every row carries its source URL, a primary/secondary flag and a press_only flag (0 press-only rows); Q2 2026 is transcribed from a secondary reproduction of the GASTAT bulletin because the primary PDF was not retrievable from stats.gov.sa at retrieval. No simulated layer.</p>
-<span class="badge">Fully real published data · no simulated layer · per-row sources</span></header>
-<section class="kpis" id="kpis"></section>
-<section class="grid">
-<div class="card"><h2>Unemployment by nationality (%)</h2><svg id="uChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway" id="uTake"></p></div>
-<div class="card"><h2>Saudi participation vs employment ratio (%)</h2><svg id="pChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway" id="pTake"></p></div>
-<div class="card"><h2>Saudi unemployment by sex (%)</h2><svg id="gChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway" id="gTake"></p></div>
-<div class="card"><h2>Employment-ratio decomposition (pp, first to last quarter)</h2><div id="decomp"></div><p class="takeaway">The Saudi employment ratio fell because participation fell; lower unemployment offset only part of it.</p></div>
-</section>
-<section class="card wide"><h2>Published table — headline indicators</h2><div id="mainTable"></div>
-<p class="takeaway">Survey estimates for the working-age population (15+), ILO definitions, ~96,000 dwellings per quarter. Rates are published to one decimal; small quarter-to-quarter moves are within survey noise.</p></section>
-<footer>ORMITA Analytics Lab · Project 15 · Source: GASTAT Labor Market Statistics bulletins (Table 1), retrieved 2026-12-20 · Q2 2026 rows are secondary-flagged in the CSV</footer>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saudi Labour Market Monitor: Unemployment Down, Participation Down Too — ORMITA Analytics Lab</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#eef2f7;color:#0f2a43;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 56px}
+.hero{margin:0 -20px;padding:56px 44px 44px;background:linear-gradient(135deg,#081c30 0%,#0f2a43 55%,#0d6e63 130%);color:#fff;border-radius:0 0 28px 28px;box-shadow:0 18px 44px rgba(8,28,48,.28)}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:#5eead4;margin:0 0 14px}
+.hero h1{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.08;margin:0 0 18px;max-width:900px}
+.hero .finding{font-size:clamp(1.05rem,2vw,1.3rem);color:#dbeafe;max-width:860px;margin:0 0 26px}
+.hero .finding b{color:#fff}.big{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;line-height:1;color:#5eead4}
+.hero-grid{display:flex;gap:34px;flex-wrap:wrap;align-items:flex-end}
+.decision{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:18px 20px;max-width:560px}
+.decision h2{margin:0 0 6px;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:#5eead4}
+.decision p{margin:0;color:#eff6ff}
+section{margin-top:38px}h2.sec{font-size:1.55rem;margin:0 0 6px}h2.sec+p.sub{color:#475569;margin:0 0 18px;max-width:820px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:-26px;position:relative;z-index:2}
+.kpi{background:#fff;border-radius:16px;padding:20px;box-shadow:0 10px 28px rgba(15,42,67,.13);border-top:5px solid #0d9488}
+.kpi.warn{border-top-color:#dc2626}.kpi.amber{border-top-color:#d97706}.kpi.sky{border-top-color:#0284c7}
+.kpi-label{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
+.kpi-value{font-size:2rem;font-weight:800;margin:6px 0 2px}.kpi-note{color:#475569;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
+.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 6px 20px rgba(15,42,67,.08)}
+.card h3{margin:0 0 4px;font-size:1.12rem}.takeaway{color:#0d6e63;font-weight:600;margin:0 0 12px}
+.finding-card{border-left:6px solid #0d9488}.finding-card h3{font-size:1.2rem}.finding-card p{color:#334155;margin:6px 0 0}
+svg{width:100%;height:auto;display:block}.axis{font-size:12px;fill:#475569}.val{font-size:13px;font-weight:700;fill:#0f2a43}.legend{font-size:12.5px;fill:#334155}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(15,42,67,.08)}
+th{background:#0f2a43;color:#fff;text-align:left;padding:12px 14px;font-size:.88rem}td{padding:11px 14px;border-top:1px solid #e2e8f0;vertical-align:top}tr:nth-child(even) td{background:#f8fafc}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.stage{background:#fff;border-radius:14px;padding:18px;box-shadow:0 6px 20px rgba(15,42,67,.08)}
+.stage .num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#0d9488;color:#fff;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.stage h3{margin:0 0 5px;font-size:1rem}.stage p{margin:0;color:#475569;font-size:.93rem}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.rec{background:#0f2a43;color:#e2e8f0;border-radius:16px;padding:22px}.rec h3{color:#5eead4;margin:0 0 8px}.rec p{margin:0}
+.cta{margin-top:42px;background:linear-gradient(120deg,#0d9488,#0284c7);color:#fff;border-radius:22px;padding:38px;text-align:center;box-shadow:0 16px 38px rgba(2,132,199,.3)}
+.cta h2{margin:0 0 10px;font-size:1.8rem}.cta p{margin:0 auto 22px;max-width:640px;color:#ecfeff}
+.cta a{display:inline-block;background:#fff;color:#0f2a43;font-weight:800;text-decoration:none;padding:14px 30px;border-radius:999px}
+.sources{margin-top:38px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 6px 20px rgba(15,42,67,.08)}
+.sources h2{margin-top:0}.sources li{margin:7px 0;word-break:break-word}.sources a{color:#0284c7}
+.tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:700}
+.tag.primary{background:#ccfbf1;color:#115e59}.foot{color:#64748b;font-size:.88rem;margin-top:18px}
+@media(max-width:640px){.hero{padding:40px 24px 34px}.cta{padding:28px 20px}}
+</style></head>
+<body><div class="wrap">
+<header class="hero"><p class="eyebrow">Project 15 · Saudi labour market</p>
+<h1>Unemployment fell. So did participation. Only one of those is good news.</h1>
+<p class="finding">Saudi unemployment eased from <b>7.1%</b> to <b>6.5%</b> over nine quarters — but Saudi participation fell from a <b>51.5%</b> peak to <b>48.7%</b>, and the employment-to-population ratio dropped <b>1.7 pp</b> to 45.5%. Headline progress, denominator warning.</p>
+<div class="hero-grid"><div><div class="big">−1.95 pp</div><p style="margin:6px 0 0;color:#bfdbfe">participation effect on the employment ratio — dwarfing the +0.29 pp unemployment effect</p></div>
+<div class="decision"><h2>The decision</h2><p>Report Saudi labour-market progress as a trio — unemployment, participation, employment ratio. A falling unemployment rate alongside falling participation is a warning to investigate, not a win to announce.</p></div></div></header>
+<div class="kpis" id="kpis"></div>
+
+<section><h2 class="sec">Findings that matter</h2><p class="sub">Problem first, evidence second — each finding states what it does <i>not</i> prove.</p><div class="grid"><div class="card finding-card"><h3>Participation is the statistically clear trend</h3><p>OLS slope −0.36 pp/quarter (95% CI −0.55 to −0.17, p = 0.003, R² = 0.74). Unemployment's slope CI includes zero — nine quarters cannot establish its trend either way.</p></div><div class="card finding-card"><h3>The decomposition settles the argument</h3><p>Employment ratio = participation × (1 − unemployment). Participation effect −1.95 pp, unemployment effect +0.29 pp, net −1.7 pp. Arithmetic, reconciled to within 0.10 pp — not causation.</p></div><div class="card finding-card"><h3>The gender gap narrowed, and is still the widest fact</h3><p>Female unemployment above male in all 9 quarters; gap 8.8 pp → 4.8 pp, mean 6.6 pp. Female rate 12.8% → 9.6% is real progress inside a still-wide gap.</p></div><div class="card finding-card"><h3>Seasonality beats trend in the holdout — weakly</h3><p>Seasonal-naive MAE 0.20 pp vs trend 0.57 pp on two held-out quarters: a hint about Q3 peaks, not a validated forecast. No single next-quarter number is quoted.</p></div></div></section>
+<section><h2 class="sec">The evidence, chart by chart</h2><p class="sub">Every chart is drawn live from the same results file the pipeline writes — hover points for values.</p><div class="grid"><div class="card"><h3>Unemployment by nationality (%)</h3><p class="takeaway">Saudi rate well above total; non-Saudi near 1%.</p><div id="uChart"></div></div><div class="card"><h3>Saudi participation vs employment ratio (%)</h3><p class="takeaway">Both fell from the 2024Q3–2025Q1 plateau.</p><div id="pChart"></div></div><div class="card"><h3>Saudi unemployment by sex (%)</h3><p class="takeaway">Female rate fell faster; gap remains wide.</p><div id="gChart"></div></div><div class="card"><h3>NEW — Gender unemployment gap (pp)</h3><p class="takeaway">8.8 pp → 4.8 pp across nine quarters.</p><div id="gapChart"></div></div><div class="card"><h3>Employment-ratio decomposition (pp)</h3><p class="takeaway">Participation explains the fall; lower unemployment offset only part.</p><div id="decompChart"></div></div><div class="card"><h3>Seasonal pattern — Saudi unemployment</h3><p class="takeaway">Q3 averages highest (7.65%), Q1 lowest (6.35%) in this short window.</p><div id="seasonChart"></div></div></div></section>
+<section><h2 class="sec">How the analysis was done</h2><p class="sub">All stages, in order — so a client or reviewer can rerun and challenge every step.</p><div class="stages" id="stages"></div></section>
+<section><h2 class="sec">Statistics, honestly sized</h2><p class="sub" id="statsBasis"></p>
+<table><thead><tr><th>Test / measure</th><th>Result</th><th>How to read it</th></tr></thead><tbody id="statsBody"></tbody></table></section>
+<section><h2 class="sec">Recommendations</h2><p class="sub">Decisions this evidence can support — and the next data to get before going further.</p><div class="recs"><div class="rec"><h3>1 · Publish the trio, every quarter</h3><p>Unemployment alone misleads when participation moves. Put participation and employment ratio on the same page, same size.</p></div><div class="rec"><h3>2 · Investigate the participation fall</h3><p>Survey microdata or register data by age, sex and region can locate who left the labour force; Table 1 aggregates cannot.</p></div><div class="rec"><h3>3 · Keep the gender lens on</h3><p>Track the gap and female participation (35.4% → ~33–34% range) together; closing one without the other is half a result.</p></div></div></section>
+
+<div class="cta"><h2>Want this clarity on your own numbers?</h2>
+<p>ORMITA Analytics Solutions turns Saudi market, operations and engineering data into dashboards and decisions you can defend — every figure traceable, every limit stated.</p>
+<a href="https://ormita.netlify.app">Explore ORMITA Analytics Solutions →</a></div>
+<section class="sources" id="sources"></section>
 </div>
 <script>
 /*DATA_START*/
-const DATA = {"published": true, "simulated_layer": false, "period": "2024Q2 to 2026Q2", "kpis": {"quarters": ["2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2"], "rows": 243, "primary_rows": 216, "secondary_rows": 27, "press_only_rows": 0, "saudi_unemployment_first": 7.1, "saudi_unemployment_last": 6.5, "saudi_unemployment_min": 6.3, "saudi_unemployment_min_quarter": "2025Q1", "saudi_unemployment_max": 7.8, "saudi_unemployment_max_quarter": "2024Q3", "total_unemployment_last": 3.0, "nonsaudi_unemployment_last": 1.3, "saudi_participation_first": 50.8, "saudi_participation_last": 48.7, "saudi_participation_peak": 51.5, "saudi_participation_peak_quarter": "2024Q3", "saudi_employment_first": 47.2, "saudi_employment_last": 45.5, "saudi_female_unemployment_first": 12.8, "saudi_female_unemployment_last": 9.6, "saudi_male_unemployment_last": 4.8, "gender_unemployment_gap_last_pp": 4.8, "gender_participation_gap_last_pp": 30.2, "identity_max_abs_error_pp": 0.096, "identity_mean_abs_error_pp": 0.036, "decomposition_saudi_employment": {"employment_ratio_change_pp": -1.7, "participation_effect_pp": -1.95, "unemployment_effect_pp": 0.29}, "saudi_unemployment_trend_pp_per_quarter": -0.083, "saudi_unemployment_trend_p": 0.225, "saudi_participation_trend_pp_per_quarter": -0.357, "saudi_participation_trend_p": 0.003, "corr_participation_unemployment_levels": 0.256, "corr_participation_unemployment_diffs": -0.115, "seasonal_mean_saudi_unemployment_by_quarter": {"Q1": 6.35, "Q2": 6.8, "Q3": 7.65, "Q4": 7.1}, "forecast_eval": {"holdout_quarters": ["2026Q1", "2026Q2"], "actual": [6.4, 6.5], "trend_mae_pp": 0.57, "naive_mae_pp": 0.75, "seasonal_naive_mae_pp": 0.2}, "next_quarter_trend_forecast_saudi_unemployment": 6.54, "next_quarter_seasonal_naive_saudi_unemployment": 7.5}, "series": {"quarters": ["2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2"], "saudi_unemployment": [7.1, 7.8, 7.0, 6.3, 6.8, 7.5, 7.2, 6.4, 6.5], "total_unemployment": [3.3, 3.7, 3.5, 2.8, 3.2, 3.4, 3.5, 3.1, 3.0], "nonsaudi_unemployment": [1.1, 1.4, 1.5, 0.8, 1.4, 1.4, 1.7, 1.5, 1.3], "saudi_participation": [50.8, 51.5, 51.1, 51.3, 49.2, 49.0, 49.5, 49.0, 48.7], "saudi_employment": [47.2, 47.4, 47.5, 48.0, 45.9, 45.3, 45.9, 45.8, 45.5], "saudi_female_unemployment": [12.8, 13.6, 11.9, 10.5, 11.3, 12.1, 10.3, 9.0, 9.6], "saudi_male_unemployment": [4.0, 4.7, 4.3, 4.0, 4.3, 5.0, 5.6, 4.9, 4.8], "saudi_female_participation": [35.4, 36.2, 36.0, 36.3, 34.5, 33.7, 34.5, 33.9, 33.7], "saudi_male_participation": [66.3, 66.9, 66.2, 66.4, 64.0, 64.3, 64.7, 64.2, 63.9]}, "table": [{"quarter": "2024Q2", "saudi_unemployment": 7.1, "total_unemployment": 3.3, "saudi_participation": 50.8, "saudi_employment": 47.2, "saudi_female_unemployment": 12.8, "saudi_male_unemployment": 4.0}, {"quarter": "2024Q3", "saudi_unemployment": 7.8, "total_unemployment": 3.7, "saudi_participation": 51.5, "saudi_employment": 47.4, "saudi_female_unemployment": 13.6, "saudi_male_unemployment": 4.7}, {"quarter": "2024Q4", "saudi_unemployment": 7.0, "total_unemployment": 3.5, "saudi_participation": 51.1, "saudi_employment": 47.5, "saudi_female_unemployment": 11.9, "saudi_male_unemployment": 4.3}, {"quarter": "2025Q1", "saudi_unemployment": 6.3, "total_unemployment": 2.8, "saudi_participation": 51.3, "saudi_employment": 48.0, "saudi_female_unemployment": 10.5, "saudi_male_unemployment": 4.0}, {"quarter": "2025Q2", "saudi_unemployment": 6.8, "total_unemployment": 3.2, "saudi_participation": 49.2, "saudi_employment": 45.9, "saudi_female_unemployment": 11.3, "saudi_male_unemployment": 4.3}, {"quarter": "2025Q3", "saudi_unemployment": 7.5, "total_unemployment": 3.4, "saudi_participation": 49.0, "saudi_employment": 45.3, "saudi_female_unemployment": 12.1, "saudi_male_unemployment": 5.0}, {"quarter": "2025Q4", "saudi_unemployment": 7.2, "total_unemployment": 3.5, "saudi_participation": 49.5, "saudi_employment": 45.9, "saudi_female_unemployment": 10.3, "saudi_male_unemployment": 5.6}, {"quarter": "2026Q1", "saudi_unemployment": 6.4, "total_unemployment": 3.1, "saudi_participation": 49.0, "saudi_employment": 45.8, "saudi_female_unemployment": 9.0, "saudi_male_unemployment": 4.9}, {"quarter": "2026Q2", "saudi_unemployment": 6.5, "total_unemployment": 3.0, "saudi_participation": 48.7, "saudi_employment": 45.5, "saudi_female_unemployment": 9.6, "saudi_male_unemployment": 4.8}]};
+const DATA = {"published": true, "simulated_layer": false, "period": "2024Q2 to 2026Q2", "kpis": {"quarters": ["2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2"], "rows": 243, "primary_rows": 216, "secondary_rows": 27, "press_only_rows": 0, "saudi_unemployment_first": 7.1, "saudi_unemployment_last": 6.5, "saudi_unemployment_min": 6.3, "saudi_unemployment_min_quarter": "2025Q1", "saudi_unemployment_max": 7.8, "saudi_unemployment_max_quarter": "2024Q3", "total_unemployment_last": 3.0, "nonsaudi_unemployment_last": 1.3, "saudi_participation_first": 50.8, "saudi_participation_last": 48.7, "saudi_participation_peak": 51.5, "saudi_participation_peak_quarter": "2024Q3", "saudi_employment_first": 47.2, "saudi_employment_last": 45.5, "saudi_female_unemployment_first": 12.8, "saudi_female_unemployment_last": 9.6, "saudi_male_unemployment_last": 4.8, "gender_unemployment_gap_last_pp": 4.8, "gender_participation_gap_last_pp": 30.2, "identity_max_abs_error_pp": 0.096, "identity_mean_abs_error_pp": 0.036, "decomposition_saudi_employment": {"employment_ratio_change_pp": -1.7, "participation_effect_pp": -1.95, "unemployment_effect_pp": 0.29}, "saudi_unemployment_trend_pp_per_quarter": -0.083, "saudi_unemployment_trend_p": 0.225, "saudi_participation_trend_pp_per_quarter": -0.357, "saudi_participation_trend_p": 0.003, "corr_participation_unemployment_levels": 0.256, "corr_participation_unemployment_diffs": -0.115, "seasonal_mean_saudi_unemployment_by_quarter": {"Q1": 6.35, "Q2": 6.8, "Q3": 7.65, "Q4": 7.1}, "forecast_eval": {"holdout_quarters": ["2026Q1", "2026Q2"], "actual": [6.4, 6.5], "trend_mae_pp": 0.57, "naive_mae_pp": 0.75, "seasonal_naive_mae_pp": 0.2}, "next_quarter_trend_forecast_saudi_unemployment": 6.54, "next_quarter_seasonal_naive_saudi_unemployment": 7.5}, "statistics": {"basis": "9 published quarters. Every inferential number carries that n; participation and employment-ratio slopes exclude zero while unemployment does not, and even it is descriptive, not causal.", "descriptive": {"saudi_unemployment_pct": {"n": 9, "unit": "%", "mean": 6.9556, "median": 7.0, "sd": 0.5077, "min": 6.3, "q1": 6.5, "q3": 7.2, "max": 7.8, "range": 1.5, "cv_pct": 7.2995, "first": 7.1, "last": 6.5, "change_first_to_last": -0.6}, "saudi_participation_pct": {"n": 9, "unit": "%", "mean": 50.0111, "median": 49.5, "sd": 1.1385, "min": 48.7, "q1": 49.0, "q3": 51.1, "max": 51.5, "range": 2.8, "cv_pct": 2.2764, "first": 50.8, "last": 48.7, "change_first_to_last": -2.1}, "saudi_employment_ratio_pct": {"n": 9, "unit": "%", "mean": 46.5, "median": 45.9, "sd": 1.0124, "min": 45.3, "q1": 45.8, "q3": 47.4, "max": 48.0, "range": 2.7, "cv_pct": 2.1773, "first": 47.2, "last": 45.5, "change_first_to_last": -1.7}, "saudi_gender_unemployment_gap_pp": {"n": 9, "unit": "pp, female minus male", "mean": 6.6111, "median": 7.0, "sd": 1.7553, "min": 4.1, "q1": 4.8, "q3": 7.6, "max": 8.9, "range": 4.8, "cv_pct": 26.5509, "first": 8.8, "last": 4.8, "change_first_to_last": -4.0}}, "ols_trend": {"saudi_unemployment": {"n": 9, "x": "quarter step, 2024Q2-2026Q2", "y_unit": "pp per quarter", "slope_per_step": -0.0833, "intercept": 7.2889, "slope_se": 0.0626, "slope_95_ci": [-0.2313, 0.0647], "p_value": 0.224799, "r_squared": 0.202, "reading": "Descriptive trend over the observed window only; not a forecast and not evidence of cause."}, "saudi_participation": {"n": 9, "x": "quarter step, 2024Q2-2026Q2", "y_unit": "pp per quarter", "slope_per_step": -0.3567, "intercept": 51.4378, "slope_se": 0.0807, "slope_95_ci": [-0.5475, -0.1658], "p_value": 0.003085, "r_squared": 0.7361, "reading": "Descriptive trend over the observed window only; not a forecast and not evidence of cause."}, "saudi_employment_ratio": {"n": 9, "x": "quarter step, 2024Q2-2026Q2", "y_unit": "pp per quarter", "slope_per_step": -0.2917, "intercept": 47.6667, "slope_se": 0.0859, "slope_95_ci": [-0.4947, -0.0887], "p_value": 0.011486, "r_squared": 0.6225, "reading": "Descriptive trend over the observed window only; not a forecast and not evidence of cause."}}, "rank_trend": {"saudi_unemployment": {"n": 9, "spearman_rho_vs_time": -0.3667, "spearman_p": 0.33174, "mann_kendall_S": -10, "kendall_tau_b": -0.2778, "mann_kendall_p": 0.358488, "reading": "Rank/monotonic check that does not assume linearity; small n means low power, so a large p is not proof of no change."}, "saudi_participation": {"n": 9, "spearman_rho_vs_time": -0.8201, "spearman_p": 0.006788, "mann_kendall_S": -23, "kendall_tau_b": -0.648, "mann_kendall_p": 0.015906, "reading": "Rank/monotonic check that does not assume linearity; small n means low power, so a large p is not proof of no change."}}, "pair_correlation": {"participation_vs_unemployment_levels": {"n": 9, "x": "Saudi participation %", "y": "Saudi unemployment %", "pearson_r": 0.2561, "pearson_p": 0.505885, "pearson_fisher_95_ci": [-0.4916, 0.7865], "spearman_rho": 0.2343, "spearman_p": 0.543967, "spearman_fisher_approx_95_ci": [-0.509, 0.7775], "reading": "Association in the observed aggregate points only; shared time trends can inflate it. No causal reading."}, "participation_vs_unemployment_quarterly_changes": {"n": 8, "x": "Change in participation, pp", "y": "Change in unemployment, pp", "pearson_r": -0.115, "pearson_p": 0.786232, "pearson_fisher_95_ci": [-0.7582, 0.6417], "spearman_rho": 0.3615, "spearman_p": 0.378964, "spearman_fisher_approx_95_ci": [-0.4605, 0.8497], "reading": "Association in the observed aggregate points only; shared time trends can inflate it. No causal reading."}}, "group_test": {"test": "Wilcoxon signed-rank (paired)", "n_pairs": 9, "a": "Saudi female unemployment", "b": "Saudi male unemployment", "unit": "pp", "mean_a": 11.2333, "mean_b": 4.6222, "mean_difference_a_minus_b": 6.6111, "median_difference": 7.0, "statistic": 0.0, "p_value": 0.003906, "effect_size_cohen_dz": 3.7664, "effect_size_matched_rank_biserial": 1.0, "reading": "Paired comparison across the observed periods/items; effect size is reported because p alone hides magnitude at small n."}, "bootstrap": {"mean_saudi_unemployment": {"label": "Mean Saudi unemployment, 9 quarters", "n": 9, "unit": "%", "mean": 6.9556, "bootstrap_95_ci_percentile": [6.6556, 7.2778], "seed": 42, "resamples": 10000, "reading": "Resampling the observed points only; it cannot create information the published sample does not contain."}, "mean_gender_gap": {"label": "Mean female-male unemployment gap, 9 quarters", "n": 9, "unit": "pp", "mean": 6.6111, "bootstrap_95_ci_percentile": [5.5111, 7.6778], "seed": 42, "resamples": 10000, "reading": "Resampling the observed points only; it cannot create information the published sample does not contain."}}, "growth_decomposition": {"cagr_note": "Rates in percent: CAGR is not meaningful, so change is decomposed in percentage points instead.", "employment_ratio_change_pp": -1.7, "participation_effect_pp": -1.95, "unemployment_effect_pp": 0.29, "identity_check_max_abs_error_pp": 0.096, "annualised_participation_change_pp": -1.05, "reading": "Employment ratio = participation x (1 - unemployment). The participation fall more than explains the employment-ratio fall; lower unemployment offset only part of it. Arithmetic, not causation."}, "interpretation": ["Participation fell on a clear descriptive trend; unemployment's slope CI includes zero, so 'unemployment is trending down' overstates 9 quarters.", "Participation-unemployment correlation is weak and sign-flips between levels and changes, with a Fisher CI spanning zero: no mechanical link is claimed.", "Female unemployment exceeded male in every quarter (paired effect very large); the gap narrowed but remains the widest structural fact in the table."]}, "method_stages": [{"stage": 1, "name": "Frame the decision", "detail": "Is Saudi labour-market progress real if unemployment falls while fewer Saudis participate or work?"}, {"stage": 2, "name": "Audit every row", "detail": "243 rows = 9 quarters x 27 indicator cells; source URL and flags on every row; 2026Q2 secondary-flagged."}, {"stage": 3, "name": "Validate and reconcile", "detail": "Schema, source URL and primary/secondary + press-only flags asserted in code; derived figures labelled derived and computed only from published values."}, {"stage": 4, "name": "Describe before modelling", "detail": "Unemployment, participation, employment ratio and gender gap summarised; identity employment = participation x (1-unemployment) reconciled (max error in KPIs)."}, {"stage": 5, "name": "Trend and association", "detail": "OLS with 95% CI, p and R-squared plus Spearman/Mann-Kendall for each headline rate; participation-unemployment Pearson/Spearman with Fisher CIs in levels and changes."}, {"stage": 6, "name": "Group test and bootstrap", "detail": "Paired Wilcoxon female vs male unemployment across 9 quarters with Cohen dz / rank-biserial effect; seeded bootstrap means."}, {"stage": 7, "name": "Decide, then state limits", "detail": "Report the trio (unemployment, participation, employment ratio) together. Sources and limitations last."}], "series": {"quarters": ["2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2"], "saudi_unemployment": [7.1, 7.8, 7.0, 6.3, 6.8, 7.5, 7.2, 6.4, 6.5], "total_unemployment": [3.3, 3.7, 3.5, 2.8, 3.2, 3.4, 3.5, 3.1, 3.0], "nonsaudi_unemployment": [1.1, 1.4, 1.5, 0.8, 1.4, 1.4, 1.7, 1.5, 1.3], "saudi_participation": [50.8, 51.5, 51.1, 51.3, 49.2, 49.0, 49.5, 49.0, 48.7], "saudi_employment": [47.2, 47.4, 47.5, 48.0, 45.9, 45.3, 45.9, 45.8, 45.5], "saudi_female_unemployment": [12.8, 13.6, 11.9, 10.5, 11.3, 12.1, 10.3, 9.0, 9.6], "saudi_male_unemployment": [4.0, 4.7, 4.3, 4.0, 4.3, 5.0, 5.6, 4.9, 4.8], "saudi_female_participation": [35.4, 36.2, 36.0, 36.3, 34.5, 33.7, 34.5, 33.9, 33.7], "saudi_male_participation": [66.3, 66.9, 66.2, 66.4, 64.0, 64.3, 64.7, 64.2, 63.9]}, "sources": [{"source": "GASTAT Labor Market Statistics Q1 2026, Table 1", "source_url": "https://stats.gov.sa/documents/20117/2435273/Labor+Market+Statistics-+Q1+2026-EN+1.pdf/30ff8f67-d121-d9f8-4740-c68d394c38f9?t=1782815866165", "source_type": "primary", "press_only": "false", "rows": 81}, {"source": "GASTAT Labor Market Statistics Q2 2025, Table 1", "source_url": "https://www.stats.gov.sa/documents/20117/2435273/LMS+Q2_2025_EN.pdf/c596f7f3-bfce-007a-b0ed-83792da1654f", "source_type": "primary", "press_only": "false", "rows": 54}, {"source": "GASTAT Labor Market Statistics Q2 2026, Table 1, via secondary reproduction of the bulletin (primary PDF not retrievable from stats.gov.sa at retrieval)", "source_url": "https://ent.news/2026/09/1325.pdf", "source_type": "secondary", "press_only": "false", "rows": 27}, {"source": "GASTAT Labor Market Statistics Q3 2025, Table 1", "source_url": "https://stats.gov.sa/documents/d/guest/lms-q3_2025-en-pdf", "source_type": "primary", "press_only": "false", "rows": 27}, {"source": "GASTAT Labor Market Statistics Q4 2025, Table 1", "source_url": "https://www.stats.gov.sa/documents/20117/2435273/LMS_Q4_2025_PR_EN_Press_Release.pdf_fixed_13014555/0864f377-d570-e8bd-a899-114b41ae572e?version=1.0&t=1774932615506&download=true", "source_type": "primary", "press_only": "false", "rows": 54}], "table": [{"quarter": "2024Q2", "saudi_unemployment": 7.1, "total_unemployment": 3.3, "saudi_participation": 50.8, "saudi_employment": 47.2, "saudi_female_unemployment": 12.8, "saudi_male_unemployment": 4.0}, {"quarter": "2024Q3", "saudi_unemployment": 7.8, "total_unemployment": 3.7, "saudi_participation": 51.5, "saudi_employment": 47.4, "saudi_female_unemployment": 13.6, "saudi_male_unemployment": 4.7}, {"quarter": "2024Q4", "saudi_unemployment": 7.0, "total_unemployment": 3.5, "saudi_participation": 51.1, "saudi_employment": 47.5, "saudi_female_unemployment": 11.9, "saudi_male_unemployment": 4.3}, {"quarter": "2025Q1", "saudi_unemployment": 6.3, "total_unemployment": 2.8, "saudi_participation": 51.3, "saudi_employment": 48.0, "saudi_female_unemployment": 10.5, "saudi_male_unemployment": 4.0}, {"quarter": "2025Q2", "saudi_unemployment": 6.8, "total_unemployment": 3.2, "saudi_participation": 49.2, "saudi_employment": 45.9, "saudi_female_unemployment": 11.3, "saudi_male_unemployment": 4.3}, {"quarter": "2025Q3", "saudi_unemployment": 7.5, "total_unemployment": 3.4, "saudi_participation": 49.0, "saudi_employment": 45.3, "saudi_female_unemployment": 12.1, "saudi_male_unemployment": 5.0}, {"quarter": "2025Q4", "saudi_unemployment": 7.2, "total_unemployment": 3.5, "saudi_participation": 49.5, "saudi_employment": 45.9, "saudi_female_unemployment": 10.3, "saudi_male_unemployment": 5.6}, {"quarter": "2026Q1", "saudi_unemployment": 6.4, "total_unemployment": 3.1, "saudi_participation": 49.0, "saudi_employment": 45.8, "saudi_female_unemployment": 9.0, "saudi_male_unemployment": 4.9}, {"quarter": "2026Q2", "saudi_unemployment": 6.5, "total_unemployment": 3.0, "saudi_participation": 48.7, "saudi_employment": 45.5, "saudi_female_unemployment": 9.6, "saudi_male_unemployment": 4.8}]};
 /*DATA_END*/
-const k=DATA.kpis,s=DATA.series;
-const kpiData=[
- ['Saudi unemployment, latest',k.saudi_unemployment_last.toFixed(1)+'%','2026Q2 (secondary-flagged)'],
- ['Saudi unemployment, lowest',k.saudi_unemployment_min.toFixed(1)+'%','in '+k.saudi_unemployment_min_quarter],
- ['Total unemployment, latest',k.total_unemployment_last.toFixed(1)+'%','Saudis + non-Saudis'],
- ['Saudi participation, latest',k.saudi_participation_last.toFixed(1)+'%','peak '+k.saudi_participation_peak.toFixed(1)+'% in '+k.saudi_participation_peak_quarter],
- ['Saudi employment ratio',k.saudi_employment_last.toFixed(1)+'%','was '+k.saudi_employment_first.toFixed(1)+'% in 2024Q2'],
- ['Data rows',k.rows,k.primary_rows+' primary · '+k.secondary_rows+' secondary']
-];
-document.getElementById('kpis').innerHTML=kpiData.map(d=>
- `<div class="card"><div class="kpi-label">${d[0]}</div><div class="kpi-value">${d[1]}</div><div class="kpi-note">${d[2]}</div></div>`).join('');
-function lineChart(id,seriesList){
- const svg=document.getElementById(id),W=500,H=300,padL=38,padR=10,padT=14,padB=42;
- const all=seriesList.flatMap(x=>x.values),min=Math.min(...all)*0.92,max=Math.max(...all)*1.05;
- const X=i=>padL+i*(W-padL-padR)/(s.quarters.length-1);
- const Y=v=>H-padB-(v-min)/(max-min)*(H-padT-padB);
- let out='';
- for(let g=0;g<=4;g++){const v=min+(max-min)*g/4,y=Y(v);
-  out+=`<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#274b6d" stroke-width="1"/><text x="4" y="${y+4}" fill="#a8bdd1" font-size="11">${v.toFixed(0)}</text>`;}
- seriesList.forEach(sr=>{
-  out+=`<polyline points="${sr.values.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${sr.color}" stroke-width="2.4"/>`;
-  out+=sr.values.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${sr.color}"/>`).join('');
- });
- out+=s.quarters.map((q,i)=>`<text x="${X(i)}" y="${H-22}" fill="#a8bdd1" font-size="10" text-anchor="middle" transform="rotate(-30 ${X(i)} ${H-22})">${q}</text>`).join('');
- out+=seriesList.map((sr,i)=>`<text x="${padL+i*150}" y="12" fill="${sr.color}" font-size="11">${sr.label}</text>`).join('');
- svg.innerHTML=out;
-}
-lineChart('uChart',[
- {label:'Saudi',values:s.saudi_unemployment,color:'#2dd4bf'},
- {label:'Total',values:s.total_unemployment,color:'#38bdf8'},
- {label:'Non-Saudi',values:s.nonsaudi_unemployment,color:'#fbbf24'}]);
-lineChart('pChart',[
- {label:'Participation',values:s.saudi_participation,color:'#38bdf8'},
- {label:'Employment ratio',values:s.saudi_employment,color:'#2dd4bf'}]);
-lineChart('gChart',[
- {label:'Saudi females',values:s.saudi_female_unemployment,color:'#f87171'},
- {label:'Saudi males',values:s.saudi_male_unemployment,color:'#38bdf8'}]);
-document.getElementById('uTake').textContent=
- `Saudi unemployment fell from ${k.saudi_unemployment_first.toFixed(1)}% (2024Q2) to ${k.saudi_unemployment_last.toFixed(1)}% (2026Q2), with a low of ${k.saudi_unemployment_min.toFixed(1)}% in ${k.saudi_unemployment_min_quarter}. The total-population rate (${k.total_unemployment_last.toFixed(1)}%) blends in non-Saudi residents at ${k.nonsaudi_unemployment_last.toFixed(1)}%.`;
-document.getElementById('pTake').textContent=
- `Saudi participation peaked at ${k.saudi_participation_peak.toFixed(1)}% in ${k.saudi_participation_peak_quarter} and eased to ${k.saudi_participation_last.toFixed(1)}% — so the employment ratio fell with participation — the lower unemployment rate does not mean more Saudis are working.`;
-document.getElementById('gTake').textContent=
- `Saudi female unemployment fell from ${k.saudi_female_unemployment_first.toFixed(1)}% to ${k.saudi_female_unemployment_last.toFixed(1)}%, but the gap to Saudi males is still ${k.gender_unemployment_gap_last_pp.toFixed(1)} pp.`;
-const d=k.decomposition_saudi_employment;
-document.getElementById('decomp').innerHTML=
- `<table><tr><th>Component</th><th>pp</th></tr>
- <tr><td>Employment ratio change</td><td>${d.employment_ratio_change_pp.toFixed(2)}</td></tr>
- <tr><td>Participation effect</td><td>${d.participation_effect_pp.toFixed(2)}</td></tr>
- <tr><td>Unemployment effect</td><td>+${d.unemployment_effect_pp.toFixed(2)}</td></tr></table>`;
-document.getElementById('mainTable').innerHTML=
- '<table><tr><th>Quarter</th><th>Saudi unemp.</th><th>Total unemp.</th><th>Saudi participation</th><th>Saudi employment ratio</th><th>Saudi female unemp.</th><th>Saudi male unemp.</th></tr>'+
- DATA.table.map(r=>`<tr><td>${r.quarter}</td><td>${r.saudi_unemployment.toFixed(1)}%</td><td>${r.total_unemployment.toFixed(1)}%</td><td>${r.saudi_participation.toFixed(1)}%</td><td>${r.saudi_employment.toFixed(1)}%</td><td>${r.saudi_female_unemployment.toFixed(1)}%</td><td>${r.saudi_male_unemployment.toFixed(1)}%</td></tr>`).join('')+'</table>';
+
+const $=id=>document.getElementById(id);
+const fmt=(v,d=1)=>v===null||v===undefined?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pFmt=p=>p===null||p===undefined?'—':(p<0.001?'p < 0.001':'p = '+fmt(p,3));
+const ci=a=>(!a||a[0]===null)?'undefined at this n':'['+fmt(a[0],2)+', '+fmt(a[1],2)+']';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function scale(v,lo,hi,a,b){return a+(v-lo)/(hi-lo)*(b-a)}
+function barChart(el,labels,vals,colors,unit,hline){
+ const W=720,H=360,L=64,R=18,T=34,B=64;let lo=Math.min(0,...vals),hi=Math.max(...vals,hline||0)*1.16;if(lo<0)lo*=1.25;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+ for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4,y=scale(v,lo,hi,H-B,T);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text class="axis" x="${L-8}" y="${y+4}" text-anchor="end">${fmt(v,Math.abs(v)<10?1:0)}</text>`}
+ if(hline!==undefined){let y=scale(hline,lo,hi,H-B,T);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#0f2a43" stroke-dasharray="6 4" stroke-width="1.6"/><text class="axis" x="${W-R}" y="${y-7}" text-anchor="end">${esc(unit||'')}</text>`}
+ const bw=(W-L-R)/vals.length*.58,step=(W-L-R)/vals.length,y0=scale(Math.max(lo,0),lo,hi,H-B,T);
+ vals.forEach((v,i)=>{let x=L+step*i+(step-bw)/2,y=scale(v,lo,hi,H-B,T);
+  s+=`<rect x="${x}" y="${Math.min(y,y0)}" width="${bw}" height="${Math.abs(y0-y)}" rx="6" fill="${colors[i%colors.length]}"/>`;
+  s+=`<text class="val" x="${x+bw/2}" y="${(v>=0?y-8:y+18)}" text-anchor="middle">${fmt(v,1)}</text>`;
+  String(labels[i]).split('\n').forEach((ln,j)=>{s+=`<text class="axis" x="${x+bw/2}" y="${H-B+20+j*15}" text-anchor="middle">${esc(ln)}</text>`})});
+ $(el).innerHTML=s+'</svg>';}
+function groupedBar(el,labels,series,colors){
+ const W=720,H=360,L=64,R=18,T=44,B=64,all=series.flatMap(s=>s.values);let lo=Math.min(0,...all),hi=Math.max(...all)*1.18;if(lo<0)lo*=1.3;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+ series.forEach((sr,i)=>{s+=`<rect x="${L+i*190}" y="8" width="14" height="14" rx="3" fill="${colors[i]}"/><text class="legend" x="${L+20+i*190}" y="20">${esc(sr.name)}</text>`});
+ for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4,y=scale(v,lo,hi,H-B,T);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text class="axis" x="${L-8}" y="${y+4}" text-anchor="end">${fmt(v,0)}</text>`}
+ const step=(W-L-R)/labels.length,bw=step*.72/series.length,y0=scale(Math.max(lo,0),lo,hi,H-B,T);
+ labels.forEach((lab,i)=>{series.forEach((sr,j)=>{let v=sr.values[i];if(v===null||v===undefined)return;let x=L+step*i+step*.14+j*bw,y=scale(v,lo,hi,H-B,T);
+  s+=`<rect x="${x}" y="${Math.min(y,y0)}" width="${bw-3}" height="${Math.abs(y0-y)}" rx="4" fill="${colors[j]}"/><text class="val" x="${x+bw/2}" y="${v>=0?y-6:y+16}" text-anchor="middle" font-size="11">${fmt(v,1)}</text>`});
+  String(lab).split('\n').forEach((ln,k)=>{s+=`<text class="axis" x="${L+step*i+step/2}" y="${H-B+20+k*15}" text-anchor="middle">${esc(ln)}</text>`})});
+ $(el).innerHTML=s+'</svg>';}
+function lineChart(el,labels,series,colors,hline){
+ const W=720,H=360,L=64,R=18,T=44,B=70,all=series.flatMap(s=>s.values.filter(v=>v!==null&&v!==undefined));
+ let lo=Math.min(...all,hline===undefined?1e9:hline),hi=Math.max(...all,hline===undefined?-1e9:hline);let pad=(hi-lo)*.14||1;lo-=pad;hi+=pad;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+ series.forEach((sr,i)=>{s+=`<line x1="${L+i*215}" x2="${L+26+i*215}" y1="15" y2="15" stroke="${colors[i]}" stroke-width="3"/><text class="legend" x="${L+32+i*215}" y="19">${esc(sr.name)}</text>`});
+ for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4,y=scale(v,lo,hi,H-B,T);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text class="axis" x="${L-8}" y="${y+4}" text-anchor="end">${fmt(v,1)}</text>`}
+ if(hline!==undefined){let y=scale(hline,lo,hi,H-B,T);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#dc2626" stroke-dasharray="6 4"/>`}
+ const X=i=>scale(i,0,labels.length-1,L+14,W-R-14),Y=v=>scale(v,lo,hi,H-B,T);
+ series.forEach((sr,j)=>{let pts=sr.values.map((v,i)=>v===null||v===undefined?null:X(i)+','+Y(v)).filter(Boolean).join(' ');
+  s+=`<polyline points="${pts}" fill="none" stroke="${colors[j]}" stroke-width="3" stroke-linejoin="round"/>`;
+  sr.values.forEach((v,i)=>{if(v!==null&&v!==undefined)s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="${colors[j]}"><title>${esc(labels[i])}: ${fmt(v,1)}</title></circle>`})});
+ labels.forEach((lab,i)=>{if(labels.length<=12||i%1===0)s+=`<text class="axis" transform="rotate(-32 ${X(i)} ${H-B+16})" x="${X(i)}" y="${H-B+16}" text-anchor="end">${esc(lab)}</text>`});
+ $(el).innerHTML=s+'</svg>';}
+function scatterChart(el,xs,ys,labels){
+ const W=720,H=360,L=64,R=26,T=30,B=64;let lo=0,hi=Math.max(...xs,...ys)*1.15;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+ for(let i=0;i<=4;i++){let v=hi*i/4,y=scale(v,lo,hi,H-B,T),x=scale(v,lo,hi,L,W-R);
+  s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text class="axis" x="${L-8}" y="${y+4}" text-anchor="end">${fmt(v,0)}</text><text class="axis" x="${x}" y="${H-B+20}" text-anchor="middle">${fmt(v,0)}</text>`}
+ s+=`<line x1="${L}" y1="${H-B}" x2="${scale(hi,lo,hi,L,W-R)}" y2="${T}" stroke="#0f2a43" stroke-dasharray="6 4"/><text class="axis" x="${W-R-70}" y="${T+18}">equal growth</text>`;
+ xs.forEach((x,i)=>{let cx=scale(x,lo,hi,L,W-R),cy=scale(ys[i],lo,hi,H-B,T);
+  s+=`<circle cx="${cx}" cy="${cy}" r="8" fill="#2563eb"/><text class="val" x="${cx+12}" y="${cy+4}">${esc(labels[i])}</text>`});
+ $(el).innerHTML=s+'</svg>';}
+function boxChart(el,items,hline){
+ const W=720,H=360,L=64,R=18,T=34,B=64;let lo=Math.min(...items.map(d=>d.min))-1,hi=Math.max(...items.map(d=>d.max),hline||0)+1.5;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+ for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4,y=scale(v,lo,hi,H-B,T);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text class="axis" x="${L-8}" y="${y+4}" text-anchor="end">${fmt(v,0)}°</text>`}
+ if(hline){let y=scale(hline,lo,hi,H-B,T);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#dc2626" stroke-dasharray="6 4"/><text class="axis" x="${W-R}" y="${y-7}" text-anchor="end">45°C</text>`}
+ const step=(W-L-R)/items.length,bw=step*.46,Y=v=>scale(v,lo,hi,H-B,T);
+ items.forEach((d,i)=>{let cx=L+step*i+step/2;
+  s+=`<line x1="${cx}" x2="${cx}" y1="${Y(d.min)}" y2="${Y(d.max)}" stroke="${d.color}" stroke-width="2.5"/>`;
+  s+=`<rect x="${cx-bw/2}" y="${Y(d.q3)}" width="${bw}" height="${Y(d.q1)-Y(d.q3)}" rx="7" fill="${d.color}" opacity=".5"/>`;
+  s+=`<line x1="${cx-bw/2}" x2="${cx+bw/2}" y1="${Y(d.median)}" y2="${Y(d.median)}" stroke="#0f2a43" stroke-width="3"/>`;
+  s+=`<text class="val" x="${cx}" y="${Y(d.max)-9}" text-anchor="middle">max ${fmt(d.max,1)}°</text>`;
+  s+=`<text class="axis" x="${cx}" y="${H-B+22}" text-anchor="middle">${esc(d.label)} · median ${fmt(d.median,1)}°</text>`});
+ $(el).innerHTML=s+'</svg>';}
+function renderStages(){$('stages').innerHTML=DATA.method_stages.map(s=>`<div class="stage"><span class="num">${s.stage}</span><h3>${esc(s.name)}</h3><p>${esc(s.detail)}</p></div>`).join('')}
+function renderStats(rows){$('statsBody').innerHTML=rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}
+function renderSources(limitations){
+ const agg={};(DATA.sources||[]).forEach(s=>{const k=s.source_url;if(!agg[k])agg[k]={...s,rows:0};agg[k].rows+=s.rows});
+ let src=Object.values(agg).map(s=>`<li>${esc(s.source.replace(/ p\.[0-9-]+.*$/,''))} — <a href="${esc(s.source_url)}">${esc(s.source_url)}</a> <span class="tag ${s.source_type==='primary'?'primary':''}">${esc(s.source_type)}${s.press_only==='true'?' · press-only':''}</span> (${s.rows} rows)</li>`).join('');
+ $('sources').innerHTML=`<h2>Sources &amp; limitations</h2>
+ <p><b>Fully real data, no simulated layer.</b> Every row in the underlying CSV carries one source URL, a primary/secondary flag and a press-only flag. Derived figures are arithmetic on published values and are labelled derived.</p>
+ <ul>${src}</ul><h3>Limitations — read before quoting</h3><ul>${limitations.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
+ <p class="foot">ORMITA Analytics Lab · Reproducible pipeline: <code>python notebooks/analysis.py</code> regenerates results, figures and this dashboard's data. Association is never presented as causation, and no single forecast headline is quoted from these short series.</p>`;}
+
+
+const K=DATA.kpis,S=DATA.statistics,SE=DATA.series,Q=SE.quarters;
+$('kpis').innerHTML=[
+ ['Saudi unemployment','6.5%','2026Q2, from 7.1% in 2024Q2',''],
+ ['Saudi participation','48.7%','from 51.5% peak (2024Q3)','warn'],
+ ['Employment ratio','45.5%','−1.7 pp over nine quarters','amber'],
+ ['Gender gap','4.8 pp','female 9.6% vs male 4.8%, 2026Q2','sky'],
+].map(k=>`<div class="kpi ${k[3]}"><div class="kpi-label">${k[0]}</div><div class="kpi-value">${k[1]}</div><div class="kpi-note">${k[2]}</div></div>`).join('');
+lineChart('uChart',Q,[{name:'Saudi',values:SE.saudi_unemployment},{name:'Total',values:SE.total_unemployment},{name:'Non-Saudi',values:SE.nonsaudi_unemployment}],['#0d9488','#0f2a43','#d97706']);
+lineChart('pChart',Q,[{name:'Participation',values:SE.saudi_participation},{name:'Employment ratio',values:SE.saudi_employment}],['#0284c7','#0d9488']);
+lineChart('gChart',Q,[{name:'Female',values:SE.saudi_female_unemployment},{name:'Male',values:SE.saudi_male_unemployment}],['#dc2626','#0f2a43']);
+barChart('gapChart',Q,SE.saudi_female_unemployment.map((v,i)=>Math.round((v-SE.saudi_male_unemployment[i])*10)/10),['#dc2626']);
+const D=K.decomposition_saudi_employment;
+barChart('decompChart',['Employment ratio\nchange','Participation\neffect','Unemployment\neffect'],[D.employment_ratio_change_pp,D.participation_effect_pp,D.unemployment_effect_pp],['#0f2a43','#dc2626','#0d9488']);
+barChart('seasonChart',['Q1','Q2','Q3','Q4'],['Q1','Q2','Q3','Q4'].map(q=>K.seasonal_mean_saudi_unemployment_by_quarter[q]),['#0284c7','#0d9488','#dc2626','#d97706']);
+renderStages();$('statsBasis').textContent=S.basis;
+const OU=S.ols_trend.saudi_unemployment,OP=S.ols_trend.saudi_participation,R=S.rank_trend.saudi_participation,
+P=S.pair_correlation.participation_vs_unemployment_levels,G=S.group_test,B=S.bootstrap.mean_gender_gap;
+renderStats([
+ ['Descriptive — Saudi unemployment (n=9)','mean '+fmt(S.descriptive.saudi_unemployment_pct.mean,2)+'%, median '+fmt(S.descriptive.saudi_unemployment_pct.median)+'%, SD '+fmt(S.descriptive.saudi_unemployment_pct.sd,2)+', range '+fmt(S.descriptive.saudi_unemployment_pct.min)+'–'+fmt(S.descriptive.saudi_unemployment_pct.max)+'%','One-decimal published rates; 0.1 pp moves are within rounding plus survey error.'],
+ ['OLS trend — participation','slope '+fmt(OP.slope_per_step,3)+' pp/qtr, 95% CI '+ci(OP.slope_95_ci)+', '+pFmt(OP.p_value)+', R² = '+fmt(OP.r_squared,2),'The clear descriptive trend in the window. Still not a cause and not a forecast.'],
+ ['OLS trend — unemployment','slope '+fmt(OU.slope_per_step,3)+' pp/qtr, 95% CI '+ci(OU.slope_95_ci)+', '+pFmt(OU.p_value)+', R² = '+fmt(OU.r_squared,2),'CI includes zero: do not claim an established downward trend from 9 quarters.'],
+ ['Spearman / Mann–Kendall — participation','rho = '+fmt(R.spearman_rho_vs_time,2)+' ('+pFmt(R.spearman_p)+'), MK S = '+R.mann_kendall_S+', tau = '+fmt(R.kendall_tau_b,2)+' ('+pFmt(R.mann_kendall_p)+')','Rank check confirms the participation decline without assuming linearity.'],
+ ['Pearson + Spearman — participation vs unemployment','r = '+fmt(P.pearson_r,2)+' Fisher 95% CI '+ci(P.pearson_fisher_95_ci)+'; rho = '+fmt(P.spearman_rho,2),'Weak, CI spans zero, sign flips in quarterly changes: no mechanical link claimed.'],
+ ['Group test — female vs male unemployment (paired, n=9)','Wilcoxon '+pFmt(G.p_value)+', mean gap '+fmt(G.mean_difference_a_minus_b,2)+' pp, Cohen dz = '+fmt(G.effect_size_cohen_dz,2)+', rank-biserial = '+fmt(G.effect_size_matched_rank_biserial,2),'Female rate higher every quarter; effect size, not just p, shows the scale.'],
+ ['Bootstrap — mean gender gap','mean '+fmt(B.mean,2)+' pp, 95% CI '+ci(B.bootstrap_95_ci_percentile)+' (seed '+B.seed+')','Even the low end of the interval is a wide gap.'],
+ ['Decomposition (pp, not CAGR)','participation '+fmt(D.participation_effect_pp,2)+', unemployment +'+fmt(D.unemployment_effect_pp,2)+', net '+fmt(D.employment_ratio_change_pp,2),'Rates decompose in pp; CAGR on a percent rate would be meaningless. Identity max error 0.096 pp.'],
+]);
+renderSources(['Nine quarters is short: trend p-values and seasonal means are fragile, and no causal claim is made about why participation fell.',
+'Rates are published to one decimal; GASTAT does not publish standard errors in the bulletin table used here.',
+'2026Q2 rows are secondary-flagged (primary PDF not retrievable at retrieval); re-verify against the primary bulletin before operational use.',
+'Labour Force Survey estimates (household survey, ILO definitions, age 15+) are not register-based employment counts; levels differ by design.',
+'No wage, hours, region or sector breakdown — Table 1 only, so every row stays traceable to one published table.']);
+
 </script></body></html>
