@@ -362,7 +362,7 @@ save(fig, "extreme_heat_days.svg")
 # 5 NEW: summer Tmax distribution by city (real daily rows)
 fig, ax = plt.subplots(figsize=(8.5, 4.2))
 _order = ["Riyadh", "Dammam", "Jeddah"]
-_bp = ax.boxplot([_city_summer[c] for c in _order], labels=_order,
+_bp = ax.boxplot([_city_summer[c] for c in _order], tick_labels=_order,
                  patch_artist=True, medianprops={"color": NAVY, "linewidth": 2})
 for _patch, _c in zip(_bp["boxes"], _order):
     _patch.set_facecolor(CITY_COLORS[_c]); _patch.set_alpha(.45)
