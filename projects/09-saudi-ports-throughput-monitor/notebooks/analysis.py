@@ -1,347 +1,150 @@
-"""Saudi Ports Throughput Monitor — analysis A to Z.
-
-Published Mawani aggregates are analysed as published. The simulated
-port-month operational layer is analysed separately and labelled everywhere.
-Outputs: reports/results.json, reports/figures/*.svg, dashboard data injection.
-"""
+"""Project 09 analysis — published Mawani aggregates only. No simulated layer, no forecast headline."""
 import json
-import re
 from pathlib import Path
-
-import numpy as np
 import pandas as pd
-from scipy import stats
+ROOT=Path(__file__).resolve().parents[1]
+df=pd.read_csv(ROOT/"data/published_aggregates.csv",dtype={"period":str})
+# --- shared helpers: SVG figures + standalone dashboard (no simulated data) ---
+import html as _html, json as _json
+COLORS=["#2dd4bf","#38bdf8","#fbbf24","#f87171","#a78bfa","#34d399"]
+def _esc(s): return _html.escape(str(s))
+def bar_svg(title, labels, series, ylabel=""):
+    """series: list of (name, [values])"""
+    W,H,pl,pr,pt,pb=760,420,70,20,46,64
+    vals=[v for _,vs in series for v in vs if v is not None]
+    lo=min(0,min(vals)); hi=max(vals)*1.12 if max(vals)>0 else 1
+    def Y(v): return pt+(hi-v)/(hi-lo)*(H-pt-pb)
+    n=len(labels); gw=(W-pl-pr)/max(n,1); bw=gw/(len(series)+0.6)
+    out=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="system-ui,sans-serif">',
+         f'<rect width="{W}" height="{H}" fill="#0b1c2c"/><text x="{pl}" y="26" fill="#f1f5f9" font-size="17" font-weight="700">{_esc(title)}</text>',
+         f'<text x="{pl}" y="42" fill="#a8bdd1" font-size="11">{_esc(ylabel)}</text>']
+    for i in range(5):
+        v=lo+(hi-lo)*i/4; y=Y(v)
+        out.append(f'<line x1="{pl}" y1="{y:.1f}" x2="{W-pr}" y2="{y:.1f}" stroke="#274b6d"/><text x="{pl-6}" y="{y+4:.1f}" fill="#a8bdd1" font-size="10" text-anchor="end">{v:,.3g}</text>')
+    for i,lab in enumerate(labels):
+        for j,(name,vs) in enumerate(series):
+            v=vs[i]
+            if v is None: continue
+            x=pl+i*gw+0.3*bw+j*bw; y=Y(max(v,0)) if lo>=0 else Y(v); h=abs(Y(v)-Y(0))
+            out.append(f'<rect x="{x:.1f}" y="{min(y,Y(0)):.1f}" width="{bw*0.88:.1f}" height="{h:.1f}" fill="{COLORS[j%len(COLORS)]}"><title>{_esc(name)} { _esc(lab)}: {v:,.4g}</title></rect>')
+        out.append(f'<text x="{pl+i*gw+gw/2:.1f}" y="{H-pb+18}" fill="#a8bdd1" font-size="10" text-anchor="middle">{_esc(lab)}</text>')
+    lx=pl
+    for j,(name,_) in enumerate(series):
+        out.append(f'<rect x="{lx}" y="{H-24}" width="12" height="12" fill="{COLORS[j%len(COLORS)]}"/><text x="{lx+16}" y="{H-14}" fill="#f1f5f9" font-size="11">{_esc(name)}</text>')
+        lx+=16+len(name)*7+22
+    out.append('</svg>'); return "\n".join(out)
+def line_svg(title, labels, series, ylabel=""):
+    W,H,pl,pr,pt,pb=760,420,70,20,46,64
+    vals=[v for _,vs in series for v in vs if v is not None]
+    lo=min(vals); hi=max(vals); pad=(hi-lo)*0.12 or 1; lo-=pad; hi+=pad
+    def X(i): return pl+i*(W-pl-pr)/max(len(labels)-1,1)
+    def Y(v): return pt+(hi-v)/(hi-lo)*(H-pt-pb)
+    out=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="system-ui,sans-serif">',
+         f'<rect width="{W}" height="{H}" fill="#0b1c2c"/><text x="{pl}" y="26" fill="#f1f5f9" font-size="17" font-weight="700">{_esc(title)}</text>',
+         f'<text x="{pl}" y="42" fill="#a8bdd1" font-size="11">{_esc(ylabel)}</text>']
+    for i in range(5):
+        v=lo+(hi-lo)*i/4; y=Y(v)
+        out.append(f'<line x1="{pl}" y1="{y:.1f}" x2="{W-pr}" y2="{y:.1f}" stroke="#274b6d"/><text x="{pl-6}" y="{y+4:.1f}" fill="#a8bdd1" font-size="10" text-anchor="end">{v:,.3g}</text>')
+    step=max(1,len(labels)//12)
+    for i,lab in enumerate(labels):
+        if i%step==0: out.append(f'<text x="{X(i):.1f}" y="{H-pb+18}" fill="#a8bdd1" font-size="10" text-anchor="middle">{_esc(lab)}</text>')
+    for j,(name,vs) in enumerate(series):
+        pts=" ".join(f"{X(i):.1f},{Y(v):.1f}" for i,v in enumerate(vs) if v is not None)
+        out.append(f'<polyline points="{pts}" fill="none" stroke="{COLORS[j%len(COLORS)]}" stroke-width="2.5"/>')
+        for i,v in enumerate(vs):
+            if v is not None: out.append(f'<circle cx="{X(i):.1f}" cy="{Y(v):.1f}" r="3.5" fill="{COLORS[j%len(COLORS)]}"><title>{_esc(name)} {_esc(labels[i])}: {v:,.4g}</title></circle>')
+    lx=pl
+    for j,(name,_) in enumerate(series):
+        out.append(f'<rect x="{lx}" y="{H-24}" width="12" height="12" fill="{COLORS[j%len(COLORS)]}"/><text x="{lx+16}" y="{H-14}" fill="#f1f5f9" font-size="11">{_esc(name)}</text>')
+        lx+=16+len(name)*7+22
+    out.append('</svg>'); return "\n".join(out)
+def write_dashboard(path, title, subtitle, kpis, charts, tables, sources, limitations, footer):
+    """kpis: [(label,value,note)]; charts: [(heading, svg, takeaway)]; tables: [(heading, [cols], [[cells]])]; sources: [(name,url,type)]"""
+    k="".join(f'<div class="card"><div class="kpi-label">{_esc(a)}</div><div class="kpi-value">{_esc(b)}</div><div class="kpi-note">{_esc(c)}</div></div>' for a,b,c in kpis)
+    ch="".join(f'<div class="card"><h2>{_esc(h)}</h2>{svg}<p class="takeaway">{_esc(t)}</p></div>' for h,svg,t in charts)
+    tb=""
+    for h,cols,rows in tables:
+        tb+=f'<section class="card wide"><h2>{_esc(h)}</h2><table><tr>'+"".join(f"<th>{_esc(c)}</th>" for c in cols)+"</tr>"
+        for r in rows: tb+="<tr>"+"".join(f"<td>{_esc(c)}</td>" for c in r)+"</tr>"
+        tb+="</table></section>"
+    src="".join(f'<li>{_esc(n)} ({_esc(t)}) — <a href="{_esc(u)}">{_esc(u)}</a></li>' for n,u,t in sources)
+    lim="".join(f"<li>{_esc(x)}</li>" for x in limitations)
+    doc=f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{_esc(title)}</title><style>
+:root{{--bg:#0b1c2c;--surface:#12293f;--text:#f1f5f9;--muted:#a8bdd1;--accent:#2dd4bf;--border:#274b6d;--radius:14px}}
+*{{box-sizing:border-box;margin:0;padding:0}}body{{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:24px}}
+.wrap{{max-width:1150px;margin:0 auto}}h1{{font-size:1.6rem;margin-bottom:6px}}.subtitle{{color:var(--muted);max-width:92ch}}
+.badge{{display:inline-block;background:#06281f;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:600;margin-top:12px}}
+.kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin:18px 0}}
+.card{{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}}
+.kpi-label{{color:var(--muted);font-size:.85rem}}.kpi-value{{font-size:1.45rem;font-weight:700;margin:4px 0}}.kpi-note{{font-size:.85rem;color:var(--muted)}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-bottom:14px}}h2{{font-size:1.08rem;margin-bottom:10px}}
+.takeaway{{color:var(--accent);font-size:.93rem;margin-top:10px}}table{{width:100%;border-collapse:collapse;font-size:.9rem}}
+th,td{{text-align:left;padding:7px 6px;border-bottom:1px solid var(--border)}}th{{color:var(--muted)}}.wide{{margin-bottom:14px}}
+a{{color:#38bdf8;word-break:break-all}}ul{{margin-left:18px}}footer{{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}}
+svg{{width:100%;height:auto}}@media(max-width:560px){{body{{padding:14px}}h1{{font-size:1.3rem}}}}</style></head>
+<body><div class="wrap"><header><h1>{_esc(title)}</h1><p class="subtitle">{_esc(subtitle)}</p>
+<span class="badge">Fully real published data · no simulated layer · per-row sources</span></header>
+<section class="kpis">{k}</section><section class="grid">{ch}</section>{tb}
+<section class="card wide"><h2>Sources (one URL per data row in the CSV)</h2><ul>{src}</ul></section>
+<section class="card wide"><h2>Limitations</h2><ul>{lim}</ul></section>
+<footer>{_esc(footer)}</footer></div></body></html>"""
+    path.parent.mkdir(parents=True,exist_ok=True); path.write_text(doc,encoding="utf-8")
+def source_list(df):
+    s=df.drop_duplicates(["source","source_url","source_type"]).sort_values(["source_type","source"])
+    return [(r.source,r.source_url,r.source_type) for r in s.itertuples()]
+def audit(df):
+    return {"rows":int(len(df)),"primary_rows":int((df.source_type=="primary").sum()),
+            "secondary_rows":int((df.source_type=="secondary").sum()),
+            "press_only_rows":int((df.press_only.astype(str).str.lower()=="true").sum()),
+            "distinct_source_urls":int(df.source_url.nunique()),"simulated_layer":False}
 
-ROOT = Path(__file__).parent.parent
-DATA, REPORTS, FIG = ROOT / "data", ROOT / "reports", ROOT / "reports" / "figures"
-FIG.mkdir(parents=True, exist_ok=True)
-rng = np.random.default_rng(42)
-log = []
-
-ann = pd.read_csv(DATA / "published_annual_mawani.csv")
-mon = pd.read_csv(DATA / "published_monthly_mawani.csv")
-anchors = pd.read_csv(DATA / "published_port_anchors.csv")
-capacity = pd.read_csv(DATA / "published_capacity.csv")
-sim_raw = pd.read_csv(DATA / "port_month_simulated.csv")
-
-# ---------------------------------------------------------- cleaning (simulated layer)
-log.append(f"Simulated port-month rows raw: {len(sim_raw)}")
-sim = sim_raw.drop_duplicates(subset=["month", "port"]).copy()
-log.append(f"After de-duplication: {len(sim)}")
-# x10 typo: port-month TEU > 4x that port's median month
-med = sim.groupby("port").teu_simulated.transform("median")
-typo = sim.teu_simulated > 4 * med
-sim.loc[typo, "teu_simulated"] = (sim.loc[typo, "teu_simulated"] / 10).round().astype(int)
-sim.loc[typo, "gateway_teu_simulated"] = sim.teu_simulated - sim.transshipment_teu_simulated
-log.append(f"Fixed {int(typo.sum())} TEU x10 typo(s) via port-median rule")
-n_miss = int(sim.dwell_days_simulated.isna().sum())
-sim["dwell_days_simulated"] = sim.groupby("port").dwell_days_simulated.transform(
-    lambda s: s.fillna(s.median()))
-log.append(f"Imputed {n_miss} missing dwell_days with port median")
-sim = sim.sort_values(["port", "month"]).reset_index(drop=True)
-
-# ---------------------------------------------------------- reconciliation (published)
-ann["components_sum"] = ann.imports_teu + ann.exports_teu + ann.transshipment_teu
-ann["residual"] = ann.total_teu - ann.components_sum
-mon["components_sum"] = mon[["imports_teu", "exports_teu", "transshipment_teu"]].sum(axis=1, skipna=False)
-mon["residual"] = mon.total_teu - mon.components_sum
-monthly_2025_sum = int(mon[mon.month.str.startswith("2025")].total_teu.sum())
-annual_2025 = int(ann.loc[ann.year == 2025, "total_teu"].iloc[0])
-flagged_months = mon[mon.residual.abs() > 1000][["month", "total_teu", "residual"]].to_dict("records")
-sim_annual = sim.groupby("year").teu_simulated.sum()
-sim_recon = {int(y): int(sim_annual[y] - ann.loc[ann.year == y, "total_teu"].iloc[0])
-             for y in [2023, 2024, 2025]}
-log.append(f"Published annual residuals (total - components): {ann.residual.tolist()}")
-log.append(f"2025 monthly sum {monthly_2025_sum:,} vs annual {annual_2025:,} "
-           f"(diff {annual_2025 - monthly_2025_sum:,}, release revisions)")
-log.append(f"Flagged monthly residuals >1,000 TEU: {flagged_months}")
-log.append(f"Simulated annual reconciliation diff vs published: {sim_recon}")
-
-# ---------------------------------------------------------- KPIs (published)
-ann["transshipment_share_pct"] = 100 * ann.transshipment_teu / ann.total_teu
-ann["gateway_teu"] = ann.imports_teu + ann.exports_teu
-ann["gateway_share_pct"] = 100 * ann.gateway_teu / ann.total_teu
-ann["total_yoy_pct"] = 100 * ann.total_teu.pct_change()
-ann["trans_yoy_pct"] = 100 * ann.transshipment_teu.pct_change()
-ann["gateway_yoy_pct"] = 100 * ann.gateway_teu.pct_change()
-a25, a24, a23 = ann[ann.year == 2025].iloc[0], ann[ann.year == 2024].iloc[0], ann[ann.year == 2023].iloc[0]
-
-# Bootstrap CI for 2025 monthly transshipment share (published months with split)
-m25 = mon[mon.month.str.startswith("2025")].dropna(subset=["transshipment_teu"])
-shares = (m25.transshipment_teu / m25.total_teu).values
-boot = [rng.choice(shares, len(shares), replace=True).mean() for _ in range(4000)]
-share_ci = [float(np.percentile(boot, 2.5) * 100), float(np.percentile(boot, 97.5) * 100)]
-
-# Port shares / HHI from simulated layer anchored to published port figures
-port_year = sim.groupby(["year", "port"]).teu_simulated.sum().unstack()
-port_share = port_year.div(port_year.sum(axis=1), axis=0) * 100
-hhi = {int(y): float(((port_share.loc[y] / 100) ** 2).sum()) for y in port_share.index}
-jeddah_2025_share = float(port_share.loc[2025, "Jeddah Islamic Port"])
-dammam_2025_share = float(port_share.loc[2025, "King Abdulaziz Port, Dammam"])
-
-# ---------------------------------------------------------- seasonality (published monthly 2025 + simulated)
-m25_all = mon[mon.month.str.startswith("2025")].copy()
-m25_all["m"] = m25_all.month.str[-2:].astype(int)
-seasonal_index = (m25_all.set_index("m").total_teu / m25_all.total_teu.mean()).round(3)
-peak_month = m25_all.loc[m25_all.total_teu.idxmax(), "month"]
-trough_month = m25_all.loc[m25_all.total_teu.idxmin(), "month"]
-
-# ---------------------------------------------------------- structural break (Red Sea disruption)
-# Published annual: transshipment share pre (2022-23) vs post (2024-25) — descriptive, n small.
-pre_share = ann[ann.year <= 2023].transshipment_share_pct.mean()
-post_share = ann[ann.year >= 2024].transshipment_share_pct.mean()
-# Simulated Jeddah monthly transshipment share, 2023 vs 2024-25: Mann-Whitney + rank-biserial.
-jed = sim[sim.port == "Jeddah Islamic Port"].copy()
-jed["trans_share"] = jed.transshipment_teu_simulated / jed.teu_simulated
-pre = jed[jed.year == 2023].trans_share
-post = jed[jed.year >= 2024].trans_share
-u, p_break = stats.mannwhitneyu(pre, post, alternative="two-sided")
-rank_biserial = 1 - 2 * u / (len(pre) * len(post))
-# Gateway resilience: published gateway TEU grew through the shock.
-gateway_2023_2025_growth = 100 * (a25.gateway_teu / a23.gateway_teu - 1)
-trans_2023_2025_change = 100 * (a25.transshipment_teu / a23.transshipment_teu - 1)
-
-# ---------------------------------------------------------- forecast comparison (simulated layer)
-# Hold out 2025, train 2023-2024, per major port + national simulated total.
-def seasonal_naive(train, horizon=12):
-    return np.tile(train[-12:], horizon // 12 + 1)[:horizon]
-
-def exp_smoothing(train, horizon=12, alpha=0.35):
-    level, trend = train[0], 0.0
-    for x in train[1:]:
-        prev = level
-        level = alpha * x + (1 - alpha) * (level + trend)
-        trend = 0.15 * (level - prev) + 0.85 * trend
-    seasonal = np.array([train[i::12].mean() for i in range(12)])
-    seasonal = seasonal / seasonal.mean()
-    base = np.array([level + trend * (h + 1) for h in range(horizon)])
-    return base * seasonal[np.arange(horizon) % 12]
-
-def trend_seasonal_regression(train, horizon=12):
-    t = np.arange(len(train))
-    months = np.arange(len(train)) % 12
-    X = np.column_stack([np.ones(len(train)), t] +
-                        [(months == m).astype(float) for m in range(1, 12)])
-    beta, *_ = np.linalg.lstsq(X, np.log(train), rcond=None)
-    tf = np.arange(len(train), len(train) + horizon)
-    mf = tf % 12
-    Xf = np.column_stack([np.ones(horizon), tf] +
-                         [(mf == m).astype(float) for m in range(1, 12)])
-    return np.exp(Xf @ beta)
-
-methods = {"Seasonal naive": seasonal_naive, "Exponential smoothing (Holt + seasonal)": exp_smoothing,
-           "Trend + seasonality regression": trend_seasonal_regression}
-national = sim.groupby("month").teu_simulated.sum().sort_index()
-series_map = {"All Mawani ports (simulated layer)": national.values.astype(float)}
-for port in ["Jeddah Islamic Port", "King Abdulaziz Port, Dammam"]:
-    series_map[port] = sim[sim.port == port].sort_values("month").teu_simulated.values.astype(float)
-
-forecast_eval = {}
-for name, s in series_map.items():
-    train, test = s[:24], s[24:]
-    forecast_eval[name] = {}
-    for mname, fn in methods.items():
-        pred = fn(train)
-        mape = float(np.mean(np.abs(test - pred) / test) * 100)
-        mae = float(np.mean(np.abs(test - pred)))
-        forecast_eval[name][mname] = {"mape_pct": mape, "mae_teu": mae}
-best_method = min(methods, key=lambda m: forecast_eval["All Mawani ports (simulated layer)"][m]["mape_pct"])
-
-# 2026 forecast by port with best method on full 2023-2025; interval from hold-out residuals.
-forecast_2026 = {}
-for port in sim.port.unique():
-    s = sim[sim.port == port].sort_values("month").teu_simulated.values.astype(float)
-    pred = methods[best_method](s)
-    hold_pred = methods[best_method](s[:24])
-    resid_sd = float(np.std(s[24:] - hold_pred))
-    forecast_2026[port] = {"monthly_teu": [float(x) for x in pred],
-                           "annual_teu": float(pred.sum()),
-                           "interval80_annual": [float(pred.sum() - 1.28 * resid_sd * np.sqrt(12)),
-                                                 float(pred.sum() + 1.28 * resid_sd * np.sqrt(12))]}
-nat_2026 = float(sum(v["annual_teu"] for v in forecast_2026.values()))
-
-# ---------------------------------------------------------- capacity & congestion
-cap_by_port = capacity.groupby("port").stated_capacity_teu_per_year.sum()
-utilisation = []
-for port, cap in cap_by_port.items():
-    teu25 = float(port_year.loc[2025, port])
-    utilisation.append({"port": port, "throughput_2025_teu": teu25,
-                        "stated_capacity_teu": float(cap),
-                        "utilisation_pct": 100 * teu25 / cap,
-                        "basis": "Published throughput anchor / stated terminal capacity"})
-cong = sim[sim.year == 2025].groupby("port").agg(
-    berth_occupancy_pct=("berth_occupancy_pct_simulated", "mean"),
-    max_berth_occupancy_pct=("berth_occupancy_pct_simulated", "max"),
-    dwell_days=("dwell_days_simulated", "mean"),
-    max_dwell_days=("dwell_days_simulated", "max"),
-    crane_moves_hr=("crane_moves_per_hour_simulated", "mean"),
-    truck_turnaround_hr=("truck_turnaround_hours_simulated", "mean")).round(2)
-cong["risk_flag"] = np.where((cong.max_berth_occupancy_pct >= 80) | (cong.max_dwell_days >= 6),
-                             "Watch: peak-month congestion", "Within simulated thresholds")
-# Correlation occupancy vs dwell (simulated, mechanism check)
-rho_occ_dwell, p_occ = stats.spearmanr(sim.berth_occupancy_pct_simulated, sim.dwell_days_simulated)
-
-# ---------------------------------------------------------- transshipment shock scenarios
-scenarios = []
-for drop in [0.10, 0.25, 0.50]:
-    lost = a25.transshipment_teu * drop
-    scenarios.append({
-        "scenario": f"Transshipment falls {int(drop*100)}% from 2025 published level",
-        "teu_lost": float(lost),
-        "new_total_teu": float(a25.total_teu - lost),
-        "total_change_pct": float(-100 * lost / a25.total_teu),
-        "revenue_proxy_sar_m": float(lost * 450 / 1e6),  # assumption stated below
-        "assumption": "SAR 450 per transshipment TEU handling-revenue proxy (assumption, not a tariff)"})
-# Recovery scenario: transshipment share back to 2023 published share on 2025 gateway base.
-recovery_teu = a25.gateway_teu / (1 - a23.transshipment_share_pct / 100) - a25.total_teu
-scenarios.append({
-    "scenario": "Transshipment share recovers to 2023 published share (gateway held at 2025)",
-    "teu_lost": float(-recovery_teu), "new_total_teu": float(a25.total_teu + recovery_teu),
-    "total_change_pct": float(100 * recovery_teu / a25.total_teu),
-    "revenue_proxy_sar_m": float(recovery_teu * 450 / 1e6),
-    "assumption": "SAR 450 per transshipment TEU handling-revenue proxy (assumption, not a tariff)"})
-
-# ---------------------------------------------------------- figures (SVG)
-def bar_svg(path, labels, values, title, unit="", color="#2dd4bf"):
-    W, H, pad_b, pad_t = 640, 360, 64, 34
-    mx = max(values) * 1.15
-    bw = (W - 40) / len(values)
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="sans-serif">',
-             f'<rect width="{W}" height="{H}" fill="white"/>',
-             f'<text x="20" y="22" fill="#0f2a43" font-size="15" font-weight="bold">{title}</text>']
-    for i, (lab, v) in enumerate(zip(labels, values)):
-        h = (H - pad_b - pad_t) * v / mx
-        x, y = 20 + i * bw + 5, H - pad_b - h
-        parts.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{bw-10:.0f}" height="{h:.0f}" rx="4" fill="{color}"/>')
-        parts.append(f'<text x="{x+(bw-10)/2:.0f}" y="{y-6:.0f}" fill="#0f2a43" font-size="12" text-anchor="middle">{v:,.1f}{unit}</text>')
-        for j, w in enumerate(str(lab).split(" ")):
-            parts.append(f'<text x="{x+(bw-10)/2:.0f}" y="{H-pad_b+16+j*13:.0f}" fill="#475569" font-size="11" text-anchor="middle">{w}</text>')
-    parts.append("</svg>")
-    Path(path).write_text("\n".join(parts), encoding="utf-8")
-
-def line_svg(path, series, title):
-    """series: dict label -> (x_labels, values, color)"""
-    W, H, pad = 720, 380, 56
-    allv = np.concatenate([v for _, v, _ in series.values()])
-    lo, hi = allv.min() * 0.92, allv.max() * 1.05
-    n = max(len(v) for _, v, _ in series.values())
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="sans-serif">',
-             f'<rect width="{W}" height="{H}" fill="white"/>',
-             f'<text x="20" y="24" fill="#0f2a43" font-size="15" font-weight="bold">{title}</text>']
-    for k, (lab, (xs, vs, color)) in enumerate(series.items()):
-        pts = " ".join(f"{pad + i*(W-2*pad)/(n-1):.0f},{H-pad-(v-lo)/(hi-lo)*(H-2*pad):.0f}"
-                       for i, v in enumerate(vs))
-        parts.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="2.5"/>')
-        parts.append(f'<text x="{pad+k*230}" y="{H-14}" fill="{color}" font-size="12">{lab}</text>')
-    xs = next(iter(series.values()))[0]
-    for i in range(0, n, max(1, n // 8)):
-        parts.append(f'<text x="{pad+i*(W-2*pad)/(n-1):.0f}" y="{H-pad+18}" fill="#475569" font-size="10" text-anchor="middle">{xs[i]}</text>')
-    parts.append("</svg>")
-    Path(path).write_text("\n".join(parts), encoding="utf-8")
-
-bar_svg(FIG / "annual_teu_mix.svg", [str(y) for y in ann.year],
-        (ann.total_teu / 1e6).round(2).tolist(), "Mawani ports: total TEU by year (millions, published)")
-bar_svg(FIG / "transshipment_share.svg", [str(y) for y in ann.year],
-        ann.transshipment_share_pct.round(1).tolist(),
-        "Transshipment share of Mawani TEU (% , published)", unit="%", color="#fbbf24")
-months_lbl = sorted(sim.month.unique())
-line_svg(FIG / "monthly_teu_by_port.svg", {
-    "Jeddah (simulated layer)": (months_lbl,
-        (sim[sim.port == "Jeddah Islamic Port"].sort_values("month").teu_simulated / 1000).tolist(), "#2dd4bf"),
-    "Dammam (simulated layer)": (months_lbl,
-        (sim[sim.port == "King Abdulaziz Port, Dammam"].sort_values("month").teu_simulated / 1000).tolist(), "#38bdf8"),
-    "All other Mawani (simulated)": (months_lbl,
-        (sim[~sim.port.isin(["Jeddah Islamic Port", "King Abdulaziz Port, Dammam"])]
-         .groupby("month").teu_simulated.sum().sort_index() / 1000).tolist(), "#fbbf24"),
-}, "Monthly TEU by port, 2023-2025 (thousands; simulated layer, annual totals published)")
-nat_fc = [sum(forecast_2026[p]["monthly_teu"][i] for p in forecast_2026) / 1000 for i in range(12)]
-line_svg(FIG / "forecast_2026.svg", {
-    "Actual 2025 (simulated layer)": ([f"2025-{m:02d}" for m in range(1, 13)],
-        (national.values[24:] / 1000).tolist(), "#475569"),
-    f"Forecast 2026 ({best_method})": ([f"2026-{m:02d}" for m in range(1, 13)], nat_fc, "#2dd4bf"),
-}, "National monthly TEU: 2025 vs 2026 forecast (thousands)")
-bar_svg(FIG / "port_share_2025.svg",
-        ["Jeddah", "Dammam", "Jubail", "Yanbu", "Other"],
-        [float(port_share.loc[2025, p]) for p in
-         ["Jeddah Islamic Port", "King Abdulaziz Port, Dammam", "Jubail Commercial Port",
-          "Yanbu Commercial Port", "Other Mawani ports"]],
-        "Share of Mawani TEU 2025 (% ; Jeddah/Dammam published anchors)", unit="%", color="#38bdf8")
-
-# ---------------------------------------------------------- results
-results = {
-    "published": True,
-    "simulated_layer": True,
-    "period_published_annual": "2022-2025",
-    "cleaning_log": log,
-    "kpis": {
-        "total_teu_2025": int(a25.total_teu), "total_yoy_2025_pct": float(a25.total_yoy_pct),
-        "transshipment_teu_2025": int(a25.transshipment_teu),
-        "transshipment_share_2025_pct": float(a25.transshipment_share_pct),
-        "transshipment_share_2023_pct": float(a23.transshipment_share_pct),
-        "gateway_teu_2025": int(a25.gateway_teu),
-        "gateway_growth_2023_2025_pct": float(gateway_2023_2025_growth),
-        "transshipment_change_2023_2025_pct": float(trans_2023_2025_change),
-        "monthly_trans_share_2025_mean_pct": float(shares.mean() * 100),
-        "monthly_trans_share_2025_ci95": share_ci,
-        "jeddah_share_2025_pct": jeddah_2025_share,
-        "dammam_share_2025_pct": dammam_2025_share,
-        "hhi_2025": hhi[2025], "hhi_2023": hhi[2023],
-        "peak_month_2025": peak_month, "trough_month_2025": trough_month,
-        "forecast_2026_national_teu": nat_2026,
-    },
-    "annual_table": ann[["year", "total_teu", "imports_teu", "exports_teu", "transshipment_teu",
-                         "gateway_teu", "transshipment_share_pct", "total_yoy_pct",
-                         "trans_yoy_pct", "gateway_yoy_pct", "residual"]].round(2).to_dict("records"),
-    "reconciliation": {
-        "annual_residuals": ann.residual.astype(int).tolist(),
-        "monthly_2025_sum": monthly_2025_sum, "annual_2025": annual_2025,
-        "monthly_vs_annual_diff": annual_2025 - monthly_2025_sum,
-        "flagged_months": flagged_months,
-        "simulated_annual_diff_vs_published": sim_recon,
-    },
-    "seasonal_index_2025_published": {int(k): float(v) for k, v in seasonal_index.items()},
-    "structural_break": {
-        "published_trans_share_pre_2022_23_pct": float(pre_share),
-        "published_trans_share_post_2024_25_pct": float(post_share),
-        "simulated_jeddah_mannwhitney_p": float(p_break),
-        "simulated_jeddah_rank_biserial": float(rank_biserial),
-        "simulated_jeddah_trans_share_2023_pct": float(pre.mean() * 100),
-        "simulated_jeddah_trans_share_2024_25_pct": float(post.mean() * 100),
-    },
-    "forecast_eval_holdout_2025": forecast_eval,
-    "best_method": best_method,
-    "forecast_2026_by_port": forecast_2026,
-    "monthly_national_simulated": {"months": months_lbl,
-                                   "teu": [int(x) for x in national.values]},
-    "monthly_by_port_simulated": {
-        p: [int(x) for x in sim[sim.port == p].sort_values("month").teu_simulated]
-        for p in sim.port.unique()},
-    "port_share_pct": {int(y): {p: float(port_share.loc[y, p]) for p in port_share.columns}
-                       for y in port_share.index},
-    "utilisation": utilisation,
-    "congestion_2025_simulated": cong.reset_index().to_dict("records"),
-    "occupancy_dwell_spearman": {"rho": float(rho_occ_dwell), "p": float(p_occ)},
-    "scenarios": scenarios,
-}
-(REPORTS / "results.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
-
-# Dashboard injection
-dash = ROOT / "dashboard" / "index.html"
-if dash.exists():
-    html = dash.read_text(encoding="utf-8")
-    html = re.sub(r"/\*DATA_START\*/.*?/\*DATA_END\*/",
-                  "/*DATA_START*/\nconst DATA = " + json.dumps(results) + ";\n/*DATA_END*/",
-                  html, flags=re.S)
-    dash.write_text(html, encoding="utf-8")
-
-print("\n".join(log))
-print(f"\n2025 published: {a25.total_teu:,.0f} TEU ({a25.total_yoy_pct:+.1f}% YoY), "
-      f"transshipment share {a25.transshipment_share_pct:.1f}% vs {a23.transshipment_share_pct:.1f}% in 2023")
-print(f"Gateway 2023->2025 {gateway_2023_2025_growth:+.1f}%; transshipment {trans_2023_2025_change:+.1f}%")
-print(f"Jeddah share 2025 {jeddah_2025_share:.1f}%, Dammam {dammam_2025_share:.1f}%, HHI {hhi[2025]:.3f}")
-print(f"Best forecast method (2025 hold-out, national): {best_method} "
-      f"MAPE {forecast_eval['All Mawani ports (simulated layer)'][best_method]['mape_pct']:.1f}%")
-for name, ev in forecast_eval.items():
-    print(" ", name, {m: round(v['mape_pct'], 1) for m, v in ev.items()})
-print(f"2026 national forecast (simulated layer): {nat_2026:,.0f} TEU")
-print("Utilisation:", [(u['port'], round(u['utilisation_pct'], 1)) for u in utilisation])
+def get(metric,segment="Mawani-supervised ports"):
+    d=df[(df.metric==metric)&(df.segment==segment)].sort_values("period")
+    return d.period.tolist(),[float(v) for v in d.value]
+years,total=get("container_throughput_total"); _,imp=get("container_imports"); _,exp=get("container_exports"); _,trans=get("container_transshipment")
+gateway=[i+e for i,e in zip(imp,exp)]; share=[100*t/x for t,x in zip(trans,total)]
+comp_err=[round(i+e+t-x) for i,e,t,x in zip(imp,exp,trans,total)]
+months,mtotal=get("container_throughput_total_monthly"); _,mtrans=get("container_transshipment_monthly")
+# align transshipment months
+tm=df[df.metric=="container_transshipment_monthly"].set_index("period").value
+mshare=[round(100*float(tm[m])/v,2) if m in tm.index else None for m,v in zip(months,mtotal)]
+m2025=[(m,v) for m,v in zip(months,mtotal) if m.startswith("2025-")]
+sum2025=sum(v for _,v in m2025); annual2025=total[years.index("2025")]
+res={"project":"09-saudi-ports-throughput-monitor","scope":"Published Mawani national aggregates (annual 2022-2025, monthly 2024-02..2026-01 as published); per-port throughput not published by Mawani, so no port layer",
+ "audit":audit(df),"annual":{"years":years,"total_teu":total,"imports_teu":imp,"exports_teu":exp,"transshipment_teu":trans,
+ "gateway_teu":gateway,"transshipment_share_pct":[round(s,2) for s in share],"component_sum_minus_total_teu":comp_err,
+ "yoy_total_pct":[None]+[round(100*(total[i]/total[i-1]-1),2) for i in range(1,len(total))],
+ "gateway_change_2023_2025_pct":round(100*(gateway[3]/gateway[1]-1),2),
+ "transshipment_change_2023_2025_pct":round(100*(trans[3]/trans[1]-1),2)},
+ "monthly":{"months":months,"total_teu":mtotal,"transshipment_share_pct":mshare,
+ "sum_2025_monthly_teu":sum2025,"annual_2025_teu":annual2025,
+ "monthly_vs_annual_2025_gap_pct":round(100*(sum2025/annual2025-1),3),
+ "peak_month_2025":max(m2025,key=lambda x:x[1]),"trough_month_2025":min(m2025,key=lambda x:x[1]),
+ "peak_trough_ratio_2025":round(max(v for _,v in m2025)/min(v for _,v in m2025),3)},
+ "forecast":"No single forecast headline: four annual points across a structural break cannot support one.",
+ "limitations":["Most rows are secondary/press-only transcriptions of Mawani releases (flagged per row); SPA rows are primary.",
+ "Mawani publishes national totals, not audited per-port TEU; no port split is estimated here.",
+ "Two monthly splits as printed do not reconcile (Feb 2024 components exceed total by 40,000 TEU; Oct 2025 exports leave a 128,515 TEU residual) — kept as published, flagged in source text.",
+ "2024 SPA-printed total (7,521,085) differs by 221 TEU from the component sum / later releases (7,521,306).",
+ "Cargo tonnage scope differs between the 2024 and 2025 releases; tonnage is tabulated, not trended.",
+ "Association only: no causal claim about why transshipment fell."]}
+fig=ROOT/"reports/figures"; fig.mkdir(parents=True,exist_ok=True)
+charts=[]
+s1=bar_svg("Mawani TEU by type (annual)",years,[("Gateway (imports+exports)",[g/1e6 for g in gateway]),("Transshipment",[t/1e6 for t in trans])],"million TEU, published")
+(fig/"annual_teu_mix.svg").write_text(s1); charts.append(("Annual TEU mix",s1,f"Gateway grew {res['annual']['gateway_change_2023_2025_pct']}% 2023-2025 while transshipment fell {abs(res['annual']['transshipment_change_2023_2025_pct'])}%."))
+s2=line_svg("Transshipment share of Mawani TEU",years,[("Annual share %",share)],"% of total TEU")
+(fig/"transshipment_share.svg").write_text(s2); charts.append(("Transshipment share",s2,f"Share fell from {share[1]:.1f}% (2023) to {share[3]:.1f}% (2025)."))
+s3=bar_svg("Published monthly Mawani TEU",months,[("Total TEU",[v/1e3 for v in mtotal])],"thousand TEU; only months Mawani published in the compiled releases")
+(fig/"monthly_teu.svg").write_text(s3); charts.append(("Monthly TEU (published months)",s3,f"2025 peak/trough ratio {res['monthly']['peak_trough_ratio_2025']}x (Dec vs Feb)."))
+s4=line_svg("Monthly transshipment share",months,[("Share %",mshare)],"% of monthly TEU")
+(fig/"monthly_transshipment_share.svg").write_text(s4); charts.append(("Monthly transshipment share",s4,"Monthly share stayed near the low-20s % through 2025."))
+(ROOT/"reports/results.json").write_text(json.dumps(res,indent=2))
+rows=[[y,f"{t:,.0f}",f"{g:,.0f}",f"{tr:,.0f}",f"{s:.1f}%"] for y,t,g,tr,s in zip(years,total,gateway,trans,share)]
+write_dashboard(ROOT/"dashboard/index.html","Saudi Ports Throughput Monitor: Gateway Strength, Transshipment Risk",
+ "Fully real published data: Mawani national container aggregates, annual 2022-2025 and published months to Jan 2026. Every row carries one source URL plus primary/secondary and press-only flags. No simulated port layer; Mawani does not publish audited per-port TEU.",
+ [("2025 total TEU",f"{annual2025/1e6:.2f}M","+10.6% YoY, below 2023 peak"),("Transshipment share 2025",f"{share[3]:.1f}%",f"vs {share[1]:.1f}% in 2023"),
+  ("Gateway growth 2023-25",f"+{res['annual']['gateway_change_2023_2025_pct']}%","imports + exports"),("Sourced rows",str(len(df)),f"{res['audit']['primary_rows']} primary / {res['audit']['secondary_rows']} secondary")],
+ charts,[("Published annual table",["Year","Total TEU","Gateway TEU","Transshipment TEU","Trans. share"],rows)],
+ source_list(df),res["limitations"],"ORMITA Analytics Lab · Project 09 · Sources retrieved 2026-12-20 · No forecast headline (four annual points, structural break)")
+print(json.dumps(res["audit"]),res["annual"]["transshipment_share_pct"],res["monthly"]["monthly_vs_annual_2025_gap_pct"])

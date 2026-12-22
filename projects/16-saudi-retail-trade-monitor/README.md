@@ -4,7 +4,7 @@
 
 **Headline finding:** Wholesale and retail operating-revenue growth cooled from 13.5% year-on-year in 2025Q3 to 4.0% in 2026Q3 (low: 3.2% in 2026Q2, as first published), while retail e-commerce growth fell faster — 33.9% to 6.6% — so its premium over retail revenue growth narrowed from 16.9 pp to 2.7 pp. Employees compensation growth stayed near 10% throughout. These are published growth rates moving at different speeds; they do not by themselves show why growth cooled or what happened to margins.
 
-**Data:** Fully real published data, no simulated layer. GASTAT Wholesale and Retail Trade Statistics bulletins, 2025Q3–2026Q3: 61 rows of year-on-year index changes (48 primary from GASTAT PDFs on stats.gov.sa, 13 secondary for 2026Q2 — see the plain statement below). Every row carries a source URL and a primary/secondary flag.
+**Data:** Fully real published data, no simulated layer. GASTAT Wholesale and Retail Trade Statistics bulletins, 2025Q3–2026Q3: 61 rows of year-on-year index changes (48 primary from GASTAT PDFs on stats.gov.sa, 13 secondary for 2026Q2 — see the plain statement below). Every row carries a source URL, a primary/secondary flag and a `press_only` flag (0 press-only rows: the secondary quarter reproduces the full bulletin).
 
 **Decision:** Plan Saudi retail assumptions on the cooled growth rate, not the 2025 pace — and treat e-commerce as converging toward overall retail growth rather than pulling away from it, until a later bulletin shows otherwise.
 

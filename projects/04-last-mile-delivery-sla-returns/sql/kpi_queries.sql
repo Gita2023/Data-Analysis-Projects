@@ -1,16 +1,19 @@
--- Project 04 KPI queries (simulated data). Table: orders_simulated
-SELECT payment_method, COUNT(*) AS orders,
-       ROUND(100.0*AVG(on_time),1) AS on_time_pct,
-       ROUND(100.0*AVG(1-delivered),1) AS failed_pct,
-       ROUND(100.0*AVG(returned),1) AS returned_pct
-FROM orders_simulated GROUP BY payment_method;
+-- KPI queries on published_aggregates (fully real published data, no simulated layer).
+-- 1. Row counts by source type and press-only flag
+SELECT source_type, press_only, COUNT(*) AS rows_count
+FROM published_aggregates GROUP BY source_type, press_only ORDER BY source_type, press_only;
 
-SELECT zone_type, COUNT(*) AS orders,
-       ROUND(100.0*AVG(on_time),1) AS on_time_pct,
-       ROUND(AVG(attempts),2) AS mean_attempts
-FROM orders_simulated GROUP BY zone_type ORDER BY on_time_pct;
+-- 2. Coverage: metrics, periods, distinct sources
+SELECT COUNT(*) AS rows_count, COUNT(DISTINCT metric) AS metrics,
+       COUNT(DISTINCT period) AS periods, COUNT(DISTINCT source_url) AS sources
+FROM published_aggregates;
 
-SELECT failure_reason, COUNT(*) AS failures,
-       ROUND(100.0*COUNT(*)/(SELECT COUNT(*) FROM orders_simulated WHERE failure_reason IS NOT NULL),1) AS share_pct
-FROM orders_simulated WHERE failure_reason IS NOT NULL
-GROUP BY failure_reason ORDER BY failures DESC;
+-- 3. Every published value, traceable to its source
+SELECT period, metric, segment, value, unit, source_type, press_only, source_url
+FROM published_aggregates ORDER BY metric, segment, period;
+
+-- 4. Change between first and last period for repeated metric/segment/unit series
+SELECT metric, segment, unit, MIN(period) AS first_period, MAX(period) AS last_period,
+       COUNT(*) AS observations
+FROM published_aggregates GROUP BY metric, segment, unit
+HAVING COUNT(*) > 1 ORDER BY metric, segment;

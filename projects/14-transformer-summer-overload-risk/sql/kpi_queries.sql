@@ -1,19 +1,44 @@
--- Project 14 KPI queries. Tables: transformers_simulated, transformer_monthly_simulated, fleet_daily_simulated, events_simulated
--- Runs on the RAW CSV: injected duplicates and spelling variants that the Python cleaning step removes are still present here.
-SELECT substr(month,1,4) AS year, COUNT(DISTINCT transformer_id) AS units_overloaded_at_least_once
-FROM transformer_monthly_simulated
-WHERE overload_days>0 AND substr(month,6,2) IN ('06','07','08','09')
-GROUP BY substr(month,1,4) ORDER BY year;
+-- Project 14 KPI queries (fully real published aggregates + NASA POWER).
+-- Tables: published_aggregates, nasa_power_daily_real.
 
-SELECT lower(trim(t.city)) AS city, COUNT(DISTINCT m.transformer_id) AS overloaded_units, SUM(m.overload_days) AS overload_unit_days,
-       ROUND(SUM(m.equivalent_ageing_hours),0) AS ageing_hours
-FROM transformer_monthly_simulated m JOIN transformers_simulated t USING (transformer_id)
-WHERE substr(m.month,1,4)='2025' AND substr(m.month,6,2) IN ('06','07','08','09') AND m.overload_days>0
-GROUP BY lower(trim(t.city)) ORDER BY overload_unit_days DESC;
+-- Q1: source audit (every aggregate row must carry one URL and flags)
+SELECT source_type, press_only, COUNT(*) AS rows,
+       COUNT(DISTINCT source_url) AS distinct_urls,
+       SUM(source_url IS NULL OR source_url = '') AS missing_urls
+FROM published_aggregates
+GROUP BY source_type, press_only;
 
-SELECT t.cooling_type, COUNT(*) AS failure_events
-FROM events_simulated e JOIN transformers_simulated t USING (transformer_id)
-WHERE e.event_type NOT LIKE '%inspect%' GROUP BY t.cooling_type;
+-- Q2: peak load (2025 is press-only and must stay labelled)
+SELECT period, metric, value, unit, source_type, press_only
+FROM published_aggregates
+WHERE metric IN ('Grid peak load', 'Peak load', 'Grid peak load growth',
+                 'Peak load growth')
+ORDER BY period, metric;
 
-SELECT city, ROUND(MAX(fleet_peak_mw),1) AS max_fleet_peak_mw, ROUND(MAX(temperature_max_c),1) AS max_tmax_c
-FROM fleet_daily_simulated GROUP BY city;
+-- Q3: distribution fleet scale and derived average unit size
+SELECT t.period, t.value AS transformers, c.value AS capacity_mva,
+       ROUND(c.value * 1000.0 / t.value) AS avg_kva_derived
+FROM published_aggregates t
+JOIN published_aggregates c
+  ON c.period = t.period
+ AND c.metric = 'Distribution transformer capacity'
+WHERE t.metric = 'Distribution transformers'
+ORDER BY t.period;
+
+-- Q4: consumption mix and losses, 2024 (GASTAT primary)
+SELECT metric, value, unit
+FROM published_aggregates
+WHERE period = '2024'
+  AND (metric LIKE '%share of electricity consumption'
+       OR metric = 'Transmission and distribution losses')
+ORDER BY value DESC;
+
+-- Q5: real extreme-heat exposure by city and year (NASA POWER)
+SELECT city, substr(date, 1, 4) AS year, COUNT(*) AS days,
+       SUM(temperature_max_c >= 45) AS days_tmax_ge_45c,
+       ROUND(MAX(temperature_max_c), 1) AS max_tmax_c,
+       ROUND(AVG(CASE WHEN substr(date, 6, 2) IN ('06','07','08','09')
+                      THEN temperature_max_c END), 1) AS summer_mean_tmax_c
+FROM nasa_power_daily_real
+GROUP BY city, year
+ORDER BY city, year;

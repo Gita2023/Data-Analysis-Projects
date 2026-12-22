@@ -1,6 +1,8 @@
 -- Q1: source-type audit (every row must carry a URL and a flag)
-SELECT source_type, COUNT(*) AS rows, SUM(source_url IS NULL OR source_url = '') AS missing_urls
-FROM published_retail_trade GROUP BY source_type;
+SELECT source_type, press_only, COUNT(*) AS rows,
+       COUNT(DISTINCT source_url) AS distinct_urls,
+       SUM(source_url IS NULL OR source_url = '') AS missing_urls
+FROM published_retail_trade GROUP BY source_type, press_only;
 
 -- Q2: general operating-revenue growth by quarter
 SELECT quarter, value_pct AS general_revenue_yoy_pct

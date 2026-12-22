@@ -4,7 +4,7 @@
 
 **Headline finding:** Saudi unemployment fell from 7.1% (2024Q2) to 6.5% (2026Q2), but Saudi labour-force participation fell further — from a 51.5% peak (2024Q3) to 48.7% — so the Saudi employment-to-population ratio dropped 1.7 pp to 45.5%. The employment ratio fell because participation fell, so the lower unemployment rate does not mean more Saudis are working.
 
-**Data:** Fully real published data, no simulated layer. GASTAT Labour Force Survey Table 1, 2024Q2–2026Q2: 243 rows (216 primary from GASTAT PDFs on stats.gov.sa, 27 secondary for 2026Q2 — see the plain statement below). Every row carries a source URL and a primary/secondary flag.
+**Data:** Fully real published data, no simulated layer. GASTAT Labour Force Survey Table 1, 2024Q2–2026Q2: 243 rows (216 primary from GASTAT PDFs on stats.gov.sa, 27 secondary for 2026Q2 — see the plain statement below). Every row carries a source URL, a primary/secondary flag and a `press_only` flag (0 press-only rows: the secondary quarter reproduces the full bulletin).
 
 **Decision:** Judge Saudi labour-market progress on the employment-to-population ratio and participation together, not the unemployment rate alone; a falling unemployment rate with falling participation is not the same win.
 

@@ -20,6 +20,7 @@ Quarter") of GASTAT Labor Market Statistics bulletins. Retrieved 2026-12-20.
 | `source` | Bulletin the row was transcribed from |
 | `source_url` | URL of that bulletin — present on every row |
 | `source_type` | `primary` (GASTAT PDF on stats.gov.sa) or `secondary` (reproduction of the bulletin) |
+| `press_only` | `true` only for figures known solely from press reporting; `false` on all 243 rows here (the secondary quarter reproduces the full bulletin) |
 | `retrieved` | Retrieval date |
 
 Coverage: 2024Q2–2026Q2 (9 quarters) × 3 measures × 3 populations × 3 sexes

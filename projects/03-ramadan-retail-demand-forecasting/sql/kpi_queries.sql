@@ -1,15 +1,19 @@
--- Project 03 KPI queries (simulated data). Table: daily_sales_simulated
--- Runs on the RAW CSV: injected duplicates and spelling variants that the Python cleaning step removes are still present here.
-SELECT category,
-       ROUND(AVG(CASE WHEN ramadan_flag=1 THEN units_sold END),1) AS ramadan_avg_units,
-       ROUND(AVG(CASE WHEN phase='baseline' THEN units_sold END),1) AS baseline_avg_units,
-       ROUND(100.0*(AVG(CASE WHEN ramadan_flag=1 THEN units_sold END)/AVG(CASE WHEN phase='baseline' THEN units_sold END)-1),1) AS ramadan_uplift_pct
-FROM daily_sales_simulated GROUP BY category ORDER BY ramadan_uplift_pct DESC;
+-- KPI queries on published_aggregates (fully real published data, no simulated layer).
+-- 1. Row counts by source type and press-only flag
+SELECT source_type, press_only, COUNT(*) AS rows_count
+FROM published_aggregates GROUP BY source_type, press_only ORDER BY source_type, press_only;
 
-SELECT phase, COUNT(*) AS category_days, ROUND(SUM(revenue_sar)/1e6,2) AS revenue_sar_m,
-       ROUND(100.0*AVG(stockout_flag),2) AS stockout_rate_pct
-FROM daily_sales_simulated GROUP BY phase ORDER BY stockout_rate_pct DESC;
+-- 2. Coverage: metrics, periods, distinct sources
+SELECT COUNT(*) AS rows_count, COUNT(DISTINCT metric) AS metrics,
+       COUNT(DISTINCT period) AS periods, COUNT(DISTINCT source_url) AS sources
+FROM published_aggregates;
 
-SELECT promotion_flag, COUNT(*) AS category_days, ROUND(AVG(units_sold),1) AS avg_units,
-       ROUND(AVG(discount_pct),1) AS avg_discount_pct
-FROM daily_sales_simulated GROUP BY promotion_flag;
+-- 3. Every published value, traceable to its source
+SELECT period, metric, segment, value, unit, source_type, press_only, source_url
+FROM published_aggregates ORDER BY metric, segment, period;
+
+-- 4. Change between first and last period for repeated metric/segment/unit series
+SELECT metric, segment, unit, MIN(period) AS first_period, MAX(period) AS last_period,
+       COUNT(*) AS observations
+FROM published_aggregates GROUP BY metric, segment, unit
+HAVING COUNT(*) > 1 ORDER BY metric, segment;

@@ -1,654 +1,73 @@
 {
-  "simulated_data": true,
-  "seed": 42,
-  "cleaning_log": {
-    "raw_rows": 163,
-    "raw_columns": 29,
-    "duplicate_rows_dropped": 3,
-    "missing_before": {
-      "inspection_pass_rate": 5,
-      "payment_delay_days": 4
-    },
-    "imputed_inspection_pass_rate": 5,
-    "imputed_payment_delay_days": 4,
-    "contract_value_outliers_flagged": 1,
-    "clean_rows": 160
-  },
-  "kpis": {
-    "projects": 160,
-    "on_time_rate": 0.35,
-    "on_time_ci95": [
-      0.28039680852544535,
-      0.42663730246956433
-    ],
-    "late_rate": 0.65,
-    "over_budget_rate": 0.56875,
-    "severe_delay_rate": 0.15625,
-    "median_delay_pct": 0.0496,
-    "mean_delay_pct": 0.06600874999999999,
-    "delay_pct_iqr": [
-      -0.037,
-      0.14297500000000002
-    ],
-    "delay_pct_p90": 0.25293999999999994,
-    "median_delay_days": 23.5,
-    "median_cost_overrun_pct": 0.01225,
-    "mean_cost_overrun_pct": 0.02418875,
-    "cost_at_risk_sar": 594609000.0,
-    "portfolio_contract_value_sar_capped": 13566599800.000002,
-    "risk_label_counts": {
-      "On time": 56,
-      "Minor delay": 49,
-      "Moderate delay": 30,
-      "Severe delay": 25
-    }
-  },
-  "by_sector": [
+  "title": "Saudi Construction Activity & Cost Indices — Early-Warning Evidence from Public Aggregates",
+  "title_ar": "نشاط وتكاليف البناء في السعودية — أدلة إنذار مبكر من المجمعات العامة",
+  "data": "fully real published aggregates, no simulated layer",
+  "rows": 36,
+  "primary_rows": 33,
+  "secondary_rows": 3,
+  "press_only_rows": 0,
+  "headline_finding": "Construction grew 4.1% in real terms in 2025 and was 8.0% of GDP, while the December 2025 Construction Cost Index rose 1.1% year on year in both residential and non-residential sectors — with energy up 9.9%, far above the headline index.",
+  "findings": [
+    "Real construction growth 4.1% in 2025 (Q4: 4.0% year on year); construction share of current-price GDP 8.0% of SAR 4,789bn.",
+    "CCI December 2025: +1.1% year on year general, residential and non-residential; November 2025 was also +1.1%, so the annual rate was flat between those two months.",
+    "Component spread matters more than the headline: energy +9.9% vs basic materials +0.2% (residential) / +0.3% (non-residential) in December 2025.",
+    "Residential labour +1.7% and equipment rental +1.3%; non-residential labour +1.5%, equipment +1.3%, wood/carpentry +2.7%.",
+    "Licensing volume is large: more than 574,000 municipal licences in 2025 including 78,000 building permits and about 199,000 excavation licences; average municipal licence issuance about 24 hours.",
+    "Published review evidence: 16 studies, 140 delay factors, 7 rated unacceptable-risk — centred on material delivery, approvals/decisions, subcontractors, price escalation and equipment/material shortages (secondary evidence, not an official rate)."
+  ],
+  "series_changes_first_to_last": [
     {
-      "group": "Healthcare",
-      "projects": 11,
-      "median_delay_pct": 0.1586,
-      "median_cost_overrun_pct": 0.0904,
-      "severe_rate": 0.2727272727272727,
-      "late_rate": 1.0
-    },
-    {
-      "group": "Commercial",
-      "projects": 32,
-      "median_delay_pct": 0.1207,
-      "median_cost_overrun_pct": 0.04635,
-      "severe_rate": 0.28125,
-      "late_rate": 0.78125
-    },
-    {
-      "group": "Infrastructure",
-      "projects": 29,
-      "median_delay_pct": 0.0877,
-      "median_cost_overrun_pct": 0.0323,
-      "severe_rate": 0.1724137931034483,
-      "late_rate": 0.7241379310344828
-    },
-    {
-      "group": "Industrial",
-      "projects": 16,
-      "median_delay_pct": 0.01825,
-      "median_cost_overrun_pct": 0.00895,
-      "severe_rate": 0.25,
-      "late_rate": 0.5
-    },
-    {
-      "group": "Residential villas",
-      "projects": 52,
-      "median_delay_pct": 0.01055,
-      "median_cost_overrun_pct": 0.0011,
-      "severe_rate": 0.057692307692307696,
-      "late_rate": 0.5576923076923077
-    },
-    {
-      "group": "Education",
-      "projects": 20,
-      "median_delay_pct": 0.0015,
-      "median_cost_overrun_pct": -0.0445,
-      "severe_rate": 0.05,
-      "late_rate": 0.5
+      "metric": "cci_change_yoy",
+      "segment": "general",
+      "unit": "percent",
+      "first_period": "2025-11",
+      "first_value": 1.1,
+      "last_period": "2025-12",
+      "last_value": 1.1,
+      "absolute_change": 0.0,
+      "percent_change": null,
+      "observations": 2
     }
   ],
-  "by_region": [
+  "limitations": [
+    "No public project-level planned-vs-actual schedule or cost data: no national delay rate or overrun rate is estimated here.",
+    "Licence definitions differ between the 2024 and 2025 ministry releases, so licence counts are not treated as one continuous series.",
+    "CCI measures input prices (51 items, 13 regions, base 2023), not project cost outcomes; component weights differ by project.",
+    "Delay-factor counts come from a published review of 16 studies (secondary), not an official census of projects.",
+    "Counts published as 'more than X' are stored at the stated floor (e.g. 574000) and labelled as such in the metric/segment names."
+  ],
+  "sources": [
     {
-      "group": "Madinah",
-      "projects": 7,
-      "median_delay_pct": 0.1539,
-      "median_cost_overrun_pct": 0.0947,
-      "severe_rate": 0.14285714285714285,
-      "late_rate": 0.8571428571428572
+      "source": "GASTAT Construction Cost Index December 2025",
+      "source_url": "https://www.stats.gov.sa/documents/20117/2435267/CCI+Dec+2025-AR.pdf/a1732a0b-0256-3cc1-55d3-48224296497a?t=1769057879115",
+      "source_type": "primary",
+      "press_only": false
     },
     {
-      "group": "Other",
-      "projects": 9,
-      "median_delay_pct": 0.1012,
-      "median_cost_overrun_pct": 0.0378,
-      "severe_rate": 0.1111111111111111,
-      "late_rate": 0.8888888888888888
+      "source": "GASTAT GDP Q4 and full-year 2025 bulletin",
+      "source_url": "https://stats.gov.sa/documents/20117/2435267/GDP_Q4_2024_AR.pdf_fixed_12322956/0991fabd-97e6-449d-7293-027068aeba80?version=1.0&t=1773037126161&download=true",
+      "source_type": "primary",
+      "press_only": false
     },
     {
-      "group": "Riyadh",
-      "projects": 53,
-      "median_delay_pct": 0.0588,
-      "median_cost_overrun_pct": 0.0123,
-      "severe_rate": 0.22641509433962265,
-      "late_rate": 0.7358490566037736
+      "source": "Ministry of Municipalities and Housing, municipal licences 2025",
+      "source_url": "https://momah.gov.sa/ar/node/16393",
+      "source_type": "primary",
+      "press_only": false
     },
     {
-      "group": "Makkah",
-      "projects": 23,
-      "median_delay_pct": 0.0273,
-      "median_cost_overrun_pct": -0.0181,
-      "severe_rate": 0.08695652173913043,
-      "late_rate": 0.6086956521739131
+      "source": "Ministry of Municipalities and Housing, municipal sector achievements 2024",
+      "source_url": "http://momah.gov.sa:443/ar/node/14880",
+      "source_type": "primary",
+      "press_only": false
     },
     {
-      "group": "Dammam/Eastern",
-      "projects": 35,
-      "median_delay_pct": 0.0128,
-      "median_cost_overrun_pct": 0.0216,
-      "severe_rate": 0.17142857142857143,
-      "late_rate": 0.6285714285714286
-    },
-    {
-      "group": "Jeddah",
-      "projects": 33,
-      "median_delay_pct": 0.0,
-      "median_cost_overrun_pct": -0.0082,
-      "severe_rate": 0.09090909090909091,
-      "late_rate": 0.4545454545454546
+      "source": "Published review of Saudi construction-delay studies (2024), via OUCI record",
+      "source_url": "https://ouci.dntb.gov.ua/en/works/42r0j884/",
+      "source_type": "secondary",
+      "press_only": false
     }
   ],
-  "by_contractor_size": [
-    {
-      "group": "Small",
-      "projects": 54,
-      "median_delay_pct": 0.0838,
-      "median_cost_overrun_pct": 0.032799999999999996,
-      "severe_rate": 0.2777777777777778,
-      "late_rate": 0.7407407407407407
-    },
-    {
-      "group": "Medium",
-      "projects": 61,
-      "median_delay_pct": 0.0407,
-      "median_cost_overrun_pct": 0.0169,
-      "severe_rate": 0.13114754098360656,
-      "late_rate": 0.6557377049180328
-    },
-    {
-      "group": "Large",
-      "projects": 45,
-      "median_delay_pct": 0.0105,
-      "median_cost_overrun_pct": -0.0211,
-      "severe_rate": 0.044444444444444446,
-      "late_rate": 0.5333333333333333
-    }
-  ],
-  "by_procurement_type": [
-    {
-      "group": "Cost-plus",
-      "projects": 20,
-      "median_delay_pct": 0.08660000000000001,
-      "median_cost_overrun_pct": -0.0033,
-      "severe_rate": 0.1,
-      "late_rate": 0.7
-    },
-    {
-      "group": "Design-bid-build",
-      "projects": 66,
-      "median_delay_pct": 0.0593,
-      "median_cost_overrun_pct": 0.027499999999999997,
-      "severe_rate": 0.19696969696969696,
-      "late_rate": 0.7121212121212122
-    },
-    {
-      "group": "Design-build",
-      "projects": 51,
-      "median_delay_pct": 0.0522,
-      "median_cost_overrun_pct": 0.0238,
-      "severe_rate": 0.1568627450980392,
-      "late_rate": 0.6666666666666667
-    },
-    {
-      "group": "Framework",
-      "projects": 23,
-      "median_delay_pct": -0.0041,
-      "median_cost_overrun_pct": -0.0476,
-      "severe_rate": 0.08695652173913043,
-      "late_rate": 0.3913043478260869
-    }
-  ],
-  "correlations_with_delay": [
-    {
-      "variable": "progress_pct_at_midpoint",
-      "label": "Progress % at midpoint",
-      "spearman_rho_delay": -0.7100523887250254,
-      "p_value": 7.568170966598875e-26
-    },
-    {
-      "variable": "spi_at_midpoint",
-      "label": "SPI at midpoint",
-      "spearman_rho_delay": -0.7097492730162684,
-      "p_value": 8.108463551087585e-26
-    },
-    {
-      "variable": "cpi_at_midpoint",
-      "label": "CPI at midpoint",
-      "spearman_rho_delay": -0.6267804287818756,
-      "p_value": 7.60123147643529e-19
-    },
-    {
-      "variable": "ncr_count",
-      "label": "NCRs",
-      "spearman_rho_delay": 0.4525310948548058,
-      "p_value": 1.881954871231798e-09
-    },
-    {
-      "variable": "inspection_pass_rate",
-      "label": "Inspection pass rate",
-      "spearman_rho_delay": -0.4365746538119352,
-      "p_value": 7.870686100652029e-09
-    },
-    {
-      "variable": "rfi_count",
-      "label": "RFIs",
-      "spearman_rho_delay": 0.41790581326516646,
-      "p_value": 3.832230483654397e-08
-    },
-    {
-      "variable": "change_orders_count",
-      "label": "Change orders",
-      "spearman_rho_delay": 0.41455796051496124,
-      "p_value": 5.0394137730899637e-08
-    },
-    {
-      "variable": "labour_shortage_flag",
-      "label": "Labour shortage",
-      "spearman_rho_delay": 0.3007065966756529,
-      "p_value": 0.00011170103891656538
-    },
-    {
-      "variable": "material_delay_days",
-      "label": "Material delay (days)",
-      "spearman_rho_delay": 0.27354888534520744,
-      "p_value": 0.00046522281297552365
-    },
-    {
-      "variable": "design_changes_count",
-      "label": "Design changes",
-      "spearman_rho_delay": 0.26038126398789574,
-      "p_value": 0.0008831798496990406
-    },
-    {
-      "variable": "payment_delay_days",
-      "label": "Payment delay (days)",
-      "spearman_rho_delay": 0.20933102923228958,
-      "p_value": 0.007893554481805584
-    },
-    {
-      "variable": "weather_delay_days",
-      "label": "Weather delay (days)",
-      "spearman_rho_delay": 0.07697324537696654,
-      "p_value": 0.33332150381560766
-    }
-  ],
-  "hypothesis_tests": {
-    "labour_shortage_mannwhitney": {
-      "n_shortage": 50,
-      "n_no_shortage": 110,
-      "median_delay_shortage": 0.10405,
-      "median_delay_no_shortage": 0.0212,
-      "U": 3780.0,
-      "p_value": 0.0001506926279453753,
-      "effect_size_rank_biserial": -0.3745454545454545
-    },
-    "sector_kruskal": {
-      "H": 22.501130931759455,
-      "p_value": 0.0004203366890803073,
-      "effect_size_epsilon_sq": 0.11364370734908737
-    },
-    "procurement_kruskal": {
-      "H": 7.384125794076405,
-      "p_value": 0.060611709240184684,
-      "effect_size_epsilon_sq": 0.02810337047484875
-    }
-  },
-  "regression": {
-    "target": "delay_pct",
-    "features": [
-      "design_changes_count",
-      "change_orders_count",
-      "rfi_count",
-      "ncr_count",
-      "inspection_pass_rate",
-      "material_delay_days",
-      "labour_shortage_flag",
-      "weather_delay_days",
-      "payment_delay_days"
-    ],
-    "test_r2": 0.4214954796129643,
-    "test_mae_pct_points": 8.630895606771197,
-    "baseline_mae_pct_points": 10.93625,
-    "residual_mean": -0.01379278545027714,
-    "residual_std": 0.10447340867389486,
-    "coefficients_per_1sd": [
-      {
-        "variable": "change_orders_count",
-        "label": "Change orders",
-        "coef_delay_pct_per_1sd": 0.04094963003743503
-      },
-      {
-        "variable": "material_delay_days",
-        "label": "Material delay (days)",
-        "coef_delay_pct_per_1sd": 0.03888738063002856
-      },
-      {
-        "variable": "labour_shortage_flag",
-        "label": "Labour shortage",
-        "coef_delay_pct_per_1sd": 0.031401152453775345
-      },
-      {
-        "variable": "ncr_count",
-        "label": "NCRs",
-        "coef_delay_pct_per_1sd": 0.022349964528979468
-      },
-      {
-        "variable": "inspection_pass_rate",
-        "label": "Inspection pass rate",
-        "coef_delay_pct_per_1sd": -0.019568330385016385
-      },
-      {
-        "variable": "weather_delay_days",
-        "label": "Weather delay (days)",
-        "coef_delay_pct_per_1sd": 0.009472822513841682
-      },
-      {
-        "variable": "rfi_count",
-        "label": "RFIs",
-        "coef_delay_pct_per_1sd": 0.00851093887543851
-      },
-      {
-        "variable": "payment_delay_days",
-        "label": "Payment delay (days)",
-        "coef_delay_pct_per_1sd": -0.005038919671618136
-      },
-      {
-        "variable": "design_changes_count",
-        "label": "Design changes",
-        "coef_delay_pct_per_1sd": -0.0048290369636807134
-      }
-    ]
-  },
-  "early_warning_model": {
-    "target": "severe delay (delay_pct > 20%)",
-    "features_early_only": [
-      "progress_pct_at_midpoint",
-      "spi_at_midpoint",
-      "cpi_at_midpoint",
-      "design_changes_count",
-      "change_orders_count",
-      "rfi_count",
-      "ncr_count",
-      "inspection_pass_rate",
-      "material_delay_days",
-      "labour_shortage_flag",
-      "payment_delay_days"
-    ],
-    "test_projects": 40,
-    "test_severe_projects": 6,
-    "accuracy": 0.875,
-    "precision": 0.5454545454545454,
-    "recall": 1.0,
-    "roc_auc": 0.9656862745098039,
-    "confusion_matrix": {
-      "tn": 29,
-      "fp": 5,
-      "fn": 0,
-      "tp": 6
-    },
-    "baseline_accuracy_always_not_severe": 0.85,
-    "risk_band_counts": {
-      "Low": 125,
-      "High": 26,
-      "Medium": 9
-    },
-    "risk_band_thresholds": {
-      "Low": "<25%",
-      "Medium": "25-55%",
-      "High": ">55%"
-    },
-    "median_severe_cost_overrun_pct": 0.1514
-  },
-  "early_warning_triggers": {
-    "progress_pct_at_midpoint": {
-      "label": "Progress % at midpoint",
-      "median_severe": 38.3,
-      "median_not_severe": 49.2
-    },
-    "spi_at_midpoint": {
-      "label": "SPI at midpoint",
-      "median_severe": 0.766,
-      "median_not_severe": 0.984
-    },
-    "cpi_at_midpoint": {
-      "label": "CPI at midpoint",
-      "median_severe": 0.919,
-      "median_not_severe": 0.999
-    },
-    "change_orders_count": {
-      "label": "Change orders",
-      "median_severe": 6.0,
-      "median_not_severe": 3.0
-    },
-    "ncr_count": {
-      "label": "NCRs",
-      "median_severe": 9.0,
-      "median_not_severe": 6.0
-    },
-    "rfi_count": {
-      "label": "RFIs",
-      "median_severe": 37.0,
-      "median_not_severe": 29.0
-    },
-    "inspection_pass_rate": {
-      "label": "Inspection pass rate",
-      "median_severe": 0.802,
-      "median_not_severe": 0.864
-    },
-    "material_delay_days": {
-      "label": "Material delay (days)",
-      "median_severe": 37.0,
-      "median_not_severe": 16.0
-    },
-    "payment_delay_days": {
-      "label": "Payment delay (days)",
-      "median_severe": 37.0,
-      "median_not_severe": 25.0
-    }
-  },
-  "watchlist": [
-    {
-      "project_id": "SIM-017",
-      "region": "Dammam/Eastern",
-      "sector": "Commercial",
-      "contractor_size": "Small",
-      "risk_band": "High",
-      "severe_delay_probability": 0.9761618970158729,
-      "delay_pct": 0.3582,
-      "cost_overrun_pct": 0.211,
-      "contract_value_sar": 235975000.0,
-      "expected_cost_at_risk_sar": 34874960.272355735,
-      "progress_pct_at_midpoint": 44.3,
-      "change_orders_count": 6,
-      "ncr_count": 9,
-      "payment_delay_days": 12.0
-    },
-    {
-      "project_id": "SIM-056",
-      "region": "Makkah",
-      "sector": "Healthcare",
-      "contractor_size": "Small",
-      "risk_band": "High",
-      "severe_delay_probability": 0.9973546215101081,
-      "delay_pct": 0.472,
-      "cost_overrun_pct": 0.3146,
-      "contract_value_sar": 199865000.0,
-      "expected_cost_at_risk_sar": 30179513.00821703,
-      "progress_pct_at_midpoint": 28.0,
-      "change_orders_count": 8,
-      "ncr_count": 16,
-      "payment_delay_days": 101.0
-    },
-    {
-      "project_id": "SIM-062",
-      "region": "Jeddah",
-      "sector": "Commercial",
-      "contractor_size": "Large",
-      "risk_band": "High",
-      "severe_delay_probability": 0.8085642755669199,
-      "delay_pct": 0.1763,
-      "cost_overrun_pct": 0.1542,
-      "contract_value_sar": 211739000.0,
-      "expected_cost_at_risk_sar": 25920375.099241577,
-      "progress_pct_at_midpoint": 40.0,
-      "change_orders_count": 9,
-      "ncr_count": 11,
-      "payment_delay_days": 46.0
-    },
-    {
-      "project_id": "SIM-156",
-      "region": "Dammam/Eastern",
-      "sector": "Commercial",
-      "contractor_size": "Small",
-      "risk_band": "High",
-      "severe_delay_probability": 0.9706287503091697,
-      "delay_pct": 0.3216,
-      "cost_overrun_pct": 0.1751,
-      "contract_value_sar": 138450000.0,
-      "expected_cost_at_risk_sar": 20345669.54271811,
-      "progress_pct_at_midpoint": 30.8,
-      "change_orders_count": 4,
-      "ncr_count": 8,
-      "payment_delay_days": 53.0
-    },
-    {
-      "project_id": "SIM-078",
-      "region": "Dammam/Eastern",
-      "sector": "Healthcare",
-      "contractor_size": "Small",
-      "risk_band": "Medium",
-      "severe_delay_probability": 0.5362543047317311,
-      "delay_pct": 0.2344,
-      "cost_overrun_pct": 0.0904,
-      "contract_value_sar": 222812000.0,
-      "expected_cost_at_risk_sar": 18089861.57368721,
-      "progress_pct_at_midpoint": 39.7,
-      "change_orders_count": 4,
-      "ncr_count": 2,
-      "payment_delay_days": 12.0
-    },
-    {
-      "project_id": "SIM-118",
-      "region": "Dammam/Eastern",
-      "sector": "Infrastructure",
-      "contractor_size": "Medium",
-      "risk_band": "High",
-      "severe_delay_probability": 0.8410496139924142,
-      "delay_pct": 0.2404,
-      "cost_overrun_pct": 0.1167,
-      "contract_value_sar": 128572000.0,
-      "expected_cost_at_risk_sar": 16371704.24889323,
-      "progress_pct_at_midpoint": 35.2,
-      "change_orders_count": 4,
-      "ncr_count": 10,
-      "payment_delay_days": 56.0
-    },
-    {
-      "project_id": "SIM-146",
-      "region": "Riyadh",
-      "sector": "Commercial",
-      "contractor_size": "Medium",
-      "risk_band": "High",
-      "severe_delay_probability": 0.9103460194285352,
-      "delay_pct": 0.1863,
-      "cost_overrun_pct": 0.1435,
-      "contract_value_sar": 101387000.0,
-      "expected_cost_at_risk_sar": 13973803.933390656,
-      "progress_pct_at_midpoint": 40.8,
-      "change_orders_count": 7,
-      "ncr_count": 7,
-      "payment_delay_days": 34.0
-    },
-    {
-      "project_id": "SIM-096",
-      "region": "Dammam/Eastern",
-      "sector": "Healthcare",
-      "contractor_size": "Small",
-      "risk_band": "High",
-      "severe_delay_probability": 0.6687545738302607,
-      "delay_pct": 0.2288,
-      "cost_overrun_pct": 0.1357,
-      "contract_value_sar": 118940000.0,
-      "expected_cost_at_risk_sar": 12042608.688321602,
-      "progress_pct_at_midpoint": 41.3,
-      "change_orders_count": 2,
-      "ncr_count": 13,
-      "payment_delay_days": 64.0
-    },
-    {
-      "project_id": "SIM-141",
-      "region": "Jeddah",
-      "sector": "Healthcare",
-      "contractor_size": "Medium",
-      "risk_band": "Medium",
-      "severe_delay_probability": 0.30131930763463827,
-      "delay_pct": 0.1763,
-      "cost_overrun_pct": 0.057,
-      "contract_value_sar": 251118000.0,
-      "expected_cost_at_risk_sar": 11455938.666841697,
-      "progress_pct_at_midpoint": 36.5,
-      "change_orders_count": 4,
-      "ncr_count": 10,
-      "payment_delay_days": 3.0
-    },
-    {
-      "project_id": "SIM-010",
-      "region": "Jeddah",
-      "sector": "Industrial",
-      "contractor_size": "Small",
-      "risk_band": "High",
-      "severe_delay_probability": 0.7507161924954988,
-      "delay_pct": 0.2359,
-      "cost_overrun_pct": 0.0562,
-      "contract_value_sar": 95081000.0,
-      "expected_cost_at_risk_sar": 10806757.32961781,
-      "progress_pct_at_midpoint": 44.2,
-      "change_orders_count": 6,
-      "ncr_count": 16,
-      "payment_delay_days": 37.0
-    },
-    {
-      "project_id": "SIM-075",
-      "region": "Riyadh",
-      "sector": "Industrial",
-      "contractor_size": "Small",
-      "risk_band": "High",
-      "severe_delay_probability": 0.9856822523964661,
-      "delay_pct": 0.5392,
-      "cost_overrun_pct": 0.3885,
-      "contract_value_sar": 53111000.0,
-      "expected_cost_at_risk_sar": 7925876.314204148,
-      "progress_pct_at_midpoint": 32.7,
-      "change_orders_count": 17,
-      "ncr_count": 13,
-      "payment_delay_days": 36.0
-    },
-    {
-      "project_id": "SIM-065",
-      "region": "Dammam/Eastern",
-      "sector": "Commercial",
-      "contractor_size": "Medium",
-      "risk_band": "High",
-      "severe_delay_probability": 0.9185919795346985,
-      "delay_pct": 0.4208,
-      "cost_overrun_pct": 0.2015,
-      "contract_value_sar": 40373000.0,
-      "expected_cost_at_risk_sar": 5614867.938048814,
-      "progress_pct_at_midpoint": 32.0,
-      "change_orders_count": 6,
-      "ncr_count": 10,
-      "payment_delay_days": 39.0
-    }
-  ],
-  "figures": [
-    "reports/figures/delay_distribution.svg",
-    "reports/figures/median_delay_by_sector.svg",
-    "reports/figures/delay_correlations.svg",
-    "reports/figures/delay_vs_cost.svg"
-  ]
+  "correlation_note": "No correlation is reported: the published series are too short / not paired at a common frequency to support one honestly.",
+  "forecast_note": "No single forecast headline is quoted; public aggregates here describe published periods only."
 }

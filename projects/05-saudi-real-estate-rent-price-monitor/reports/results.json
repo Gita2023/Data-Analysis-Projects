@@ -1,365 +1,315 @@
 {
- "data_label": "Microdata simulated; published aggregates separate (published_aggregates.csv)",
- "n_clean": 7922,
- "n_sale": 3625,
- "n_rent": 4297,
- "kpis_by_city": {
-  "Riyadh": {
-   "apt_sale_ppsqm_median": 5149.802458891772,
-   "apt_sale_ci": [
-    5020.091093012586,
-    5265.7655677655675
-   ],
-   "apt_rent_ppsqm_yr_median": 297.8174293022595,
-   "apt_gross_yield_pct": 5.78308452954425
-  },
-  "Jeddah": {
-   "apt_sale_ppsqm_median": 3344.5306251209186,
-   "apt_sale_ci": [
-    3255.93233507407,
-    3437.344284736482
-   ],
-   "apt_rent_ppsqm_yr_median": 187.16390423572744,
-   "apt_gross_yield_pct": 5.596118714833436
-  },
-  "Dammam/Khobar": {
-   "apt_sale_ppsqm_median": 3026.6060606060605,
-   "apt_sale_ci": [
-    2944.4,
-    3160.441478439425
-   ],
-   "apt_rent_ppsqm_yr_median": 172.05840129971887,
-   "apt_gross_yield_pct": 5.684862775476804
-  },
-  "Makkah": {
-   "apt_sale_ppsqm_median": 3625.1439969957883,
-   "apt_sale_ci": [
-    3501.3441422594146,
-    3807.5180342145195
-   ],
-   "apt_rent_ppsqm_yr_median": 209.6903096903097,
-   "apt_gross_yield_pct": 5.784330494570236
-  },
-  "Madinah": {
-   "apt_sale_ppsqm_median": 2961.318163778563,
-   "apt_sale_ci": [
-    2862.8076923076924,
-    3065.566226604278
-   ],
-   "apt_rent_ppsqm_yr_median": 169.3854748603352,
-   "apt_gross_yield_pct": 5.719935025293055
-  }
- },
- "yields_pct": {
-  "Riyadh": {
-   "apartment": 5.78308452954425,
-   "villa": 4.784335265888539,
-   "duplex": 5.843446690057771
-  },
-  "Jeddah": {
-   "apartment": 5.596118714833436,
-   "villa": 4.788130276586158,
-   "duplex": 4.6819308148860594
-  },
-  "Dammam/Khobar": {
-   "apartment": 5.684862775476804,
-   "villa": 4.4556640047567155,
-   "duplex": 5.668539908556444
-  },
-  "Makkah": {
-   "apartment": 5.784330494570236,
-   "villa": 4.639179204287543,
-   "duplex": 5.460294467283482
-  },
-  "Madinah": {
-   "apartment": 5.719935025293055,
-   "villa": 4.144837766712502,
-   "duplex": 4.5779368074445035
-  }
- },
- "quarterly_index": {
-  "2023Q1": {
-   "Riyadh": 100.0,
-   "Jeddah": 100.0,
-   "Dammam/Khobar": 100.0,
-   "Makkah": 100.0,
-   "Madinah": 100.0
-  },
-  "2023Q2": {
-   "Riyadh": 99.7,
-   "Jeddah": 100.4,
-   "Dammam/Khobar": 95.6,
-   "Makkah": 100.1,
-   "Madinah": 92.7
-  },
-  "2023Q3": {
-   "Riyadh": 101.8,
-   "Jeddah": 98.7,
-   "Dammam/Khobar": 103.7,
-   "Makkah": 100.5,
-   "Madinah": 99.1
-  },
-  "2023Q4": {
-   "Riyadh": 107.7,
-   "Jeddah": 105.1,
-   "Dammam/Khobar": 97.9,
-   "Makkah": 106.5,
-   "Madinah": 98.2
-  },
-  "2024Q1": {
-   "Riyadh": 110.1,
-   "Jeddah": 99.1,
-   "Dammam/Khobar": 98.4,
-   "Makkah": 105.8,
-   "Madinah": 101.2
-  },
-  "2024Q2": {
-   "Riyadh": 117.5,
-   "Jeddah": 97.6,
-   "Dammam/Khobar": 92.2,
-   "Makkah": 102.5,
-   "Madinah": 98.2
-  },
-  "2024Q3": {
-   "Riyadh": 121.0,
-   "Jeddah": 101.4,
-   "Dammam/Khobar": 94.3,
-   "Makkah": 102.9,
-   "Madinah": 106.5
-  },
-  "2024Q4": {
-   "Riyadh": 124.1,
-   "Jeddah": 102.6,
-   "Dammam/Khobar": 94.8,
-   "Makkah": 102.5,
-   "Madinah": 99.9
-  },
-  "2025Q1": {
-   "Riyadh": 130.2,
-   "Jeddah": 105.4,
-   "Dammam/Khobar": 93.7,
-   "Makkah": 110.7,
-   "Madinah": 107.3
-  },
-  "2025Q2": {
-   "Riyadh": 124.5,
-   "Jeddah": 107.0,
-   "Dammam/Khobar": 94.4,
-   "Makkah": 112.2,
-   "Madinah": 103.3
-  },
-  "2025Q3": {
-   "Riyadh": 124.9,
-   "Jeddah": 104.1,
-   "Dammam/Khobar": 95.8,
-   "Makkah": 109.5,
-   "Madinah": 102.1
-  },
-  "2025Q4": {
-   "Riyadh": 123.4,
-   "Jeddah": 105.0,
-   "Dammam/Khobar": 94.7,
-   "Makkah": 104.6,
-   "Madinah": 104.2
-  }
- },
- "simulated_growth_2025_pct": {
-  "Riyadh": -0.5640612409347199,
-  "Jeddah": 2.339181286549703,
-  "Dammam/Khobar": -0.10548523206750815,
-  "Makkah": 2.0487804878048763,
-  "Madinah": 4.30430430430431
- },
- "tests": {
-  "rent_ppsqm_riyadh_vs_jeddah": {
-   "median_a": 289.60820895522386,
-   "median_b": 185.3231707317073,
-   "p": 4.3163738004799156e-82,
-   "rank_biserial": -0.4372931598430949
-  },
-  "sale_ppsqm_riyadh_vs_eastern": {
-   "median_a": 5043.457080699052,
-   "median_b": 3124.9797023481733,
-   "p": 3.1278224941500485e-113,
-   "rank_biserial": -0.643311871692803
-  },
-  "kruskal_type": {
-   "H": 1007.3332228505624,
-   "p": 9.191248582402149e-217,
-   "epsilon2": 0.27716387371562495
-  },
-  "spearman_area_ppsqm": {
-   "rho": -0.0744666845500999,
-   "p": 3.220429000212667e-11
-  }
- },
- "tier_premium_vs_suburban_pct": {
-  "central": 21.80573956056908,
-  "emerging": -20.792281287361106,
-  "prime": 64.03867775965958,
-  "suburban": 0.0
- },
- "models": {
-  "sale": {
-   "r2": 0.9423087451172052,
-   "mae_log": 0.13708881194786304,
-   "mae_sar": 141551.82243601984,
-   "resid_sd": 0.16967752103974684,
-   "intercept": 8.583844423232362,
-   "coefficients": {
-    "city_Jeddah": 0.13254498872696802,
-    "city_Madinah": -0.020917466630675452,
-    "city_Makkah": 0.23073529087330755,
-    "city_Riyadh": 0.48323433817745076,
-    "district_tier_emerging": -0.43648333247635507,
-    "district_tier_prime": 0.2727221169275903,
-    "district_tier_suburban": -0.23326601891500925,
-    "property_type_duplex": -0.08055224529690047,
-    "property_type_office": 0.4328369969554361,
-    "property_type_retail": 0.7098095946313887,
-    "property_type_villa": -0.1695028471554931,
-    "log_area": 0.8939756762473768,
-    "rooms": 0.01611460923287773,
-    "age": -0.005172408060696792,
-    "furnished": 0.021895790193513603,
-    "quarter_num": 0.010669903199121982
-   },
-   "columns": [
-    "city_Jeddah",
-    "city_Madinah",
-    "city_Makkah",
-    "city_Riyadh",
-    "district_tier_emerging",
-    "district_tier_prime",
-    "district_tier_suburban",
-    "property_type_duplex",
-    "property_type_office",
-    "property_type_retail",
-    "property_type_villa",
-    "log_area",
-    "rooms",
-    "age",
-    "furnished",
-    "quarter_num"
-   ],
-   "quarter_base": 212
-  },
-  "rent": {
-   "r2": 0.9512791727245934,
-   "mae_log": 0.14344553579694877,
-   "mae_sar": 9802.769863205254,
-   "resid_sd": 0.17765527661475278,
-   "intercept": 5.4853895029182365,
-   "coefficients": {
-    "city_Jeddah": 0.09748097334969302,
-    "city_Madinah": -0.05164228124669101,
-    "city_Makkah": 0.20946096223485727,
-    "city_Riyadh": 0.48352041244758337,
-    "district_tier_emerging": -0.4137734001150647,
-    "district_tier_prime": 0.2711416073388206,
-    "district_tier_suburban": -0.22245846418131474,
-    "property_type_duplex": -0.18123413190511456,
-    "property_type_office": 0.7808136981908845,
-    "property_type_retail": 1.1324223214039304,
-    "property_type_villa": -0.3744647739200046,
-    "log_area": 0.93142654821678,
-    "rooms": 0.008606454439080684,
-    "age": -0.005818310505753011,
-    "furnished": 0.17346245720936657,
-    "quarter_num": 0.015401515475328252
-   },
-   "columns": [
-    "city_Jeddah",
-    "city_Madinah",
-    "city_Makkah",
-    "city_Riyadh",
-    "district_tier_emerging",
-    "district_tier_prime",
-    "district_tier_suburban",
-    "property_type_duplex",
-    "property_type_office",
-    "property_type_retail",
-    "property_type_villa",
-    "log_area",
-    "rooms",
-    "age",
-    "furnished",
-    "quarter_num"
-   ],
-   "quarter_base": 212
-  }
- },
- "example_valuation_rent_riyadh_apt120": [
-  39904.776399687486,
-  31788.267397068696,
-  50093.67637494754
- ],
- "median_apartment_annual_rent": {
-  "Riyadh": 39331.5,
-  "Jeddah": 25368.0,
-  "Dammam/Khobar": 23053.5,
-  "Makkah": 27163.0,
-  "Madinah": 22279.0
- },
- "affordability": {
-  "Riyadh": {
-   "income_8k_pct": 40.9703125,
-   "income_12k_pct": 27.31354166666667,
-   "income_18k_pct": 18.209027777777777
-  },
-  "Jeddah": {
-   "income_8k_pct": 26.424999999999997,
-   "income_12k_pct": 17.616666666666667,
-   "income_18k_pct": 11.744444444444445
-  },
-  "Dammam/Khobar": {
-   "income_8k_pct": 24.0140625,
-   "income_12k_pct": 16.009375000000002,
-   "income_18k_pct": 10.672916666666667
-  },
-  "Makkah": {
-   "income_8k_pct": 28.29479166666667,
-   "income_12k_pct": 18.863194444444446,
-   "income_18k_pct": 12.575462962962963
-  },
-  "Madinah": {
-   "income_8k_pct": 23.207291666666666,
-   "income_12k_pct": 15.471527777777776,
-   "income_18k_pct": 10.314351851851852
-  }
- },
- "published_gastat_yoy": {
-  "2025Q1": {
-   "Eastern_region_all": -5.5,
-   "Makkah_region_all": 1.5,
-   "Riyadh_region_all": 10.7,
-   "commercial": 2.5,
-   "national_all": 4.3,
-   "residential": 5.1
-  },
-  "2025Q2": {
-   "Eastern_region_all": null,
-   "Makkah_region_all": null,
-   "Riyadh_region_all": null,
-   "commercial": 11.7,
-   "national_all": 3.2,
-   "residential": 0.4
-  },
-  "2025Q3": {
-   "Eastern_region_all": null,
-   "Makkah_region_all": null,
-   "Riyadh_region_all": null,
-   "commercial": 6.8,
-   "national_all": 1.3,
-   "residential": -0.9
-  },
-  "2025Q4": {
-   "Eastern_region_all": null,
-   "Makkah_region_all": null,
-   "Riyadh_region_all": null,
-   "commercial": null,
-   "national_all": -0.7,
-   "residential": -2.2
-  }
- }
+  "project": "Saudi Real Estate Prices & Rents — Published Aggregates Monitor",
+  "data_label": "fully real: published Saudi public aggregates only; no simulated layer",
+  "headline": "GASTAT's Real Estate Price Index swung from +4.3% year-on-year in Q1 2025 to -0.7% in Q4 2025 and +1.2% in Q3 2026, while actual housing rents in the CPI were still rising 3.3% year-on-year in November 2026 — sale prices and rents are different statistical worlds and must not be read as one number.",
+  "rows": 42,
+  "primary_rows": 29,
+  "secondary_rows": 13,
+  "press_only_rows": 11,
+  "periods": [
+    "2024-09-29",
+    "2024Q4",
+    "2024YTD_to_2024-09-29",
+    "2025-09-25",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026-11",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+  ],
+  "metrics": [
+    "cpi_mom_change",
+    "cpi_yoy_change",
+    "ejar_contract_share",
+    "ejar_contracts_documented_at_least",
+    "ejar_contracts_since_launch_at_least",
+    "ejar_daily_average_contracts",
+    "repi_yoy_change",
+    "riyadh_rent_increase_freeze_duration"
+  ],
+  "sources": [
+    "GASTAT CPI November 2026 as reported in press",
+    "GASTAT REPI Q1 2026 as reported in press",
+    "GASTAT REPI Q2 2026 as reported in press",
+    "GASTAT Real Estate Price Index Q1 2025",
+    "GASTAT Real Estate Price Index Q1 2025 (own-quarter bulletin; later bulletins revise this figure)",
+    "GASTAT Real Estate Price Index Q2 2025",
+    "GASTAT Real Estate Price Index Q3 2025",
+    "GASTAT Real Estate Price Index Q3 2026",
+    "GASTAT Real Estate Price Index Q4 2024",
+    "GASTAT Real Estate Price Index Q4 2025 (GASTAT news release)",
+    "GASTAT Real Estate Price Index Q4 2025 via secondary reproduction of bulletin",
+    "REGA regulatory provisions for landlord-tenant relationship in Riyadh",
+    "REGA: Ejar registers over 10 million rental contracts since launch"
+  ],
+  "series_stats": [
+    {
+      "metric": "cpi_mom_change",
+      "segment": "actual_rentals_for_housing",
+      "unit": "percent",
+      "observations": 1,
+      "first_period": "2026-11",
+      "last_period": "2026-11",
+      "first_value": 0.2,
+      "last_value": 0.2,
+      "min": 0.2,
+      "max": 0.2,
+      "mean": 0.2
+    },
+    {
+      "metric": "cpi_yoy_change",
+      "segment": "actual_rentals_for_housing",
+      "unit": "percent",
+      "observations": 1,
+      "first_period": "2026-11",
+      "last_period": "2026-11",
+      "first_value": 3.3,
+      "last_value": 3.3,
+      "min": 3.3,
+      "max": 3.3,
+      "mean": 3.3
+    },
+    {
+      "metric": "cpi_yoy_change",
+      "segment": "all_items",
+      "unit": "percent",
+      "observations": 1,
+      "first_period": "2026-11",
+      "last_period": "2026-11",
+      "first_value": 1.7,
+      "last_value": 1.7,
+      "min": 1.7,
+      "max": 1.7,
+      "mean": 1.7
+    },
+    {
+      "metric": "cpi_yoy_change",
+      "segment": "housing_water_electricity_gas_fuels",
+      "unit": "percent",
+      "observations": 1,
+      "first_period": "2026-11",
+      "last_period": "2026-11",
+      "first_value": 3.4,
+      "last_value": 3.4,
+      "min": 3.4,
+      "max": 3.4,
+      "mean": 3.4
+    },
+    {
+      "metric": "ejar_contract_share",
+      "segment": "commercial",
+      "unit": "percent",
+      "observations": 1,
+      "first_period": "2024-09-29",
+      "last_period": "2024-09-29",
+      "first_value": 17.6,
+      "last_value": 17.6,
+      "min": 17.6,
+      "max": 17.6,
+      "mean": 17.6
+    },
+    {
+      "metric": "ejar_contract_share",
+      "segment": "residential",
+      "unit": "percent",
+      "observations": 1,
+      "first_period": "2024-09-29",
+      "last_period": "2024-09-29",
+      "first_value": 82.3,
+      "last_value": 82.3,
+      "min": 82.3,
+      "max": 82.3,
+      "mean": 82.3
+    },
+    {
+      "metric": "ejar_contracts_documented_at_least",
+      "segment": "all",
+      "unit": "million_contracts",
+      "observations": 1,
+      "first_period": "2024YTD_to_2024-09-29",
+      "last_period": "2024YTD_to_2024-09-29",
+      "first_value": 1.5,
+      "last_value": 1.5,
+      "min": 1.5,
+      "max": 1.5,
+      "mean": 1.5
+    },
+    {
+      "metric": "ejar_contracts_since_launch_at_least",
+      "segment": "all",
+      "unit": "million_contracts",
+      "observations": 1,
+      "first_period": "2024-09-29",
+      "last_period": "2024-09-29",
+      "first_value": 10.0,
+      "last_value": 10.0,
+      "min": 10.0,
+      "max": 10.0,
+      "mean": 10.0
+    },
+    {
+      "metric": "ejar_daily_average_contracts",
+      "segment": "all",
+      "unit": "contracts_per_day",
+      "observations": 1,
+      "first_period": "2024-09-29",
+      "last_period": "2024-09-29",
+      "first_value": 19000.0,
+      "last_value": 19000.0,
+      "min": 19000.0,
+      "max": 19000.0,
+      "mean": 19000.0
+    },
+    {
+      "metric": "repi_yoy_change",
+      "segment": "apartment",
+      "unit": "percent",
+      "observations": 1,
+      "first_period": "2025Q4",
+      "last_period": "2025Q4",
+      "first_value": -2.5,
+      "last_value": -2.5,
+      "min": -2.5,
+      "max": -2.5,
+      "mean": -2.5
+    },
+    {
+      "metric": "repi_yoy_change",
+      "segment": "commercial",
+      "unit": "percent",
+      "observations": 7,
+      "first_period": "2025Q1",
+      "last_period": "2026Q3",
+      "first_value": -2.1,
+      "last_value": -2.0,
+      "min": -3.2,
+      "max": 11.7,
+      "mean": 2.6,
+      "change_first_to_last": 0.1
+    },
+    {
+      "metric": "repi_yoy_change",
+      "segment": "eastern_region_general",
+      "unit": "percent",
+      "observations": 1,
+      "first_period": "2025Q1",
+      "last_period": "2025Q1",
+      "first_value": -5.5,
+      "last_value": -5.5,
+      "min": -5.5,
+      "max": -5.5,
+      "mean": -5.5
+    },
+    {
+      "metric": "repi_yoy_change",
+      "segment": "general",
+      "unit": "percent",
+      "observations": 8,
+      "first_period": "2024Q4",
+      "last_period": "2026Q3",
+      "first_value": 3.6,
+      "last_value": 1.2,
+      "min": -1.6,
+      "max": 4.3,
+      "mean": 1.575,
+      "change_first_to_last": -2.4
+    },
+    {
+      "metric": "repi_yoy_change",
+      "segment": "makkah_region_general",
+      "unit": "percent",
+      "observations": 1,
+      "first_period": "2025Q1",
+      "last_period": "2025Q1",
+      "first_value": 1.5,
+      "last_value": 1.5,
+      "min": 1.5,
+      "max": 1.5,
+      "mean": 1.5
+    },
+    {
+      "metric": "repi_yoy_change",
+      "segment": "residential",
+      "unit": "percent",
+      "observations": 8,
+      "first_period": "2024Q4",
+      "last_period": "2026Q3",
+      "first_value": 3.1,
+      "last_value": 2.3,
+      "min": -3.6,
+      "max": 5.1,
+      "mean": 0.85,
+      "change_first_to_last": -0.8
+    },
+    {
+      "metric": "repi_yoy_change",
+      "segment": "residential_land",
+      "unit": "percent",
+      "observations": 1,
+      "first_period": "2025Q4",
+      "last_period": "2025Q4",
+      "first_value": -2.4,
+      "last_value": -2.4,
+      "min": -2.4,
+      "max": -2.4,
+      "mean": -2.4
+    },
+    {
+      "metric": "repi_yoy_change",
+      "segment": "riyadh_region_general",
+      "unit": "percent",
+      "observations": 3,
+      "first_period": "2025Q1",
+      "last_period": "2025Q4",
+      "first_value": 10.7,
+      "last_value": -3.0,
+      "min": -3.0,
+      "max": 10.7,
+      "mean": 2.9,
+      "change_first_to_last": -13.7
+    },
+    {
+      "metric": "repi_yoy_change",
+      "segment": "villa",
+      "unit": "percent",
+      "observations": 2,
+      "first_period": "2025Q4",
+      "last_period": "2026Q2",
+      "first_value": -1.3,
+      "last_value": -9.7,
+      "min": -9.7,
+      "max": -1.3,
+      "mean": -5.5,
+      "change_first_to_last": -8.4
+    },
+    {
+      "metric": "riyadh_rent_increase_freeze_duration",
+      "segment": "residential_and_commercial_riyadh_urban_boundary",
+      "unit": "years",
+      "observations": 1,
+      "first_period": "2025-09-25",
+      "last_period": "2025-09-25",
+      "first_value": 5.0,
+      "last_value": 5.0,
+      "min": 5.0,
+      "max": 5.0,
+      "mean": 5.0
+    }
+  ],
+  "figures": [
+    "reports/figures/figure_1_repi_yoy_change.svg",
+    "reports/figures/figure_2_cpi_yoy_change.svg",
+    "reports/figures/figure_3_ejar_contract_share.svg"
+  ],
+  "limitations": [
+    "REPI measures price change from registered transactions (base 2023), not price levels; it cannot value a specific unit.",
+    "CPI actual rentals measure rents paid by sampled households nationally, not new-contract rents in a city or district.",
+    "Q1-Q2 2026 REPI rows are press-reported (press_only=true) pending the primary bulletin; Q1 2025 commercial was revised in later bulletins — the own-quarter figure is kept and flagged in the source name.",
+    "Ejar contract counts are cumulative registrations, not active leases; shares need not sum to 100% due to rounding/other categories.",
+    "No causal claim is made about the Riyadh freeze and later index moves; timing alone does not prove effect."
+  ],
+  "method": "Descriptive statistics on published aggregates only. Derived values are labelled derived. No forecast headline; no causal claim."
 }

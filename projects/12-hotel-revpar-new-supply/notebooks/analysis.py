@@ -1,402 +1,160 @@
-"""Project 12 analysis: hotel RevPAR and new supply absorption.
-
-Real layer: published_aggregates.csv (GASTAT / DataSaudi / Knight Frank /
-JLL and Ministry of Tourism figures via secondary reporting, flagged).
-Simulated layer: 64 fictional hotels, monthly Jan 2022 - Dec 2025,
-calibrated to published 2025 city anchors (see data/README.md).
-Every number in reports/results.json and the dashboard is computed here.
-Real and simulated figures are kept in separate result blocks.
-"""
+"""Project 12 analysis — published tourism/hotel aggregates only. No simulated hotel panel."""
 import json
 from pathlib import Path
-
-import numpy as np
 import pandas as pd
-from scipy import stats
+ROOT=Path(__file__).resolve().parents[1]
+df=pd.read_csv(ROOT/"data/published_aggregates.csv",dtype={"period":str})
+# --- shared helpers: SVG figures + standalone dashboard (no simulated data) ---
+import html as _html, json as _json
+COLORS=["#2dd4bf","#38bdf8","#fbbf24","#f87171","#a78bfa","#34d399"]
+def _esc(s): return _html.escape(str(s))
+def bar_svg(title, labels, series, ylabel=""):
+    """series: list of (name, [values])"""
+    W,H,pl,pr,pt,pb=760,420,70,20,46,64
+    vals=[v for _,vs in series for v in vs if v is not None]
+    lo=min(0,min(vals)); hi=max(vals)*1.12 if max(vals)>0 else 1
+    def Y(v): return pt+(hi-v)/(hi-lo)*(H-pt-pb)
+    n=len(labels); gw=(W-pl-pr)/max(n,1); bw=gw/(len(series)+0.6)
+    out=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="system-ui,sans-serif">',
+         f'<rect width="{W}" height="{H}" fill="#0b1c2c"/><text x="{pl}" y="26" fill="#f1f5f9" font-size="17" font-weight="700">{_esc(title)}</text>',
+         f'<text x="{pl}" y="42" fill="#a8bdd1" font-size="11">{_esc(ylabel)}</text>']
+    for i in range(5):
+        v=lo+(hi-lo)*i/4; y=Y(v)
+        out.append(f'<line x1="{pl}" y1="{y:.1f}" x2="{W-pr}" y2="{y:.1f}" stroke="#274b6d"/><text x="{pl-6}" y="{y+4:.1f}" fill="#a8bdd1" font-size="10" text-anchor="end">{v:,.3g}</text>')
+    for i,lab in enumerate(labels):
+        for j,(name,vs) in enumerate(series):
+            v=vs[i]
+            if v is None: continue
+            x=pl+i*gw+0.3*bw+j*bw; y=Y(max(v,0)) if lo>=0 else Y(v); h=abs(Y(v)-Y(0))
+            out.append(f'<rect x="{x:.1f}" y="{min(y,Y(0)):.1f}" width="{bw*0.88:.1f}" height="{h:.1f}" fill="{COLORS[j%len(COLORS)]}"><title>{_esc(name)} { _esc(lab)}: {v:,.4g}</title></rect>')
+        out.append(f'<text x="{pl+i*gw+gw/2:.1f}" y="{H-pb+18}" fill="#a8bdd1" font-size="10" text-anchor="middle">{_esc(lab)}</text>')
+    lx=pl
+    for j,(name,_) in enumerate(series):
+        out.append(f'<rect x="{lx}" y="{H-24}" width="12" height="12" fill="{COLORS[j%len(COLORS)]}"/><text x="{lx+16}" y="{H-14}" fill="#f1f5f9" font-size="11">{_esc(name)}</text>')
+        lx+=16+len(name)*7+22
+    out.append('</svg>'); return "\n".join(out)
+def line_svg(title, labels, series, ylabel=""):
+    W,H,pl,pr,pt,pb=760,420,70,20,46,64
+    vals=[v for _,vs in series for v in vs if v is not None]
+    lo=min(vals); hi=max(vals); pad=(hi-lo)*0.12 or 1; lo-=pad; hi+=pad
+    def X(i): return pl+i*(W-pl-pr)/max(len(labels)-1,1)
+    def Y(v): return pt+(hi-v)/(hi-lo)*(H-pt-pb)
+    out=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="system-ui,sans-serif">',
+         f'<rect width="{W}" height="{H}" fill="#0b1c2c"/><text x="{pl}" y="26" fill="#f1f5f9" font-size="17" font-weight="700">{_esc(title)}</text>',
+         f'<text x="{pl}" y="42" fill="#a8bdd1" font-size="11">{_esc(ylabel)}</text>']
+    for i in range(5):
+        v=lo+(hi-lo)*i/4; y=Y(v)
+        out.append(f'<line x1="{pl}" y1="{y:.1f}" x2="{W-pr}" y2="{y:.1f}" stroke="#274b6d"/><text x="{pl-6}" y="{y+4:.1f}" fill="#a8bdd1" font-size="10" text-anchor="end">{v:,.3g}</text>')
+    step=max(1,len(labels)//12)
+    for i,lab in enumerate(labels):
+        if i%step==0: out.append(f'<text x="{X(i):.1f}" y="{H-pb+18}" fill="#a8bdd1" font-size="10" text-anchor="middle">{_esc(lab)}</text>')
+    for j,(name,vs) in enumerate(series):
+        pts=" ".join(f"{X(i):.1f},{Y(v):.1f}" for i,v in enumerate(vs) if v is not None)
+        out.append(f'<polyline points="{pts}" fill="none" stroke="{COLORS[j%len(COLORS)]}" stroke-width="2.5"/>')
+        for i,v in enumerate(vs):
+            if v is not None: out.append(f'<circle cx="{X(i):.1f}" cy="{Y(v):.1f}" r="3.5" fill="{COLORS[j%len(COLORS)]}"><title>{_esc(name)} {_esc(labels[i])}: {v:,.4g}</title></circle>')
+    lx=pl
+    for j,(name,_) in enumerate(series):
+        out.append(f'<rect x="{lx}" y="{H-24}" width="12" height="12" fill="{COLORS[j%len(COLORS)]}"/><text x="{lx+16}" y="{H-14}" fill="#f1f5f9" font-size="11">{_esc(name)}</text>')
+        lx+=16+len(name)*7+22
+    out.append('</svg>'); return "\n".join(out)
+def write_dashboard(path, title, subtitle, kpis, charts, tables, sources, limitations, footer):
+    """kpis: [(label,value,note)]; charts: [(heading, svg, takeaway)]; tables: [(heading, [cols], [[cells]])]; sources: [(name,url,type)]"""
+    k="".join(f'<div class="card"><div class="kpi-label">{_esc(a)}</div><div class="kpi-value">{_esc(b)}</div><div class="kpi-note">{_esc(c)}</div></div>' for a,b,c in kpis)
+    ch="".join(f'<div class="card"><h2>{_esc(h)}</h2>{svg}<p class="takeaway">{_esc(t)}</p></div>' for h,svg,t in charts)
+    tb=""
+    for h,cols,rows in tables:
+        tb+=f'<section class="card wide"><h2>{_esc(h)}</h2><table><tr>'+"".join(f"<th>{_esc(c)}</th>" for c in cols)+"</tr>"
+        for r in rows: tb+="<tr>"+"".join(f"<td>{_esc(c)}</td>" for c in r)+"</tr>"
+        tb+="</table></section>"
+    src="".join(f'<li>{_esc(n)} ({_esc(t)}) — <a href="{_esc(u)}">{_esc(u)}</a></li>' for n,u,t in sources)
+    lim="".join(f"<li>{_esc(x)}</li>" for x in limitations)
+    doc=f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{_esc(title)}</title><style>
+:root{{--bg:#0b1c2c;--surface:#12293f;--text:#f1f5f9;--muted:#a8bdd1;--accent:#2dd4bf;--border:#274b6d;--radius:14px}}
+*{{box-sizing:border-box;margin:0;padding:0}}body{{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:24px}}
+.wrap{{max-width:1150px;margin:0 auto}}h1{{font-size:1.6rem;margin-bottom:6px}}.subtitle{{color:var(--muted);max-width:92ch}}
+.badge{{display:inline-block;background:#06281f;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:600;margin-top:12px}}
+.kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin:18px 0}}
+.card{{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}}
+.kpi-label{{color:var(--muted);font-size:.85rem}}.kpi-value{{font-size:1.45rem;font-weight:700;margin:4px 0}}.kpi-note{{font-size:.85rem;color:var(--muted)}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-bottom:14px}}h2{{font-size:1.08rem;margin-bottom:10px}}
+.takeaway{{color:var(--accent);font-size:.93rem;margin-top:10px}}table{{width:100%;border-collapse:collapse;font-size:.9rem}}
+th,td{{text-align:left;padding:7px 6px;border-bottom:1px solid var(--border)}}th{{color:var(--muted)}}.wide{{margin-bottom:14px}}
+a{{color:#38bdf8;word-break:break-all}}ul{{margin-left:18px}}footer{{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}}
+svg{{width:100%;height:auto}}@media(max-width:560px){{body{{padding:14px}}h1{{font-size:1.3rem}}}}</style></head>
+<body><div class="wrap"><header><h1>{_esc(title)}</h1><p class="subtitle">{_esc(subtitle)}</p>
+<span class="badge">Fully real published data · no simulated layer · per-row sources</span></header>
+<section class="kpis">{k}</section><section class="grid">{ch}</section>{tb}
+<section class="card wide"><h2>Sources (one URL per data row in the CSV)</h2><ul>{src}</ul></section>
+<section class="card wide"><h2>Limitations</h2><ul>{lim}</ul></section>
+<footer>{_esc(footer)}</footer></div></body></html>"""
+    path.parent.mkdir(parents=True,exist_ok=True); path.write_text(doc,encoding="utf-8")
+def source_list(df):
+    s=df.drop_duplicates(["source","source_url","source_type"]).sort_values(["source_type","source"])
+    return [(r.source,r.source_url,r.source_type) for r in s.itertuples()]
+def audit(df):
+    return {"rows":int(len(df)),"primary_rows":int((df.source_type=="primary").sum()),
+            "secondary_rows":int((df.source_type=="secondary").sum()),
+            "press_only_rows":int((df.press_only.astype(str).str.lower()=="true").sum()),
+            "distinct_source_urls":int(df.source_url.nunique()),"simulated_layer":False}
 
-ROOT = Path(__file__).resolve().parents[1]
-rng = np.random.default_rng(42)
-CITIES = ["Riyadh", "Jeddah", "Makkah", "Madinah"]
-ANCHORS = {  # 2025 calibration anchors (see data/README.md for provenance)
-    "Riyadh": dict(occ=58.0, adr=720, note="stated assumption, no published city pair"),
-    "Jeddah": dict(occ=64.0, adr=617, note="JLL 2025 via Hotelier Middle East (secondary)"),
-    "Makkah": dict(occ=64.0, adr=683, note="JLL 2025 via Hotelier Middle East (secondary)"),
-    "Madinah": dict(occ=76.0, adr=458, note="JLL/Ministry of Tourism via Hotelier Middle East (secondary)"),
-}
-
-pub = pd.read_csv(ROOT / "data/published_aggregates.csv")
-raw = pd.read_csv(ROOT / "data/hotel_monthly_panel_simulated.csv")
-openings = pd.read_csv(ROOT / "data/city_supply_openings_simulated.csv")
-
-# --- Cleaning (logged) ---
-log = [f"raw simulated rows {len(raw)}; published aggregate rows {len(pub)}"]
-df = raw.drop_duplicates(subset=["property_id", "month"]).copy()
-log.append(f"duplicate property-months dropped {len(raw) - len(df)} -> {len(df)}")
-bad_occ = df.occupancy_pct > 100
-df.loc[bad_occ, "occupancy_pct"] /= 10
-log.append(f"occupancy x10 typos (>100%) divided by 10: {int(bad_occ.sum())}")
-bad_adr = df.adr_sar > 2500
-df.loc[bad_adr, "adr_sar"] /= 10
-log.append(f"ADR x10 typos (>SAR 2,500) divided by 10: {int(bad_adr.sum())}")
-miss_adr = df.adr_sar.isna()
-med = df.groupby(["city", "star_tier", "year"]).adr_sar.transform("median")
-df.loc[miss_adr, "adr_sar"] = med[miss_adr]
-log.append(f"missing ADR imputed city x tier x year median: {int(miss_adr.sum())}")
-seg_cols = ["seg_business_pct", "seg_leisure_pct", "seg_religious_pct", "seg_groups_pct"]
-seg_sum = df[seg_cols].sum(axis=1)
-off = (seg_sum - 100).abs() > 0.5
-df.loc[off, seg_cols] = df.loc[off, seg_cols].div(seg_sum[off], axis=0) * 100
-log.append(f"segment mixes renormalised to 100%: {int(off.sum())}")
-# Recompute derived fields consistently from cleaned occupancy/ADR
-df["sold_room_nights"] = (df.occupancy_pct / 100 * df.available_room_nights).round()
-df["room_revenue_sar"] = (df.sold_room_nights * df.adr_sar).round()
-df["revpar_sar"] = df.occupancy_pct / 100 * df.adr_sar
-df = df.sort_values(["city", "property_id", "month"]).reset_index(drop=True)
-print("\n".join(log))
-assert df.occupancy_pct.between(0, 100).all() and df.adr_sar.notna().all()
-
-
-def kpis(g):
-    occ = g.sold_room_nights.sum() / g.available_room_nights.sum()
-    adr = g.room_revenue_sar.sum() / g.sold_room_nights.sum()
-    return dict(occupancy_pct=round(occ * 100, 2), adr_sar=round(adr, 1),
-                revpar_sar=round(occ * adr, 1),
-                properties=int(g.property_id.nunique()),
-                available_room_nights=int(g.available_room_nights.sum()),
-                sold_room_nights=int(g.sold_room_nights.sum()))
-
-
-def boot_ci(g, reps=1000):
-    """Cluster bootstrap over properties for RevPAR (room-night weighted)."""
-    props = g.property_id.unique()
-    by = {p: g[g.property_id == p] for p in props}
-    vals = []
-    for _ in range(reps):
-        pick = rng.choice(props, size=len(props), replace=True)
-        s = pd.concat([by[p] for p in pick])
-        vals.append(s.room_revenue_sar.sum() / s.available_room_nights.sum())
-    return [round(float(np.percentile(vals, 2.5)), 1),
-            round(float(np.percentile(vals, 97.5)), 1)]
-
-
-# --- KPIs by city / tier / year (simulated) + calibration check ---
-city_year = {c: {str(y): kpis(g) for y, g in df[df.city == c].groupby("year")}
-             for c in CITIES}
-city_2025 = {}
-for c in CITIES:
-    g = df[(df.city == c) & (df.year == 2025)]
-    k = kpis(g); k["revpar_ci95"] = boot_ci(g)
-    k["anchor"] = ANCHORS[c]
-    k["anchor_gap_occ_pp"] = round(k["occupancy_pct"] - ANCHORS[c]["occ"], 2)
-    k["anchor_gap_adr_pct"] = round((k["adr_sar"] / ANCHORS[c]["adr"] - 1) * 100, 2)
-    city_2025[c] = k
-tier_2025 = {str(t): kpis(g) for t, g in
-             df[df.year == 2025].groupby("star_tier")}
-trend = {c: [dict(month=m, **{k: kpis(g)[k] for k in
-                              ("revpar_sar", "occupancy_pct", "adr_sar")})
-             for m, g in df[df.city == c].groupby("month")] for c in CITIES}
-
-# --- RevPAR decomposition: log RevPAR = log occ + log ADR ---
-def decompose(c, y0, y1):
-    a, b = city_year[c][str(y0)], city_year[c][str(y1)]
-    occ_e = np.log(b["occupancy_pct"] / a["occupancy_pct"])
-    adr_e = np.log(b["adr_sar"] / a["adr_sar"])
-    tot = occ_e + adr_e
-    lever = ("rate-led" if abs(adr_e) > abs(occ_e) else "occupancy-led")
-    return dict(city=c, period=f"{y0}->{y1}",
-                revpar_change_pct=round((np.exp(tot) - 1) * 100, 2),
-                occupancy_effect_pp=round(occ_e * 100, 2),
-                adr_effect_pp=round(adr_e * 100, 2),
-                dominant_lever=lever)
-decomp_long = [decompose(c, 2022, 2025) for c in CITIES]
-decomp_recent = [decompose(c, 2024, 2025) for c in CITIES]
-
-# --- Supply absorption: supply vs demand (sold room-nights) growth ---
-absorption = []
-for c in CITIES:
-    a, b = city_year[c]["2022"], city_year[c]["2025"]
-    sg = b["available_room_nights"] / a["available_room_nights"] - 1
-    dg = b["sold_room_nights"] / a["sold_room_nights"] - 1
-    absorption.append(dict(
-        city=c, supply_growth_pct=round(sg * 100, 2),
-        demand_growth_pct=round(dg * 100, 2),
-        absorption_gap_pp=round((dg - sg) * 100, 2),
-        occupancy_2022=a["occupancy_pct"], occupancy_2025=b["occupancy_pct"],
-        occupancy_change_pp=round(b["occupancy_pct"] - a["occupancy_pct"], 2),
-        rooms_opened_2023_2025=int(openings.loc[openings.city == c,
-                                                "rooms_opened"].sum())))
-# City-quarter panel: occupancy on supply growth with calendar controls
-cq = (df.assign(quarter=pd.PeriodIndex(df.month, freq="M").asfreq("Q").astype(str))
-        .groupby(["city", "quarter"])
-        .agg(occ=("occupancy_pct", "mean"), supply=("city_supply_rooms", "mean"),
-             ramadan=("ramadan_share", "mean"), hajj=("hajj_month", "mean"),
-             event=("event_month", "mean")).reset_index())
-cq["supply_growth_qoq"] = cq.groupby("city").supply.pct_change()
-cq["occ_change_pp"] = cq.groupby("city").occ.diff()
-cq = cq.dropna()
-corr = stats.pearsonr(cq.supply_growth_qoq, cq.occ_change_pp)
-
-
-def ols(X, y, names):
-    X1 = np.column_stack([np.ones(len(X)), X])
-    beta, *_ = np.linalg.lstsq(X1, y, rcond=None)
-    resid = y - X1 @ beta
-    dof = len(y) - X1.shape[1]
-    s2 = resid @ resid / dof
-    se = np.sqrt(np.diag(s2 * np.linalg.inv(X1.T @ X1)))
-    r2 = 1 - resid @ resid / ((y - y.mean()) ** 2).sum()
-    return dict(n=int(len(y)), r2=round(float(r2), 3),
-                coef={n: dict(estimate=round(float(b), 4), se=round(float(s), 4),
-                              ci95=[round(float(b - 1.96 * s), 4),
-                                    round(float(b + 1.96 * s), 4)],
-                              p=float(2 * stats.t.sf(abs(b / s), dof)))
-                      for n, b, s in zip(["intercept"] + names, beta, se)})
-
-
-city_d = pd.get_dummies(cq.city, drop_first=True, dtype=float)
-abs_reg = ols(np.column_stack([cq.supply_growth_qoq * 100, cq.ramadan,
-                               cq.hajj, cq.event, city_d]),
-              cq.occ_change_pp.values,
-              ["supply_growth_pp", "ramadan_share", "hajj_month",
-               "event_month"] + list(city_d.columns))
-
-# --- City differences 2025: Kruskal-Wallis + pairwise effect sizes ---
-g25 = df[df.year == 2025]
-kw = stats.kruskal(*[g25[g25.city == c].revpar_sar for c in CITIES])
-pairwise = []
-for i, a in enumerate(CITIES):
-    for b in CITIES[i + 1:]:
-        x, yv = g25[g25.city == a].revpar_sar, g25[g25.city == b].revpar_sar
-        u = stats.mannwhitneyu(x, yv)
-        d = (x.mean() - yv.mean()) / np.sqrt((x.var() + yv.var()) / 2)
-        pairwise.append(dict(pair=f"{a} vs {b}",
-                             median_revpar_diff_sar=round(float(x.median() - yv.median()), 1),
-                             cohens_d=round(float(d), 3), p=float(u.pvalue)))
-
-# --- Price elasticity: log occ on log ADR, property + city-month FE ---
-# Demean within property and within city-month (two-way, iterated once is
-# exact enough here as panels are near-balanced); ecological caveat applies.
-e = df.copy()
-e["lo"], e["la"] = np.log(e.occupancy_pct), np.log(e.adr_sar)
-for _ in range(50):  # iterated two-way within transformation
-    for col in ["lo", "la"]:
-        e[col] = e[col] - e.groupby("property_id")[col].transform("mean")
-        e[col] = e[col] - e.groupby(["city", "month"])[col].transform("mean")
-elasticity = {}
-for c in CITIES + ["All cities"]:
-    s = e if c == "All cities" else e[e.city == c]
-    r = ols(s[["la"]].values, s.lo.values, ["log_adr"])
-    elasticity[c] = dict(estimate=r["coef"]["log_adr"]["estimate"],
-                         ci95=r["coef"]["log_adr"]["ci95"], n=r["n"])
-
-# --- Segment mix 2025 and change since 2022 (sold-room-night weighted) ---
-def segmix(g):
-    w = g.sold_room_nights
-    return {s.replace("seg_", "").replace("_pct", ""):
-            round(float((g[s] * w).sum() / w.sum()), 2) for s in seg_cols}
-segments = {c: dict(mix_2025=segmix(df[(df.city == c) & (df.year == 2025)]),
-                    mix_2022=segmix(df[(df.city == c) & (df.year == 2022)]),
-                    los_2025=round(float(df[(df.city == c) & (df.year == 2025)]
-                                         .avg_length_of_stay_nights.mean()), 2),
-                    booking_window_2025=round(float(
-                        df[(df.city == c) & (df.year == 2025)]
-                        .avg_booking_window_days.mean()), 1))
-            for c in CITIES}
-
-# --- Forecast 2026-2028 under supply scenarios (stated assumptions) ---
-# Demand growth/yr and supply growth/yr by city/scenario. Supply scenarios
-# are anchored qualitatively to the published pipeline (Riyadh pipeline
-# 20,936 rooms on ~18,500 quality rooms; Makkah 22,829 on 40,200; Jeddah
-# 14,358; holy-city mega projects longer term) but the annual rates are
-# assumptions, not published forecasts. ADR: +3%/yr underlying, minus
-# 0.45 x (supply-demand growth gap) pricing pressure. Intervals: Monte
-# Carlo demand-growth shocks (sd 1.5pp/yr), 2,000 draws.
-DEMAND_G = {"Riyadh": 0.045, "Jeddah": 0.040, "Makkah": 0.055, "Madinah": 0.050}
-SUPPLY_G = {  # low / base / high annual room-supply growth
-    "Riyadh": (0.04, 0.08, 0.12), "Jeddah": (0.03, 0.06, 0.09),
-    "Makkah": (0.03, 0.055, 0.09), "Madinah": (0.02, 0.04, 0.07)}
-forecast = {}
-for c in CITIES:
-    base = city_2025[c]
-    forecast[c] = {}
-    for si, scen in enumerate(["low_supply", "base_supply", "high_supply"]):
-        sg, dg = SUPPLY_G[c][si], DEMAND_G[c]
-        adr_g = 0.03 - 0.45 * max(sg - dg, 0) + 0.20 * max(dg - sg, 0)
-        years_out = {}
-        for t, yr in enumerate([2026, 2027, 2028], start=1):
-            occ = min(base["occupancy_pct"] * ((1 + dg) / (1 + sg)) ** t, 92.0)
-            adr = base["adr_sar"] * (1 + adr_g) ** t
-            shocks = rng.normal(0, 0.015, (2000, t)).sum(axis=1)
-            rev_draws = (np.minimum(base["occupancy_pct"] *
-                                    ((1 + dg + shocks / t) / (1 + sg)) ** t, 92)
-                         / 100 * adr)
-            years_out[str(yr)] = dict(
-                occupancy_pct=round(float(occ), 2), adr_sar=round(float(adr), 1),
-                revpar_sar=round(float(occ / 100 * adr), 1),
-                revpar_ci80=[round(float(np.percentile(rev_draws, 10)), 1),
-                             round(float(np.percentile(rev_draws, 90)), 1)],
-                breakeven_occupancy_pct=round(float(base["revpar_sar"] / adr * 100), 2),
-                breakeven_adr_sar=round(float(base["revpar_sar"] / (occ / 100)), 1))
-        forecast[c][scen] = dict(supply_growth_pct=sg * 100,
-                                 demand_growth_pct=dg * 100,
-                                 adr_growth_pct=round(adr_g * 100, 2),
-                                 years=years_out)
-
-# --- Recommendations, generated from the computed evidence ---
-recs = []
-for c in CITIES:
-    d = next(x for x in decomp_long if x["city"] == c)
-    a = next(x for x in absorption if x["city"] == c)
-    f = forecast[c]["base_supply"]["years"]["2028"]
-    el = elasticity[c]["estimate"]
-    if a["absorption_gap_pp"] < -5:
-        strategy = ("Defend rate, buy occupancy selectively: supply is "
-                    "outrunning demand, so blanket discounting destroys "
-                    "RevPAR; use fenced offers (advance purchase, length-of-"
-                    "stay, corporate/group blocks) and event-night pricing.")
-    elif el > -0.6:
-        strategy = ("Rate-led: demand is comparatively price-inelastic, so "
-                    "protect ADR on peak religious/event nights and yield "
-                    "occupancy only in soft shoulder periods.")
-    else:
-        strategy = ("Balanced: hold rate integrity on compression nights, "
-                    "stimulate occupancy with segment-specific packages in "
-                    "soft months rather than public rate cuts.")
-    recs.append(dict(city=c, strategy=strategy,
-                     evidence=(f"2022->2025 RevPAR {d['revpar_change_pct']:+.1f}% "
-                               f"({d['dominant_lever']}: occupancy effect "
-                               f"{d['occupancy_effect_pp']:+.1f}pp, ADR effect "
-                               f"{d['adr_effect_pp']:+.1f}pp); supply "
-                               f"{a['supply_growth_pct']:+.1f}% vs demand "
-                               f"{a['demand_growth_pct']:+.1f}%; elasticity "
-                               f"{el:.2f}; base-supply 2028 RevPAR "
-                               f"SAR {f['revpar_sar']:,.0f} "
-                               f"(break-even occupancy "
-                               f"{f['breakeven_occupancy_pct']:.1f}% at forecast ADR).")))
-
-real_block = dict(
-    rows=int(len(pub)),
-    secondary_rows=int(pub.verification.str.startswith("secondary").sum()),
-    licensed_hotels_2025=dict(occupancy_pct=55.8, adr_sar=449, revpar_sar=250,
-                              hotels=2847, rooms=491700,
-                              note="Ministry of Tourism data via AJ&Co. (secondary); GASTAT Q4 2025 occupancy 57.3%, ADR SAR 389 (primary)"),
-    quality_stock=dict(rooms_sep_2025=171650, pipeline_under_construction_or_advanced=94500,
-                       planned_all_stages=358000, adr_jan_aug_2025=746,
-                       occupancy_jan_aug_2025_pct=61,
-                       note="Knight Frank The Saudi Report, 11 Feb 2026 (primary release)"),
-    city_anchors_2025=ANCHORS)
-
-results = dict(
-    project="Hotel RevPAR and New Supply Absorption",
-    data_labelling=("Published aggregates real (flagged per row); "
-                    "property panel simulated, 64 fictional hotels, 2022-2025"),
-    cleaning_log=log, real_published=real_block,
-    simulated=dict(city_2025=city_2025, city_year=city_year,
-                   tier_2025=tier_2025, monthly_trend=trend,
-                   decomposition_2022_2025=decomp_long,
-                   decomposition_2024_2025=decomp_recent,
-                   absorption_2022_2025=absorption,
-                   absorption_correlation=dict(
-                       r=round(float(corr.statistic), 3), p=float(corr.pvalue),
-                       n=int(len(cq)),
-                       note="city-quarter supply growth vs occupancy change, pp"),
-                   absorption_regression=abs_reg,
-                   city_difference_test=dict(
-                       kruskal_h=round(float(kw.statistic), 2), p=float(kw.pvalue),
-                       pairwise=pairwise,
-                       note="property-month RevPAR 2025; simulated process, "
-                            "tests verify recoverable structure"),
-                   elasticity=elasticity, segments=segments,
-                   forecast_2026_2028=forecast, recommendations=recs))
-(ROOT / "reports").mkdir(exist_ok=True)
-(ROOT / "reports/results.json").write_text(json.dumps(results, indent=1))
-
-# --- SVG figures (hand-drawn, no external assets) ---
-fig = ROOT / "reports/figures"; fig.mkdir(parents=True, exist_ok=True)
-COLORS = {"Riyadh": "#b45309", "Jeddah": "#0f766e", "Makkah": "#1d4ed8",
-          "Madinah": "#7c3aed"}
-
-def svg_open(title, W=760, H=380):
-    return [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" font-family="sans-serif">',
-            f'<rect width="{W}" height="{H}" fill="#ffffff"/>'
-            f'<text x="30" y="32" font-size="16" font-weight="bold">{title}</text>']
-
-# RevPAR trend lines
-s = svg_open("Monthly RevPAR by city, SAR (simulated panel)")
-allv = [p["revpar_sar"] for c in CITIES for p in trend[c]]
-y0, y1, L, B, T, W, H = min(allv) * .9, max(allv) * 1.05, 70, 50, 50, 760, 380
-px = lambda i: L + (W - L - 120) * i / 47
-py = lambda v: H - B - (H - B - T) * (v - y0) / (y1 - y0)
-for c in CITIES:
-    pts = " ".join(f"{px(i):.0f},{py(p['revpar_sar']):.0f}"
-                   for i, p in enumerate(trend[c]))
-    s.append(f'<polyline points="{pts}" fill="none" stroke="{COLORS[c]}" stroke-width="2"/>')
-    s.append(f'<text x="{W-105}" y="{py(trend[c][-1]["revpar_sar"])+4:.0f}" font-size="12" fill="{COLORS[c]}">{c}</text>')
-for i, lab in [(0, "2022"), (12, "2023"), (24, "2024"), (36, "2025")]:
-    s.append(f'<text x="{px(i):.0f}" y="{H-22}" font-size="11">{lab}</text>')
-s.append("</svg>"); (fig / "revpar_trend_by_city.svg").write_text("\n".join(s))
-
-# Decomposition grouped bars
-s = svg_open("RevPAR decomposition 2022 to 2025, log points (simulated)")
-vals = [d[k] for d in decomp_long for k in ("occupancy_effect_pp", "adr_effect_pp")]
-mx = max(abs(min(vals)), abs(max(vals))) * 1.15
-zero, bw = 400, 34
-for i, d in enumerate(decomp_long):
-    y = 80 + i * 70
-    s.append(f'<text x="30" y="{y+22}" font-size="13">{d["city"]}</text>')
-    for j, (k, col) in enumerate([("occupancy_effect_pp", "#0f766e"),
-                                  ("adr_effect_pp", "#b45309")]):
-        v = d[k]; x = zero + min(v, 0) / mx * 300; w = abs(v) / mx * 300
-        s.append(f'<rect x="{x:.0f}" y="{y+j*bw}" width="{w:.0f}" height="26" fill="{col}"/>'
-                 f'<text x="{zero+v/mx*300+(6 if v>=0 else -6):.0f}" y="{y+j*bw+18}" font-size="12" text-anchor="{"start" if v>=0 else "end"}">{v:+.1f}</text>')
-s.append(f'<line x1="{zero}" y1="60" x2="{zero}" y2="350" stroke="#94a3b8"/>'
-         '<text x="30" y="368" font-size="12">teal = occupancy effect, amber = ADR effect; sum = log RevPAR change</text></svg>')
-(fig / "revpar_decomposition.svg").write_text("\n".join(s))
-
-# Supply vs demand growth
-s = svg_open("Supply vs demand growth 2022 to 2025, % (simulated panel)")
-mx = max(a["supply_growth_pct"] for a in absorption) * 1.15
-for i, a in enumerate(absorption):
-    y = 80 + i * 70
-    s.append(f'<text x="30" y="{y+22}" font-size="13">{a["city"]}</text>')
-    for j, (k, col) in enumerate([("supply_growth_pct", "#b45309"),
-                                  ("demand_growth_pct", "#0f766e")]):
-        v = a[k]; w = v / mx * 480
-        s.append(f'<rect x="130" y="{y+j*34}" width="{w:.0f}" height="26" fill="{col}"/>'
-                 f'<text x="{138+w:.0f}" y="{y+j*34+18}" font-size="12">{v:+.1f}%</text>')
-s.append('<text x="30" y="368" font-size="12">amber = available room-nights (supply), teal = sold room-nights (demand)</text></svg>')
-(fig / "supply_vs_demand.svg").write_text("\n".join(s))
-
-# Scenario 2028 RevPAR
-s = svg_open("Forecast RevPAR 2028 by supply scenario, SAR (simulated, stated assumptions)")
-mx = max(forecast[c][sc]["years"]["2028"]["revpar_sar"]
-         for c in CITIES for sc in forecast[c]) * 1.15
-for i, c in enumerate(CITIES):
-    y = 70 + i * 74
-    s.append(f'<text x="30" y="{y+34}" font-size="13">{c}</text>')
-    for j, (sc, col) in enumerate([("low_supply", "#0f766e"),
-                                   ("base_supply", "#1d4ed8"),
-                                   ("high_supply", "#b45309")]):
-        v = forecast[c][sc]["years"]["2028"]["revpar_sar"]; w = v / mx * 430
-        s.append(f'<rect x="130" y="{y+j*24}" width="{w:.0f}" height="18" fill="{col}"/>'
-                 f'<text x="{138+w:.0f}" y="{y+j*24+14}" font-size="11">{v:,.0f}</text>')
-s.append('<text x="30" y="372" font-size="12">teal = low supply, blue = base, amber = high supply growth</text></svg>')
-(fig / "scenario_revpar_2028.svg").write_text("\n".join(s))
-
-# --- Dashboard injection ---
-dash = ROOT / "dashboard/index.html"
-if dash.exists():
-    html = dash.read_text()
-    start = html.index("const DATA = ") + len("const DATA = ")
-    end = html.index(";\n", start)
-    dash.write_text(html[:start] + json.dumps(results) + html[end:])
-
-print(json.dumps(dict(
-    city_2025={c: {k: city_2025[c][k] for k in
-                   ("occupancy_pct", "adr_sar", "revpar_sar", "revpar_ci95",
-                    "anchor_gap_occ_pp", "anchor_gap_adr_pct")} for c in CITIES},
-    decomposition=decomp_long, absorption=absorption,
-    absorption_reg_supply=abs_reg["coef"]["supply_growth_pp"],
-    elasticity={c: elasticity[c]["estimate"] for c in elasticity},
-    forecast_2028_base={c: forecast[c]["base_supply"]["years"]["2028"]
-                        for c in CITIES}), indent=1))
+def val(metric,segment,period):
+    d=df[(df.metric==metric)&(df.segment==segment)&(df.period==str(period))]
+    return float(d.value.iloc[0]) if len(d) else None
+occ_q4_25=val("Hotel room occupancy","Saudi Arabia","2025-Q4"); occ_q4_24=val("Hotel room occupancy","Saudi Arabia","2024-Q4")
+adr_q4_25=val("Hotel average daily room rate","Saudi Arabia","2025-Q4"); adr_q4_24=val("Hotel average daily room rate","Saudi Arabia","2024-Q4")
+# derived RevPAR identity on published GASTAT values, labelled derived
+revpar_q4_25=round(occ_q4_25/100*adr_q4_25,1); revpar_q4_24=round(occ_q4_24/100*adr_q4_24,1)
+regions={}
+for reg in ["Makkah region","Madinah region","Riyadh region"]:
+    regions[reg]={"rooms":val("Rooms, all licensed facilities",reg,2025),
+     "occupancy_pct":val("Occupancy, all licensed facilities",reg,2025),
+     "adr_sar":val("ADR, all licensed facilities",reg,2025),
+     "revpar_sar_published":val("RevPAR, all licensed facilities",reg,2025)}
+    o,a=regions[reg]["occupancy_pct"],regions[reg]["adr_sar"]
+    regions[reg]["revpar_identity_check_sar"]=round(o/100*a,1) if o and a else None
+stock=val("Quality hotel stock","Saudi Arabia","2025-09"); pipeline=val("Rooms under construction or advanced planning","Saudi Arabia","2026-02")
+planned=val("Planned hotel rooms, all stages","Saudi Arabia","2026-02")
+res={"project":"12-hotel-revpar-new-supply",
+ "scope":"Published aggregates only: GASTAT tourism establishments, DataSaudi, Knight Frank supply/pipeline, and secondary JLL/Ministry/AJ&Co reporting (flagged). No simulated hotel panel; definitions differ by source and are never blended.",
+ "audit":audit(df),
+ "gastat_q4":{"occupancy_pct":{"2024-Q4":occ_q4_24,"2025-Q4":occ_q4_25},
+  "adr_sar":{"2024-Q4":adr_q4_24,"2025-Q4":adr_q4_25},
+  "revpar_sar_derived_identity":{"2024-Q4":revpar_q4_24,"2025-Q4":revpar_q4_25},
+  "revpar_change_pct_derived":round(100*(revpar_q4_25/revpar_q4_24-1),2)},
+ "regions_2025_secondary":regions,
+ "supply":{"quality_stock_rooms_2025_09":stock,"under_construction_or_advanced_2026_02":pipeline,
+  "planned_all_stages_2026_02":planned,"pipeline_vs_stock_pct_derived":round(100*pipeline/stock,1)},
+ "tourists_2025_million":{"total":val("Tourists, inbound + domestic","Saudi Arabia",2025),
+  "inbound":val("Inbound tourists","Saudi Arabia",2025),"domestic":val("Domestic tourists","Saudi Arabia",2025)},
+ "forecast":"No single RevPAR forecast headline: published sources disagree on level by definition (GASTAT vs Knight Frank quality set vs licensed-facility set), so a blended forecast would be invented precision.",
+ "limitations":["Occupancy/ADR/RevPAR levels are not comparable across sources: GASTAT licensed establishments, Knight Frank quality stock, and AJ&Co/Hotelier secondary sets cover different universes — compare within a source only.",
+ "36 of 60 rows are secondary/press-only (flagged per row); re-verify against primary releases before investment use.",
+ "Pipeline rooms are announced/planned supply, not openings; timing and completion are not published per project here.",
+ "Derived RevPAR (occupancy x ADR) is an identity on published rounded inputs, so small differences vs published RevPAR are rounding.",
+ "No causal claim that new supply caused ADR/RevPAR moves; both are reported as published co-movement only."]}
+fig=ROOT/"reports/figures"; fig.mkdir(parents=True,exist_ok=True); charts=[]
+s1=bar_svg("GASTAT Q4 occupancy and ADR",["2024-Q4","2025-Q4"],[("Occupancy %",[occ_q4_24,occ_q4_25]),("ADR SAR/10",[adr_q4_24/10,adr_q4_25/10])],"primary GASTAT; ADR scaled /10 for display")
+(fig/"gastat_q4_occupancy_adr.svg").write_text(s1); charts.append(("GASTAT Q4: occupancy up, ADR down",s1,f"Derived RevPAR fell {abs(res['gastat_q4']['revpar_change_pct_derived'])}% (SAR {revpar_q4_24} to {revpar_q4_25}) despite higher occupancy."))
+regs=list(regions)
+s2=bar_svg("2025 RevPAR by region (secondary, all licensed facilities)",regs,[("RevPAR SAR",[regions[r]["revpar_sar_published"] for r in regs]),
+ ("Occupancy % x3",[regions[r]["occupancy_pct"]*3 for r in regs])],"AJ&Co analysis of Ministry data; occupancy scaled x3")
+(fig/"revpar_by_region.svg").write_text(s2); charts.append(("RevPAR by region 2025",s2,"Madinah leads on occupancy; Makkah carries by far the most rooms at the lowest occupancy."))
+s3=bar_svg("Quality stock vs pipeline (Knight Frank)",["Stock Sep 2025","Under constr./advanced","Planned all stages"],
+ [("Rooms (thousands)",[stock/1e3,pipeline/1e3,planned/1e3])],"thousand rooms, published")
+(fig/"supply_pipeline.svg").write_text(s3); charts.append(("Supply pipeline",s3,f"Rooms under construction/advanced planning equal {res['supply']['pipeline_vs_stock_pct_derived']}% of current quality stock (derived ratio)."))
+cities=["Makkah","Jeddah","Madinah"]
+s4=bar_svg("City ADR and occupancy 2025 (JLL via secondary)",cities,
+ [("ADR SAR/10",[val("Hotel ADR, city average",c,2025)/10 if val("Hotel ADR, city average",c,2025) else val("Hotel ADR, city average (Ministry of Tourism-based, indicative)",c,2025)/10 for c in cities]),
+  ("Occupancy %",[val("Hotel occupancy, city average",c,2025) for c in cities])],"secondary reporting; ADR scaled /10")
+(fig/"city_adr_occupancy.svg").write_text(s4); charts.append(("City ADR vs occupancy",s4,"Madinah: highest occupancy, lowest ADR of the three western cities (secondary JLL figures)."))
+(ROOT/"reports/results.json").write_text(json.dumps(res,indent=2))
+rows=[[r,f"{regions[r]['rooms']:,.0f}",f"{regions[r]['occupancy_pct']:.0f}%",f"{regions[r]['adr_sar']:,.0f}",f"{regions[r]['revpar_sar_published']:,.0f}"] for r in regs]
+write_dashboard(ROOT/"dashboard/index.html","Hotel RevPAR & New Supply: Published Occupancy, ADR and Pipeline",
+ "Fully real published data: GASTAT Q4 tourism establishments, DataSaudi tourist counts, Knight Frank quality stock/pipeline, plus flagged secondary city/region reporting. No simulated hotel panel; sources use different universes and are never blended.",
+ [("GASTAT occupancy 2025-Q4",f"{occ_q4_25}%",f"vs {occ_q4_24}% a year earlier"),("GASTAT ADR 2025-Q4",f"SAR {adr_q4_25:,.0f}",f"vs SAR {adr_q4_24:,.0f}"),
+  ("Derived RevPAR change",f"{res['gastat_q4']['revpar_change_pct_derived']}%","occupancy x ADR identity"),("Sourced rows",str(len(df)),f"{res['audit']['primary_rows']} primary / {res['audit']['secondary_rows']} secondary")],
+ charts,[("Regions 2025 — all licensed facilities (secondary)",["Region","Rooms","Occupancy","ADR SAR","RevPAR SAR"],rows)],
+ source_list(df),res["limitations"],"ORMITA Analytics Lab · Project 12 · Sources retrieved 2026-12-20 · No blended RevPAR forecast")
+print(json.dumps(res["audit"]),res["gastat_q4"])

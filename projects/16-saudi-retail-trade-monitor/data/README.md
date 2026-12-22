@@ -11,8 +11,10 @@ vehicles, sale/repair of motor vehicles) and automobile sales (general only).
 General e-commerce and general compensation were not printed in the 2025Q3/Q4
 bulletins, so those cells are absent rather than estimated.
 
-Every row carries `source`, `source_url`, `source_type` (primary/secondary)
-and `retrieved`. 2025Q3, 2025Q4, 2026Q1 and 2026Q3 rows are primary (GASTAT
+Every row carries `source`, `source_url`, `source_type` (primary/secondary),
+`press_only` and `retrieved`. `press_only` is `false` on all 61 rows: the
+secondary quarter reproduces the full bulletin, so no figure here is known
+solely from press reporting. 2025Q3, 2025Q4, 2026Q1 and 2026Q3 rows are primary (GASTAT
 PDFs on stats.gov.sa). 2026Q2 rows are secondary: transcribed from a
 reproduction of the bulletin (ent.news) because the primary PDF was not
 directly retrievable from stats.gov.sa at retrieval on 2026-12-20, although

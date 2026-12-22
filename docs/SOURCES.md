@@ -5,175 +5,407 @@ and `data/published*.csv`. Do not edit by hand: fix the source files and regener
 Per-row verification flags stay in the CSVs. Secondary reporting of official releases is
 flagged there; re-verify against the primary release before operational use.
 
-## 01 — Construction Delay & Cost Early Warning
+## 01 — Saudi Construction Activity & Cost Indices — Early-Warning Evidence from Public Aggregates
 
-- Benchmark used for calibration: Alotaibi, Sohail & Soetanto (2025), Modelling Project Control System Effectiveness in Saudi Arabian Construction Project Delivery, Buildings 15(18), 3426 — 222 completed Saudi projects, 64% exceeding planned time, 53% cost overruns. https://doi.org/10.3390/buildings15183426
-
-## 02 — Auto Parts Pricing & Margin Leak
-
-No external dataset. Fully simulated; see the project's data README for the generation rules.
-
-## 03 — Ramadan Retail Demand Forecasting
-
-No external dataset. Fully simulated; see the project's data README for the generation rules.
-
-## 04 — Last-Mile Delivery SLA & Returns
-
-No external dataset. Fully simulated; see the project's data README for the generation rules.
-
-## 05 — Saudi Real Estate Rent & Price Monitor
-
-- GASTAT REPI Q1 2025 (retrieved 2026-12-20)  
+- [primary] GASTAT Construction Cost Index December 2025 — https://www.stats.gov.sa/documents/20117/2435267/CCI+Dec+2025-AR.pdf/a1732a0b-0256-3cc1-55d3-48224296497a?t=1769057879115
+- [primary] GASTAT GDP Q4 and full-year 2025 bulletin — https://stats.gov.sa/documents/20117/2435267/GDP_Q4_2024_AR.pdf_fixed_12322956/0991fabd-97e6-449d-7293-027068aeba80?version=1.0&t=1773037126161&download=true
+- [primary] Ministry of Municipalities and Housing, municipal licences 2025 — https://momah.gov.sa/ar/node/16393
+- [primary] Ministry of Municipalities and Housing, municipal sector achievements 2024 — http://momah.gov.sa:443/ar/node/14880
+- [secondary] Published review of Saudi construction-delay studies (2024), via OUCI record — https://ouci.dntb.gov.ua/en/works/42r0j884/
+- GASTAT GDP Q4 and full-year 2025 bulletin — https://stats.gov.sa/documents/20117/2435267/GDP_Q4_2024_AR.pdf_fixed_12322956/0991fabd-97e6-449d-7293-027068aeba80?version=1.0&t=1773037126161&download=true (retrieved 2026-12-22)  
   _in published_aggregates.csv_
-- GASTAT REPI Q2 2025 (retrieved 2026-12-20)  
+- GASTAT Construction Cost Index December 2025 — https://www.stats.gov.sa/documents/20117/2435267/CCI+Dec+2025-AR.pdf/a1732a0b-0256-3cc1-55d3-48224296497a?t=1769057879115 (retrieved 2026-12-22)  
   _in published_aggregates.csv_
-- GASTAT REPI Q3 2025 (retrieved 2026-12-20)  
+- Ministry of Municipalities and Housing, municipal licences 2025 — https://momah.gov.sa/ar/node/16393 (retrieved 2026-12-22)  
   _in published_aggregates.csv_
-- GASTAT REPI Q4 2025 via SPA (retrieved 2026-12-20)  
+- Ministry of Municipalities and Housing, municipal sector achievements 2024 — http://momah.gov.sa:443/ar/node/14880 (retrieved 2026-12-22)  
   _in published_aggregates.csv_
-- REGA figures reported by Omnia (retrieved 2026-12-20)  
-  _in published_aggregates.csv_
-- REGA reported by Omnia (retrieved 2026-12-20)  
+- Published review of Saudi construction-delay studies (2024), via OUCI record — https://ouci.dntb.gov.ua/en/works/42r0j884/ (retrieved 2026-12-22)  
   _in published_aggregates.csv_
 
-## 06 — Workforce Turnover & Saudization Planning
+## 02 — Saudi Vehicle Fleet, Transport-Equipment Imports & Parts Regulation — Market Evidence for Pricing Decisions
 
-- Nitaqat band structure: MHRSD, Procedural Guideline — Nitaqat Mutawar Program, Version 2.0 (five ranges: Red, Low Green, Medium Green, High Green, Platinum; formula-based thresholds). https://www.hrsd.gov.sa/sites/default/files/2023-06/E20210523.pdf (URL verified live 2026-12-20). Superseded for current thresholds by the 2026 Nitaqat Mutawar phase (announced 19 Feb 2026, Apr 2026-Dec 2028; sector/year formula constants, Qiwa-documented contracts). Thresholds in the model are illustrative.
+- [primary] GASTAT International Trade February 2025 — https://www.stats.gov.sa/documents/20117/2435267/ITR_FEB2025A.pdf_fixed_2982106/8e6109a5-3cc1-ec50-4279-1748f0b318d5?t=1745417485840
+- [primary] GASTAT International Trade June 2025 — https://www.stats.gov.sa/documents/20117/2435267/ITR+Jun+2025+AR.pdf/be3b4980-916d-f29f-9c28-5df94a7d41a5?t=1756018366498
+- [primary] GASTAT International Trade Q2 2025 — https://www.stats.gov.sa/documents/20117/2435267/ITR+Q2+2025+EN.pdf/7456e2e8-1b52-fefb-2427-b291514788ae?t=1756018080829
+- [primary] GASTAT Road Transport Statistics 2025 — https://stats.gov.sa/documents/20117/2435281/Road+Transport+Statistics++2025_AR.pdf/d08ebcbd-730b-b5eb-60d5-53a0213f798c?t=1793612597230
+- [primary] Ministry of Commerce, maintenance, spare-parts provision and manufacturing-quality warranty rules — https://mc.gov.sa/regapis?siteURL=https://regulations.mc.gov.sa/&dt=01041448121716&lng=ar&op=Download&isInline=false&attId=028a3602-2963-43de-bda5-ac7b00a95e9a&display=true
+- [secondary, press-only] SPA report of GASTAT Road Transport Statistics 2025 (press report only) — https://www.spa.gov.sa/en/N2718753
+- [secondary, press-only] Saudi Shopper summary of GASTAT vehicle fleet series (press report only) — https://saudishopper.com.sa/en/vehicles-in-saudi-arabia-gastat-report-2025/
+- [secondary, press-only] Zawya report of GASTAT International Merchandise Trade 2025 (press report only) — https://www.zawya.com/en/economy/gcc/saudi-non-oil-exports-surge-19-in-2025-petzdbzu
+- GASTAT Road Transport Statistics 2025 — https://stats.gov.sa/documents/20117/2435281/Road+Transport+Statistics++2025_AR.pdf/d08ebcbd-730b-b5eb-60d5-53a0213f798c?t=1793612597230 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- SPA report of GASTAT Road Transport Statistics 2025 (press report only) — https://www.spa.gov.sa/en/N2718753 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- Saudi Shopper summary of GASTAT vehicle fleet series (press report only) — https://saudishopper.com.sa/en/vehicles-in-saudi-arabia-gastat-report-2025/ (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT International Trade February 2025 — https://www.stats.gov.sa/documents/20117/2435267/ITR_FEB2025A.pdf_fixed_2982106/8e6109a5-3cc1-ec50-4279-1748f0b318d5?t=1745417485840 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT International Trade June 2025 — https://www.stats.gov.sa/documents/20117/2435267/ITR+Jun+2025+AR.pdf/be3b4980-916d-f29f-9c28-5df94a7d41a5?t=1756018366498 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT International Trade Q2 2025 — https://www.stats.gov.sa/documents/20117/2435267/ITR+Q2+2025+EN.pdf/7456e2e8-1b52-fefb-2427-b291514788ae?t=1756018080829 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- Zawya report of GASTAT International Merchandise Trade 2025 (press report only) — https://www.zawya.com/en/economy/gcc/saudi-non-oil-exports-surge-19-in-2025-petzdbzu (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- Ministry of Commerce, maintenance, spare-parts provision and manufacturing-quality warranty rules — https://mc.gov.sa/regapis?siteURL=https://regulations.mc.gov.sa/&dt=01041448121716&lng=ar&op=Download&isInline=false&attId=028a3602-2963-43de-bda5-ac7b00a95e9a&display=true (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
 
-## 07 — Restaurant Food Waste & Menu Engineering
+## 03 — Ramadan Retail Demand in Saudi Arabia — SAMA Point-of-Sale Weeks by Phase and Category
 
-- Family-restaurant food-waste study (>=20% of served food wasted): https://doaj.org/article/4c8b014139234b4d8c07585b54ac7c8a
+- [secondary, press-only] Arab News report of SAMA weekly point-of-sale data, week to 1 Mar 2025 (press report only) — https://www.arabnews.com/finance/saudi-consumer-spending-surges-35-to-46bn-ahead-of-ramadan-2592495
+- [secondary, press-only] Arrajol report of SAMA weekly point-of-sale data, 16-22 Mar 2025 (press report only) — https://www.arrajol.com/content/370812/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A5%D9%86%D9%81%D8%A7%D9%82-%D9%81%D9%8A-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D9%8A%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D8%B5%D8%B9%D9%88%D8%AF-%D9%84%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB-%D8%A8%D9%82%D9%8A%D9%85%D8%A9-144-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%B1%D9%8A%D8%A7%D9%84
+- [primary] GASTAT GDP Q4 and full-year 2025 bulletin — https://stats.gov.sa/documents/20117/2435267/GDP_Q4_2024_AR.pdf_fixed_12322956/0991fabd-97e6-449d-7293-027068aeba80?version=1.0&t=1773037126161&download=true
+- [primary] SAMA, electronic payments share of retail payments 2025 — https://sama.gov.sa/ar-sa/MediaCenter/News/pages/news-1139.aspx
+- [secondary] Secondary compilation of SAMA Weekly Points of Sale Transactions (22 Mar and 5 Apr 2025 releases), tabulated by week — https://bigalc.ae/sa/ramadan-2027
+- Secondary compilation of SAMA Weekly Points of Sale Transactions (22 Mar and 5 Apr 2025 releases), tabulated by week — https://bigalc.ae/sa/ramadan-2027 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- Arab News report of SAMA weekly point-of-sale data, week to 1 Mar 2025 (press report only) — https://www.arabnews.com/finance/saudi-consumer-spending-surges-35-to-46bn-ahead-of-ramadan-2592495 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- Arrajol report of SAMA weekly point-of-sale data, 16-22 Mar 2025 (press report only) — https://www.arrajol.com/content/370812/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A5%D9%86%D9%81%D8%A7%D9%82-%D9%81%D9%8A-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D9%8A%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D8%B5%D8%B9%D9%88%D8%AF-%D9%84%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB-%D8%A8%D9%82%D9%8A%D9%85%D8%A9-144-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%B1%D9%8A%D8%A7%D9%84 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- SAMA, electronic payments share of retail payments 2025 — https://sama.gov.sa/ar-sa/MediaCenter/News/pages/news-1139.aspx (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT GDP Q4 and full-year 2025 bulletin — https://stats.gov.sa/documents/20117/2435267/GDP_Q4_2024_AR.pdf_fixed_12322956/0991fabd-97e6-449d-7293-027068aeba80?version=1.0&t=1773037126161&download=true (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
 
-## 08 — Water NRW Hotspots
+## 04 — Saudi Delivery & Parcel Logistics Aggregates — Volume, Geography and Payment Context
 
-- KAPSARC, *The Cost of Water in a Desert: How Much Can Saudi Arabia Save From
-  Water Loss Reduction?* — losses 36% in 2024, programme target 15% by 2031:
-  https://www.kapsarc.org/our-offerings/publications/the-cost-of-water-in-a-desert-how-much-can-saudi-arabia-save-from-water-loss-reduction/
-- Strategy& Middle East, *Cognitive Water Ecosystem* — NRW estimated 33% in
-  2025, target 15% by 2031:
-  https://www.strategyand.pwc.com/m1/en/industries/telecommunications/the-cognitive-water-ecosystem.html
-- Alliance for Water Efficiency, *The Water Audit* — IWA/AWWA water-balance
-  definitions (authorised consumption, apparent vs real losses, NRW):
-  https://allianceforwaterefficiency.org/resource/water-audit/
+- [secondary, press-only] Al Watan report of GASTAT logistics statistics, regional delivery shares (press report only) — https://www.alwatan.com.sa/article/1190994
+- [primary] GASTAT GDP Q4 and full-year 2025 bulletin — https://stats.gov.sa/documents/20117/2435267/GDP_Q4_2024_AR.pdf_fixed_12322956/0991fabd-97e6-449d-7293-027068aeba80?version=1.0&t=1773037126161&download=true
+- [primary] GASTAT Warehousing and Logistics Statistics 2025 — https://stats.gov.sa/documents/20117/2435281/Warehousing+and+Logistics+Statistics+2025-AR.pdf/649eab97-4406-18d7-c622-8c80789cae21?t=1796792211922
+- [primary] SAMA, electronic payments share of retail payments 2025 — https://sama.gov.sa/ar-sa/MediaCenter/News/pages/news-1139.aspx
+- [secondary, press-only] SPA report of GASTAT Warehousing and Logistics Statistics 2025 (press report only) — https://www.spa.gov.sa/en/N2747012
+- [primary] Transport General Authority, national-address requirement for parcel shipments from January 2026 — https://tga.gov.sa/ar/media-center/news-details/the-general-transport-authority-announced-today-that,-beginning-januar
+- GASTAT Warehousing and Logistics Statistics 2025 — https://stats.gov.sa/documents/20117/2435281/Warehousing+and+Logistics+Statistics+2025-AR.pdf/649eab97-4406-18d7-c622-8c80789cae21?t=1796792211922 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- SPA report of GASTAT Warehousing and Logistics Statistics 2025 (press report only) — https://www.spa.gov.sa/en/N2747012 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- Al Watan report of GASTAT logistics statistics, regional delivery shares (press report only) — https://www.alwatan.com.sa/article/1190994 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- Transport General Authority, national-address requirement for parcel shipments from January 2026 — https://tga.gov.sa/ar/media-center/news-details/the-general-transport-authority-announced-today-that,-beginning-januar (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- SAMA, electronic payments share of retail payments 2025 — https://sama.gov.sa/ar-sa/MediaCenter/News/pages/news-1139.aspx (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT GDP Q4 and full-year 2025 bulletin — https://stats.gov.sa/documents/20117/2435267/GDP_Q4_2024_AR.pdf_fixed_12322956/0991fabd-97e6-449d-7293-027068aeba80?version=1.0&t=1773037126161&download=true (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+
+## 05 — Saudi Real Estate Prices & Rents — Published Aggregates Monitor
+
+Every row carries its own `source_url`, `source_type` (primary/secondary) and
+`press_only` flag in the CSV. Press-only rows must be verified against the
+primary release before operational use.
+
+- [GASTAT CPI November 2026 as reported in press](https://www.arabnews.com/business/saudi-inflation-and-wpi-story-3016508)
+- [GASTAT REPI Q1 2026 as reported in press](https://economymiddleeast.com/news/saudi-real-estate-prices-rise-1-3-percent-in-q2-as-may-business-revenues-climb-11-4-percent/)
+- [GASTAT REPI Q2 2026 as reported in press](https://www.arabnews.pk/node/2651585/business-economy)
+- [GASTAT Real Estate Price Index Q1 2025](https://www.stats.gov.sa/documents/20117/2435267/RPI+Q1+2025+EN.pdf/6385a45f-e30d-5744-0b2d-661512e15bec?t=1744621968371)
+- [GASTAT Real Estate Price Index Q1 2025 (own-quarter bulletin; later bulletins revise this figure)](https://www.stats.gov.sa/documents/20117/2435267/RPI+Q1+2025+EN.pdf/6385a45f-e30d-5744-0b2d-661512e15bec?t=1744621968371)
+- [GASTAT Real Estate Price Index Q2 2025](https://stats.gov.sa/documents/20117/2435267/RPI+Q2+2025+EN+(1).pdf/7f84a535-b9f7-9eb2-917d-a4c483096144?t=1754202887510)
+- [GASTAT Real Estate Price Index Q3 2025](https://stats.gov.sa/documents/20117/2435267/RPI+Q3+2025+EN.pdf/8ce33fb9-b5ce-8a8d-8b50-4ffaddd7b277)
+- [GASTAT Real Estate Price Index Q3 2026](https://stats.gov.sa/documents/20117/2435267/RPI+Q3+2026-EN.pdf/bb3d3d86-89c4-d57a-c6a0-c2f0995b6312?t=1792395027642)
+- [GASTAT Real Estate Price Index Q4 2024](https://stats.gov.sa/documents/20117/2435267/RPI_Q4_2024_EN.pdf_fixed_2507357/42b2b3dd-309c-91de-0117-89060f413782?version=1.0&t=1737031308603&download=true)
+- [GASTAT Real Estate Price Index Q4 2025 (GASTAT news release)](https://stats.gov.sa/en/w/news/157)
+- [GASTAT Real Estate Price Index Q4 2025 via secondary reproduction of bulletin](https://ent.news/2026/1/836.pdf)
+- [REGA regulatory provisions for landlord-tenant relationship in Riyadh](https://rega.gov.sa/en/media-center/news-announcements/in-line-with-hrh-crown-prince-s-directive-to-take-several-measures-to-achieve-balance-in-the-real-estate-sector-in-riyadh-approval-has-been-issued-for-regulatory-provisions-aimed-at-regulating-the-relationship-between-landlords-and-tenants)
+- [REGA: Ejar registers over 10 million rental contracts since launch](https://rega.gov.sa/en/media-center/news-announcements/ejar-registers-over-10-million-rental-contracts-since-launch/)
+- [GASTAT CPI November 2026 as reported in press](https://www.arabnews.com/business/saudi-inflation-and-wpi-story-3016508)
+- [GASTAT REPI Q1 2026 as reported in press](https://economymiddleeast.com/news/saudi-real-estate-prices-rise-1-3-percent-in-q2-as-may-business-revenues-climb-11-4-percent/)
+- [GASTAT REPI Q2 2026 as reported in press](https://www.arabnews.pk/node/2651585/business-economy)
+- [GASTAT Real Estate Price Index Q1 2025](https://www.stats.gov.sa/documents/20117/2435267/RPI+Q1+2025+EN.pdf/6385a45f-e30d-5744-0b2d-661512e15bec?t=1744621968371)
+- [GASTAT Real Estate Price Index Q1 2025 (own-quarter bulletin; later bulletins revise this figure)](https://www.stats.gov.sa/documents/20117/2435267/RPI+Q1+2025+EN.pdf/6385a45f-e30d-5744-0b2d-661512e15bec?t=1744621968371)
+- [GASTAT Real Estate Price Index Q2 2025](https://stats.gov.sa/documents/20117/2435267/RPI+Q2+2025+EN+(1).pdf/7f84a535-b9f7-9eb2-917d-a4c483096144?t=1754202887510)
+- [GASTAT Real Estate Price Index Q3 2025](https://stats.gov.sa/documents/20117/2435267/RPI+Q3+2025+EN.pdf/8ce33fb9-b5ce-8a8d-8b50-4ffaddd7b277)
+- [GASTAT Real Estate Price Index Q3 2026](https://stats.gov.sa/documents/20117/2435267/RPI+Q3+2026-EN.pdf/bb3d3d86-89c4-d57a-c6a0-c2f0995b6312?t=1792395027642)
+- [GASTAT Real Estate Price Index Q4 2024](https://stats.gov.sa/documents/20117/2435267/RPI_Q4_2024_EN.pdf_fixed_2507357/42b2b3dd-309c-91de-0117-89060f413782?version=1.0&t=1737031308603&download=true)
+- [GASTAT Real Estate Price Index Q4 2025 (GASTAT news release)](https://stats.gov.sa/en/w/news/157)
+- [GASTAT Real Estate Price Index Q4 2025 via secondary reproduction of bulletin](https://ent.news/2026/1/836.pdf)
+- [REGA regulatory provisions for landlord-tenant relationship in Riyadh](https://rega.gov.sa/en/media-center/news-announcements/in-line-with-hrh-crown-prince-s-directive-to-take-several-measures-to-achieve-balance-in-the-real-estate-sector-in-riyadh-approval-has-been-issued-for-regulatory-provisions-aimed-at-regulating-the-relationship-between-landlords-and-tenants)
+- [REGA: Ejar registers over 10 million rental contracts since launch](https://rega.gov.sa/en/media-center/news-announcements/ejar-registers-over-10-million-rental-contracts-since-launch/)
+- GASTAT Real Estate Price Index Q4 2024 — https://stats.gov.sa/documents/20117/2435267/RPI_Q4_2024_EN.pdf_fixed_2507357/42b2b3dd-309c-91de-0117-89060f413782?version=1.0&t=1737031308603&download=true (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT Real Estate Price Index Q1 2025 — https://www.stats.gov.sa/documents/20117/2435267/RPI+Q1+2025+EN.pdf/6385a45f-e30d-5744-0b2d-661512e15bec?t=1744621968371 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT Real Estate Price Index Q1 2025 (own-quarter bulletin; later bulletins revise this figure) — https://www.stats.gov.sa/documents/20117/2435267/RPI+Q1+2025+EN.pdf/6385a45f-e30d-5744-0b2d-661512e15bec?t=1744621968371 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT Real Estate Price Index Q2 2025 — https://stats.gov.sa/documents/20117/2435267/RPI+Q2+2025+EN+(1).pdf/7f84a535-b9f7-9eb2-917d-a4c483096144?t=1754202887510 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT Real Estate Price Index Q3 2025 — https://stats.gov.sa/documents/20117/2435267/RPI+Q3+2025+EN.pdf/8ce33fb9-b5ce-8a8d-8b50-4ffaddd7b277 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT Real Estate Price Index Q4 2025 (GASTAT news release) — https://stats.gov.sa/en/w/news/157 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT Real Estate Price Index Q4 2025 via secondary reproduction of bulletin — https://ent.news/2026/1/836.pdf (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT REPI Q1 2026 as reported in press — https://economymiddleeast.com/news/saudi-real-estate-prices-rise-1-3-percent-in-q2-as-may-business-revenues-climb-11-4-percent/ (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT REPI Q2 2026 as reported in press — https://www.arabnews.pk/node/2651585/business-economy (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT Real Estate Price Index Q3 2026 — https://stats.gov.sa/documents/20117/2435267/RPI+Q3+2026-EN.pdf/bb3d3d86-89c4-d57a-c6a0-c2f0995b6312?t=1792395027642 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT CPI November 2026 as reported in press — https://www.arabnews.com/business/saudi-inflation-and-wpi-story-3016508 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- REGA: Ejar registers over 10 million rental contracts since launch — https://rega.gov.sa/en/media-center/news-announcements/ejar-registers-over-10-million-rental-contracts-since-launch/ (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- REGA regulatory provisions for landlord-tenant relationship in Riyadh — https://rega.gov.sa/en/media-center/news-announcements/in-line-with-hrh-crown-prince-s-directive-to-take-several-measures-to-achieve-balance-in-the-real-estate-sector-in-riyadh-approval-has-been-issued-for-regulatory-provisions-aimed-at-regulating-the-relationship-between-landlords-and-tenants (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+
+## 06 — Saudi Private-Sector Workforce Composition & Saudization — Published Aggregates
+
+Every row carries its own `source_url`, `source_type` (primary/secondary) and
+`press_only` flag in the CSV. Press-only rows must be verified against the
+primary release before operational use.
+
+- [GASTAT Register-based Labour Market Statistics (GOSI records), tabulated by GLMM](https://gulfmigration.grc.net/saudi-arabia-population-employed-in-the-private-sector-by-nationality-saudi-non-saudi-and-sex-q1-2021-q1-2025/?print=print)
+- [GASTAT Register-based Labour Market Statistics (GOSI records), tabulated by GLMM](https://gulfmigration.grc.net/saudi-arabia-population-employed-in-the-private-sector-by-nationality-saudi-non-saudi-q2-2018-q2-2025/?print=print)
+- [GASTAT Register-based Labour Market Statistics, tabulated by GLMM (all-employment universe, not private sector only)](https://gulfmigration.grc.net/saudi-arabia-saudi-employed-population-by-occupation-category-q1-2021-q3-2025/?print=print)
+- [HRSD Minister statement at 2026 Budget Forum, as reported in press](https://www.argaam.com/en/article/articledetail/id/1863413)
+- [HRSD Minister statement, as reported in press](https://www.argaam.com/en/article/articledetail/id/1863413)
+- [HRSD Minister statement, as reported in press (four years before Dec 2025)](https://www.argaam.com/en/article/articledetail/id/1863413)
+- [HRSD key achievements for 2025 (ministry news release)](https://www.hrsd.gov.sa/en/media-center/news/%D8%A3%D8%A8%D8%B1%D8%B2-%D8%AC%D9%87%D9%88%D8%AF%D8%A7%D9%84%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%B9%D8%A7%D9%85-2025)
+- [Jadwa Saudi Labor Market Update June 2026](https://www.jadwa.com/sites/default/files/2026-06/Saudi%20labor%20market%20update%202025%20-%20Jun%202026%20-%20EN.pdf)
+- [Jadwa Saudi Labor Market Update June 2026 (citing official data)](https://www.jadwa.com/sites/default/files/2026-06/Saudi%20labor%20market%20update%202025%20-%20Jun%202026%20-%20EN.pdf)
+- [GASTAT Register-based Labour Market Statistics (GOSI records), tabulated by GLMM](https://gulfmigration.grc.net/saudi-arabia-population-employed-in-the-private-sector-by-nationality-saudi-non-saudi-and-sex-q1-2021-q1-2025/?print=print)
+- [GASTAT Register-based Labour Market Statistics (GOSI records), tabulated by GLMM](https://gulfmigration.grc.net/saudi-arabia-population-employed-in-the-private-sector-by-nationality-saudi-non-saudi-q2-2018-q2-2025/?print=print)
+- [GASTAT Register-based Labour Market Statistics, tabulated by GLMM (all-employment universe, not private sector only)](https://gulfmigration.grc.net/saudi-arabia-saudi-employed-population-by-occupation-category-q1-2021-q3-2025/?print=print)
+- [HRSD Minister statement at 2026 Budget Forum, as reported in press](https://www.argaam.com/en/article/articledetail/id/1863413)
+- [HRSD Minister statement, as reported in press](https://www.argaam.com/en/article/articledetail/id/1863413)
+- [HRSD Minister statement, as reported in press (four years before Dec 2025)](https://www.argaam.com/en/article/articledetail/id/1863413)
+- [HRSD key achievements for 2025 (ministry news release)](https://www.hrsd.gov.sa/en/media-center/news/%D8%A3%D8%A8%D8%B1%D8%B2-%D8%AC%D9%87%D9%88%D8%AF%D8%A7%D9%84%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%B9%D8%A7%D9%85-2025)
+- [Jadwa Saudi Labor Market Update June 2026](https://www.jadwa.com/sites/default/files/2026-06/Saudi%20labor%20market%20update%202025%20-%20Jun%202026%20-%20EN.pdf)
+- [Jadwa Saudi Labor Market Update June 2026 (citing official data)](https://www.jadwa.com/sites/default/files/2026-06/Saudi%20labor%20market%20update%202025%20-%20Jun%202026%20-%20EN.pdf)
+- GASTAT Register-based Labour Market Statistics (GOSI records), tabulated by GLMM — https://gulfmigration.grc.net/saudi-arabia-population-employed-in-the-private-sector-by-nationality-saudi-non-saudi-q2-2018-q2-2025/?print=print (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT Register-based Labour Market Statistics (GOSI records), tabulated by GLMM — https://gulfmigration.grc.net/saudi-arabia-population-employed-in-the-private-sector-by-nationality-saudi-non-saudi-and-sex-q1-2021-q1-2025/?print=print (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT Register-based Labour Market Statistics, tabulated by GLMM (all-employment universe, not private sector only) — https://gulfmigration.grc.net/saudi-arabia-saudi-employed-population-by-occupation-category-q1-2021-q3-2025/?print=print (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- HRSD key achievements for 2025 (ministry news release) — https://www.hrsd.gov.sa/en/media-center/news/%D8%A3%D8%A8%D8%B1%D8%B2-%D8%AC%D9%87%D9%88%D8%AF%D8%A7%D9%84%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%B9%D8%A7%D9%85-2025 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- Jadwa Saudi Labor Market Update June 2026 (citing official data) — https://www.jadwa.com/sites/default/files/2026-06/Saudi%20labor%20market%20update%202025%20-%20Jun%202026%20-%20EN.pdf (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- Jadwa Saudi Labor Market Update June 2026 — https://www.jadwa.com/sites/default/files/2026-06/Saudi%20labor%20market%20update%202025%20-%20Jun%202026%20-%20EN.pdf (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- HRSD Minister statement at 2026 Budget Forum, as reported in press — https://www.argaam.com/en/article/articledetail/id/1863413 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- HRSD Minister statement, as reported in press (four years before Dec 2025) — https://www.argaam.com/en/article/articledetail/id/1863413 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- HRSD Minister statement, as reported in press — https://www.argaam.com/en/article/articledetail/id/1863413 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+
+## 07 — Saudi Food Loss & Waste and Restaurant Activity — Published Aggregates
+
+Every row carries its own `source_url`, `source_type` (primary/secondary) and
+`press_only` flag in the CSV. Press-only rows must be verified against the
+primary release before operational use.
+
+- [GASTAT Food Security Statistics 2025, via SPA release](https://www.spa.gov.sa/en/N2751913)
+- [GASTAT Structural Business Statistics 2025, via secondary summary](https://www.qoyod.com/en/reports/saudi-structural-business-statistics/)
+- [GFSA field study cited in peer-reviewed article](https://link.springer.com/article/10.1007/s43621-025-02040-9)
+- [GFSA field study cited in peer-reviewed article (105+78=183; published total 184, rounding)](https://link.springer.com/article/10.1007/s43621-025-02040-9)
+- [National Program to Reduce Food Loss and Waste, cited in study](https://www.thefreelibrary.com/Quantifying+Food+Loss+and+Waste+in+Saudi+Arabia.-a0811449331)
+- [Quantifying Food Loss and Waste in Saudi Arabia (MEWA/SAGO-funded study)](https://www.thefreelibrary.com/Quantifying+Food+Loss+and+Waste+in+Saudi+Arabia.-a0811449331)
+- [SAGO field study as reported in press](https://gulfnews.com/world/gulf/saudi/saudi-arabia-accounts-for-50-of-global-food-waste-united-nations-data-shows-1.100413238)
+- [SAMA weekly POS data as reported in press (card payments only)](https://www.argaam.com/en/article/articledetail/id/1903249)
+- [SAMA weekly POS data as reported in press (card payments only)](https://www.argaam.com/en/article/articledetail/id/1959834)
+- [UNEP Food Waste Index Report 2024, via secondary table](https://arccjournals.com/blogs/guest-post/food-waste-in-the-gcc)
+- [GASTAT Food Security Statistics 2025, via SPA release](https://www.spa.gov.sa/en/N2751913)
+- [GASTAT Structural Business Statistics 2025, via secondary summary](https://www.qoyod.com/en/reports/saudi-structural-business-statistics/)
+- [GFSA field study cited in peer-reviewed article](https://link.springer.com/article/10.1007/s43621-025-02040-9)
+- [GFSA field study cited in peer-reviewed article (105+78=183; published total 184, rounding)](https://link.springer.com/article/10.1007/s43621-025-02040-9)
+- [National Program to Reduce Food Loss and Waste, cited in study](https://www.thefreelibrary.com/Quantifying+Food+Loss+and+Waste+in+Saudi+Arabia.-a0811449331)
+- [Quantifying Food Loss and Waste in Saudi Arabia (MEWA/SAGO-funded study)](https://www.thefreelibrary.com/Quantifying+Food+Loss+and+Waste+in+Saudi+Arabia.-a0811449331)
+- [SAGO field study as reported in press](https://gulfnews.com/world/gulf/saudi/saudi-arabia-accounts-for-50-of-global-food-waste-united-nations-data-shows-1.100413238)
+- [SAMA weekly POS data as reported in press (card payments only)](https://www.argaam.com/en/article/articledetail/id/1903249)
+- [SAMA weekly POS data as reported in press (card payments only)](https://www.argaam.com/en/article/articledetail/id/1959834)
+- [UNEP Food Waste Index Report 2024, via secondary table](https://arccjournals.com/blogs/guest-post/food-waste-in-the-gcc)
+- GASTAT Food Security Statistics 2025, via SPA release — https://www.spa.gov.sa/en/N2751913 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- SAGO field study as reported in press — https://gulfnews.com/world/gulf/saudi/saudi-arabia-accounts-for-50-of-global-food-waste-united-nations-data-shows-1.100413238 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- Quantifying Food Loss and Waste in Saudi Arabia (MEWA/SAGO-funded study) — https://www.thefreelibrary.com/Quantifying+Food+Loss+and+Waste+in+Saudi+Arabia.-a0811449331 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GFSA field study cited in peer-reviewed article — https://link.springer.com/article/10.1007/s43621-025-02040-9 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GFSA field study cited in peer-reviewed article (105+78=183; published total 184, rounding) — https://link.springer.com/article/10.1007/s43621-025-02040-9 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- National Program to Reduce Food Loss and Waste, cited in study — https://www.thefreelibrary.com/Quantifying+Food+Loss+and+Waste+in+Saudi+Arabia.-a0811449331 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- UNEP Food Waste Index Report 2024, via secondary table — https://arccjournals.com/blogs/guest-post/food-waste-in-the-gcc (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- SAMA weekly POS data as reported in press (card payments only) — https://www.argaam.com/en/article/articledetail/id/1959834 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- SAMA weekly POS data as reported in press (card payments only) — https://www.argaam.com/en/article/articledetail/id/1903249 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT Structural Business Statistics 2025, via secondary summary — https://www.qoyod.com/en/reports/saudi-structural-business-statistics/ (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+
+## 08 — Saudi Water Losses (NRW) & Supply — Published Aggregates Monitor
+
+Every row carries its own `source_url`, `source_type` (primary/secondary) and
+`press_only` flag in the CSV. Press-only rows must be verified against the
+primary release before operational use.
+
+- [ANB Capital Saudi Utilities Sector report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [ANB Capital estimate in Saudi Utilities Sector report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [GASTAT Water Accounts 2023, via secondary summary](https://menawaterreview.com/countries/saudi-arabia)
+- [KAPSARC estimate via OFW Intelligence summary](https://ourfuturewaterintelligence.com/reports/water-security-and-supply-outlook-in-saudi-arabia)
+- [MEWA Statistical Book via secondary summary](https://ourfuturewaterintelligence.com/news/national-water-company-network-building-slows)
+- [MEWA figure cited in ANB Capital report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [MEWA tables via secondary summary](https://ourfuturewaterintelligence.com/news/national-water-company-desalinated-share-urban-supply)
+- [MEWA/NWC statistics via secondary summary](https://ourfuturewaterintelligence.com/news/national-water-company-desalinated-share-urban-supply)
+- [NWC 2030 target cited in ANB Capital report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [NWC figure cited in ANB Capital Saudi Utilities Sector report (Nov 2026)](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [NWC figure cited in ANB Capital report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [NWC figure via secondary summary](https://ourfuturewaterintelligence.com/reports/national-water-company-utility-intelligence-profile-executive-summary)
+- [OFW Intelligence summary of official figures](https://ourfuturewaterintelligence.com/reports/water-security-and-supply-outlook-in-saudi-arabia)
+- [OFW Intelligence summary of programme target](https://ourfuturewaterintelligence.com/reports/water-security-and-supply-outlook-in-saudi-arabia)
+- [Saudi Water Authority figure cited in ANB Capital report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [Strategy& Middle East estimate](https://www.strategyand.pwc.com/m1/en/industries/telecommunications/the-cognitive-water-ecosystem.html)
+- [Strategy& Middle East, citing national target](https://www.strategyand.pwc.com/m1/en/industries/telecommunications/the-cognitive-water-ecosystem.html)
+- [UN SDG indicator 6.4.2 via OFW Intelligence summary](https://ourfuturewaterintelligence.com/reports/water-security-and-supply-outlook-in-saudi-arabia)
+- [ANB Capital Saudi Utilities Sector report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [ANB Capital estimate in Saudi Utilities Sector report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [GASTAT Water Accounts 2023, via secondary summary](https://menawaterreview.com/countries/saudi-arabia)
+- [KAPSARC estimate via OFW Intelligence summary](https://ourfuturewaterintelligence.com/reports/water-security-and-supply-outlook-in-saudi-arabia)
+- [MEWA Statistical Book via secondary summary](https://ourfuturewaterintelligence.com/news/national-water-company-network-building-slows)
+- [MEWA figure cited in ANB Capital report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [MEWA tables via secondary summary](https://ourfuturewaterintelligence.com/news/national-water-company-desalinated-share-urban-supply)
+- [MEWA/NWC statistics via secondary summary](https://ourfuturewaterintelligence.com/news/national-water-company-desalinated-share-urban-supply)
+- [NWC 2030 target cited in ANB Capital report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [NWC figure cited in ANB Capital Saudi Utilities Sector report (Nov 2026)](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [NWC figure cited in ANB Capital report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [NWC figure via secondary summary](https://ourfuturewaterintelligence.com/reports/national-water-company-utility-intelligence-profile-executive-summary)
+- [OFW Intelligence summary of official figures](https://ourfuturewaterintelligence.com/reports/water-security-and-supply-outlook-in-saudi-arabia)
+- [OFW Intelligence summary of programme target](https://ourfuturewaterintelligence.com/reports/water-security-and-supply-outlook-in-saudi-arabia)
+- [Saudi Water Authority figure cited in ANB Capital report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [Strategy& Middle East estimate](https://www.strategyand.pwc.com/m1/en/industries/telecommunications/the-cognitive-water-ecosystem.html)
+- [Strategy& Middle East, citing national target](https://www.strategyand.pwc.com/m1/en/industries/telecommunications/the-cognitive-water-ecosystem.html)
+- [UN SDG indicator 6.4.2 via OFW Intelligence summary](https://ourfuturewaterintelligence.com/reports/water-security-and-supply-outlook-in-saudi-arabia)
+- NWC figure cited in ANB Capital Saudi Utilities Sector report (Nov 2026) — https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- NWC 2030 target cited in ANB Capital report — https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- NWC figure cited in ANB Capital report — https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- Saudi Water Authority figure cited in ANB Capital report — https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- MEWA figure cited in ANB Capital report — https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- ANB Capital Saudi Utilities Sector report — https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- ANB Capital estimate in Saudi Utilities Sector report — https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- OFW Intelligence summary of official figures — https://ourfuturewaterintelligence.com/reports/water-security-and-supply-outlook-in-saudi-arabia (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- OFW Intelligence summary of programme target — https://ourfuturewaterintelligence.com/reports/water-security-and-supply-outlook-in-saudi-arabia (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- Strategy& Middle East estimate — https://www.strategyand.pwc.com/m1/en/industries/telecommunications/the-cognitive-water-ecosystem.html (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- Strategy& Middle East, citing national target — https://www.strategyand.pwc.com/m1/en/industries/telecommunications/the-cognitive-water-ecosystem.html (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT Water Accounts 2023, via secondary summary — https://menawaterreview.com/countries/saudi-arabia (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- UN SDG indicator 6.4.2 via OFW Intelligence summary — https://ourfuturewaterintelligence.com/reports/water-security-and-supply-outlook-in-saudi-arabia (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- MEWA/NWC statistics via secondary summary — https://ourfuturewaterintelligence.com/news/national-water-company-desalinated-share-urban-supply (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- MEWA tables via secondary summary — https://ourfuturewaterintelligence.com/news/national-water-company-desalinated-share-urban-supply (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- MEWA Statistical Book via secondary summary — https://ourfuturewaterintelligence.com/news/national-water-company-network-building-slows (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- NWC figure via secondary summary — https://ourfuturewaterintelligence.com/reports/national-water-company-utility-intelligence-profile-executive-summary (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- KAPSARC estimate via OFW Intelligence summary — https://ourfuturewaterintelligence.com/reports/water-security-and-supply-outlook-in-saudi-arabia (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
 
 ## 09 — Saudi Ports Throughput Monitor: Gateway Strength, Transshipment Risk
 
-- Mawani 2023 annual release via Hellenic Shipping News / Maritime Gateway
-- Mawani 2024 annual release via SPA / Argaam, 15 Jan 2025
-- Mawani 2025 annual release via Argaam / Container News, 17 Jan 2026
-- Mawani monthly releases via Robban Assafina (May/Aug/Sep/Oct 2025), Arab News
-  (Jan 2026), Borsat Al Khaleej (Feb 2026), and the Riyadh Cargo data-desk
-  compilation of Mawani monthly releases (remaining 2025 months)
-- Jeddah port anchors: Lloyd's List One Hundred Ports 2026 via GCC Freight guide
-- Dammam 2025 anchor: GASTAT-based reporting via Dantful port ranking
-  (secondary — re-verify against Mawani/GASTAT primary release)
-- Capacity: RSGT company profile; DP World/Mawani expansion reporting;
-  Saudi Global Ports release, 24 Nov 2025
+- Mawani 2023 annual release via Hellenic Shipping News — https://www.hellenicshippingnews.com/saudi-ports-authority-mawani-announced-a-12-07-increase-in-container-handling-across-the-ports-under-its-management-in-2023/ (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
+- Mawani 2024 annual release via Saudi Press Agency (15 Jan 2025); component sum 7,521,306 vs SPA-printed total 7,521,085 flagged — https://www.spa.gov.sa/en/N2243447 (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
+- Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani Feb 2024 release via Hellenic Shipping News — components exceed total by 40,000; flagged) — https://riyadhcargo.com/saudi-cargo-data (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
+- Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani Apr 2024 release via SPA / KSA.com) — https://riyadhcargo.com/saudi-cargo-data (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
+- Mawani Dec figures in 2025 annual release via Container News — https://container-news.com/mawani-reports-10-58-growth-in-container-throughput-in-2025/ (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
+- Mawani 2025 annual release via Container News / Argaam (Jan 2026) — https://container-news.com/mawani-reports-10-58-growth-in-container-throughput-in-2025/ (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
+- Mawani monthly release via Saudi Press Agency (12 Feb 2026) — https://www.spa.gov.sa/en/N2510877 (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
+- Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani monthly releases compiled by Riyadh Cargo data desk) — https://riyadhcargo.com/saudi-cargo-data (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
+- Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani Mar 2025 splits via Arab News Mar 2026 release comparison) — https://riyadhcargo.com/saudi-cargo-data (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
+- Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani May 2025 release via Robban Assafina) — https://riyadhcargo.com/saudi-cargo-data (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
+- Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani Aug 2025 release via Robban Assafina) — https://riyadhcargo.com/saudi-cargo-data (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
+- Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani Sep 2025 release via Robban Assafina) — https://riyadhcargo.com/saudi-cargo-data (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
+- Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani Oct 2025 release via Robban Assafina — exports as printed leave 128,515 residual; flagged) — https://riyadhcargo.com/saudi-cargo-data (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
+- Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani Feb 2026 release via Borsat Al Khaleej) — https://riyadhcargo.com/saudi-cargo-data (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
 
-Secondary reporting of official releases throughout: re-verify against
-Mawani/SPA primary releases before operational or investment use.
-- Mawani 2023 annual release via Hellenic Shipping News / Maritime Gateway (retrieved 2026-12-20)  
-  _in published_annual_mawani.csv_
-- Mawani 2024 annual release via SPA / Argaam (15 Jan 2025) (retrieved 2026-12-20)  
-  _in published_annual_mawani.csv_
-- Mawani 2025 annual release via Argaam / Container News (17 Jan 2026) (retrieved 2026-12-20)  
-  _in published_annual_mawani.csv_
-- RSGT company profile (retrieved 2026-12-20)  
-  _in published_capacity.csv_
-- DP World / Mawani expansion reporting 2025 (retrieved 2026-12-20)  
-  _in published_capacity.csv_
-- Saudi Global Ports release, 24 Nov 2025 (retrieved 2026-12-20)  
-  _in published_capacity.csv_
-- Mawani Feb 2024 release via Hellenic Shipping News — components exceed total by 40,000; flagged (retrieved 2026-12-20)  
-  _in published_monthly_mawani.csv_
-- Mawani Apr 2024 release via SPA / KSA.com (retrieved 2026-12-20)  
-  _in published_monthly_mawani.csv_
-- Mawani Dec 2024 in 2025 annual release via Container News (retrieved 2026-12-20)  
-  _in published_monthly_mawani.csv_
-- Mawani monthly releases compiled by Riyadh Cargo data desk (retrieved 2026-12-20)  
-  _in published_monthly_mawani.csv_
-- Mawani Mar 2025 splits via Arab News Mar 2026 release comparison (retrieved 2026-12-20)  
-  _in published_monthly_mawani.csv_
-- Mawani May 2025 release via Robban Assafina (retrieved 2026-12-20)  
-  _in published_monthly_mawani.csv_
-- Mawani Aug 2025 release via Robban Assafina (retrieved 2026-12-20)  
-  _in published_monthly_mawani.csv_
-- Mawani Sep 2025 release via Robban Assafina (retrieved 2026-12-20)  
-  _in published_monthly_mawani.csv_
-- Mawani Oct 2025 release via Robban Assafina — exports as printed leave 128,515 residual; flagged (retrieved 2026-12-20)  
-  _in published_monthly_mawani.csv_
-- Mawani Dec 2025 in annual release via Container News (retrieved 2026-12-20)  
-  _in published_monthly_mawani.csv_
-- Mawani Jan 2026 release via Arab News (retrieved 2026-12-20)  
-  _in published_monthly_mawani.csv_
-- Mawani Feb 2026 release via Borsat Al Khaleej (retrieved 2026-12-20)  
-  _in published_monthly_mawani.csv_
-- Lloyd's List One Hundred Ports 2026 via GCC Freight guide (retrieved 2026-12-20)  
-  _in published_port_anchors.csv_
-- GASTAT-based reporting via Dantful port ranking (retrieved 2026-12-20)  
-  _in published_port_anchors.csv_
-
-## 10 — Hajj & Umrah Peak-Capacity Planning
+## 10 — Hajj & Umrah Peak Capacity: Published Counts vs the 2030 Target
 
 - GASTAT Hajj statistics (via secondary summary) — https://en.annahar.com/en/313049/hajj-from-a-thousand-to-18-million-how-did-saudi-arabia-regain-the-largest-human-gathering (retrieved 2026-12-20)  
-  _in published_aggregates.csv_
-- GASTAT Hajj Statistics Publication 2025 — https://www.stats.gov.sa/documents/d/guest/hajj-report-1446h-en (retrieved 2026-12-20)  
-  _in published_aggregates.csv_
-- GASTAT via Arab News reporting (secondary) — https://wadanago.com/blog/hajj-2026-1447-in-numbers-pilgrim-statistics (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 - Pilgrim Experience Program figures via Qoyod report (secondary) — https://www.qoyod.com/wp-content/uploads/2026/06/serving-pilgrims-vision-2030-qoyod-en.pdf (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 - GASTAT via Qoyod report (secondary) — https://www.qoyod.com/wp-content/uploads/2026/06/serving-pilgrims-vision-2030-qoyod-en.pdf (retrieved 2026-12-20)  
   _in published_aggregates.csv_
-- Vision 2030 / Pilgrim Experience Program target — https://www.qoyod.com/wp-content/uploads/2026/06/serving-pilgrims-vision-2030-qoyod-en.pdf (retrieved 2026-12-20)  
+- GASTAT Hajj Statistics Publication 2025 — https://www.stats.gov.sa/documents/d/guest/hajj-report-1446h-en (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
+- GASTAT via Arab News reporting (secondary) — https://wadanago.com/blog/hajj-2026-1447-in-numbers-pilgrim-statistics (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 - Saudi Press Agency — https://www.spa.gov.sa/en/N2584378 (retrieved 2026-12-20)  
   _in published_aggregates.csv_
+- Vision 2030 / Pilgrim Experience Program target — https://www.qoyod.com/wp-content/uploads/2026/06/serving-pilgrims-vision-2030-qoyod-en.pdf (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
 
-## 11 — Solar Panel Cleaning Optimisation
+## 11 — Solar Cleaning Risk: Real Weather, Published Soiling Evidence
 
-- NASA POWER Daily API (public, no key), parameters `ALLSKY_SFC_SW_DWN, T2M, T2M_MAX, WS10M, RH2M, PRECTOTCORR`, retrieved 2026-12-20: https://power.larc.nasa.gov/docs/services/api/ (exact request URLs in `data/nasa_power_daily_real.csv`)
-- Sakaka 300 MW soiling losses ~5–20% and optimal mechanised intervals ~15 d arid / ~18 d annual: https://iopscience.iop.org/article/10.1088/2631-8695/ae7d96
-- Al Garni (2022), soiling in Saudi Arabia, *Energies* 15, 8033: https://doi.org/10.3390/en15218033
+- Stenchikov et al. (2023) KAUST dust soiling/dimming study, Arabian Peninsula (peer-reviewed) — https://repository.kaust.edu.sa/server/api/core/bitstreams/a3cf48c1-a662-458a-a7a1-1d03d28bd111/content (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- Sakaka 300 MW soiling/cleaning study, IOP (peer-reviewed) — https://iopscience.iop.org/article/10.1088/2631-8695/ae7d96 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- IRENA Renewable Energy Statistics 2026 (IRENASTAT) via progrss (secondary) — https://progrss.com/p/437-saudi-overtook-uae-gulf-solar?t=new-routes (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- Al Garni (2022) Energies 15, 8033 review (peer-reviewed) — https://doi.org/10.3390/en15218033 (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
+- GASTAT Renewable Energy Statistics via Qoyod report (secondary) — https://www.qoyod.com/wp-content/uploads/2026/09/qoyod-saudi-renewable-energy-en.pdf (retrieved 2026-12-22)  
+  _in published_aggregates.csv_
 
-## 12 — Hotel RevPAR and New Supply Absorption
+## 12 — Hotel RevPAR & New Supply: Published Occupancy, ADR and Pipeline
 
-- GASTAT, Tourism Establishments Statistics Q4 2025: https://stats.gov.sa/documents/20117/2435281/Tourism+Establishments+Statistics+Q4+of+2025+EN.pdf/08283ea6-b020-e20e-a0c8-e8b6c0539eaf?t=1775958820923
-- DataSaudi tourism sector page: https://datasaudi.sa/en/sector/tourism
-- Knight Frank, The Saudi Report hospitality release (11 Feb 2026): https://www.knightfrank.ae/newsroom/article/2026/2/the-saudi-report-part-2-hospitality
-- JLL 2025 city data via Hotelier Middle East (secondary): https://dev.hoteliermiddleeast.com/saudi-arabia/what-2025-data-says-about-western-saudi-hotel-performance
-- AJ&Co. analysis of Ministry of Tourism 2025 data (secondary): https://ajcosa.com/project/the-hospitality-sector-in-the-saudi-market/
 - GASTAT Tourism Establishments Statistics Q4 2025 — https://stats.gov.sa/documents/20117/2435281/Tourism+Establishments+Statistics+Q4+of+2025+EN.pdf/08283ea6-b020-e20e-a0c8-e8b6c0539eaf?t=1775958820923 (retrieved 2026-12-20)  
   _in published_aggregates.csv_
-- DataSaudi tourism sector page — https://datasaudi.sa/en/sector/tourism (retrieved 2026-12-20)  
+- AJ&Co. analysis of Ministry of Tourism 2025 data — https://ajcosa.com/project/the-hospitality-sector-in-the-saudi-market/ (retrieved 2026-12-20)  
   _in published_aggregates.csv_
-- Knight Frank The Saudi Report (hospitality release 2026-02-11) — https://www.knightfrank.ae/newsroom/article/2026/2/the-saudi-report-part-2-hospitality (retrieved 2026-12-20)  
+- Ministry of Tourism figures via Hotelier Middle East — https://dev.hoteliermiddleeast.com/saudi-arabia/what-2025-data-says-about-western-saudi-hotel-performance (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
+- DataSaudi tourism sector page — https://datasaudi.sa/en/sector/tourism (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 - JLL 2025 data via Hotelier Middle East — https://dev.hoteliermiddleeast.com/saudi-arabia/what-2025-data-says-about-western-saudi-hotel-performance (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 - JLL / Ministry of Tourism via Hotelier Middle East — https://dev.hoteliermiddleeast.com/saudi-arabia/what-2025-data-says-about-western-saudi-hotel-performance (retrieved 2026-12-20)  
   _in published_aggregates.csv_
-- Ministry of Tourism figures via Hotelier Middle East — https://dev.hoteliermiddleeast.com/saudi-arabia/what-2025-data-says-about-western-saudi-hotel-performance (retrieved 2026-12-20)  
+- Licensing figures via Hotelier Middle East — https://dev.hoteliermiddleeast.com/saudi-arabia/what-2025-data-says-about-western-saudi-hotel-performance (retrieved 2026-12-20)  
+  _in published_aggregates.csv_
+- Knight Frank The Saudi Report (hospitality release 2026-02-11) — https://www.knightfrank.ae/newsroom/article/2026/2/the-saudi-report-part-2-hospitality (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 - Industry pipeline data via Hotelier Middle East — https://dev.hoteliermiddleeast.com/saudi-arabia/what-2025-data-says-about-western-saudi-hotel-performance (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 - Pipeline data via Hotelier Middle East — https://dev.hoteliermiddleeast.com/saudi-arabia/what-2025-data-says-about-western-saudi-hotel-performance (retrieved 2026-12-20)  
   _in published_aggregates.csv_
-- Licensing figures via Hotelier Middle East — https://dev.hoteliermiddleeast.com/saudi-arabia/what-2025-data-says-about-western-saudi-hotel-performance (retrieved 2026-12-20)  
-  _in published_aggregates.csv_
-- AJ&Co. analysis of Ministry of Tourism 2025 data — https://ajcosa.com/project/the-hospitality-sector-in-the-saudi-market/ (retrieved 2026-12-20)  
-  _in published_aggregates.csv_
 
-## 13 — Motor Claims Settlement Clock
+## 13 — Saudi Motor Insurance: Premiums, Claims and the Settlement Clock
 
-- Insurance Authority, *The Saudi Insurance Market Report 2025* (July 2026): https://www.ia.gov.sa/SectorReports/The%20Saudi%20Insurance%20Market%20Report%202025.pdf
-- Insurance Authority, *Saudi Arabia Insurance Market Pulse Q1 2026* (September 2026): https://www.ia.gov.sa/SectorReports/Quarterly%20Insurance%20Sector%20Report%20for%201st%20Quarter%202026.pdf
-- SAMA, announcement on procedures for settlement of compulsory motor insurance claims for individuals: https://www.sama.gov.sa/en-us/mediacenter/news/pages/news01122016.aspx
-- Unified Compulsory Motor Insurance Policy settlement periods via legal summary (secondary, flagged): https://hindlaws.com/en/blog/saudi-insurance-claim-file-denial-notice-deadlines.html
-- Najm case volumes via Atlas Magazine reporting of Najm CEO statement (secondary, flagged): https://www.atlas-mag.net/en/articles/traffic-accidents-surge-saudi-roads-2025
 - Insurance Authority The Saudi Insurance Market Report 2025 p.19 — https://www.ia.gov.sa/SectorReports/The%20Saudi%20Insurance%20Market%20Report%202025.pdf (retrieved 2026-12-20)  
   _in published_aggregates.csv_
-- Insurance Authority The Saudi Insurance Market Report 2025 p.19-20 — https://www.ia.gov.sa/SectorReports/The%20Saudi%20Insurance%20Report%202025.pdf (retrieved 2026-12-20)  
+- Insurance Authority The Saudi Insurance Market Report 2025 p.19-20 — https://www.ia.gov.sa/SectorReports/The%20Saudi%20Insurance%20Market%20Report%202025.pdf (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 - Insurance Authority The Saudi Insurance Market Report 2025 p.19 chart — https://www.ia.gov.sa/SectorReports/The%20Saudi%20Insurance%20Market%20Report%202025.pdf (retrieved 2026-12-20)  
   _in published_aggregates.csv_
@@ -194,7 +426,7 @@ Mawani/SPA primary releases before operational or investment use.
 - Atlas Magazine reporting Najm Insurance Services CEO statement — https://www.atlas-mag.net/en/articles/traffic-accidents-surge-saudi-roads-2025 (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 
-## 14 — Transformer Summer Overload Risk
+## 14 — Saudi Grid Peak, Transformer Fleet and Summer Heat
 
 - Saudi Electricity Company FY2024 earnings release 6 Mar 2025 — https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx (retrieved 2026-12-20)  
   _in published_aggregates.csv_

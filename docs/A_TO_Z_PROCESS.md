@@ -1,5 +1,8 @@
 # The A-to-Z Data Analysis Process
 
+> **2026-12-22 rebuild:** all 16 projects now use real Saudi public data only, no simulated layer. Where microdata is not public, scope is reframed to published aggregates. The simulated-data guidance below is retained as historical method notes and no longer describes the portfolio.
+
+
 The method used in every project in this repository. Each step answers one question, produces one artefact, and has a quality check before moving on.
 
 ```

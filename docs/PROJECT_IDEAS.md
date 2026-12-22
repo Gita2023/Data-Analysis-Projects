@@ -1,5 +1,8 @@
 # Project Ideas — next-project: All Saudi Economic Sectors
 
+> **2026-12-22 rebuild:** the 16 built projects use real public data only, no simulated layer. Ideas below are historical research.
+
+
 Research for Mohamed Sameer's next data-analytics portfolio projects, beyond the six completed Phase 1 projects (construction delay/cost, auto-parts pricing, Ramadan retail forecasting, last-mile delivery, real-estate monitor, workforce/Saudization).
 
 **Format rule for every idea:** real Saudi business problem → Python A-to-Z analysis with statistics → standalone HTML dashboard → ranked recommendations. Data is real open data with sources, or clearly labelled simulated data calibrated to published aggregates. Never a real company's internal data, never invented results.

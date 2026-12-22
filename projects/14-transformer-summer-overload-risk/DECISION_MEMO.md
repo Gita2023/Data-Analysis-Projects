@@ -1,15 +1,11 @@
-# Decision memo — Transformer Summer Overload Risk
+# Decision memo — Saudi Grid Peak, Transformer Fleet and Summer Heat
 
-**Problem.** See the framing in [README.md](README.md).
+**Problem.** Summer overload is decided at individual transformers, but public data only shows system scale, fleet totals and weather. This memo states what can and cannot be decided from public evidence.
 
-**Finding.** Simulated units overloaded at least once in summer rose from 4.6% (2023) to 16.2% (2025); the hottest decile caused 92.0% of thermal ageing.
+**Data basis.** Fully real data, no simulated layer. 42 aggregate rows (28 primary SEC/GASTAT, 14 secondary and press-only), one source URL plus `source_type` and `press_only` flags on every row, plus 3,288 real NASA POWER daily temperature rows for Riyadh, Jeddah and Dammam (2023–2025). The previous simulated fleet was deleted and none of its overload, ageing or failure numbers should be quoted.
 
-**Data basis.** Mixed: published aggregates + real NASA POWER temperature + simulated fleet. Simulated layers are labelled simulated and are never presented as a real company's data; published aggregates are sourced per row in `data/`.
+**Finding.** Peak load 74.8 GW in 2024 (+5.8%, primary) and a press-only-reported 77.1 GW in 2025 (+3% reported). Fleet expanded about 8% in 2024 to 697,068 transformers / 378,624 MVA (primary). Extreme-heat exposure concentrates in Riyadh (92 days ≥45°C in 2023–2025 vs 18 Dammam, 11 Jeddah; NASA POWER reanalysis).
 
-**Recommendation.** Rank units before June on last-summer loading, ageing and customers affected; uprate the chronic tail, transfer load where topology allows, inspect for failure risk.
+**Decision.** Use this project for capacity context and heat-exposure screening only. Asset ranking, uprating and load-transfer decisions require operator smart-meter and feeder data. Press-only reporting indicates that monitoring already exists at fleet scale; verify it in a primary release, then judge the decision workflow built on it.
 
-**Sensitivity.** Read the scenario table carefully: targeted inspection 'avoids' 1.02 expected failures for SAR 325k only because the generator assumes inspection cuts failure risk by 30% — that effect is assumed, not measured. The combined programme (SAR 3.31M/year plus SAR 2.66M capex) avoids a similar 1.01 expected failures but also cuts overloaded units from 100 to 27, which inspection does not. Overload-reduction measures barely move expected failures in this generator because failures are driven mainly by age/inspection hazard, not loading alone. Treat inspection as a reliability lever whose value depends entirely on the assumed risk reduction, and capacity measures as the overload lever.
-
-**Evidence.** [Live dashboard](https://gita2023.github.io/Data-Analysis-Projects/projects/14-transformer-summer-overload-risk/dashboard/) · [Full README](README.md) · [Arabic summary](README_AR.md) · [results.json](reports/results.json) · headline figure: `reports/figures/thermal_ageing.svg`
-
-**Before acting on real operations:** replace simulated layers with the organisation's own data, refit, and re-check the sensitivity note above. Scenario riyal figures are arithmetic under stated assumptions, not guaranteed savings.
+**Before acting externally:** re-verify every 2025 and smart-meter figure (all press-only) against primary Saudi Energy releases. Do not quote a unit overload rate, a failure forecast, or a single peak forecast from this project — none is supported by the published rows.

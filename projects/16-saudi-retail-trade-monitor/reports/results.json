@@ -13,6 +13,7 @@
     "rows": 61,
     "primary_rows": 48,
     "secondary_rows": 13,
+    "press_only_rows": 0,
     "general_revenue_yoy_first": 13.5,
     "general_revenue_yoy_last": 4.0,
     "general_revenue_yoy_min": 3.2,

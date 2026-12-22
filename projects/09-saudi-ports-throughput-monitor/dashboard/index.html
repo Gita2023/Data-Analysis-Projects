@@ -1,180 +1,146 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saudi Ports Throughput Monitor — ORMITA Analytics Lab</title>
-<style>
-:root{--bg:#0b1c2c;--surface:#12293f;--text:#f1f5f9;--muted:#a8bdd1;--accent:#2dd4bf;--accent2:#38bdf8;--warn:#fbbf24;--bad:#f87171;--border:#274b6d;--radius:14px}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:24px}
-.wrap{max-width:1150px;margin:0 auto}h1{font-size:1.65rem;margin-bottom:6px}
-.subtitle{color:var(--muted);max-width:92ch}
-.badge{display:inline-block;background:#3a2a08;border:1px solid var(--warn);color:var(--warn);border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:600;margin-top:12px}
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saudi Ports Throughput Monitor: Gateway Strength, Transshipment Risk</title><style>
+:root{--bg:#0b1c2c;--surface:#12293f;--text:#f1f5f9;--muted:#a8bdd1;--accent:#2dd4bf;--border:#274b6d;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:24px}
+.wrap{max-width:1150px;margin:0 auto}h1{font-size:1.6rem;margin-bottom:6px}.subtitle{color:var(--muted);max-width:92ch}
+.badge{display:inline-block;background:#06281f;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:600;margin-top:12px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin:18px 0}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
-.kpi-label{color:var(--muted);font-size:.85rem}.kpi-value{font-size:1.55rem;font-weight:700;margin:4px 0}
-.kpi-note{font-size:.85rem;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-bottom:14px}
-h2{font-size:1.08rem;margin-bottom:10px}.takeaway{color:var(--accent);font-size:.93rem;margin-top:10px}
-table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--border)}
-th{color:var(--muted)}.wide{margin-bottom:14px}ul{margin-left:20px}li{margin-bottom:6px}
-.pain{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:14px}
-.pain .card h2{color:var(--accent2)}
-footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
-@media(max-width:560px){body{padding:14px}h1{font-size:1.32rem}}
-</style></head><body><div class="wrap">
-<header><h1>Saudi Ports Throughput Monitor: Gateway Strength, Transshipment Risk</h1>
-<p class="subtitle">Operations question: Mawani container volumes recovered in 2025 — but how much of that growth is durable Saudi import/export (gateway) cargo, and how much is volatile transshipment that carrier network decisions can move? Published Mawani aggregates 2022–2025, monthly releases, and a clearly labelled simulated port-level operational layer calibrated to the published totals.</p>
-<span class="badge">Published Mawani aggregates + labelled simulated port-month layer · Scenarios state their assumptions</span></header>
-<section class="kpis" id="kpis"></section>
-<section class="grid">
-<div class="card"><h2>Total TEU by year (millions, published)</h2><svg id="annualChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway" id="annualTake"></p></div>
-<div class="card"><h2>Transshipment share of TEU (%, published)</h2><svg id="transChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway" id="transTake"></p></div>
-<div class="card"><h2>Monthly TEU by port 2023–2025 (thousands, simulated layer)</h2><svg id="monthlyChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway">Annual sums reconcile to published Mawani totals; the monthly port split is simulated. Jeddah dips through the 2024 Red Sea disruption while Dammam gains.</p></div>
-<div class="card"><h2>Share of Mawani TEU 2025 (%, Jeddah/Dammam published anchors)</h2><svg id="shareChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway" id="shareTake"></p></div>
-</section>
-<section class="card wide"><h2>Published annual table — Mawani-supervised ports</h2><div id="annualTable"></div>
-<p class="takeaway">Components (imports + exports + transshipment) sum exactly to the published total in every year. Gateway cargo grew through the disruption; transshipment did not recover to its 2023 level.</p></section>
-<section class="grid">
-<div class="card"><h2>Capacity utilisation 2025 (published anchors)</h2><div id="utilTable"></div><p class="takeaway">Stated terminal capacity is not a congestion guarantee — berth windows, yard and landside peaks bind first. Dammam runs materially hotter than Jeddah on this measure.</p></div>
-<div class="card"><h2>Congestion indicators 2025 (simulated layer)</h2><div id="congTable"></div><p class="takeaway">Simulated operational metrics for method demonstration: peak-month berth occupancy and dwell flag where planners should look first, not measured port performance.</p></div>
-</section>
-<section class="card wide"><h2>Forecast 2026 by port (simulated layer, best hold-out method)</h2><div id="forecastTable"></div>
-<p class="takeaway" id="forecastTake"></p></section>
-<section class="card wide"><h2>Transshipment shock &amp; recovery scenarios (labelled assumptions)</h2><div id="scenarioTable"></div>
-<p class="takeaway">Revenue proxy uses an assumed SAR 450 per transshipment TEU — an assumption for scale, not a published tariff. Gateway cargo is the durable base; transshipment is the swing factor.</p></section>
-<section class="card wide"><h2>Reconciliation &amp; data-quality log</h2><div id="reconTable"></div>
-<p class="takeaway">Missing splits in monthly releases stay missing — never back-derived. Two published monthly residuals are flagged rather than silently fixed.</p></section>
-<section class="pain">
-<div class="card"><h2>Pain</h2><p id="painTxt"></p></div>
-<div class="card"><h2>Evidence</h2><p id="evTxt"></p></div>
-<div class="card"><h2>Decision</h2><p id="decTxt"></p></div>
-<div class="card"><h2>Impact (scenario)</h2><p id="impactTxt"></p></div>
-</section>
-<section class="card wide"><h2>Methods &amp; limitations</h2>
-<ul>
-<li>Published layer: Mawani annual totals/splits 2022–2025 and monthly releases transcribed with per-row sources (retrieved 2026-12-20). Secondary reporting of official releases; re-verify against Mawani/SPA primary releases before operational use.</li>
-<li>Simulated layer: monthly TEU by port calibrated so annual sums match published totals and Jeddah 2024/2025 + Dammam 2025 published anchors. Other port shares and all operational metrics (berth occupancy, crane productivity, dwell, truck turnaround) are simulation assumptions, not measured performance.</li>
-<li>Statistics: bootstrap CI for monthly transshipment share; Mann-Whitney structural-break test on the simulated Jeddah series (published annual shares shown descriptively — four annual points cannot carry a formal break test alone); HHI concentration across ports.</li>
-<li>Forecasting: seasonal naive vs Holt exponential smoothing with seasonal indices vs trend+seasonality regression, 2025 hold-out MAPE/MAE, then 2026 forecast with 80% interval from hold-out residuals. Forecasts inherit the simulated layer's assumptions.</li>
-<li>Scope care: Mawani-supervised ports exclude King Abdullah Port and other non-Mawani facilities; Kingdom-wide totals are higher. Capacity figures are stated terminal capacities from operators, summed with that caveat.</li>
-</ul></section>
-<footer>ORMITA Analytics Lab · Project 9 · Python analysis + standalone HTML dashboard · Published aggregates with labelled simulated layer</footer>
-</div>
-<script>
-/*DATA_START*/
-const DATA = {"published": true, "simulated_layer": true, "period_published_annual": "2022-2025", "cleaning_log": ["Simulated port-month rows raw: 183", "After de-duplication: 180", "Fixed 1 TEU x10 typo(s) via port-median rule", "Imputed 2 missing dwell_days with port median", "Published annual residuals (total - components): [0, 0, 0, 0]", "2025 monthly sum 8,306,639 vs annual 8,317,235 (diff 10,596, release revisions)", "Flagged monthly residuals >1,000 TEU: [{'month': '2024-02', 'total_teu': 561484, 'residual': -40000.0}, {'month': '2025-10', 'total_teu': 709393, 'residual': 128515.0}]", "Simulated annual reconciliation diff vs published: {2023: 0, 2024: 1, 2025: -3}"], "kpis": {"total_teu_2025": 8317235, "total_yoy_2025_pct": 10.582324399512522, "transshipment_teu_2025": 1927348, "transshipment_share_2025_pct": 23.17294148836723, "transshipment_share_2023_pct": 38.34186864455658, "gateway_teu_2025": 6389887, "gateway_growth_2023_2025_pct": 22.734782922699146, "transshipment_change_2023_2025_pct": -40.46783156086968, "monthly_trans_share_2025_mean_pct": 23.25606096413012, "monthly_trans_share_2025_ci95": [22.05561602077942, 24.408232631223704], "jeddah_share_2025_pct": 51.65028461391963, "dammam_share_2025_pct": 31.034519657501434, "hhi_2025": 0.3747329399469869, "hhi_2023": 0.4494002505050108, "peak_month_2025": "2025-12", "trough_month_2025": "2025-02", "forecast_2026_national_teu": 8909132.23796381}, "annual_table": [{"year": 2022, "total_teu": 7534307, "imports_teu": 2324684, "exports_teu": 2238390, "transshipment_teu": 2971233, "gateway_teu": 4563074, "transshipment_share_pct": 39.44, "total_yoy_pct": NaN, "trans_yoy_pct": NaN, "gateway_yoy_pct": NaN, "residual": 0}, {"year": 2023, "total_teu": 8443746, "imports_teu": 2619534, "exports_teu": 2586722, "transshipment_teu": 3237490, "gateway_teu": 5206256, "transshipment_share_pct": 38.34, "total_yoy_pct": 12.07, "trans_yoy_pct": 8.96, "gateway_yoy_pct": 14.1, "residual": 0}, {"year": 2024, "total_teu": 7521306, "imports_teu": 2981063, "exports_teu": 2816059, "transshipment_teu": 1724184, "gateway_teu": 5797122, "transshipment_share_pct": 22.92, "total_yoy_pct": -10.92, "trans_yoy_pct": -46.74, "gateway_yoy_pct": 11.35, "residual": 0}, {"year": 2025, "total_teu": 8317235, "imports_teu": 3243884, "exports_teu": 3146003, "transshipment_teu": 1927348, "gateway_teu": 6389887, "transshipment_share_pct": 23.17, "total_yoy_pct": 10.58, "trans_yoy_pct": 11.78, "gateway_yoy_pct": 10.23, "residual": 0}], "reconciliation": {"annual_residuals": [0, 0, 0, 0], "monthly_2025_sum": 8306639, "annual_2025": 8317235, "monthly_vs_annual_diff": 10596, "flagged_months": [{"month": "2024-02", "total_teu": 561484, "residual": -40000.0}, {"month": "2025-10", "total_teu": 709393, "residual": 128515.0}], "simulated_annual_diff_vs_published": {"2023": 0, "2024": 1, "2025": -3}}, "seasonal_index_2025_published": {"1": 1.045, "2": 0.798, "3": 1.012, "4": 0.904, "5": 1.041, "6": 1.007, "7": 1.044, "8": 1.084, "9": 0.946, "10": 1.025, "11": 0.938, "12": 1.156}, "structural_break": {"published_trans_share_pre_2022_23_pct": 38.88895882008545, "published_trans_share_post_2024_25_pct": 23.048469498123424, "simulated_jeddah_mannwhitney_p": 1.4679889931362465e-06, "simulated_jeddah_rank_biserial": -1.0, "simulated_jeddah_trans_share_2023_pct": 54.48965530204502, "simulated_jeddah_trans_share_2024_25_pct": 35.67043431882372}, "forecast_eval_holdout_2025": {"All Mawani ports (simulated layer)": {"Seasonal naive": {"mape_pct": 9.57232417177936, "mae_teu": 66327.08333333333}, "Exponential smoothing (Holt + seasonal)": {"mape_pct": 4.433140648971104, "mae_teu": 30863.97418332491}, "Trend + seasonality regression": {"mape_pct": 19.624493247847393, "mae_teu": 136224.37353705332}}, "Jeddah Islamic Port": {"Seasonal naive": {"mape_pct": 13.320025794082602, "mae_teu": 47750.833333333336}, "Exponential smoothing (Holt + seasonal)": {"mape_pct": 5.560626208456297, "mae_teu": 20135.36722453839}, "Trend + seasonality regression": {"mape_pct": 38.692845742075875, "mae_teu": 138628.3489564005}}, "King Abdulaziz Port, Dammam": {"Seasonal naive": {"mape_pct": 9.919920261990866, "mae_teu": 21792.75}, "Exponential smoothing (Holt + seasonal)": {"mape_pct": 9.347532896818684, "mae_teu": 19582.446072563467}, "Trend + seasonality regression": {"mape_pct": 5.667361504442983, "mae_teu": 11799.656121002785}}}, "best_method": "Exponential smoothing (Holt + seasonal)", "forecast_2026_by_port": {"Jeddah Islamic Port": {"monthly_teu": [372156.97129685193, 311063.43627517676, 383727.35454839456, 362183.27618193266, 384579.8760195094, 376141.1058837087, 408628.9774116416, 417558.64057712996, 393910.79180396354, 411069.3065183445, 401319.5861924275, 459522.74292274425], "annual_teu": 4681862.0656318255, "interval80_annual": [4589581.705650781, 4774142.42561287]}, "Jubail Commercial Port": {"monthly_teu": [64582.998653473216, 56350.08605229834, 68224.11374657752, 64076.233478964896, 72114.98061914221, 68353.77195491637, 72735.12363001502, 72633.32499538323, 65495.747091912024, 70434.87933814722, 66747.71218937564, 78647.28341664313], "annual_teu": 820396.2551668489, "interval80_annual": [810926.9003566201, 829865.6099770777]}, "King Abdulaziz Port, Dammam": {"monthly_teu": [216292.35972417617, 186330.88994524308, 220640.95364241314, 204625.07527284586, 228990.79413953086, 219462.28161669328, 238783.30399789778, 247521.74344763297, 220212.8471924387, 224477.2721044579, 214676.92283112401, 248636.2254060323], "annual_teu": 2670650.6693204865, "interval80_annual": [2582152.7061014273, 2759148.6325395457]}, "Other Mawani ports": {"monthly_teu": [35684.651092960405, 29118.58065534531, 36133.42957592538, 33973.562660151016, 35749.631528120175, 33898.02642670742, 36003.07318043643, 37850.29145973936, 35559.78055323652, 37450.76358608602, 35152.616788870895, 40022.93709364569], "annual_teu": 426597.3446012245, "interval80_annual": [418159.81901322445, 435034.8701892246]}, "Yanbu Commercial Port": {"monthly_teu": [25095.68599232023, 21396.691903924533, 25971.14583254007, 23855.751745089143, 26467.14087877623, 25873.692995524918, 27056.53795085954, 27845.86095814558, 25314.708815634436, 26423.230585613856, 25484.976773114442, 28840.47881188174], "annual_teu": 309625.9032434247, "interval80_annual": [303000.98553632386, 316250.8209505256]}}, "monthly_national_simulated": {"months": ["2023-01", "2023-02", "2023-03", "2023-04", "2023-05", "2023-06", "2023-07", "2023-08", "2023-09", "2023-10", "2023-11", "2023-12", "2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12"], "teu": [715700, 590686, 740111, 679739, 703695, 672784, 734998, 745824, 680511, 700808, 696904, 781986, 610020, 513539, 606142, 562081, 618958, 611505, 645027, 677682, 642846, 669671, 630734, 733102, 678526, 582023, 694708, 661825, 731300, 693873, 749800, 749842, 671515, 693004, 655519, 755297]}, "monthly_by_port_simulated": {"Jeddah Islamic Port": [446825, 359415, 462750, 430006, 425049, 414107, 452775, 462938, 424499, 433288, 433556, 489916, 311596, 251461, 287333, 262288, 295718, 296932, 311182, 336839, 327219, 342323, 320177, 379796, 336165, 297769, 363211, 351410, 380055, 358465, 390243, 371902, 346395, 362909, 350627, 386723], "Jubail Commercial Port": [48477, 40982, 51117, 46910, 51393, 48977, 54079, 51368, 46439, 48296, 47817, 55207, 61241, 54767, 64050, 60129, 66853, 63593, 66645, 67383, 60452, 64305, 57246, 65466, 61541, 52615, 63191, 59300, 67657, 62418, 64201, 64655, 57371, 62859, 60100, 72642], "King Abdulaziz Port, Dammam": [170200, 148932, 175993, 155084, 177072, 160983, 178543, 179482, 162096, 167434, 168543, 182138, 176851, 158810, 192214, 183249, 195246, 192239, 205800, 209426, 197613, 202160, 194708, 223290, 222638, 181841, 210122, 196721, 225005, 217870, 235537, 252120, 209234, 208986, 188755, 232384], "Other Mawani ports": [29062, 23984, 29230, 27307, 27761, 27513, 28463, 29384, 27005, 30197, 26183, 31660, 35924, 27686, 36112, 33105, 35170, 32511, 35657, 36257, 33789, 35252, 35086, 37305, 33616, 28458, 33682, 32313, 34245, 31746, 32956, 36006, 34320, 34324, 32010, 36818], "Yanbu Commercial Port": [21136, 17373, 21021, 20432, 22420, 21204, 21138, 22652, 20472, 21593, 20805, 23065, 24408, 20815, 26433, 23310, 25971, 26230, 25743, 27777, 23773, 25631, 23517, 27245, 24566, 21340, 24502, 22081, 24338, 23374, 26863, 25159, 24195, 23926, 24027, 26730]}, "port_share_pct": {"2023": {"Jeddah Islamic Port": 62.000017527765515, "Jubail Commercial Port": 6.999997394521341, "King Abdulaziz Port, Dammam": 24.000011369361417, "Other Mawani ports": 3.9999900518087586, "Yanbu Commercial Port": 2.9999836565429607}, "2024": {"Jeddah Islamic Port": 49.49756737758477, "Jubail Commercial Port": 9.999990693106929, "King Abdulaziz Port, Dammam": 31.00001103531607, "Other Mawani ports": 5.502421321187927, "Yanbu Commercial Port": 4.000009572804301}, "2025": {"Jeddah Islamic Port": 51.65028461391963, "Jubail Commercial Port": 8.99998941955689, "King Abdulaziz Port, Dammam": 31.034519657501434, "Other Mawani ports": 4.815231798271348, "Yanbu Commercial Port": 3.499974510750692}}, "utilisation": [{"port": "Jeddah Islamic Port", "throughput_2025_teu": 4295874.0, "stated_capacity_teu": 10200000.0, "utilisation_pct": 42.11641176470588, "basis": "Published throughput anchor / stated terminal capacity"}, {"port": "King Abdulaziz Port, Dammam", "throughput_2025_teu": 2581213.0, "stated_capacity_teu": 3800000.0, "utilisation_pct": 67.92665789473685, "basis": "Published throughput anchor / stated terminal capacity"}], "congestion_2025_simulated": [{"port": "Jeddah Islamic Port", "berth_occupancy_pct": 55.43, "max_berth_occupancy_pct": 60.5, "dwell_days": 3.21, "max_dwell_days": 3.81, "crane_moves_hr": 27.61, "truck_turnaround_hr": 1.47, "risk_flag": "Within simulated thresholds"}, {"port": "Jubail Commercial Port", "berth_occupancy_pct": 60.72, "max_berth_occupancy_pct": 67.4, "dwell_days": 4.01, "max_dwell_days": 4.62, "crane_moves_hr": 25.98, "truck_turnaround_hr": 1.48, "risk_flag": "Within simulated thresholds"}, {"port": "King Abdulaziz Port, Dammam", "berth_occupancy_pct": 71.39, "max_berth_occupancy_pct": 77.7, "dwell_days": 5.18, "max_dwell_days": 6.3, "crane_moves_hr": 24.24, "truck_turnaround_hr": 1.99, "risk_flag": "Watch: peak-month congestion"}, {"port": "Other Mawani ports", "berth_occupancy_pct": 49.31, "max_berth_occupancy_pct": 52.2, "dwell_days": 3.01, "max_dwell_days": 3.52, "crane_moves_hr": 27.59, "truck_turnaround_hr": 1.02, "risk_flag": "Within simulated thresholds"}, {"port": "Yanbu Commercial Port", "berth_occupancy_pct": 53.63, "max_berth_occupancy_pct": 59.4, "dwell_days": 3.32, "max_dwell_days": 4.01, "crane_moves_hr": 27.84, "truck_turnaround_hr": 1.29, "risk_flag": "Within simulated thresholds"}], "occupancy_dwell_spearman": {"rho": 0.6520143863511816, "p": 3.6378422394493935e-23}, "scenarios": [{"scenario": "Transshipment falls 10% from 2025 published level", "teu_lost": 192734.80000000002, "new_total_teu": 8124500.2, "total_change_pct": -2.317294148836723, "revenue_proxy_sar_m": 86.73066000000001, "assumption": "SAR 450 per transshipment TEU handling-revenue proxy (assumption, not a tariff)"}, {"scenario": "Transshipment falls 25% from 2025 published level", "teu_lost": 481837.0, "new_total_teu": 7835398.0, "total_change_pct": -5.793235372091807, "revenue_proxy_sar_m": 216.82665, "assumption": "SAR 450 per transshipment TEU handling-revenue proxy (assumption, not a tariff)"}, {"scenario": "Transshipment falls 50% from 2025 published level", "teu_lost": 963674.0, "new_total_teu": 7353561.0, "total_change_pct": -11.586470744183615, "revenue_proxy_sar_m": 433.6533, "assumption": "SAR 450 per transshipment TEU handling-revenue proxy (assumption, not a tariff)"}, {"scenario": "Transshipment share recovers to 2023 published share (gateway held at 2025)", "teu_lost": -2046178.3236440923, "new_total_teu": 10363413.323644092, "total_change_pct": 24.601665380911953, "revenue_proxy_sar_m": 920.7802456398416, "assumption": "SAR 450 per transshipment TEU handling-revenue proxy (assumption, not a tariff)"}]};
-/*DATA_END*/
-const fmt=n=>Math.round(n).toLocaleString('en-US');
-const k=DATA.kpis;
-const kpiData=[
- ['Total TEU 2025 (published)',(k.total_teu_2025/1e6).toFixed(2)+'M',(k.total_yoy_2025_pct>=0?'+':'')+k.total_yoy_2025_pct.toFixed(1)+'% vs 2024'],
- ['Transshipment share 2025',k.transshipment_share_2025_pct.toFixed(1)+'%','vs '+k.transshipment_share_2023_pct.toFixed(1)+'% in 2023 (published)'],
- ['Gateway TEU 2025',(k.gateway_teu_2025/1e6).toFixed(2)+'M','imports + exports, '+(k.gateway_growth_2023_2025_pct>=0?'+':'')+k.gateway_growth_2023_2025_pct.toFixed(1)+'% vs 2023'],
- ['Jeddah share 2025',k.jeddah_share_2025_pct.toFixed(1)+'%','of Mawani TEU (published anchor)'],
- ['Dammam share 2025',k.dammam_share_2025_pct.toFixed(1)+'%','of Mawani TEU (published anchor)'],
- ['2026 forecast',(k.forecast_2026_national_teu/1e6).toFixed(2)+'M TEU','simulated layer, '+DATA.best_method]
-];
-document.getElementById('kpis').innerHTML=kpiData.map(d=>
- '<div class="card"><div class="kpi-label">'+d[0]+'</div><div class="kpi-value">'+d[1]+'</div><div class="kpi-note">'+d[2]+'</div></div>').join('');
-
-function barChart(id,labels,values,color,unit,dec){
- const svg=document.getElementById(id),W=500,H=300,padL=8,padB=52,padT=18;
- const max=Math.max(...values)*1.12,bw=(W-padL*2)/values.length;
- let s='';
- values.forEach((v,i)=>{
-  const h=(H-padB-padT)*v/max,x=padL+i*bw+4,y=H-padB-h;
-  s+='<rect x="'+x+'" y="'+y+'" width="'+(bw-8)+'" height="'+h+'" rx="4" fill="'+color+'"/>';
-  s+='<text x="'+(x+(bw-8)/2)+'" y="'+(y-5)+'" fill="#f1f5f9" font-size="11" text-anchor="middle">'+v.toFixed(dec)+unit+'</text>';
-  String(labels[i]).split(' ').forEach((w,j)=>{
-   s+='<text x="'+(x+(bw-8)/2)+'" y="'+(H-padB+16+j*13)+'" fill="#a8bdd1" font-size="10.5" text-anchor="middle">'+w+'</text>';});
- });
- svg.innerHTML=s;
-}
-const ann=DATA.annual_table;
-barChart('annualChart',ann.map(d=>d.year),ann.map(d=>d.total_teu/1e6),'#2dd4bf','',2);
-barChart('transChart',ann.map(d=>d.year),ann.map(d=>d.transshipment_share_pct),'#fbbf24','%',1);
-document.getElementById('annualTake').textContent=
- '2025 recovered to '+(k.total_teu_2025/1e6).toFixed(2)+'M TEU but remains below the 2023 peak — the recovery is gateway-led.';
-document.getElementById('transTake').textContent=
- 'Transshipment share collapsed from '+k.transshipment_share_2023_pct.toFixed(1)+'% (2023) to '+k.transshipment_share_2025_pct.toFixed(1)+'% (2025) through the Red Sea disruption, and has not normalised.';
-
-function lineChart(id,series){
- const svg=document.getElementById(id),W=500,H=300,pad=34;
- const all=series.flatMap(s=>s.values),lo=Math.min(...all)*0.9,hi=Math.max(...all)*1.05;
- const n=Math.max(...series.map(s=>s.values.length));
- let s='';
- series.forEach((sr,si)=>{
-  const pts=sr.values.map((v,i)=>(pad+i*(W-2*pad)/(n-1))+','+(H-pad-(v-lo)/(hi-lo)*(H-2*pad))).join(' ');
-  s+='<polyline points="'+pts+'" fill="none" stroke="'+sr.color+'" stroke-width="2.2"/>';
-  s+='<text x="'+(pad+si*150)+'" y="'+(H-8)+'" fill="'+sr.color+'" font-size="11">'+sr.label+'</text>';
- });
- svg.innerHTML=s;
-}
-const mbp=DATA.monthly_by_port_simulated;
-const other=mbp['Jubail Commercial Port'].map((v,i)=>v+mbp['Yanbu Commercial Port'][i]+mbp['Other Mawani ports'][i]);
-lineChart('monthlyChart',[
- {label:'Jeddah',values:mbp['Jeddah Islamic Port'].map(v=>v/1000),color:'#2dd4bf'},
- {label:'Dammam',values:mbp['King Abdulaziz Port, Dammam'].map(v=>v/1000),color:'#38bdf8'},
- {label:'Other Mawani',values:other.map(v=>v/1000),color:'#fbbf24'}]);
-
-const sh=DATA.port_share_pct['2025'];
-barChart('shareChart',['Jeddah','Dammam','Jubail','Yanbu','Other'],
- [sh['Jeddah Islamic Port'],sh['King Abdulaziz Port, Dammam'],sh['Jubail Commercial Port'],
-  sh['Yanbu Commercial Port'],sh['Other Mawani ports']],'#38bdf8','%',1);
-document.getElementById('shareTake').textContent=
- 'Two ports carry '+(k.jeddah_share_2025_pct+k.dammam_share_2025_pct).toFixed(1)+'% of Mawani TEU (HHI '+k.hhi_2025.toFixed(2)+') — concentration is the risk and the planning lever.';
-
-function table(id,headers,rows){
- document.getElementById(id).innerHTML='<table><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+
-  rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>';
-}
-table('annualTable',['Year','Total TEU','Imports','Exports','Transshipment','Gateway','Trans. share','Total YoY'],
- ann.map(d=>[d.year,fmt(d.total_teu),fmt(d.imports_teu),fmt(d.exports_teu),fmt(d.transshipment_teu),
-  fmt(d.gateway_teu),d.transshipment_share_pct.toFixed(1)+'%',
-  d.total_yoy_pct==null||isNaN(d.total_yoy_pct)?'—':(d.total_yoy_pct>=0?'+':'')+d.total_yoy_pct.toFixed(1)+'%']));
-
-table('utilTable',['Port','2025 TEU','Stated capacity','Utilisation'],
- DATA.utilisation.map(u=>[u.port,fmt(u.throughput_2025_teu),fmt(u.stated_capacity_teu),u.utilisation_pct.toFixed(1)+'%']));
-
-table('congTable',['Port','Berth occ. avg / max %','Dwell avg / max days','Crane moves/hr','Flag'],
- DATA.congestion_2025_simulated.map(c=>[c.port,
-  c.berth_occupancy_pct.toFixed(1)+' / '+c.max_berth_occupancy_pct.toFixed(1),
-  c.dwell_days.toFixed(2)+' / '+c.max_dwell_days.toFixed(2),
-  c.crane_moves_hr.toFixed(1),c.risk_flag]));
-
-const fe=DATA.forecast_eval_holdout_2025['All Mawani ports (simulated layer)'];
-table('forecastTable',['Port','2026 forecast TEU','80% interval'],
- Object.entries(DATA.forecast_2026_by_port).map(([p,v])=>[p,fmt(v.annual_teu),
-  fmt(v.interval80_annual[0])+' – '+fmt(v.interval80_annual[1])]));
-document.getElementById('forecastTake').textContent=
- 'Method chosen on 2025 hold-out (national simulated layer): '+DATA.best_method+
- ' MAPE '+fe[DATA.best_method].mape_pct.toFixed(1)+'% vs '+
- Object.entries(fe).filter(([m])=>m!==DATA.best_method).map(([m,v])=>m+' '+v.mape_pct.toFixed(1)+'%').join(', ')+'.';
-
-table('scenarioTable',['Scenario','TEU change','New total','Total change','Revenue proxy'],
- DATA.scenarios.map(s=>[s.scenario,(s.teu_lost>0?'−':'+')+fmt(Math.abs(s.teu_lost)),fmt(s.new_total_teu),
-  (s.total_change_pct>=0?'+':'')+s.total_change_pct.toFixed(1)+'%',
-  'SAR '+Math.abs(s.revenue_proxy_sar_m).toFixed(0)+'M']));
-
-const r=DATA.reconciliation;
-table('reconTable',['Check','Result'],[
- ['Annual components vs total, 2022–2025','Residuals: '+r.annual_residuals.join(', ')+' TEU (exact)'],
- ['2025 monthly sum vs annual total',fmt(r.monthly_2025_sum)+' vs '+fmt(r.annual_2025)+' (diff '+fmt(r.monthly_vs_annual_diff)+', release revisions)'],
- ['Flagged monthly residuals',r.flagged_months.map(f=>f.month+': '+fmt(f.residual)+' TEU').join('; ')],
- ['Simulated layer annual diff vs published',Object.entries(r.simulated_annual_diff_vs_published).map(([y,d])=>y+': '+d).join('; ')+' TEU (rounding)']
-]);
-
-document.getElementById('painTxt').textContent=
- 'Headline TEU growth can hide mix risk: transshipment follows carrier network decisions, not Saudi demand, and it can leave faster than gateway cargo.';
-document.getElementById('evTxt').textContent=
- 'Published: gateway TEU grew '+(k.gateway_growth_2023_2025_pct>=0?'+':'')+k.gateway_growth_2023_2025_pct.toFixed(1)+
- '% from 2023 to 2025 while transshipment fell '+Math.abs(k.transshipment_change_2023_2025_pct).toFixed(1)+
- '%; transshipment share '+k.transshipment_share_2023_pct.toFixed(1)+'% → '+k.transshipment_share_2025_pct.toFixed(1)+'%.';
-document.getElementById('decTxt').textContent=
- 'Plan capacity and labour on gateway base load; treat transshipment as upside with a shock plan. Watch Dammam utilisation and peak-month congestion flags before Jeddah headline capacity.';
-document.getElementById('impactTxt').textContent=
- 'A 25% transshipment drop removes about '+fmt(DATA.scenarios[1].teu_lost)+' TEU ('+
- Math.abs(DATA.scenarios[1].total_change_pct).toFixed(1)+'% of total) at 2025 levels — sizeable, but survivable on the gateway base; recovery to the 2023 share would add about '+
- fmt(Math.abs(DATA.scenarios[3].teu_lost))+' TEU.';
-</script>
-</body></html>
+.kpi-label{color:var(--muted);font-size:.85rem}.kpi-value{font-size:1.45rem;font-weight:700;margin:4px 0}.kpi-note{font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-bottom:14px}h2{font-size:1.08rem;margin-bottom:10px}
+.takeaway{color:var(--accent);font-size:.93rem;margin-top:10px}table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--border)}th{color:var(--muted)}.wide{margin-bottom:14px}
+a{color:#38bdf8;word-break:break-all}ul{margin-left:18px}footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
+svg{width:100%;height:auto}@media(max-width:560px){body{padding:14px}h1{font-size:1.3rem}}</style></head>
+<body><div class="wrap"><header><h1>Saudi Ports Throughput Monitor: Gateway Strength, Transshipment Risk</h1><p class="subtitle">Fully real published data: Mawani national container aggregates, annual 2022-2025 and published months to Jan 2026. Every row carries one source URL plus primary/secondary and press-only flags. No simulated port layer; Mawani does not publish audited per-port TEU.</p>
+<span class="badge">Fully real published data · no simulated layer · per-row sources</span></header>
+<section class="kpis"><div class="card"><div class="kpi-label">2025 total TEU</div><div class="kpi-value">8.32M</div><div class="kpi-note">+10.6% YoY, below 2023 peak</div></div><div class="card"><div class="kpi-label">Transshipment share 2025</div><div class="kpi-value">23.2%</div><div class="kpi-note">vs 38.3% in 2023</div></div><div class="card"><div class="kpi-label">Gateway growth 2023-25</div><div class="kpi-value">+22.73%</div><div class="kpi-note">imports + exports</div></div><div class="card"><div class="kpi-label">Sourced rows</div><div class="kpi-value">86</div><div class="kpi-note">12 primary / 74 secondary</div></div></section><section class="grid"><div class="card"><h2>Annual TEU mix</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui,sans-serif">
+<rect width="760" height="420" fill="#0b1c2c"/><text x="70" y="26" fill="#f1f5f9" font-size="17" font-weight="700">Mawani TEU by type (annual)</text>
+<text x="70" y="42" fill="#a8bdd1" font-size="11">million TEU, published</text>
+<line x1="70" y1="356.0" x2="740" y2="356.0" stroke="#274b6d"/><text x="64" y="360.0" fill="#a8bdd1" font-size="10" text-anchor="end">0</text>
+<line x1="70" y1="278.5" x2="740" y2="278.5" stroke="#274b6d"/><text x="64" y="282.5" fill="#a8bdd1" font-size="10" text-anchor="end">1.79</text>
+<line x1="70" y1="201.0" x2="740" y2="201.0" stroke="#274b6d"/><text x="64" y="205.0" fill="#a8bdd1" font-size="10" text-anchor="end">3.58</text>
+<line x1="70" y1="123.5" x2="740" y2="123.5" stroke="#274b6d"/><text x="64" y="127.5" fill="#a8bdd1" font-size="10" text-anchor="end">5.37</text>
+<line x1="70" y1="46.0" x2="740" y2="46.0" stroke="#274b6d"/><text x="64" y="50.0" fill="#a8bdd1" font-size="10" text-anchor="end">7.16</text>
+<rect x="89.3" y="158.3" width="56.7" height="197.7" fill="#2dd4bf"><title>Gateway (imports+exports) 2022: 4.563</title></rect>
+<rect x="153.8" y="227.3" width="56.7" height="128.7" fill="#38bdf8"><title>Transshipment 2022: 2.971</title></rect>
+<text x="153.8" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2022</text>
+<rect x="256.8" y="130.5" width="56.7" height="225.5" fill="#2dd4bf"><title>Gateway (imports+exports) 2023: 5.206</title></rect>
+<rect x="321.2" y="215.8" width="56.7" height="140.2" fill="#38bdf8"><title>Transshipment 2023: 3.237</title></rect>
+<text x="321.2" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2023</text>
+<rect x="424.3" y="104.9" width="56.7" height="251.1" fill="#2dd4bf"><title>Gateway (imports+exports) 2024: 5.797</title></rect>
+<rect x="488.8" y="281.3" width="56.7" height="74.7" fill="#38bdf8"><title>Transshipment 2024: 1.724</title></rect>
+<text x="488.8" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2024</text>
+<rect x="591.8" y="79.2" width="56.7" height="276.8" fill="#2dd4bf"><title>Gateway (imports+exports) 2025: 6.39</title></rect>
+<rect x="656.2" y="272.5" width="56.7" height="83.5" fill="#38bdf8"><title>Transshipment 2025: 1.927</title></rect>
+<text x="656.2" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025</text>
+<rect x="70" y="396" width="12" height="12" fill="#2dd4bf"/><text x="86" y="406" fill="#f1f5f9" font-size="11">Gateway (imports+exports)</text>
+<rect x="283" y="396" width="12" height="12" fill="#38bdf8"/><text x="299" y="406" fill="#f1f5f9" font-size="11">Transshipment</text>
+</svg><p class="takeaway">Gateway grew 22.73% 2023-2025 while transshipment fell 40.47%.</p></div><div class="card"><h2>Transshipment share</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui,sans-serif">
+<rect width="760" height="420" fill="#0b1c2c"/><text x="70" y="26" fill="#f1f5f9" font-size="17" font-weight="700">Transshipment share of Mawani TEU</text>
+<text x="70" y="42" fill="#a8bdd1" font-size="11">% of total TEU</text>
+<line x1="70" y1="356.0" x2="740" y2="356.0" stroke="#274b6d"/><text x="64" y="360.0" fill="#a8bdd1" font-size="10" text-anchor="end">20.9</text>
+<line x1="70" y1="278.5" x2="740" y2="278.5" stroke="#274b6d"/><text x="64" y="282.5" fill="#a8bdd1" font-size="10" text-anchor="end">26.1</text>
+<line x1="70" y1="201.0" x2="740" y2="201.0" stroke="#274b6d"/><text x="64" y="205.0" fill="#a8bdd1" font-size="10" text-anchor="end">31.2</text>
+<line x1="70" y1="123.5" x2="740" y2="123.5" stroke="#274b6d"/><text x="64" y="127.5" fill="#a8bdd1" font-size="10" text-anchor="end">36.3</text>
+<line x1="70" y1="46.0" x2="740" y2="46.0" stroke="#274b6d"/><text x="64" y="50.0" fill="#a8bdd1" font-size="10" text-anchor="end">41.4</text>
+<text x="70.0" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2022</text>
+<text x="293.3" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2023</text>
+<text x="516.7" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2024</text>
+<text x="740.0" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025</text>
+<polyline points="70.0,76.0 293.3,92.6 516.7,326.0 740.0,322.2" fill="none" stroke="#2dd4bf" stroke-width="2.5"/>
+<circle cx="70.0" cy="76.0" r="3.5" fill="#2dd4bf"><title>Annual share % 2022: 39.44</title></circle>
+<circle cx="293.3" cy="92.6" r="3.5" fill="#2dd4bf"><title>Annual share % 2023: 38.34</title></circle>
+<circle cx="516.7" cy="326.0" r="3.5" fill="#2dd4bf"><title>Annual share % 2024: 22.92</title></circle>
+<circle cx="740.0" cy="322.2" r="3.5" fill="#2dd4bf"><title>Annual share % 2025: 23.17</title></circle>
+<rect x="70" y="396" width="12" height="12" fill="#2dd4bf"/><text x="86" y="406" fill="#f1f5f9" font-size="11">Annual share %</text>
+</svg><p class="takeaway">Share fell from 38.3% (2023) to 23.2% (2025).</p></div><div class="card"><h2>Monthly TEU (published months)</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui,sans-serif">
+<rect width="760" height="420" fill="#0b1c2c"/><text x="70" y="26" fill="#f1f5f9" font-size="17" font-weight="700">Published monthly Mawani TEU</text>
+<text x="70" y="42" fill="#a8bdd1" font-size="11">thousand TEU; only months Mawani published in the compiled releases</text>
+<line x1="70" y1="356.0" x2="740" y2="356.0" stroke="#274b6d"/><text x="64" y="360.0" fill="#a8bdd1" font-size="10" text-anchor="end">0</text>
+<line x1="70" y1="278.5" x2="740" y2="278.5" stroke="#274b6d"/><text x="64" y="282.5" fill="#a8bdd1" font-size="10" text-anchor="end">224</text>
+<line x1="70" y1="201.0" x2="740" y2="201.0" stroke="#274b6d"/><text x="64" y="205.0" fill="#a8bdd1" font-size="10" text-anchor="end">448</text>
+<line x1="70" y1="123.5" x2="740" y2="123.5" stroke="#274b6d"/><text x="64" y="127.5" fill="#a8bdd1" font-size="10" text-anchor="end">672</text>
+<line x1="70" y1="46.0" x2="740" y2="46.0" stroke="#274b6d"/><text x="64" y="50.0" fill="#a8bdd1" font-size="10" text-anchor="end">896</text>
+<rect x="77.4" y="161.8" width="21.7" height="194.2" fill="#2dd4bf"><title>Total TEU 2024-02: 561.5</title></rect>
+<text x="89.7" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2024-02</text>
+<rect x="116.8" y="163.1" width="21.7" height="192.9" fill="#2dd4bf"><title>Total TEU 2024-04: 557.7</title></rect>
+<text x="129.1" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2024-04</text>
+<rect x="156.2" y="110.0" width="21.7" height="246.0" fill="#2dd4bf"><title>Total TEU 2024-12: 711.2</title></rect>
+<text x="168.5" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2024-12</text>
+<rect x="195.6" y="105.7" width="21.7" height="250.3" fill="#2dd4bf"><title>Total TEU 2025-01: 723.6</title></rect>
+<text x="207.9" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-01</text>
+<rect x="235.0" y="164.9" width="21.7" height="191.1" fill="#2dd4bf"><title>Total TEU 2025-02: 552.5</title></rect>
+<text x="247.4" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-02</text>
+<rect x="274.4" y="113.5" width="21.7" height="242.5" fill="#2dd4bf"><title>Total TEU 2025-03: 700.9</title></rect>
+<text x="286.8" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-03</text>
+<rect x="313.9" y="139.6" width="21.7" height="216.4" fill="#2dd4bf"><title>Total TEU 2025-04: 625.4</title></rect>
+<text x="326.2" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-04</text>
+<rect x="353.3" y="106.7" width="21.7" height="249.3" fill="#2dd4bf"><title>Total TEU 2025-05: 720.7</title></rect>
+<text x="365.6" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-05</text>
+<rect x="392.7" y="114.9" width="21.7" height="241.1" fill="#2dd4bf"><title>Total TEU 2025-06: 696.8</title></rect>
+<text x="405.0" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-06</text>
+<rect x="432.1" y="106.1" width="21.7" height="249.9" fill="#2dd4bf"><title>Total TEU 2025-07: 722.5</title></rect>
+<text x="444.4" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-07</text>
+<rect x="471.5" y="96.3" width="21.7" height="259.7" fill="#2dd4bf"><title>Total TEU 2025-08: 750.6</title></rect>
+<text x="483.8" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-08</text>
+<rect x="510.9" y="129.5" width="21.7" height="226.5" fill="#2dd4bf"><title>Total TEU 2025-09: 654.9</title></rect>
+<text x="523.2" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-09</text>
+<rect x="550.3" y="110.6" width="21.7" height="245.4" fill="#2dd4bf"><title>Total TEU 2025-10: 709.4</title></rect>
+<text x="562.6" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-10</text>
+<rect x="589.7" y="131.4" width="21.7" height="224.6" fill="#2dd4bf"><title>Total TEU 2025-11: 649.3</title></rect>
+<text x="602.1" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-11</text>
+<rect x="629.2" y="79.2" width="21.7" height="276.8" fill="#2dd4bf"><title>Total TEU 2025-12: 800.1</title></rect>
+<text x="641.5" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-12</text>
+<rect x="668.6" y="100.7" width="21.7" height="255.3" fill="#2dd4bf"><title>Total TEU 2026-01: 738.1</title></rect>
+<text x="680.9" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2026-01</text>
+<rect x="708.0" y="125.0" width="21.7" height="231.0" fill="#2dd4bf"><title>Total TEU 2026-02: 667.9</title></rect>
+<text x="720.3" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2026-02</text>
+<rect x="70" y="396" width="12" height="12" fill="#2dd4bf"/><text x="86" y="406" fill="#f1f5f9" font-size="11">Total TEU</text>
+</svg><p class="takeaway">2025 peak/trough ratio 1.448x (Dec vs Feb).</p></div><div class="card"><h2>Monthly transshipment share</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui,sans-serif">
+<rect width="760" height="420" fill="#0b1c2c"/><text x="70" y="26" fill="#f1f5f9" font-size="17" font-weight="700">Monthly transshipment share</text>
+<text x="70" y="42" fill="#a8bdd1" font-size="11">% of monthly TEU</text>
+<line x1="70" y1="356.0" x2="740" y2="356.0" stroke="#274b6d"/><text x="64" y="360.0" fill="#a8bdd1" font-size="10" text-anchor="end">18.9</text>
+<line x1="70" y1="278.5" x2="740" y2="278.5" stroke="#274b6d"/><text x="64" y="282.5" fill="#a8bdd1" font-size="10" text-anchor="end">21.2</text>
+<line x1="70" y1="201.0" x2="740" y2="201.0" stroke="#274b6d"/><text x="64" y="205.0" fill="#a8bdd1" font-size="10" text-anchor="end">23.5</text>
+<line x1="70" y1="123.5" x2="740" y2="123.5" stroke="#274b6d"/><text x="64" y="127.5" fill="#a8bdd1" font-size="10" text-anchor="end">25.8</text>
+<line x1="70" y1="46.0" x2="740" y2="46.0" stroke="#274b6d"/><text x="64" y="50.0" fill="#a8bdd1" font-size="10" text-anchor="end">28.1</text>
+<text x="70.0" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2024-02</text>
+<text x="111.9" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2024-04</text>
+<text x="153.8" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2024-12</text>
+<text x="195.6" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-01</text>
+<text x="237.5" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-02</text>
+<text x="279.4" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-03</text>
+<text x="321.2" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-04</text>
+<text x="363.1" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-05</text>
+<text x="405.0" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-06</text>
+<text x="446.9" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-07</text>
+<text x="488.8" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-08</text>
+<text x="530.6" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-09</text>
+<text x="572.5" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-10</text>
+<text x="614.4" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-11</text>
+<text x="656.2" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-12</text>
+<text x="698.1" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2026-01</text>
+<text x="740.0" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2026-02</text>
+<polyline points="70.0,76.0 111.9,249.4 153.8,242.7 195.6,293.9 237.5,254.1 279.4,326.0 363.1,296.6 405.0,195.8 446.9,174.5 488.8,143.5 530.6,135.4 572.5,142.1 614.4,151.6 656.2,197.8 698.1,153.6 740.0,209.9" fill="none" stroke="#2dd4bf" stroke-width="2.5"/>
+<circle cx="70.0" cy="76.0" r="3.5" fill="#2dd4bf"><title>Share % 2024-02: 27.23</title></circle>
+<circle cx="111.9" cy="249.4" r="3.5" fill="#2dd4bf"><title>Share % 2024-04: 22.09</title></circle>
+<circle cx="153.8" cy="242.7" r="3.5" fill="#2dd4bf"><title>Share % 2024-12: 22.29</title></circle>
+<circle cx="195.6" cy="293.9" r="3.5" fill="#2dd4bf"><title>Share % 2025-01: 20.77</title></circle>
+<circle cx="237.5" cy="254.1" r="3.5" fill="#2dd4bf"><title>Share % 2025-02: 21.95</title></circle>
+<circle cx="279.4" cy="326.0" r="3.5" fill="#2dd4bf"><title>Share % 2025-03: 19.82</title></circle>
+<circle cx="363.1" cy="296.6" r="3.5" fill="#2dd4bf"><title>Share % 2025-05: 20.69</title></circle>
+<circle cx="405.0" cy="195.8" r="3.5" fill="#2dd4bf"><title>Share % 2025-06: 23.68</title></circle>
+<circle cx="446.9" cy="174.5" r="3.5" fill="#2dd4bf"><title>Share % 2025-07: 24.31</title></circle>
+<circle cx="488.8" cy="143.5" r="3.5" fill="#2dd4bf"><title>Share % 2025-08: 25.23</title></circle>
+<circle cx="530.6" cy="135.4" r="3.5" fill="#2dd4bf"><title>Share % 2025-09: 25.47</title></circle>
+<circle cx="572.5" cy="142.1" r="3.5" fill="#2dd4bf"><title>Share % 2025-10: 25.27</title></circle>
+<circle cx="614.4" cy="151.6" r="3.5" fill="#2dd4bf"><title>Share % 2025-11: 24.99</title></circle>
+<circle cx="656.2" cy="197.8" r="3.5" fill="#2dd4bf"><title>Share % 2025-12: 23.62</title></circle>
+<circle cx="698.1" cy="153.6" r="3.5" fill="#2dd4bf"><title>Share % 2026-01: 24.93</title></circle>
+<circle cx="740.0" cy="209.9" r="3.5" fill="#2dd4bf"><title>Share % 2026-02: 23.26</title></circle>
+<rect x="70" y="396" width="12" height="12" fill="#2dd4bf"/><text x="86" y="406" fill="#f1f5f9" font-size="11">Share %</text>
+</svg><p class="takeaway">Monthly share stayed near the low-20s % through 2025.</p></div></section><section class="card wide"><h2>Published annual table</h2><table><tr><th>Year</th><th>Total TEU</th><th>Gateway TEU</th><th>Transshipment TEU</th><th>Trans. share</th></tr><tr><td>2022</td><td>7,534,307</td><td>4,563,074</td><td>2,971,233</td><td>39.4%</td></tr><tr><td>2023</td><td>8,443,746</td><td>5,206,256</td><td>3,237,490</td><td>38.3%</td></tr><tr><td>2024</td><td>7,521,306</td><td>5,797,122</td><td>1,724,184</td><td>22.9%</td></tr><tr><td>2025</td><td>8,317,235</td><td>6,389,887</td><td>1,927,348</td><td>23.2%</td></tr></table></section>
+<section class="card wide"><h2>Sources (one URL per data row in the CSV)</h2><ul><li>Mawani 2024 annual release via Saudi Press Agency (15 Jan 2025); component sum 7,521,306 vs SPA-printed total 7,521,085 flagged (primary) — <a href="https://www.spa.gov.sa/en/N2243447">https://www.spa.gov.sa/en/N2243447</a></li><li>Mawani monthly release via Saudi Press Agency (12 Feb 2026) (primary) — <a href="https://www.spa.gov.sa/en/N2510877">https://www.spa.gov.sa/en/N2510877</a></li><li>Mawani 2023 annual release via Hellenic Shipping News (secondary) — <a href="https://www.hellenicshippingnews.com/saudi-ports-authority-mawani-announced-a-12-07-increase-in-container-handling-across-the-ports-under-its-management-in-2023/">https://www.hellenicshippingnews.com/saudi-ports-authority-mawani-announced-a-12-07-increase-in-container-handling-across-the-ports-under-its-management-in-2023/</a></li><li>Mawani 2025 annual release via Container News / Argaam (Jan 2026) (secondary) — <a href="https://container-news.com/mawani-reports-10-58-growth-in-container-throughput-in-2025/">https://container-news.com/mawani-reports-10-58-growth-in-container-throughput-in-2025/</a></li><li>Mawani Dec figures in 2025 annual release via Container News (secondary) — <a href="https://container-news.com/mawani-reports-10-58-growth-in-container-throughput-in-2025/">https://container-news.com/mawani-reports-10-58-growth-in-container-throughput-in-2025/</a></li><li>Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani Apr 2024 release via SPA / KSA.com) (secondary) — <a href="https://riyadhcargo.com/saudi-cargo-data">https://riyadhcargo.com/saudi-cargo-data</a></li><li>Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani Aug 2025 release via Robban Assafina) (secondary) — <a href="https://riyadhcargo.com/saudi-cargo-data">https://riyadhcargo.com/saudi-cargo-data</a></li><li>Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani Feb 2024 release via Hellenic Shipping News — components exceed total by 40,000; flagged) (secondary) — <a href="https://riyadhcargo.com/saudi-cargo-data">https://riyadhcargo.com/saudi-cargo-data</a></li><li>Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani Feb 2026 release via Borsat Al Khaleej) (secondary) — <a href="https://riyadhcargo.com/saudi-cargo-data">https://riyadhcargo.com/saudi-cargo-data</a></li><li>Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani Mar 2025 splits via Arab News Mar 2026 release comparison) (secondary) — <a href="https://riyadhcargo.com/saudi-cargo-data">https://riyadhcargo.com/saudi-cargo-data</a></li><li>Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani May 2025 release via Robban Assafina) (secondary) — <a href="https://riyadhcargo.com/saudi-cargo-data">https://riyadhcargo.com/saudi-cargo-data</a></li><li>Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani Oct 2025 release via Robban Assafina — exports as printed leave 128,515 residual; flagged) (secondary) — <a href="https://riyadhcargo.com/saudi-cargo-data">https://riyadhcargo.com/saudi-cargo-data</a></li><li>Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani Sep 2025 release via Robban Assafina) (secondary) — <a href="https://riyadhcargo.com/saudi-cargo-data">https://riyadhcargo.com/saudi-cargo-data</a></li><li>Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani monthly releases compiled by Riyadh Cargo data desk) (secondary) — <a href="https://riyadhcargo.com/saudi-cargo-data">https://riyadhcargo.com/saudi-cargo-data</a></li></ul></section>
+<section class="card wide"><h2>Limitations</h2><ul><li>Most rows are secondary/press-only transcriptions of Mawani releases (flagged per row); SPA rows are primary.</li><li>Mawani publishes national totals, not audited per-port TEU; no port split is estimated here.</li><li>Two monthly splits as printed do not reconcile (Feb 2024 components exceed total by 40,000 TEU; Oct 2025 exports leave a 128,515 TEU residual) — kept as published, flagged in source text.</li><li>2024 SPA-printed total (7,521,085) differs by 221 TEU from the component sum / later releases (7,521,306).</li><li>Cargo tonnage scope differs between the 2024 and 2025 releases; tonnage is tabulated, not trended.</li><li>Association only: no causal claim about why transshipment fell.</li></ul></section>
+<footer>ORMITA Analytics Lab · Project 09 · Sources retrieved 2026-12-20 · No forecast headline (four annual points, structural break)</footer></div></body></html>

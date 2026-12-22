@@ -1,1009 +1,691 @@
 {
- "project": "Transformer Summer Overload Risk",
- "data_labelling": "Published aggregates real (flagged per row); NASA POWER daily temperature real; transformer fleet simulated, 480 fictional units, 2023-2025, seed 42",
- "cleaning_log": [
-  "raw register rows 492; published aggregate rows 42; NASA POWER rows 3288; unit-month rows 17280",
-  "duplicate transformer rows dropped 12 -> 480",
-  "city variants standardised (case/whitespace)",
-  "rating x10 typos (>1,500 kVA) divided by 10: 8",
-  "missing cooling_type imputed by rating rule (>=800 kVA ONAF): 15",
-  "load-factor consistency check max abs diff 0.05 pp",
-  "failure/outage events 22; inspection events 480"
- ],
- "real_published": {
+ "published": true,
+ "simulated_layer": false,
+ "period": "2023-2024 primary aggregates, 2025 press-only, NASA POWER 2023-2025",
+ "kpis": {
   "rows": 42,
+  "primary_rows": 28,
   "secondary_rows": 14,
-  "peak": {
-   "gw_2024": 74.8,
-   "growth_2024_pct": 5.8,
-   "gw_2025": 77.1,
-   "growth_2025_pct": 3.0,
-   "note": "2025 via secondary reporting of Saudi Energy press release, flagged"
+  "press_only_rows": 14,
+  "distinct_source_urls": 5,
+  "nasa_rows": 3288,
+  "nasa_cities": [
+   "Dammam",
+   "Jeddah",
+   "Riyadh"
+  ],
+  "peak_load_gw": {
+   "2024_primary": 74.8,
+   "2025_press_only": 77.1
   },
-  "distribution": {
-   "transformers_2024": 697068,
-   "transformers_2023": 645321,
-   "capacity_mva_2024": 378624,
-   "network_circuit_km_2024": 805835,
-   "customers_m_2024": 11.3,
-   "automation_pct_2024": 36.4
+  "peak_load_growth_pct": {
+   "2024_published": 5.8,
+   "2025_press_only_published": 3.0
   },
-  "smart_meters": {
-   "meters_m": 11.7,
-   "data_points_bn_per_day": 1.0,
-   "transformers_monitored_approx": 700000,
-   "prediction_horizon_months": 3,
-   "installed_2023_2025_m": 10.5,
-   "note": "Arab News reporting of Saudi Energy executive statement, flagged"
+  "distribution_transformers": {
+   "2023": 645321.0,
+   "2024": 697068.0,
+   "growth_pct_derived": 8.0
   },
-  "gastat": {
-   "sent_gwh_2024": 402628,
-   "consumption_gwh_2024": 340430,
-   "residential_share_pct": 47.4,
-   "industrial_share_pct": 18.6,
-   "commercial_share_pct": 17.3,
-   "losses_pct_2024": 8.5,
-   "residential_gwh_2024": 161207,
-   "household_kwh_2024": 18590
-  }
+  "distribution_transformer_capacity_mva": {
+   "2023": 351509.0,
+   "2024": 378624.0,
+   "growth_pct_derived": 7.7
+  },
+  "avg_transformer_size_kva_derived_rounded": {
+   "2023": 545,
+   "2024": 543
+  },
+  "distribution_network_circuit_km": {
+   "2023": 765641.0,
+   "2024": 805835.0,
+   "2025_more_than_press_only": 859000.0
+  },
+  "customers_million": {
+   "2024_primary": 11.3,
+   "2025_press_only": 11.5
+  },
+  "customers_per_transformer_2024_derived_rounded": 16.2,
+  "consumption_share_2024_pct": {
+   "residential": 47.4,
+   "industrial": 18.6,
+   "commercial": 17.3,
+   "government": 11.0
+  },
+  "td_losses_pct_of_energy_sent": {
+   "2023": 9.5,
+   "2024": 8.5
+  },
+  "smart_meters_press_only": {
+   "in_service_million_2026_12": 11.7,
+   "transformers_monitored_approx": 700000.0,
+   "overload_prediction_horizon_months_up_to": 3.0
+  },
+  "heat_nasa_power_2023_2025": {
+   "Dammam": {
+    "days_tmax_ge_45c_2023_2025": 18,
+    "days_tmax_ge_45c_by_year": {
+     "2023": 5,
+     "2024": 7,
+     "2025": 6
+    },
+    "summer_jun_sep_mean_daily_tmax_c": 42.0,
+    "max_daily_tmax_c": 46.8,
+    "max_daily_tmax_date": "2024-06-19",
+    "mean_relative_humidity_pct": 50.8
+   },
+   "Jeddah": {
+    "days_tmax_ge_45c_2023_2025": 11,
+    "days_tmax_ge_45c_by_year": {
+     "2023": 6,
+     "2024": 2,
+     "2025": 3
+    },
+    "summer_jun_sep_mean_daily_tmax_c": 41.6,
+    "max_daily_tmax_c": 48.1,
+    "max_daily_tmax_date": "2023-09-07",
+    "mean_relative_humidity_pct": 47.2
+   },
+   "Riyadh": {
+    "days_tmax_ge_45c_2023_2025": 92,
+    "days_tmax_ge_45c_by_year": {
+     "2023": 31,
+     "2024": 37,
+     "2025": 24
+    },
+    "summer_jun_sep_mean_daily_tmax_c": 43.6,
+    "max_daily_tmax_c": 47.8,
+    "max_daily_tmax_date": "2024-07-12",
+    "mean_relative_humidity_pct": 28.5
+   }
+  },
+  "forecast": null
  },
- "real_temperature": {
-  "Dammam": {
-   "max_tmax_c": 46.8,
-   "summer_mean_tmax_c": 42.0,
-   "days_tmax_over_45": 18,
-   "days_tmax_over_40": 337
-  },
-  "Jeddah": {
-   "max_tmax_c": 48.1,
-   "summer_mean_tmax_c": 41.6,
-   "days_tmax_over_45": 11,
-   "days_tmax_over_40": 373
-  },
-  "Riyadh": {
-   "max_tmax_c": 47.8,
-   "summer_mean_tmax_c": 43.6,
-   "days_tmax_over_45": 92,
-   "days_tmax_over_40": 411
-  }
+ "monthly_mean_tmax_c_2023_2025": {
+  "Riyadh": [
+   21.36,
+   23.88,
+   28.23,
+   33.11,
+   39.93,
+   43.66,
+   44.72,
+   44.39,
+   41.7,
+   35.6,
+   29.05,
+   23.72
+  ],
+  "Jeddah": [
+   29.62,
+   30.1,
+   33.21,
+   36.22,
+   39.31,
+   42.05,
+   42.22,
+   40.8,
+   41.44,
+   38.92,
+   34.41,
+   30.93
+  ],
+  "Dammam": [
+   21.83,
+   22.55,
+   27.0,
+   32.48,
+   37.82,
+   41.57,
+   43.06,
+   42.56,
+   40.65,
+   35.64,
+   29.49,
+   24.11
+  ]
  },
- "simulated": {
-  "kpis": {
-   "transformers": 480,
-   "total_rating_mva": 216.1,
-   "median_rating_kva": 400,
-   "median_age_years": 13.1,
-   "pct_age_over_20": 33.3,
-   "pct_inspection_overdue": 14.8,
-   "customers_connected": 42945,
-   "summer2025_pct_overloaded_ever": 16.2,
-   "summer2025_pct_over_110": 9.0,
-   "summer2025_overload_unit_days": 3111,
-   "summer2025_median_max_lf": 78.6,
-   "summer2025_median_max_lf_ci95": [
-    76.2,
-    80.3
-   ],
-   "summer2025_p90_max_lf": 107.2,
-   "winter2025_median_max_lf": 66.1,
-   "summer_pct_overloaded_ever": {
-    "2023": 4.6,
-    "2024": 10.4,
-    "2025": 16.2
-   },
-   "failures_2023_2025": 22,
-   "failure_rate_per_100_unit_years": 1.53,
-   "median_outage_minutes": 183,
-   "customer_minutes_millions": 0.44
+ "sources": [
+  {
+   "source": "Arab News reporting Saudi Energy VP Smart Grid at Saudi Smart Grid Conference 15 Dec 2026",
+   "source_url": "https://www.arabnews.pk/saudi-arabia/saudi-energy-taps-smart-meter-data-to-forecast-grid-overloads-3010046",
+   "source_type": "secondary",
+   "press_only": "true",
+   "rows": 6
   },
-  "fleet_peak_mw": {
-   "Dammam": {
-    "2023": 42.8,
-    "2024": 45.0,
-    "2025": 47.4
-   },
-   "Jeddah": {
-    "2023": 44.2,
-    "2024": 45.8,
-    "2025": 48.0
-   },
-   "Riyadh": {
-    "2023": 38.0,
-    "2024": 39.4,
-    "2025": 40.8
-   }
+  {
+   "source": "GASTAT Electrical Energy Statistics 2024",
+   "source_url": "https://stats.gov.sa/documents/20117/2435281/Electrical+Energy+Statistics+2024+EN.pdf/fe9d3d6f-809b-cdb9-7559-3f2a21f4e415?t=1765087585713",
+   "source_type": "primary",
+   "press_only": "false",
+   "rows": 11
   },
-  "fleet_peak_growth_2023_2025_pct": {
-   "Dammam": 10.7,
-   "Jeddah": 8.6,
-   "Riyadh": 7.4
+  {
+   "source": "GASTAT Household Energy Statistics 2024",
+   "source_url": "https://stats.gov.sa/documents/20117/2435281/Household_Energy_Statistics_2024_EN.pdf_fixed_9761053/e75adba8-4b9c-ed71-7683-6468baf2744b?t=1764136506880",
+   "source_type": "primary",
+   "press_only": "false",
+   "rows": 1
   },
-  "lf_quantiles_summer2025": {
-   "p10": 56.1,
-   "p25": 64.3,
-   "p50": 78.6,
-   "p75": 91.3,
-   "p90": 107.2,
-   "p95": 119.1,
-   "p99": 138.0
+  {
+   "source": "Saudi Electricity Company FY2024 earnings release 6 Mar 2025",
+   "source_url": "https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx",
+   "source_type": "primary",
+   "press_only": "false",
+   "rows": 16
   },
-  "by_city": {
-   "Dammam": {
-    "units": 160,
-    "median_max_lf": 80.3,
-    "pct_overloaded": 16.9,
-    "overload_days_per_unit": 7.36,
-    "median_ageing_hours": 61.0
-   },
-   "Jeddah": {
-    "units": 160,
-    "median_max_lf": 78.3,
-    "pct_overloaded": 15.6,
-    "overload_days_per_unit": 6.68,
-    "median_ageing_hours": 44.0
-   },
-   "Riyadh": {
-    "units": 160,
-    "median_max_lf": 75.2,
-    "pct_overloaded": 16.2,
-    "overload_days_per_unit": 5.4,
-    "median_ageing_hours": 43.0
-   }
+  {
+   "source": "Saudi Energy FY2025 results via Saudi Press Agency reporting",
+   "source_url": "https://saudiarabiatribune.com/saudi-energy-reports-highest-ever-operating-revenues-of-sar102-2-billion/",
+   "source_type": "secondary",
+   "press_only": "true",
+   "rows": 8
+  }
+ ],
+ "table": [
+  {
+   "period": "2024",
+   "metric": "Grid peak load",
+   "segment": "Saudi Arabia",
+   "value": 74.8,
+   "unit": "GW",
+   "source": "Saudi Electricity Company FY2024 earnings release 6 Mar 2025",
+   "source_url": "https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
   },
-  "by_mix": {
-   "commercial": {
-    "units": 141,
-    "median_max_lf": 78.4,
-    "pct_overloaded": 19.9,
-    "overload_days_per_unit": 5.91,
-    "median_ageing_hours": 46.0
-   },
-   "industrial": {
-    "units": 68,
-    "median_max_lf": 76.8,
-    "pct_overloaded": 11.8,
-    "overload_days_per_unit": 5.81,
-    "median_ageing_hours": 56.0
-   },
-   "residential": {
-    "units": 271,
-    "median_max_lf": 79.2,
-    "pct_overloaded": 15.5,
-    "overload_days_per_unit": 6.94,
-    "median_ageing_hours": 49.0
-   }
+  {
+   "period": "2024",
+   "metric": "Grid peak load growth",
+   "segment": "Saudi Arabia",
+   "value": 5.8,
+   "unit": "% YoY",
+   "source": "Saudi Electricity Company FY2024 earnings release 6 Mar 2025",
+   "source_url": "https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
   },
-  "by_cooling": {
-   "ONAF": {
-    "units": 99,
-    "median_max_lf": 79.7,
-    "pct_overloaded": 18.2,
-    "overload_days_per_unit": 5.05,
-    "median_ageing_hours": 38.0
-   },
-   "ONAN": {
-    "units": 381,
-    "median_max_lf": 78.4,
-    "pct_overloaded": 15.7,
-    "overload_days_per_unit": 6.85,
-    "median_ageing_hours": 52.0
-   }
+  {
+   "period": "2024",
+   "metric": "Electricity consumption (SEC)",
+   "segment": "Saudi Arabia",
+   "value": 324.0,
+   "unit": "TWh",
+   "source": "Saudi Electricity Company FY2024 earnings release 6 Mar 2025",
+   "source_url": "https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
   },
-  "by_age": {
-   "under_10y": {
-    "units": 181,
-    "median_max_lf": 77.7,
-    "pct_overloaded": 11.0,
-    "overload_days_per_unit": 5.13,
-    "median_ageing_hours": 45.0
-   },
-   "10_20y": {
-    "units": 139,
-    "median_max_lf": 78.4,
-    "pct_overloaded": 20.1,
-    "overload_days_per_unit": 7.61,
-    "median_ageing_hours": 48.0
-   },
-   "over_20y": {
-    "units": 160,
-    "median_max_lf": 79.9,
-    "pct_overloaded": 18.8,
-    "overload_days_per_unit": 7.03,
-    "median_ageing_hours": 54.0
-   }
+  {
+   "period": "2024",
+   "metric": "Electricity consumption growth (SEC)",
+   "segment": "Saudi Arabia",
+   "value": 2.8,
+   "unit": "% YoY",
+   "source": "Saudi Electricity Company FY2024 earnings release 6 Mar 2025",
+   "source_url": "https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
   },
-  "ageing": {
-   "formula": "hot-spot = ambient Tmax + rated rise (ONAN 65C / ONAF 57C) x K^1.8; ageing rate = 2^((hot-spot-98)/6); equivalent ageing hours summed over peak-duration hours at peak hot-spot and remaining hours at 60% load; loss of life % = equivalent hours / 180,000 h",
-   "median_equiv_hours_2025": 75.0,
-   "p90_equiv_hours_2025": 1050.0,
-   "median_loss_of_life_pct_2025": 0.042,
-   "p90_loss_of_life_pct_2025": 0.583,
-   "max_loss_of_life_pct_2025": 96.943,
-   "summer_share_of_ageing_pct": 68.4,
-   "top_decile_share_pct": 92.0,
-   "pct_units_hotspot_over_110_summer": 13.3,
-   "pct_units_hotspot_over_120_summer": 8.1,
-   "median_max_hotspot_summer_c": 85.1
+  {
+   "period": "2024",
+   "metric": "New subscribers connected (more than)",
+   "segment": "Saudi Arabia",
+   "value": 341000.0,
+   "unit": "subscribers",
+   "source": "Saudi Electricity Company FY2024 earnings release 6 Mar 2025",
+   "source_url": "https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
   },
-  "temperature_correlation": {
-   "Dammam": {
-    "pearson_r": 0.767,
-    "pearson_ci95": [
-     0.742,
-     0.791
-    ],
-    "spearman_rho": 0.774,
-    "days": 1096
-   },
-   "Jeddah": {
-    "pearson_r": 0.662,
-    "pearson_ci95": [
-     0.627,
-     0.694
-    ],
-    "spearman_rho": 0.655,
-    "days": 1096
-   },
-   "Riyadh": {
-    "pearson_r": 0.829,
-    "pearson_ci95": [
-     0.81,
-     0.847
-    ],
-    "spearman_rho": 0.83,
-    "days": 1096
-   }
+  {
+   "period": "2024",
+   "metric": "Generation capacity connected to grid",
+   "segment": "Saudi Arabia",
+   "value": 92154.0,
+   "unit": "MW",
+   "source": "Saudi Electricity Company FY2024 earnings release 6 Mar 2025",
+   "source_url": "https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
   },
-  "forecast": {
-   "design": "OLS fleet daily coincident peak (MW) on trend, Tmax, heat above 35C, Ramadan, weekend, city; train 2023-2024, hold-out 2025",
-   "holdout_mae_mw": 0.64,
-   "holdout_mape_pct": 1.57,
-   "seasonal_naive_mae_mw": 2.44,
-   "coef_mw_per_c": 0.188,
-   "coef_mw_per_c_above_35": 0.498,
-   "coef_trend_mw_per_year": 1.56,
-   "coef_ramadan_mw": 0.17,
-   "coef_weekend_mw": -3.4,
-   "summer2026_scenario": {
-    "assumption": "2025 summer daily weather +1C, one more year of trend",
-    "max_city_peak_mw": {
-     "Riyadh": 43.3,
-     "Jeddah": 48.9,
-     "Dammam": 47.9
-    },
-    "summer2025_actual_max_city_peak_mw": {
-     "Riyadh": 40.8,
-     "Jeddah": 48.0,
-     "Dammam": 47.4
-    }
-   }
+  {
+   "period": "2024",
+   "metric": "SEC-owned generation capacity",
+   "segment": "Saudi Arabia",
+   "value": 56.4,
+   "unit": "GW",
+   "source": "Saudi Electricity Company FY2024 earnings release 6 Mar 2025",
+   "source_url": "https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
   },
-  "monthly_series": [
-   {
-    "month": "2023-01",
-    "peak_mw": 100.4,
-    "mean_tmax": 22.7
-   },
-   {
-    "month": "2023-02",
-    "peak_mw": 102.7,
-    "mean_tmax": 25.9
-   },
-   {
-    "month": "2023-03",
-    "peak_mw": 105.3,
-    "mean_tmax": 30.1
-   },
-   {
-    "month": "2023-04",
-    "peak_mw": 109.5,
-    "mean_tmax": 32.3
-   },
-   {
-    "month": "2023-05",
-    "peak_mw": 115.1,
-    "mean_tmax": 38.3
-   },
-   {
-    "month": "2023-06",
-    "peak_mw": 120.4,
-    "mean_tmax": 41.9
-   },
-   {
-    "month": "2023-07",
-    "peak_mw": 122.0,
-    "mean_tmax": 43.8
-   },
-   {
-    "month": "2023-08",
-    "peak_mw": 122.5,
-    "mean_tmax": 43.3
-   },
-   {
-    "month": "2023-09",
-    "peak_mw": 122.6,
-    "mean_tmax": 42.0
-   },
-   {
-    "month": "2023-10",
-    "peak_mw": 117.6,
-    "mean_tmax": 37.6
-   },
-   {
-    "month": "2023-11",
-    "peak_mw": 108.8,
-    "mean_tmax": 30.9
-   },
-   {
-    "month": "2023-12",
-    "peak_mw": 105.8,
-    "mean_tmax": 27.3
-   },
-   {
-    "month": "2024-01",
-    "peak_mw": 105.8,
-    "mean_tmax": 26.3
-   },
-   {
-    "month": "2024-02",
-    "peak_mw": 106.1,
-    "mean_tmax": 25.9
-   },
-   {
-    "month": "2024-03",
-    "peak_mw": 110.3,
-    "mean_tmax": 29.3
-   },
-   {
-    "month": "2024-04",
-    "peak_mw": 115.3,
-    "mean_tmax": 33.3
-   },
-   {
-    "month": "2024-05",
-    "peak_mw": 123.8,
-    "mean_tmax": 38.7
-   },
-   {
-    "month": "2024-06",
-    "peak_mw": 127.4,
-    "mean_tmax": 43.4
-   },
-   {
-    "month": "2024-07",
-    "peak_mw": 127.9,
-    "mean_tmax": 43.3
-   },
-   {
-    "month": "2024-08",
-    "peak_mw": 125.6,
-    "mean_tmax": 42.0
-   },
-   {
-    "month": "2024-09",
-    "peak_mw": 126.7,
-    "mean_tmax": 40.9
-   },
-   {
-    "month": "2024-10",
-    "peak_mw": 121.7,
-    "mean_tmax": 36.5
-   },
-   {
-    "month": "2024-11",
-    "peak_mw": 113.8,
-    "mean_tmax": 31.4
-   },
-   {
-    "month": "2024-12",
-    "peak_mw": 110.4,
-    "mean_tmax": 26.0
-   },
-   {
-    "month": "2025-01",
-    "peak_mw": 109.8,
-    "mean_tmax": 23.9
-   },
-   {
-    "month": "2025-02",
-    "peak_mw": 110.7,
-    "mean_tmax": 24.8
-   },
-   {
-    "month": "2025-03",
-    "peak_mw": 118.0,
-    "mean_tmax": 29.0
-   },
-   {
-    "month": "2025-04",
-    "peak_mw": 126.1,
-    "mean_tmax": 36.2
-   },
-   {
-    "month": "2025-05",
-    "peak_mw": 130.4,
-    "mean_tmax": 40.1
-   },
-   {
-    "month": "2025-06",
-    "peak_mw": 133.9,
-    "mean_tmax": 41.9
-   },
-   {
-    "month": "2025-07",
-    "peak_mw": 133.5,
-    "mean_tmax": 43.0
-   },
-   {
-    "month": "2025-08",
-    "peak_mw": 133.0,
-    "mean_tmax": 42.4
-   },
-   {
-    "month": "2025-09",
-    "peak_mw": 130.5,
-    "mean_tmax": 40.9
-   },
-   {
-    "month": "2025-10",
-    "peak_mw": 127.0,
-    "mean_tmax": 36.1
-   },
-   {
-    "month": "2025-11",
-    "peak_mw": 118.6,
-    "mean_tmax": 30.7
-   },
-   {
-    "month": "2025-12",
-    "peak_mw": 115.6,
-    "mean_tmax": 25.5
-   }
-  ],
-  "tests": {
-   "old_vs_new_overload_days": {
-    "u": 15963.0,
-    "p": 0.04978208437908223,
-    "rank_biserial": 0.076,
-    "median_a": 0.0,
-    "median_b": 0.0,
-    "n_a": 164,
-    "n_b": 181,
-    "note": "summer 2025 overload days, age >=20y vs <10y"
-   },
-   "old_vs_new_failures": {
-    "u": 15856.0,
-    "p": 0.0019367713051160458,
-    "rank_biserial": 0.068,
-    "median_a": 0.0,
-    "median_b": 0.0,
-    "n_a": 164,
-    "n_b": 181,
-    "note": "failure/outage events 2023-2025 per unit, age >=20y vs <10y"
-   },
-   "mix_kruskal": {
-    "h": 2.1,
-    "p": 0.35474979177196325,
-    "epsilon_squared": 0.0,
-    "note": "summer 2025 overload days by dominant customer mix"
-   },
-   "overdue_vs_not_overload": {
-    "u": 13338.0,
-    "p": 0.08846391279908654,
-    "rank_biserial": -0.081,
-    "median_a": 0.0,
-    "median_b": 0.0,
-    "n_a": 71,
-    "n_b": 409,
-    "note": "summer 2025 overload days, inspection overdue vs not"
-   }
+  {
+   "period": "2024",
+   "metric": "Distribution network length",
+   "segment": "Saudi Arabia",
+   "value": 805835.0,
+   "unit": "circuit-km",
+   "source": "Saudi Electricity Company FY2024 earnings release 6 Mar 2025",
+   "source_url": "https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
   },
-  "risk_model": {
-   "target": "overloaded on >=3 days or failure/outage in summer 2025 (simulated)",
-   "prediction_point": "end of 2024; asset/process features and summer-2024 loading only",
-   "train_n": 360,
-   "test_n": 120,
-   "prevalence_pct": 13.8,
-   "held_out_auc": 0.962,
-   "brier": 0.041,
-   "top_quintile_rate_pct": 58.3,
-   "bottom_quintile_rate_pct": 0.0,
-   "odds_ratios": [
-    {
-     "feature": "summer2024_max_lf",
-     "odds_ratio": 9.264
-    },
-    {
-     "feature": "ageing_hours_2024",
-     "odds_ratio": 1.851
-    },
-    {
-     "feature": "inspection_overdue_2024",
-     "odds_ratio": 0.607
-    },
-    {
-     "feature": "age_years",
-     "odds_ratio": 1.25
-    },
-    {
-     "feature": "dominant_mix_industrial",
-     "odds_ratio": 0.82
-    },
-    {
-     "feature": "months_since_inspection_2024",
-     "odds_ratio": 0.847
-    },
-    {
-     "feature": "city_Riyadh",
-     "odds_ratio": 0.877
-    },
-    {
-     "feature": "onaf",
-     "odds_ratio": 1.111
-    },
-    {
-     "feature": "dominant_mix_residential",
-     "odds_ratio": 0.902
-    },
-    {
-     "feature": "log_rating",
-     "odds_ratio": 0.913
-    },
-    {
-     "feature": "city_Jeddah",
-     "odds_ratio": 1.039
-    },
-    {
-     "feature": "share_residential",
-     "odds_ratio": 1.012
-    },
-    {
-     "feature": "summer2024_overload_days",
-     "odds_ratio": 1.011
-    }
-   ],
-   "note": "numeric features standardised (OR per 1 SD); categorical OR vs dropped reference; associations under the simulated process"
+  {
+   "period": "2023",
+   "metric": "Distribution network length",
+   "segment": "Saudi Arabia",
+   "value": 765641.0,
+   "unit": "circuit-km",
+   "source": "Saudi Electricity Company FY2024 earnings release 6 Mar 2025",
+   "source_url": "https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
   },
-  "risk_ranking_top20": [
-   {
-    "transformer_id": "TR-JED-057",
-    "city": "Jeddah",
-    "feeder": "JED-F02",
-    "rating_kva": 630,
-    "cooling": "ONAN",
-    "age_years": 33.0,
-    "mix": "residential",
-    "summer2025_max_lf": 137.6,
-    "overload_days": 121,
-    "max_hotspot_c": 140.0,
-    "customers": 233,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.973,
-    "risk_score": 0.971
-   },
-   {
-    "transformer_id": "TR-RIY-002",
-    "city": "Riyadh",
-    "feeder": "RIY-F20",
-    "rating_kva": 400,
-    "cooling": "ONAN",
-    "age_years": 17.0,
-    "mix": "residential",
-    "summer2025_max_lf": 125.8,
-    "overload_days": 100,
-    "max_hotspot_c": 140.0,
-    "customers": 137,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.992,
-    "risk_score": 0.943
-   },
-   {
-    "transformer_id": "TR-RIY-055",
-    "city": "Riyadh",
-    "feeder": "RIY-F03",
-    "rating_kva": 500,
-    "cooling": "ONAN",
-    "age_years": 26.0,
-    "mix": "residential",
-    "summer2025_max_lf": 110.7,
-    "overload_days": 33,
-    "max_hotspot_c": 124.0,
-    "customers": 133,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.962,
-    "risk_score": 0.917
-   },
-   {
-    "transformer_id": "TR-RIY-111",
-    "city": "Riyadh",
-    "feeder": "RIY-F10",
-    "rating_kva": 500,
-    "cooling": "ONAN",
-    "age_years": 20.0,
-    "mix": "residential",
-    "summer2025_max_lf": 117.1,
-    "overload_days": 67,
-    "max_hotspot_c": 131.0,
-    "customers": 163,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.927,
-    "risk_score": 0.913
-   },
-   {
-    "transformer_id": "TR-JED-117",
-    "city": "Jeddah",
-    "feeder": "JED-F36",
-    "rating_kva": 250,
-    "cooling": "ONAN",
-    "age_years": 1.0,
-    "mix": "residential",
-    "summer2025_max_lf": 126.2,
-    "overload_days": 105,
-    "max_hotspot_c": 140.0,
-    "customers": 76,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.996,
-    "risk_score": 0.901
-   },
-   {
-    "transformer_id": "TR-DAM-048",
-    "city": "Dammam",
-    "feeder": "DAM-F07",
-    "rating_kva": 400,
-    "cooling": "ONAN",
-    "age_years": 12.0,
-    "mix": "residential",
-    "summer2025_max_lf": 141.8,
-    "overload_days": 122,
-    "max_hotspot_c": 140.0,
-    "customers": 132,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.876,
-    "risk_score": 0.881
-   },
-   {
-    "transformer_id": "TR-JED-019",
-    "city": "Jeddah",
-    "feeder": "JED-F05",
-    "rating_kva": 100,
-    "cooling": "ONAN",
-    "age_years": 20.0,
-    "mix": "residential",
-    "summer2025_max_lf": 158.2,
-    "overload_days": 122,
-    "max_hotspot_c": 140.0,
-    "customers": 37,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 1.0,
-    "risk_score": 0.876
-   },
-   {
-    "transformer_id": "TR-JED-032",
-    "city": "Jeddah",
-    "feeder": "JED-F18",
-    "rating_kva": 315,
-    "cooling": "ONAN",
-    "age_years": 6.0,
-    "mix": "residential",
-    "summer2025_max_lf": 145.0,
-    "overload_days": 120,
-    "max_hotspot_c": 140.0,
-    "customers": 88,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.923,
-    "risk_score": 0.874
-   },
-   {
-    "transformer_id": "TR-DAM-023",
-    "city": "Dammam",
-    "feeder": "DAM-F31",
-    "rating_kva": 400,
-    "cooling": "ONAN",
-    "age_years": 10.0,
-    "mix": "residential",
-    "summer2025_max_lf": 97.3,
-    "overload_days": 0,
-    "max_hotspot_c": 105.0,
-    "customers": 103,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.971,
-    "risk_score": 0.867
-   },
-   {
-    "transformer_id": "TR-JED-064",
-    "city": "Jeddah",
-    "feeder": "JED-F12",
-    "rating_kva": 250,
-    "cooling": "ONAN",
-    "age_years": 12.0,
-    "mix": "residential",
-    "summer2025_max_lf": 121.8,
-    "overload_days": 110,
-    "max_hotspot_c": 135.0,
-    "customers": 76,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.908,
-    "risk_score": 0.851
-   },
-   {
-    "transformer_id": "TR-DAM-140",
-    "city": "Dammam",
-    "feeder": "DAM-F24",
-    "rating_kva": 400,
-    "cooling": "ONAN",
-    "age_years": 29.0,
-    "mix": "residential",
-    "summer2025_max_lf": 127.1,
-    "overload_days": 99,
-    "max_hotspot_c": 140.0,
-    "customers": 110,
-    "inspection_overdue": true,
-    "p_overload_next_summer": 0.853,
-    "risk_score": 0.851
-   },
-   {
-    "transformer_id": "TR-DAM-153",
-    "city": "Dammam",
-    "feeder": "DAM-F11",
-    "rating_kva": 1000,
-    "cooling": "ONAF",
-    "age_years": 18.0,
-    "mix": "commercial",
-    "summer2025_max_lf": 112.6,
-    "overload_days": 23,
-    "max_hotspot_c": 115.0,
-    "customers": 84,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.928,
-    "risk_score": 0.845
-   },
-   {
-    "transformer_id": "TR-DAM-132",
-    "city": "Dammam",
-    "feeder": "DAM-F23",
-    "rating_kva": 1000,
-    "cooling": "ONAN",
-    "age_years": 25.0,
-    "mix": "residential",
-    "summer2025_max_lf": 101.9,
-    "overload_days": 2,
-    "max_hotspot_c": 111.0,
-    "customers": 311,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.787,
-    "risk_score": 0.845
-   },
-   {
-    "transformer_id": "TR-RIY-048",
-    "city": "Riyadh",
-    "feeder": "RIY-F28",
-    "rating_kva": 160,
-    "cooling": "ONAN",
-    "age_years": 18.0,
-    "mix": "residential",
-    "summer2025_max_lf": 110.8,
-    "overload_days": 20,
-    "max_hotspot_c": 123.0,
-    "customers": 52,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.917,
-    "risk_score": 0.83
-   },
-   {
-    "transformer_id": "TR-JED-035",
-    "city": "Jeddah",
-    "feeder": "JED-F20",
-    "rating_kva": 500,
-    "cooling": "ONAN",
-    "age_years": 32.0,
-    "mix": "commercial",
-    "summer2025_max_lf": 119.0,
-    "overload_days": 55,
-    "max_hotspot_c": 132.0,
-    "customers": 41,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.917,
-    "risk_score": 0.825
-   },
-   {
-    "transformer_id": "TR-DAM-003",
-    "city": "Dammam",
-    "feeder": "DAM-F04",
-    "rating_kva": 250,
-    "cooling": "ONAF",
-    "age_years": 36.0,
-    "mix": "residential",
-    "summer2025_max_lf": 107.0,
-    "overload_days": 27,
-    "max_hotspot_c": 109.0,
-    "customers": 75,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.907,
-    "risk_score": 0.824
-   },
-   {
-    "transformer_id": "TR-DAM-066",
-    "city": "Dammam",
-    "feeder": "DAM-F21",
-    "rating_kva": 315,
-    "cooling": "ONAN",
-    "age_years": 16.0,
-    "mix": "residential",
-    "summer2025_max_lf": 139.7,
-    "overload_days": 122,
-    "max_hotspot_c": 140.0,
-    "customers": 103,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.805,
-    "risk_score": 0.823
-   },
-   {
-    "transformer_id": "TR-DAM-025",
-    "city": "Dammam",
-    "feeder": "DAM-F22",
-    "rating_kva": 800,
-    "cooling": "ONAN",
-    "age_years": 13.0,
-    "mix": "residential",
-    "summer2025_max_lf": 112.3,
-    "overload_days": 40,
-    "max_hotspot_c": 123.0,
-    "customers": 271,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.715,
-    "risk_score": 0.818
-   },
-   {
-    "transformer_id": "TR-RIY-128",
-    "city": "Riyadh",
-    "feeder": "RIY-F36",
-    "rating_kva": 100,
-    "cooling": "ONAN",
-    "age_years": 23.0,
-    "mix": "residential",
-    "summer2025_max_lf": 130.3,
-    "overload_days": 119,
-    "max_hotspot_c": 140.0,
-    "customers": 28,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.921,
-    "risk_score": 0.817
-   },
-   {
-    "transformer_id": "TR-RIY-119",
-    "city": "Riyadh",
-    "feeder": "RIY-F15",
-    "rating_kva": 400,
-    "cooling": "ONAN",
-    "age_years": 28.0,
-    "mix": "commercial",
-    "summer2025_max_lf": 108.4,
-    "overload_days": 13,
-    "max_hotspot_c": 118.0,
-    "customers": 29,
-    "inspection_overdue": false,
-    "p_overload_next_summer": 0.943,
-    "risk_score": 0.816
-   }
-  ],
-  "scenarios": [
-   {
-    "name": "Do nothing (2026 baseline)",
-    "assumption": "Summer-2025 unit peaks +5.6% (growth + 1C heat)",
-    "units_overloaded": 100,
-    "pct_units_overloaded": 20.8,
-    "excess_kva": 7349.0,
-    "expected_failures": 9.04,
-    "annual_cost_sar": 0,
-    "capex_sar": 0,
-    "overloaded_units_avoided": 0,
-    "expected_failures_avoided": 0.0,
-    "cost_per_overloaded_unit_avoided_sar": null
-   },
-   {
-    "name": "Load transfer to neighbours",
-    "assumption": "Each overloaded unit transfers up to 12% of rating via feeder ties; SAR 18,000/unit/year switching and tie work (assumption)",
-    "units_overloaded": 52,
-    "pct_units_overloaded": 10.8,
-    "excess_kva": 3184.0,
-    "expected_failures": 8.85,
-    "annual_cost_sar": 1800000,
-    "capex_sar": 0,
-    "overloaded_units_avoided": 48,
-    "expected_failures_avoided": 0.19,
-    "cost_per_overloaded_unit_avoided_sar": 37500
-   },
-   {
-    "name": "Uprate / replace top-20 risk units",
-    "assumption": "+40% rating on top-20 risk-ranked units; SAR 420/kVA added + SAR 60k install per unit, annualised straight-line over 25 years (assumption)",
-    "units_overloaded": 85,
-    "pct_units_overloaded": 17.7,
-    "excess_kva": 5263.0,
-    "expected_failures": 8.53,
-    "annual_cost_sar": 106262,
-    "capex_sar": 2656560,
-    "overloaded_units_avoided": 15,
-    "expected_failures_avoided": 0.51,
-    "cost_per_overloaded_unit_avoided_sar": 7084
-   },
-   {
-    "name": "Demand response peak shaving",
-    "assumption": "8% peak shave on residential-dominant units on hot days; SAR 180/kW-year programme cost (assumption)",
-    "units_overloaded": 82,
-    "pct_units_overloaded": 17.1,
-    "excess_kva": 5524.0,
-    "expected_failures": 8.97,
-    "annual_cost_sar": 1408097,
-    "capex_sar": 0,
-    "overloaded_units_avoided": 18,
-    "expected_failures_avoided": 0.07,
-    "cost_per_overloaded_unit_avoided_sar": 78227
-   },
-   {
-    "name": "Targeted inspection (top 50)",
-    "assumption": "Inspection + minor remediation on top-50 risk units; SAR 6,500/unit; assumed 30% failure-risk reduction on treated units, no load change",
-    "units_overloaded": 100,
-    "pct_units_overloaded": 20.8,
-    "excess_kva": 7349.0,
-    "expected_failures": 8.02,
-    "annual_cost_sar": 325000,
-    "capex_sar": 0,
-    "overloaded_units_avoided": 0,
-    "expected_failures_avoided": 1.02,
-    "cost_per_overloaded_unit_avoided_sar": null
-   },
-   {
-    "name": "Combined programme",
-    "assumption": "Demand response + top-20 uprating + load transfer for remaining overloaded units; costs summed as above",
-    "units_overloaded": 27,
-    "pct_units_overloaded": 5.6,
-    "excess_kva": 1621.0,
-    "expected_failures": 8.03,
-    "annual_cost_sar": 3314359,
-    "capex_sar": 2656560,
-    "overloaded_units_avoided": 73,
-    "expected_failures_avoided": 1.01,
-    "cost_per_overloaded_unit_avoided_sar": 45402
-   }
-  ],
-  "hourly_shapes": {
-   "commercial": {
-    "normal": {
-     "peak_hour": 13,
-     "load_at_15h_pct": 91.0,
-     "load_at_03h_pct": 27.0
-    },
-    "ramadan": {
-     "peak_hour": 21,
-     "load_at_15h_pct": 82.0,
-     "load_at_03h_pct": 29.0
-    }
-   },
-   "industrial": {
-    "normal": {
-     "peak_hour": 12,
-     "load_at_15h_pct": 91.0,
-     "load_at_03h_pct": 64.0
-    },
-    "ramadan": {
-     "peak_hour": 12,
-     "load_at_15h_pct": 91.0,
-     "load_at_03h_pct": 64.0
-    }
-   },
-   "residential": {
-    "normal": {
-     "peak_hour": 19,
-     "load_at_15h_pct": 82.0,
-     "load_at_03h_pct": 40.0
-    },
-    "ramadan": {
-     "peak_hour": 22,
-     "load_at_15h_pct": 73.0,
-     "load_at_03h_pct": 63.0
-    }
-   }
+  {
+   "period": "2024",
+   "metric": "Distribution transformers",
+   "segment": "Saudi Arabia",
+   "value": 697068.0,
+   "unit": "transformers",
+   "source": "Saudi Electricity Company FY2024 earnings release 6 Mar 2025",
+   "source_url": "https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
   },
-  "risk_score_formula": "0.55 x model P(overload >=3 days next summer) + 0.25 x 2025 ageing percentile + 0.20 x customers percentile"
- }
+  {
+   "period": "2023",
+   "metric": "Distribution transformers",
+   "segment": "Saudi Arabia",
+   "value": 645321.0,
+   "unit": "transformers",
+   "source": "Saudi Electricity Company FY2024 earnings release 6 Mar 2025",
+   "source_url": "https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2024",
+   "metric": "Distribution transformer capacity",
+   "segment": "Saudi Arabia",
+   "value": 378624.0,
+   "unit": "MVA",
+   "source": "Saudi Electricity Company FY2024 earnings release 6 Mar 2025",
+   "source_url": "https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2023",
+   "metric": "Distribution transformer capacity",
+   "segment": "Saudi Arabia",
+   "value": 351509.0,
+   "unit": "MVA",
+   "source": "Saudi Electricity Company FY2024 earnings release 6 Mar 2025",
+   "source_url": "https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2024",
+   "metric": "Customers",
+   "segment": "Saudi Arabia",
+   "value": 11.3,
+   "unit": "million customers",
+   "source": "Saudi Electricity Company FY2024 earnings release 6 Mar 2025",
+   "source_url": "https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2024",
+   "metric": "Distribution automation",
+   "segment": "Saudi Arabia",
+   "value": 36.4,
+   "unit": "% of feeders",
+   "source": "Saudi Electricity Company FY2024 earnings release 6 Mar 2025",
+   "source_url": "https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2024",
+   "metric": "Capital expenditure",
+   "segment": "Saudi Arabia",
+   "value": 59.8,
+   "unit": "SAR billion",
+   "source": "Saudi Electricity Company FY2024 earnings release 6 Mar 2025",
+   "source_url": "https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2025",
+   "metric": "Peak load",
+   "segment": "Saudi Arabia",
+   "value": 77.1,
+   "unit": "GW",
+   "source": "Saudi Energy FY2025 results via Saudi Press Agency reporting",
+   "source_url": "https://saudiarabiatribune.com/saudi-energy-reports-highest-ever-operating-revenues-of-sar102-2-billion/",
+   "source_type": "secondary",
+   "press_only": "true",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2025",
+   "metric": "Peak load growth",
+   "segment": "Saudi Arabia",
+   "value": 3.0,
+   "unit": "% YoY",
+   "source": "Saudi Energy FY2025 results via Saudi Press Agency reporting",
+   "source_url": "https://saudiarabiatribune.com/saudi-energy-reports-highest-ever-operating-revenues-of-sar102-2-billion/",
+   "source_type": "secondary",
+   "press_only": "true",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2025",
+   "metric": "Customers",
+   "segment": "Saudi Arabia",
+   "value": 11.5,
+   "unit": "million customers",
+   "source": "Saudi Energy FY2025 results via Saudi Press Agency reporting",
+   "source_url": "https://saudiarabiatribune.com/saudi-energy-reports-highest-ever-operating-revenues-of-sar102-2-billion/",
+   "source_type": "secondary",
+   "press_only": "true",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2025",
+   "metric": "New customers connected approx",
+   "segment": "Saudi Arabia",
+   "value": 260000.0,
+   "unit": "customers",
+   "source": "Saudi Energy FY2025 results via Saudi Press Agency reporting",
+   "source_url": "https://saudiarabiatribune.com/saudi-energy-reports-highest-ever-operating-revenues-of-sar102-2-billion/",
+   "source_type": "secondary",
+   "press_only": "true",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2025",
+   "metric": "Distribution network length (more than)",
+   "segment": "Saudi Arabia",
+   "value": 859000.0,
+   "unit": "circuit-km",
+   "source": "Saudi Energy FY2025 results via Saudi Press Agency reporting",
+   "source_url": "https://saudiarabiatribune.com/saudi-energy-reports-highest-ever-operating-revenues-of-sar102-2-billion/",
+   "source_type": "secondary",
+   "press_only": "true",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2025",
+   "metric": "Distribution network automation",
+   "segment": "Saudi Arabia",
+   "value": 40.8,
+   "unit": "%",
+   "source": "Saudi Energy FY2025 results via Saudi Press Agency reporting",
+   "source_url": "https://saudiarabiatribune.com/saudi-energy-reports-highest-ever-operating-revenues-of-sar102-2-billion/",
+   "source_type": "secondary",
+   "press_only": "true",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2025",
+   "metric": "SAIDI improvement",
+   "segment": "Saudi Arabia",
+   "value": 7.0,
+   "unit": "% YoY improvement",
+   "source": "Saudi Energy FY2025 results via Saudi Press Agency reporting",
+   "source_url": "https://saudiarabiatribune.com/saudi-energy-reports-highest-ever-operating-revenues-of-sar102-2-billion/",
+   "source_type": "secondary",
+   "press_only": "true",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2025",
+   "metric": "SAIFI improvement",
+   "segment": "Saudi Arabia",
+   "value": 15.0,
+   "unit": "% YoY improvement",
+   "source": "Saudi Energy FY2025 results via Saudi Press Agency reporting",
+   "source_url": "https://saudiarabiatribune.com/saudi-energy-reports-highest-ever-operating-revenues-of-sar102-2-billion/",
+   "source_type": "secondary",
+   "press_only": "true",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2026-12",
+   "metric": "Smart meters in service",
+   "segment": "Saudi Arabia",
+   "value": 11.7,
+   "unit": "million meters",
+   "source": "Arab News reporting Saudi Energy VP Smart Grid at Saudi Smart Grid Conference 15 Dec 2026",
+   "source_url": "https://www.arabnews.pk/saudi-arabia/saudi-energy-taps-smart-meter-data-to-forecast-grid-overloads-3010046",
+   "source_type": "secondary",
+   "press_only": "true",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2026-12",
+   "metric": "Smart meter data exchanged approx",
+   "segment": "Saudi Arabia",
+   "value": 1.0,
+   "unit": "billion data points per day",
+   "source": "Arab News reporting Saudi Energy VP Smart Grid at Saudi Smart Grid Conference 15 Dec 2026",
+   "source_url": "https://www.arabnews.pk/saudi-arabia/saudi-energy-taps-smart-meter-data-to-forecast-grid-overloads-3010046",
+   "source_type": "secondary",
+   "press_only": "true",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2026-12",
+   "metric": "Distribution transformers monitored approx",
+   "segment": "Saudi Arabia",
+   "value": 700000.0,
+   "unit": "transformers",
+   "source": "Arab News reporting Saudi Energy VP Smart Grid at Saudi Smart Grid Conference 15 Dec 2026",
+   "source_url": "https://www.arabnews.pk/saudi-arabia/saudi-energy-taps-smart-meter-data-to-forecast-grid-overloads-3010046",
+   "source_type": "secondary",
+   "press_only": "true",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2026-12",
+   "metric": "Overload prediction horizon up to",
+   "segment": "Saudi Arabia",
+   "value": 3.0,
+   "unit": "months ahead",
+   "source": "Arab News reporting Saudi Energy VP Smart Grid at Saudi Smart Grid Conference 15 Dec 2026",
+   "source_url": "https://www.arabnews.pk/saudi-arabia/saudi-energy-taps-smart-meter-data-to-forecast-grid-overloads-3010046",
+   "source_type": "secondary",
+   "press_only": "true",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2023-2025",
+   "metric": "Smart meters installed",
+   "segment": "Saudi Arabia",
+   "value": 10.5,
+   "unit": "million meters",
+   "source": "Arab News reporting Saudi Energy VP Smart Grid at Saudi Smart Grid Conference 15 Dec 2026",
+   "source_url": "https://www.arabnews.pk/saudi-arabia/saudi-energy-taps-smart-meter-data-to-forecast-grid-overloads-3010046",
+   "source_type": "secondary",
+   "press_only": "true",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2023-2025",
+   "metric": "Automated network devices installed approx",
+   "segment": "Saudi Arabia",
+   "value": 140000.0,
+   "unit": "devices",
+   "source": "Arab News reporting Saudi Energy VP Smart Grid at Saudi Smart Grid Conference 15 Dec 2026",
+   "source_url": "https://www.arabnews.pk/saudi-arabia/saudi-energy-taps-smart-meter-data-to-forecast-grid-overloads-3010046",
+   "source_type": "secondary",
+   "press_only": "true",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2024",
+   "metric": "Electrical energy sent to network",
+   "segment": "Saudi Arabia",
+   "value": 402628.0,
+   "unit": "GWh",
+   "source": "GASTAT Electrical Energy Statistics 2024",
+   "source_url": "https://stats.gov.sa/documents/20117/2435281/Electrical+Energy+Statistics+2024+EN.pdf/fe9d3d6f-809b-cdb9-7559-3f2a21f4e415?t=1765087585713",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2023",
+   "metric": "Electrical energy sent to network",
+   "segment": "Saudi Arabia",
+   "value": 380878.0,
+   "unit": "GWh",
+   "source": "GASTAT Electrical Energy Statistics 2024",
+   "source_url": "https://stats.gov.sa/documents/20117/2435281/Electrical+Energy+Statistics+2024+EN.pdf/fe9d3d6f-809b-cdb9-7559-3f2a21f4e415?t=1765087585713",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2024",
+   "metric": "Electricity consumption",
+   "segment": "Saudi Arabia",
+   "value": 340430.0,
+   "unit": "GWh approx",
+   "source": "GASTAT Electrical Energy Statistics 2024",
+   "source_url": "https://stats.gov.sa/documents/20117/2435281/Electrical+Energy+Statistics+2024+EN.pdf/fe9d3d6f-809b-cdb9-7559-3f2a21f4e415?t=1765087585713",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2024",
+   "metric": "Residential share of electricity consumption",
+   "segment": "Saudi Arabia",
+   "value": 47.4,
+   "unit": "%",
+   "source": "GASTAT Electrical Energy Statistics 2024",
+   "source_url": "https://stats.gov.sa/documents/20117/2435281/Electrical+Energy+Statistics+2024+EN.pdf/fe9d3d6f-809b-cdb9-7559-3f2a21f4e415?t=1765087585713",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2024",
+   "metric": "Industrial share of electricity consumption",
+   "segment": "Saudi Arabia",
+   "value": 18.6,
+   "unit": "%",
+   "source": "GASTAT Electrical Energy Statistics 2024",
+   "source_url": "https://stats.gov.sa/documents/20117/2435281/Electrical+Energy+Statistics+2024+EN.pdf/fe9d3d6f-809b-cdb9-7559-3f2a21f4e415?t=1765087585713",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2024",
+   "metric": "Commercial share of electricity consumption",
+   "segment": "Saudi Arabia",
+   "value": 17.3,
+   "unit": "%",
+   "source": "GASTAT Electrical Energy Statistics 2024",
+   "source_url": "https://stats.gov.sa/documents/20117/2435281/Electrical+Energy+Statistics+2024+EN.pdf/fe9d3d6f-809b-cdb9-7559-3f2a21f4e415?t=1765087585713",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2024",
+   "metric": "Government share of electricity consumption",
+   "segment": "Saudi Arabia",
+   "value": 11.0,
+   "unit": "%",
+   "source": "GASTAT Electrical Energy Statistics 2024",
+   "source_url": "https://stats.gov.sa/documents/20117/2435281/Electrical+Energy+Statistics+2024+EN.pdf/fe9d3d6f-809b-cdb9-7559-3f2a21f4e415?t=1765087585713",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2024",
+   "metric": "Transmission and distribution losses",
+   "segment": "Saudi Arabia",
+   "value": 8.5,
+   "unit": "% of energy sent to network",
+   "source": "GASTAT Electrical Energy Statistics 2024",
+   "source_url": "https://stats.gov.sa/documents/20117/2435281/Electrical+Energy+Statistics+2024+EN.pdf/fe9d3d6f-809b-cdb9-7559-3f2a21f4e415?t=1765087585713",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2023",
+   "metric": "Transmission and distribution losses",
+   "segment": "Saudi Arabia",
+   "value": 9.5,
+   "unit": "% of energy sent to network",
+   "source": "GASTAT Electrical Energy Statistics 2024",
+   "source_url": "https://stats.gov.sa/documents/20117/2435281/Electrical+Energy+Statistics+2024+EN.pdf/fe9d3d6f-809b-cdb9-7559-3f2a21f4e415?t=1765087585713",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2024",
+   "metric": "Residential electricity consumption",
+   "segment": "Saudi Arabia",
+   "value": 161207.0,
+   "unit": "GWh",
+   "source": "GASTAT Household Energy Statistics 2024",
+   "source_url": "https://stats.gov.sa/documents/20117/2435281/Household_Energy_Statistics_2024_EN.pdf_fixed_9761053/e75adba8-4b9c-ed71-7683-6468baf2744b?t=1764136506880",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2024",
+   "metric": "Average household electricity consumption",
+   "segment": "Saudi Arabia",
+   "value": 18590.0,
+   "unit": "kWh per household per year",
+   "source": "GASTAT Electrical Energy Statistics 2024",
+   "source_url": "https://stats.gov.sa/documents/20117/2435281/Electrical+Energy+Statistics+2024+EN.pdf/fe9d3d6f-809b-cdb9-7559-3f2a21f4e415?t=1765087585713",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  },
+  {
+   "period": "2024",
+   "metric": "Licensed renewable generation capacity approx",
+   "segment": "Saudi Arabia",
+   "value": 6.6,
+   "unit": "GW",
+   "source": "GASTAT Electrical Energy Statistics 2024",
+   "source_url": "https://stats.gov.sa/documents/20117/2435281/Electrical+Energy+Statistics+2024+EN.pdf/fe9d3d6f-809b-cdb9-7559-3f2a21f4e415?t=1765087585713",
+   "source_type": "primary",
+   "press_only": "false",
+   "retrieved": "2026-12-20"
+  }
+ ]
 }

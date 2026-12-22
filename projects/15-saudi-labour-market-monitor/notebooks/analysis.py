@@ -30,8 +30,10 @@ plt.rcParams.update({
     "axes.spines.top": False, "axes.spines.right": False,
 })
 
-df = pd.read_csv(DATA / "published_labour_market.csv")
+df = pd.read_csv(DATA / "published_labour_market.csv", dtype={"press_only": str})
 assert set(df.source_type) <= {"primary", "secondary"}
+assert set(df.press_only) <= {"true", "false"}
+assert not ((df.press_only == "true") & (df.source_type == "primary")).any()
 assert df.source_url.str.startswith("http").all()
 quarters = sorted(df.quarter.unique())
 assert len(df) == len(quarters) * 27, "expected 3 measures x 3 populations x 3 sexes per quarter"
@@ -97,6 +99,7 @@ kpis = {
     "rows": int(len(df)),
     "primary_rows": int((df.source_type == "primary").sum()),
     "secondary_rows": int((df.source_type == "secondary").sum()),
+    "press_only_rows": int((df.press_only == "true").sum()),
     "saudi_unemployment_first": float(saudi_u.iloc[0]),
     "saudi_unemployment_last": float(saudi_u.iloc[-1]),
     "saudi_unemployment_min": float(saudi_u.min()),

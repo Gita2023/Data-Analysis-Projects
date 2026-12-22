@@ -1,60 +1,39 @@
 # Data — Project 5
 
-Two layers, kept strictly separate:
+`published_aggregates.csv` is the only dataset: 42 published Saudi
+public aggregate rows (29 primary, 13 secondary, 11 press-only),
+retrieved 2026-12-22. Fully real data; no simulated layer.
 
-## 1. `published_aggregates.csv` — REAL published figures
+Schema: `period,metric,segment,value,unit,source,source_url,source_type,press_only,retrieved`
 
-Transcribed 2026-12-20 from public sources, with a `source` column per row:
+- One source URL per row; `source_type` is `primary` (publisher's own release)
+  or `secondary` (reproduction/summary of an official figure).
+- `press_only=true` means the figure was found only in press reporting of an
+  official release; verify against the primary release before operational use.
+- Values are transcribed as published, including lower-bound/approximate
+  wording encoded in the metric or unit name (e.g. `_at_least`, `_approx`).
+- Different metrics/segments may use different definitions and denominators;
+  the segment and source name state the universe. Never average across
+  definitions.
 
-- **GASTAT Real Estate Price Index (REPI)** year-on-year changes, Q1–Q3 2025
-  from official releases at stats.gov.sa, Q4 2025 via Saudi Press Agency
-  (2026-01-20). Base year 2023; quarterly; by sector/property type/region.
-- **REGA/Ejar-based city levels** (Q1 2026 apartment sale SAR/m² and annual
-  rents for Riyadh/Jeddah) as reported secondarily by Omnia Capital Group and
-  KW Saudi Arabia from REGA publications. Labelled secondary reporting —
-  verify against REGA before commercial use.
+Validate (generates nothing):
 
-Real microdata (individual registered transactions/leases) is not openly
-downloadable without sign-in (REGA platform requires Nafath), so none is used
-and nothing was scraped.
+```bash
+python data/generate_data.py
+```
 
-## 2. `listings_simulated.csv` — SIMULATED microdata
+## Sources
 
-8,030 fictional records (seed 42, `generate_data.py`), 2023Q1–2025Q4, five
-cities, five property types, rent/sale. Calibrated so levels and city
-patterns roughly match the published aggregates above (Riyadh premium and
-2024–early-2025 surge then cooling, Eastern Province softness, commercial
-strength, Riyadh rent flattening after the Sep-2025 freeze). Documented messy
-rows: 30 duplicates, 40 missing areas, 25 missing prices, 10 prices ×10
-typing outliers, 5 negative areas — all handled in the analysis cleaning log.
-
-**Never present simulated records or findings as real market measurement.**
-They demonstrate the monitoring method.
-
-## Dictionary (simulated)
-
-| Field | Meaning |
-|---|---|
-| record_id | SIM-##### |
-| date / quarter | listing/transaction date |
-| city | Riyadh, Jeddah, Dammam/Khobar, Makkah, Madinah |
-| district_tier | prime / central / suburban / emerging (simulated tier, not real districts) |
-| property_type | apartment, villa, duplex, office, retail |
-| purpose | rent (price = annual rent) or sale (price = total) |
-| area_sqm, rooms, bathrooms, building_age_years, furnished | property features |
-| price_sar, price_basis | price and what it represents |
-| data_label | always `simulated` |
-
-## Real-data upgrade path (ETL design)
-
-1. **GASTAT REPI tables** (stats.gov.sa, quarterly PDF/Excel): ingest index
-   levels/changes by sector, type and region; harmonise Arabic/English
-   headers; store tidy `period × series × value` with source URL + access date.
-2. **REGA rental indicators** (open files where published; platform behind
-   Nafath otherwise): district × type average rent, rent/m², contract counts.
-3. **Ministry of Justice transaction aggregates** via REGA open data:
-   sale price/m² and deed counts by district/type.
-4. Replace the simulated layer table-for-table: same schema, `data_label`
-   becomes the source name; hedonic model refits only if lawful microdata
-   access is granted — otherwise stay at aggregate index/yield level and say so.
-5. Quarterly refresh job + change log; never overwrite history silently.
+- [GASTAT CPI November 2026 as reported in press](https://www.arabnews.com/business/saudi-inflation-and-wpi-story-3016508)
+- [GASTAT REPI Q1 2026 as reported in press](https://economymiddleeast.com/news/saudi-real-estate-prices-rise-1-3-percent-in-q2-as-may-business-revenues-climb-11-4-percent/)
+- [GASTAT REPI Q2 2026 as reported in press](https://www.arabnews.pk/node/2651585/business-economy)
+- [GASTAT Real Estate Price Index Q1 2025](https://www.stats.gov.sa/documents/20117/2435267/RPI+Q1+2025+EN.pdf/6385a45f-e30d-5744-0b2d-661512e15bec?t=1744621968371)
+- [GASTAT Real Estate Price Index Q1 2025 (own-quarter bulletin; later bulletins revise this figure)](https://www.stats.gov.sa/documents/20117/2435267/RPI+Q1+2025+EN.pdf/6385a45f-e30d-5744-0b2d-661512e15bec?t=1744621968371)
+- [GASTAT Real Estate Price Index Q2 2025](https://stats.gov.sa/documents/20117/2435267/RPI+Q2+2025+EN+(1).pdf/7f84a535-b9f7-9eb2-917d-a4c483096144?t=1754202887510)
+- [GASTAT Real Estate Price Index Q3 2025](https://stats.gov.sa/documents/20117/2435267/RPI+Q3+2025+EN.pdf/8ce33fb9-b5ce-8a8d-8b50-4ffaddd7b277)
+- [GASTAT Real Estate Price Index Q3 2026](https://stats.gov.sa/documents/20117/2435267/RPI+Q3+2026-EN.pdf/bb3d3d86-89c4-d57a-c6a0-c2f0995b6312?t=1792395027642)
+- [GASTAT Real Estate Price Index Q4 2024](https://stats.gov.sa/documents/20117/2435267/RPI_Q4_2024_EN.pdf_fixed_2507357/42b2b3dd-309c-91de-0117-89060f413782?version=1.0&t=1737031308603&download=true)
+- [GASTAT Real Estate Price Index Q4 2025 (GASTAT news release)](https://stats.gov.sa/en/w/news/157)
+- [GASTAT Real Estate Price Index Q4 2025 via secondary reproduction of bulletin](https://ent.news/2026/1/836.pdf)
+- [REGA regulatory provisions for landlord-tenant relationship in Riyadh](https://rega.gov.sa/en/media-center/news-announcements/in-line-with-hrh-crown-prince-s-directive-to-take-several-measures-to-achieve-balance-in-the-real-estate-sector-in-riyadh-approval-has-been-issued-for-regulatory-provisions-aimed-at-regulating-the-relationship-between-landlords-and-tenants)
+- [REGA: Ejar registers over 10 million rental contracts since launch](https://rega.gov.sa/en/media-center/news-announcements/ejar-registers-over-10-million-rental-contracts-since-launch/)

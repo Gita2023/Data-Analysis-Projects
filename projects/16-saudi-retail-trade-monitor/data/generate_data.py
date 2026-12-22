@@ -2,7 +2,9 @@
 
 No simulated data. Each value is the year-on-year change (%) printed in that
 quarter's GASTAT bulletin (preliminary as first published). Every row carries
-its source URL and a primary/secondary flag. Q2 2026 is transcribed from a
+its source URL, a primary/secondary flag and a press_only flag
+(false throughout: the secondary quarter reproduces the full bulletin,
+it is not a figure known only from press reporting). Q2 2026 is transcribed from a
 secondary reproduction of the bulletin because the primary PDF on
 stats.gov.sa was not directly retrievable at retrieval (2026-12-20); the
 release page exists at
@@ -67,7 +69,8 @@ for measure, acts in DATA.items():
             rows.append({
                 "quarter": quarter, "measure": measure, "activity": activity,
                 "value_pct": value, "source": source, "source_url": url,
-                "source_type": stype, "retrieved": RETRIEVED,
+                "source_type": stype, "press_only": "false",
+                "retrieved": RETRIEVED,
             })
 rows.sort(key=lambda r: (r["quarter"], r["measure"], r["activity"]))
 with OUT.open("w", newline="", encoding="utf-8") as f:

@@ -1,20 +1,19 @@
--- Project 01 KPI queries (simulated data). Table: projects_simulated
--- Note: raw file (163 rows incl. duplicates the analysis cleans to 160), delay_pct is a fraction.
-SELECT sector, COUNT(*) AS projects,
-       ROUND(100.0*AVG(1-on_time_flag),1) AS late_pct,
-       ROUND(100.0*AVG(over_budget_flag),1) AS over_budget_pct,
-       ROUND(100*AVG(delay_pct),1) AS mean_delay_pct
-FROM projects_simulated GROUP BY sector ORDER BY late_pct DESC;
+-- KPI queries on published_aggregates (fully real published data, no simulated layer).
+-- 1. Row counts by source type and press-only flag
+SELECT source_type, press_only, COUNT(*) AS rows_count
+FROM published_aggregates GROUP BY source_type, press_only ORDER BY source_type, press_only;
 
-SELECT CASE WHEN progress_pct_at_midpoint < 40 THEN 'under 40%'
-            WHEN progress_pct_at_midpoint < 60 THEN '40-60%'
-            ELSE '60%+' END AS midpoint_progress_band,
-       COUNT(*) AS projects,
-       ROUND(100.0*AVG(severe_delay_flag),1) AS severe_delay_pct
-FROM projects_simulated GROUP BY 1 ORDER BY 1;
+-- 2. Coverage: metrics, periods, distinct sources
+SELECT COUNT(*) AS rows_count, COUNT(DISTINCT metric) AS metrics,
+       COUNT(DISTINCT period) AS periods, COUNT(DISTINCT source_url) AS sources
+FROM published_aggregates;
 
-SELECT region, COUNT(*) AS projects,
-       ROUND(SUM(contract_value_sar)/1e6,1) AS contract_value_sar_m,
-       ROUND(AVG(change_orders_count),1) AS mean_change_orders,
-       ROUND(AVG(material_delay_days),1) AS mean_material_delay_days
-FROM projects_simulated GROUP BY region ORDER BY contract_value_sar_m DESC;
+-- 3. Every published value, traceable to its source
+SELECT period, metric, segment, value, unit, source_type, press_only, source_url
+FROM published_aggregates ORDER BY metric, segment, period;
+
+-- 4. Change between first and last period for repeated metric/segment/unit series
+SELECT metric, segment, unit, MIN(period) AS first_period, MAX(period) AS last_period,
+       COUNT(*) AS observations
+FROM published_aggregates GROUP BY metric, segment, unit
+HAVING COUNT(*) > 1 ORDER BY metric, segment;

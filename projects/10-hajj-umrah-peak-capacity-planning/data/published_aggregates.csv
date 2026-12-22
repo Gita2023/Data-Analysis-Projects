@@ -1,14 +1,14 @@
-metric,period,value,unit,source,source_url,retrieved
-Hajj pilgrims total,2023,1845045,pilgrims,GASTAT Hajj statistics (via secondary summary),https://en.annahar.com/en/313049/hajj-from-a-thousand-to-18-million-how-did-saudi-arabia-regain-the-largest-human-gathering,2026-12-20
-Hajj pilgrims total,2024,1833164,pilgrims,GASTAT Hajj statistics (via secondary summary),https://en.annahar.com/en/313049/hajj-from-a-thousand-to-18-million-how-did-saudi-arabia-regain-the-largest-human-gathering,2026-12-20
-Hajj pilgrims total,2025,1673230,pilgrims,GASTAT Hajj Statistics Publication 2025,https://www.stats.gov.sa/documents/d/guest/hajj-report-1446h-en,2026-12-20
-Hajj pilgrims external,2025,1506576,pilgrims,GASTAT Hajj Statistics Publication 2025,https://www.stats.gov.sa/documents/d/guest/hajj-report-1446h-en,2026-12-20
-Hajj pilgrims arriving by air,2025,1435017,pilgrims,GASTAT Hajj Statistics Publication 2025,https://www.stats.gov.sa/documents/d/guest/hajj-report-1446h-en,2026-12-20
-Hajj pilgrims total,2026,1707301,pilgrims,GASTAT via Arab News reporting (secondary),https://wadanago.com/blog/hajj-2026-1447-in-numbers-pilgrim-statistics,2026-12-20
-Umrah performers from abroad,2023,13560000,performers,Pilgrim Experience Program figures via Qoyod report (secondary),https://www.qoyod.com/wp-content/uploads/2026/06/serving-pilgrims-vision-2030-qoyod-en.pdf,2026-12-20
-Umrah performers from abroad,2024,16920000,performers,Pilgrim Experience Program figures via Qoyod report (secondary),https://www.qoyod.com/wp-content/uploads/2026/06/serving-pilgrims-vision-2030-qoyod-en.pdf,2026-12-20
-Umrah performers total incl domestic,2024,35802452,performers,GASTAT via Qoyod report (secondary),https://www.qoyod.com/wp-content/uploads/2026/06/serving-pilgrims-vision-2030-qoyod-en.pdf,2026-12-20
-Umrah performers from abroad target,2030,30000000,performers/year,Vision 2030 / Pilgrim Experience Program target,https://www.qoyod.com/wp-content/uploads/2026/06/serving-pilgrims-vision-2030-qoyod-en.pdf,2026-12-20
-Haramain trains,2026,35,trains,Saudi Press Agency,https://www.spa.gov.sa/en/N2584378,2026-12-20
-Haramain seats per train,2026,417,seats,Saudi Press Agency,https://www.spa.gov.sa/en/N2584378,2026-12-20
-Haramain Hajj-season seats offered 1-20 Dhu Al-Qidah,2026,2210000,seats,Saudi Press Agency,https://www.spa.gov.sa/en/N2584378,2026-12-20
+period,metric,segment,value,unit,source,source_url,source_type,press_only,retrieved
+2023,Hajj pilgrims total,Saudi Arabia,1845045,pilgrims,GASTAT Hajj statistics (via secondary summary),https://en.annahar.com/en/313049/hajj-from-a-thousand-to-18-million-how-did-saudi-arabia-regain-the-largest-human-gathering,secondary,true,2026-12-20
+2023,Umrah performers from abroad,Saudi Arabia,13560000,performers,Pilgrim Experience Program figures via Qoyod report (secondary),https://www.qoyod.com/wp-content/uploads/2026/06/serving-pilgrims-vision-2030-qoyod-en.pdf,secondary,true,2026-12-20
+2024,Hajj pilgrims total,Saudi Arabia,1833164,pilgrims,GASTAT Hajj statistics (via secondary summary),https://en.annahar.com/en/313049/hajj-from-a-thousand-to-18-million-how-did-saudi-arabia-regain-the-largest-human-gathering,secondary,true,2026-12-20
+2024,Umrah performers from abroad,Saudi Arabia,16920000,performers,Pilgrim Experience Program figures via Qoyod report (secondary),https://www.qoyod.com/wp-content/uploads/2026/06/serving-pilgrims-vision-2030-qoyod-en.pdf,secondary,true,2026-12-20
+2024,Umrah performers total incl domestic,Saudi Arabia,35802452,performers,GASTAT via Qoyod report (secondary),https://www.qoyod.com/wp-content/uploads/2026/06/serving-pilgrims-vision-2030-qoyod-en.pdf,secondary,true,2026-12-20
+2025,Hajj pilgrims arriving by air,Saudi Arabia,1435017,pilgrims,GASTAT Hajj Statistics Publication 2025,https://www.stats.gov.sa/documents/d/guest/hajj-report-1446h-en,primary,false,2026-12-20
+2025,Hajj pilgrims external,Saudi Arabia,1506576,pilgrims,GASTAT Hajj Statistics Publication 2025,https://www.stats.gov.sa/documents/d/guest/hajj-report-1446h-en,primary,false,2026-12-20
+2025,Hajj pilgrims total,Saudi Arabia,1673230,pilgrims,GASTAT Hajj Statistics Publication 2025,https://www.stats.gov.sa/documents/d/guest/hajj-report-1446h-en,primary,false,2026-12-20
+2026,Hajj pilgrims total,Saudi Arabia,1707301,pilgrims,GASTAT via Arab News reporting (secondary),https://wadanago.com/blog/hajj-2026-1447-in-numbers-pilgrim-statistics,secondary,true,2026-12-20
+2026,Haramain Hajj-season seats offered 1-20 Dhu Al-Qidah,Haramain railway,2210000,seats,Saudi Press Agency,https://www.spa.gov.sa/en/N2584378,primary,false,2026-12-20
+2026,Haramain seats per train,Haramain railway,417,seats,Saudi Press Agency,https://www.spa.gov.sa/en/N2584378,primary,false,2026-12-20
+2026,Haramain trains,Haramain railway,35,trains,Saudi Press Agency,https://www.spa.gov.sa/en/N2584378,primary,false,2026-12-20
+2030,Umrah performers from abroad target,Vision 2030 target,30000000,performers/year,Vision 2030 / Pilgrim Experience Program target,https://www.qoyod.com/wp-content/uploads/2026/06/serving-pilgrims-vision-2030-qoyod-en.pdf,secondary,true,2026-12-20

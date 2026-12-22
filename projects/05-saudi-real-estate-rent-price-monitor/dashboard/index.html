@@ -1,143 +1,168 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saudi Real Estate Rent &amp; Price Monitor — ORMITA Analytics Lab</title>
-<style>
-:root{--bg:#0b1c2c;--surface:#12293f;--text:#f1f5f9;--muted:#a8bdd1;--accent:#2dd4bf;--accent2:#38bdf8;--warn:#fbbf24;--border:#274b6d;--radius:14px}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:24px}
-.wrap{max-width:1150px;margin:0 auto}h1{font-size:1.65rem;margin-bottom:6px}
-.subtitle{color:var(--muted);max-width:85ch}
-.badge{display:inline-block;background:#3a2a08;border:1px solid var(--warn);color:var(--warn);border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:600;margin-top:12px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin:18px 0}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
-.kpi-label{color:var(--muted);font-size:.85rem}.kpi-value{font-size:1.55rem;font-weight:700;margin:4px 0}
-.kpi-note{font-size:.85rem;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-bottom:14px}
-h2{font-size:1.08rem;margin-bottom:10px}.takeaway{color:var(--accent);font-size:.93rem;margin-top:10px}
-table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--border)}
-th{color:var(--muted)}.wide{margin-bottom:14px}ul{margin-left:20px}li{margin-bottom:6px}
-.pain{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:14px}
-.pain .card h2{color:var(--accent2)}
-label{display:block;font-size:.85rem;color:var(--muted);margin:8px 0 3px}
-select,input{width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:#0b1c2c;color:var(--text)}
-button{margin-top:14px;background:var(--accent);color:#04241e;border:0;border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer}
-.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
-@media(max-width:560px){body{padding:14px}h1{font-size:1.32rem}}
-</style></head><body><div class="wrap">
-<header><h1>Saudi Real Estate Rent &amp; Price Monitor</h1>
-<p class="subtitle">Rents and prices move at different speeds by city, district and property type. This monitor turns that into evidence: price per m², quarterly indices, gross yields, hedonic drivers and a valuation calculator.</p>
-<span class="badge">⚠ Microdata simulated &amp; calibrated to published GASTAT/REGA aggregates — see sources &amp; limitations</span></header>
-
-<section class="kpis" id="kpis"></section>
-<section class="grid">
-<div class="card"><h2>Median apartment sale price/m² by city</h2><svg id="cityChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway" id="cityTake"></p></div>
-<div class="card"><h2>Quarterly residential sale index (2023Q1=100)</h2><svg id="indexChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway" id="indexTake"></p></div>
-<div class="card"><h2>Gross rental yield by city (apartment)</h2><svg id="yieldChart" viewBox="0 0 500 300" width="100%"></svg><p class="takeaway" id="yieldTake"></p></div>
-<div class="card"><h2>Published GASTAT index, YoY % (real aggregates)</h2><div id="pubTable"></div><p class="takeaway">Official GASTAT REPI releases, transcribed in data/published_aggregates.csv with sources. Simulated city indices above are median-based and mix-affected — compare direction, not exact levels.</p></div>
-</section>
-
-<section class="card wide"><h2>Valuation calculator (hedonic model, simulated data)</h2>
-<div class="calc-grid">
-<div><label>Purpose</label><select id="cPurpose"><option value="rent">Annual rent</option><option value="sale">Sale price</option></select></div>
-<div><label>City</label><select id="cCity"></select></div>
-<div><label>District tier</label><select id="cTier"><option>prime</option><option selected>central</option><option>suburban</option><option>emerging</option></select></div>
-<div><label>Property type</label><select id="cType"><option>apartment</option><option>villa</option><option>duplex</option><option>office</option><option>retail</option></select></div>
-<div><label>Area m²</label><input id="cArea" type="number" value="120" min="20"></div>
-<div><label>Rooms</label><input id="cRooms" type="number" value="3" min="1"></div>
-<div><label>Building age (years)</label><input id="cAge" type="number" value="5" min="0"></div>
-<div><label>Furnished</label><select id="cFurn"><option value="0">No</option><option value="1">Yes</option></select></div>
-</div>
-<button id="calcBtn">Estimate</button>
-<p class="takeaway" id="calcOut"></p>
-<p class="kpi-note">Estimate from the hedonic regression on simulated data with an 80% interval. Not a valuation opinion; real pricing needs comparable registered transactions.</p></section>
-
-<section class="pain">
-<div class="card"><h2>Pain</h2><p>Tenants, landlords and small investors price leases and listings on anecdotes while Riyadh, Jeddah and the Eastern Province move in different directions.</p></div>
-<div class="card"><h2>Evidence</h2><p id="evidence"></p></div>
-<div class="card"><h2>Decision</h2><p>Price from SAR/m² by city × tier × type, check gross yield against financing cost, and use the hedonic interval — not a single asking price — as the negotiation range.</p></div>
-<div class="card"><h2>Impact</h2><p>Fewer overpriced listings sitting vacant, fewer underpriced leases locked in, and yield-based buy/hold decisions instead of headline-price chasing.</p></div>
-</section>
-
-<section class="card wide"><h2>Decision rules</h2><ul>
-<li>Compare SAR/m² within city × district tier × type; never compare a prime Riyadh villa with an emerging-district apartment.</li>
-<li>Gross yield below your financing + vacancy + maintenance cost means appreciation must do all the work — say so explicitly.</li>
-<li>Use median, not mean: a few luxury listings distort averages.</li>
-<li>Track the quarterly index direction per city; a flat national index can hide a rising Riyadh and falling Eastern market.</li>
-<li>Rent-to-income above ~30% at your income band is an affordability flag, not a target.</li>
-</ul></section>
-
-<section class="card wide"><h2>Methods &amp; limitations</h2>
-<p id="methods"></p>
-<p>Microdata is simulated with documented causal rules calibrated to published GASTAT REPI changes and REGA/Ejar-based city levels. It demonstrates the monitoring method; it is not market measurement. Real deployment replaces the simulated layer with GASTAT REPI tables, REGA rental indicators and Ministry of Justice transaction aggregates (see README ETL design). Gross yield excludes vacancy, service charges, maintenance and fees.</p></section>
-
-<footer>ORMITA Analytics Lab · Project 5 · Python analysis + standalone HTML dashboard · Simulated microdata, published aggregates cited</footer>
-</div>
-<script>
-/*DATA_START*/
-const DATA = {"data_label": "Microdata simulated; published aggregates separate (published_aggregates.csv)", "n_clean": 7922, "n_sale": 3625, "n_rent": 4297, "kpis_by_city": {"Riyadh": {"apt_sale_ppsqm_median": 5149.802458891772, "apt_sale_ci": [5020.091093012586, 5265.7655677655675], "apt_rent_ppsqm_yr_median": 297.8174293022595, "apt_gross_yield_pct": 5.78308452954425}, "Jeddah": {"apt_sale_ppsqm_median": 3344.5306251209186, "apt_sale_ci": [3255.93233507407, 3437.344284736482], "apt_rent_ppsqm_yr_median": 187.16390423572744, "apt_gross_yield_pct": 5.596118714833436}, "Dammam/Khobar": {"apt_sale_ppsqm_median": 3026.6060606060605, "apt_sale_ci": [2944.4, 3160.441478439425], "apt_rent_ppsqm_yr_median": 172.05840129971887, "apt_gross_yield_pct": 5.684862775476804}, "Makkah": {"apt_sale_ppsqm_median": 3625.1439969957883, "apt_sale_ci": [3501.3441422594146, 3807.5180342145195], "apt_rent_ppsqm_yr_median": 209.6903096903097, "apt_gross_yield_pct": 5.784330494570236}, "Madinah": {"apt_sale_ppsqm_median": 2961.318163778563, "apt_sale_ci": [2862.8076923076924, 3065.566226604278], "apt_rent_ppsqm_yr_median": 169.3854748603352, "apt_gross_yield_pct": 5.719935025293055}}, "yields_pct": {"Riyadh": {"apartment": 5.78308452954425, "villa": 4.784335265888539, "duplex": 5.843446690057771}, "Jeddah": {"apartment": 5.596118714833436, "villa": 4.788130276586158, "duplex": 4.6819308148860594}, "Dammam/Khobar": {"apartment": 5.684862775476804, "villa": 4.4556640047567155, "duplex": 5.668539908556444}, "Makkah": {"apartment": 5.784330494570236, "villa": 4.639179204287543, "duplex": 5.460294467283482}, "Madinah": {"apartment": 5.719935025293055, "villa": 4.144837766712502, "duplex": 4.5779368074445035}}, "quarterly_index": {"2023Q1": {"Riyadh": 100.0, "Jeddah": 100.0, "Dammam/Khobar": 100.0, "Makkah": 100.0, "Madinah": 100.0}, "2023Q2": {"Riyadh": 99.7, "Jeddah": 100.4, "Dammam/Khobar": 95.6, "Makkah": 100.1, "Madinah": 92.7}, "2023Q3": {"Riyadh": 101.8, "Jeddah": 98.7, "Dammam/Khobar": 103.7, "Makkah": 100.5, "Madinah": 99.1}, "2023Q4": {"Riyadh": 107.7, "Jeddah": 105.1, "Dammam/Khobar": 97.9, "Makkah": 106.5, "Madinah": 98.2}, "2024Q1": {"Riyadh": 110.1, "Jeddah": 99.1, "Dammam/Khobar": 98.4, "Makkah": 105.8, "Madinah": 101.2}, "2024Q2": {"Riyadh": 117.5, "Jeddah": 97.6, "Dammam/Khobar": 92.2, "Makkah": 102.5, "Madinah": 98.2}, "2024Q3": {"Riyadh": 121.0, "Jeddah": 101.4, "Dammam/Khobar": 94.3, "Makkah": 102.9, "Madinah": 106.5}, "2024Q4": {"Riyadh": 124.1, "Jeddah": 102.6, "Dammam/Khobar": 94.8, "Makkah": 102.5, "Madinah": 99.9}, "2025Q1": {"Riyadh": 130.2, "Jeddah": 105.4, "Dammam/Khobar": 93.7, "Makkah": 110.7, "Madinah": 107.3}, "2025Q2": {"Riyadh": 124.5, "Jeddah": 107.0, "Dammam/Khobar": 94.4, "Makkah": 112.2, "Madinah": 103.3}, "2025Q3": {"Riyadh": 124.9, "Jeddah": 104.1, "Dammam/Khobar": 95.8, "Makkah": 109.5, "Madinah": 102.1}, "2025Q4": {"Riyadh": 123.4, "Jeddah": 105.0, "Dammam/Khobar": 94.7, "Makkah": 104.6, "Madinah": 104.2}}, "simulated_growth_2025_pct": {"Riyadh": -0.5640612409347199, "Jeddah": 2.339181286549703, "Dammam/Khobar": -0.10548523206750815, "Makkah": 2.0487804878048763, "Madinah": 4.30430430430431}, "tests": {"rent_ppsqm_riyadh_vs_jeddah": {"median_a": 289.60820895522386, "median_b": 185.3231707317073, "p": 4.3163738004799156e-82, "rank_biserial": -0.4372931598430949}, "sale_ppsqm_riyadh_vs_eastern": {"median_a": 5043.457080699052, "median_b": 3124.9797023481733, "p": 3.1278224941500485e-113, "rank_biserial": -0.643311871692803}, "kruskal_type": {"H": 1007.3332228505624, "p": 9.191248582402149e-217, "epsilon2": 0.27716387371562495}, "spearman_area_ppsqm": {"rho": -0.0744666845500999, "p": 3.220429000212667e-11}}, "tier_premium_vs_suburban_pct": {"central": 21.80573956056908, "emerging": -20.792281287361106, "prime": 64.03867775965958, "suburban": 0.0}, "models": {"sale": {"r2": 0.9423087451172052, "mae_log": 0.13708881194786304, "mae_sar": 141551.82243601984, "resid_sd": 0.16967752103974684, "intercept": 8.583844423232362, "coefficients": {"city_Jeddah": 0.13254498872696802, "city_Madinah": -0.020917466630675452, "city_Makkah": 0.23073529087330755, "city_Riyadh": 0.48323433817745076, "district_tier_emerging": -0.43648333247635507, "district_tier_prime": 0.2727221169275903, "district_tier_suburban": -0.23326601891500925, "property_type_duplex": -0.08055224529690047, "property_type_office": 0.4328369969554361, "property_type_retail": 0.7098095946313887, "property_type_villa": -0.1695028471554931, "log_area": 0.8939756762473768, "rooms": 0.01611460923287773, "age": -0.005172408060696792, "furnished": 0.021895790193513603, "quarter_num": 0.010669903199121982}, "columns": ["city_Jeddah", "city_Madinah", "city_Makkah", "city_Riyadh", "district_tier_emerging", "district_tier_prime", "district_tier_suburban", "property_type_duplex", "property_type_office", "property_type_retail", "property_type_villa", "log_area", "rooms", "age", "furnished", "quarter_num"], "quarter_base": 212}, "rent": {"r2": 0.9512791727245934, "mae_log": 0.14344553579694877, "mae_sar": 9802.769863205254, "resid_sd": 0.17765527661475278, "intercept": 5.4853895029182365, "coefficients": {"city_Jeddah": 0.09748097334969302, "city_Madinah": -0.05164228124669101, "city_Makkah": 0.20946096223485727, "city_Riyadh": 0.48352041244758337, "district_tier_emerging": -0.4137734001150647, "district_tier_prime": 0.2711416073388206, "district_tier_suburban": -0.22245846418131474, "property_type_duplex": -0.18123413190511456, "property_type_office": 0.7808136981908845, "property_type_retail": 1.1324223214039304, "property_type_villa": -0.3744647739200046, "log_area": 0.93142654821678, "rooms": 0.008606454439080684, "age": -0.005818310505753011, "furnished": 0.17346245720936657, "quarter_num": 0.015401515475328252}, "columns": ["city_Jeddah", "city_Madinah", "city_Makkah", "city_Riyadh", "district_tier_emerging", "district_tier_prime", "district_tier_suburban", "property_type_duplex", "property_type_office", "property_type_retail", "property_type_villa", "log_area", "rooms", "age", "furnished", "quarter_num"], "quarter_base": 212}}, "example_valuation_rent_riyadh_apt120": [39904.776399687486, 31788.267397068696, 50093.67637494754], "median_apartment_annual_rent": {"Riyadh": 39331.5, "Jeddah": 25368.0, "Dammam/Khobar": 23053.5, "Makkah": 27163.0, "Madinah": 22279.0}, "affordability": {"Riyadh": {"income_8k_pct": 40.9703125, "income_12k_pct": 27.31354166666667, "income_18k_pct": 18.209027777777777}, "Jeddah": {"income_8k_pct": 26.424999999999997, "income_12k_pct": 17.616666666666667, "income_18k_pct": 11.744444444444445}, "Dammam/Khobar": {"income_8k_pct": 24.0140625, "income_12k_pct": 16.009375000000002, "income_18k_pct": 10.672916666666667}, "Makkah": {"income_8k_pct": 28.29479166666667, "income_12k_pct": 18.863194444444446, "income_18k_pct": 12.575462962962963}, "Madinah": {"income_8k_pct": 23.207291666666666, "income_12k_pct": 15.471527777777776, "income_18k_pct": 10.314351851851852}}, "published_gastat_yoy": {"2025Q1": {"Eastern_region_all": -5.5, "Makkah_region_all": 1.5, "Riyadh_region_all": 10.7, "commercial": 2.5, "national_all": 4.3, "residential": 5.1}, "2025Q2": {"Eastern_region_all": null, "Makkah_region_all": null, "Riyadh_region_all": null, "commercial": 11.7, "national_all": 3.2, "residential": 0.4}, "2025Q3": {"Eastern_region_all": null, "Makkah_region_all": null, "Riyadh_region_all": null, "commercial": 6.8, "national_all": 1.3, "residential": -0.9}, "2025Q4": {"Eastern_region_all": null, "Makkah_region_all": null, "Riyadh_region_all": null, "commercial": null, "national_all": -0.7, "residential": -2.2}}};
-/*DATA_END*/
-const fmt=n=>Math.round(n).toLocaleString('en-US');
-const cities=Object.keys(DATA.kpis_by_city||{});
-function bars(id,labels,values,color,unit){
-  const svg=document.getElementById(id),max=Math.max(...values)*1.15,W=500,H=300,bw=W/labels.length;
-  let s='';
-  values.forEach((v,i)=>{const h=(H-70)*v/max,x=i*bw+14,y=H-45-h;
-    s+=`<rect x="${x}" y="${y}" width="${bw-28}" height="${h}" rx="6" fill="${color}"/>`;
-    s+=`<text x="${x+(bw-28)/2}" y="${y-6}" fill="#f1f5f9" font-size="12" text-anchor="middle">${unit==='%'?v.toFixed(1)+'%':fmt(v)}</text>`;
-    s+=`<text x="${x+(bw-28)/2}" y="${H-24}" fill="#a8bdd1" font-size="11" text-anchor="middle">${labels[i]}</text>`;});
-  svg.innerHTML=s;
-}
-if(cities.length){
-  const k=DATA.kpis_by_city;
-  document.getElementById('kpis').innerHTML=[
-    ['Riyadh apt sale/m²','SAR '+fmt(k.Riyadh.apt_sale_ppsqm_median),'median, simulated'],
-    ['Jeddah apt sale/m²','SAR '+fmt(k.Jeddah.apt_sale_ppsqm_median),'median, simulated'],
-    ['Riyadh apt rent/m²/yr','SAR '+fmt(k.Riyadh.apt_rent_ppsqm_yr_median),'median, simulated'],
-    ['Riyadh apt gross yield',k.Riyadh.apt_gross_yield_pct.toFixed(1)+'%','rent ÷ price'],
-    ['Records analysed',fmt(DATA.n_clean),'simulated, cleaned'],
-    ['Hedonic sale R²',DATA.models.sale.r2.toFixed(2),'held-out log price'],
-  ].map(x=>`<div class="card"><div class="kpi-label">${x[0]}</div><div class="kpi-value">${x[1]}</div><div class="kpi-note">${x[2]}</div></div>`).join('');
-  bars('cityChart',cities,cities.map(c=>k[c].apt_sale_ppsqm_median),'#2dd4bf','sar');
-  bars('yieldChart',cities,cities.map(c=>k[c].apt_gross_yield_pct),'#38bdf8','%');
-  document.getElementById('cityTake').textContent=`Riyadh apartments price at SAR ${fmt(k.Riyadh.apt_sale_ppsqm_median)}/m² vs SAR ${fmt(k.Jeddah.apt_sale_ppsqm_median)}/m² in Jeddah — city first, then district tier.`;
-  const best=cities.reduce((a,c)=>k[c].apt_gross_yield_pct>k[a].apt_gross_yield_pct?c:a,cities[0]);
-  document.getElementById('yieldTake').textContent=`Highest apartment gross yield: ${best} at ${k[best].apt_gross_yield_pct.toFixed(1)}% before vacancy and costs.`;
-  // index lines
-  const qs=Object.keys(DATA.quarterly_index),cols=['#2dd4bf','#38bdf8','#fbbf24','#f87171','#a78bfa'];
-  const vals=qs.flatMap(q=>cities.map(c=>DATA.quarterly_index[q][c]));
-  const mn=Math.min(...vals)-3,mx=Math.max(...vals)+3,W=500,H=300;
-  let s='';
-  cities.forEach((c,ci)=>{
-    const pts=qs.map((q,i)=>`${40+i*(W-60)/(qs.length-1)},${H-45-(DATA.quarterly_index[q][c]-mn)/(mx-mn)*(H-80)}`).join(' ');
-    s+=`<polyline points="${pts}" fill="none" stroke="${cols[ci]}" stroke-width="2.5"/>`;
-    s+=`<text x="${W-118}" y="${28+ci*17}" fill="${cols[ci]}" font-size="11">${c} ${DATA.quarterly_index[qs[qs.length-1]][c]}</text>`;});
-  s+=`<text x="40" y="${H-20}" fill="#a8bdd1" font-size="11">${qs[0]}</text><text x="${W-90}" y="${H-20}" fill="#a8bdd1" font-size="11">${qs[qs.length-1]}</text>`;
-  document.getElementById('indexChart').innerHTML=s;
-  document.getElementById('indexTake').textContent='Riyadh surged then cooled; Dammam/Khobar drifted down — the national average hides both.';
-  const pub=DATA.published_gastat_yoy;
-  document.getElementById('pubTable').innerHTML='<table><tr><th>Quarter</th><th>National</th><th>Residential</th><th>Commercial</th></tr>'+
-    Object.keys(pub).map(q=>`<tr><td>${q}</td><td>${pub[q].national_all??'—'}%</td><td>${pub[q].residential??'—'}%</td><td>${pub[q].commercial??'—'}%</td></tr>`).join('')+'</table>';
-  document.getElementById('evidence').textContent=`Simulated medians calibrated to published levels; GASTAT shows national growth cooling from +4.3% YoY (Q1 2025) to −0.7% (Q4 2025), with Riyadh region +10.7% and Eastern −5.5% in Q1 2025.`;
-  document.getElementById('methods').textContent=`Hedonic log-price regression: sale R² ${DATA.models.sale.r2.toFixed(2)}, rent R² ${DATA.models.rent.r2.toFixed(2)} (held-out). Mann-Whitney and Kruskal-Wallis tests with effect sizes; bootstrap CIs for medians.`;
-  const sel=document.getElementById('cCity');
-  sel.innerHTML=cities.map(c=>`<option>${c}</option>`).join('');
-  document.getElementById('calcBtn').onclick=()=>{
-    const purpose=document.getElementById('cPurpose').value,mod=DATA.models[purpose];
-    const row={};mod.columns.forEach(c=>row[c]=0);
-    [['city_',sel.value],['district_tier_',document.getElementById('cTier').value],
-     ['property_type_',document.getElementById('cType').value]].forEach(([p,v])=>{if(p+v in row)row[p+v]=1;});
-    row.log_area=Math.log(+document.getElementById('cArea').value);
-    row.rooms=+document.getElementById('cRooms').value;
-    row.age=+document.getElementById('cAge').value;
-    row.furnished=+document.getElementById('cFurn').value;
-    row.quarter_num=11; // 2025Q4 relative to 2023Q1 base in training data
-    let logp=mod.intercept;mod.columns.forEach(c=>logp+=mod.coefficients[c]*row[c]);
-    const est=Math.exp(logp),lo=est*Math.exp(-1.28*mod.resid_sd),hi=est*Math.exp(1.28*mod.resid_sd);
-    document.getElementById('calcOut').textContent=
-      `Estimated ${purpose==='rent'?'annual rent':'sale price'}: SAR ${fmt(est)} (80% interval SAR ${fmt(lo)} – ${fmt(hi)})`;
-  };
-  document.getElementById('calcBtn').click();
-}
-</script></body></html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saudi Real Estate Prices &amp; Rents — Published Aggregates Monitor</title>
+<style>body{font-family:system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;color:#0f2a43;line-height:1.55}
+table{border-collapse:collapse;width:100%;font-size:.82rem}td,th{border:1px solid #cbd5e1;padding:.35rem;text-align:left;vertical-align:top}
+figure{margin:1.5rem 0}svg{max-width:100%;height:auto} .badge{background:#0d9488;color:#fff;padding:.15rem .5rem;border-radius:.4rem}</style>
+</head><body>
+<h1>Saudi Real Estate Prices &amp; Rents — Published Aggregates Monitor</h1>
+<p><span class="badge">Fully real data</span> Published Saudi public aggregates only; no simulated layer.
+42 sourced rows (29 primary, 13 secondary,
+11 press-only). One source URL per row.</p>
+<h2>Headline</h2><p>GASTAT&#x27;s Real Estate Price Index swung from +4.3% year-on-year in Q1 2025 to -0.7% in Q4 2025 and +1.2% in Q3 2026, while actual housing rents in the CPI were still rising 3.3% year-on-year in November 2026 — sale prices and rents are different statistical worlds and must not be read as one number.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif">
+<rect width="920" height="460" fill="white"/>
+<text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">REPI year-on-year change by sector (%)</text>
+<text x="70" y="58" font-size="12" fill="#475569">Published aggregates only; unit: percent. See data/published_aggregates.csv for the source of every bar.</text>
+<line x1="70" y1="240" x2="850" y2="240" stroke="#94a3b8"/>
+<rect x="76.0" y="196.9" width="21.9" height="43.1" fill="#0f2a43"/>
+<text x="87.0" y="190.9" font-size="12" text-anchor="middle" fill="#0f2a43">3.6</text>
+<text x="87.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">general 2024Q4</text>
+<rect x="109.9" y="188.5" width="21.9" height="51.5" fill="#0d9488"/>
+<text x="120.9" y="182.5" font-size="12" text-anchor="middle" fill="#0f2a43">4.3</text>
+<text x="120.9" y="402" font-size="10.5" text-anchor="middle" fill="#334155">general 2025Q1</text>
+<rect x="143.8" y="201.7" width="21.9" height="38.3" fill="#d97706"/>
+<text x="154.8" y="195.7" font-size="12" text-anchor="middle" fill="#0f2a43">3.2</text>
+<text x="154.8" y="402" font-size="10.5" text-anchor="middle" fill="#334155">general 2025Q2</text>
+<rect x="177.7" y="224.4" width="21.9" height="15.6" fill="#dc2626"/>
+<text x="188.7" y="218.4" font-size="12" text-anchor="middle" fill="#0f2a43">1.3</text>
+<text x="188.7" y="402" font-size="10.5" text-anchor="middle" fill="#334155">general 2025Q3</text>
+<rect x="211.7" y="240.0" width="21.9" height="8.4" fill="#0284c7"/>
+<text x="222.6" y="264.4" font-size="12" text-anchor="middle" fill="#0f2a43">-0.7</text>
+<text x="222.6" y="402" font-size="10.5" text-anchor="middle" fill="#334155">general 2025Q4</text>
+<rect x="245.6" y="240.0" width="21.9" height="19.1" fill="#0f2a43"/>
+<text x="256.5" y="275.1" font-size="12" text-anchor="middle" fill="#0f2a43">-1.6</text>
+<text x="256.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">general 2026Q1</text>
+<rect x="279.5" y="224.4" width="21.9" height="15.6" fill="#0d9488"/>
+<text x="290.4" y="218.4" font-size="12" text-anchor="middle" fill="#0f2a43">1.3</text>
+<text x="290.4" y="402" font-size="10.5" text-anchor="middle" fill="#334155">general 2026Q2</text>
+<rect x="313.4" y="225.6" width="21.9" height="14.4" fill="#d97706"/>
+<text x="324.3" y="219.6" font-size="12" text-anchor="middle" fill="#0f2a43">1.2</text>
+<text x="324.3" y="402" font-size="10.5" text-anchor="middle" fill="#334155">general 2026Q3</text>
+<rect x="347.3" y="202.9" width="21.9" height="37.1" fill="#dc2626"/>
+<text x="358.3" y="196.9" font-size="12" text-anchor="middle" fill="#0f2a43">3.1</text>
+<text x="358.3" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2024Q4</text>
+<rect x="381.2" y="179.0" width="21.9" height="61.0" fill="#0284c7"/>
+<text x="392.2" y="173.0" font-size="12" text-anchor="middle" fill="#0f2a43">5.1</text>
+<text x="392.2" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2025Q1</text>
+<rect x="415.1" y="235.2" width="21.9" height="4.8" fill="#0f2a43"/>
+<text x="426.1" y="229.2" font-size="12" text-anchor="middle" fill="#0f2a43">0.4</text>
+<text x="426.1" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2025Q2</text>
+<rect x="449.0" y="240.0" width="21.9" height="10.8" fill="#0d9488"/>
+<text x="460.0" y="266.8" font-size="12" text-anchor="middle" fill="#0f2a43">-0.9</text>
+<text x="460.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2025Q3</text>
+<rect x="483.0" y="240.0" width="21.9" height="26.3" fill="#d97706"/>
+<text x="493.9" y="282.3" font-size="12" text-anchor="middle" fill="#0f2a43">-2.2</text>
+<text x="493.9" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2025Q4</text>
+<rect x="516.9" y="240.0" width="21.9" height="43.1" fill="#dc2626"/>
+<text x="527.8" y="299.1" font-size="12" text-anchor="middle" fill="#0f2a43">-3.6</text>
+<text x="527.8" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2026Q1</text>
+<rect x="550.8" y="208.9" width="21.9" height="31.1" fill="#0284c7"/>
+<text x="561.7" y="202.9" font-size="12" text-anchor="middle" fill="#0f2a43">2.6</text>
+<text x="561.7" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2026Q2</text>
+<rect x="584.7" y="212.5" width="21.9" height="27.5" fill="#0f2a43"/>
+<text x="595.7" y="206.5" font-size="12" text-anchor="middle" fill="#0f2a43">2.3</text>
+<text x="595.7" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2026Q3</text>
+<rect x="618.6" y="240.0" width="21.9" height="25.1" fill="#0d9488"/>
+<text x="629.6" y="281.1" font-size="12" text-anchor="middle" fill="#0f2a43">-2.1</text>
+<text x="629.6" y="402" font-size="10.5" text-anchor="middle" fill="#334155">commercial 2025Q1</text>
+<rect x="652.5" y="100.0" width="21.9" height="140.0" fill="#d97706"/>
+<text x="663.5" y="94.0" font-size="12" text-anchor="middle" fill="#0f2a43">11.7</text>
+<text x="663.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">commercial 2025Q2</text>
+<rect x="686.4" y="158.6" width="21.9" height="81.4" fill="#dc2626"/>
+<text x="697.4" y="152.6" font-size="12" text-anchor="middle" fill="#0f2a43">6.8</text>
+<text x="697.4" y="402" font-size="10.5" text-anchor="middle" fill="#334155">commercial 2025Q3</text>
+<rect x="720.3" y="196.9" width="21.9" height="43.1" fill="#0284c7"/>
+<text x="731.3" y="190.9" font-size="12" text-anchor="middle" fill="#0f2a43">3.6</text>
+<text x="731.3" y="402" font-size="10.5" text-anchor="middle" fill="#334155">commercial 2025Q4</text>
+<rect x="754.3" y="199.3" width="21.9" height="40.7" fill="#0f2a43"/>
+<text x="765.2" y="193.3" font-size="12" text-anchor="middle" fill="#0f2a43">3.4</text>
+<text x="765.2" y="402" font-size="10.5" text-anchor="middle" fill="#334155">commercial 2026Q1</text>
+<rect x="788.2" y="240.0" width="21.9" height="38.3" fill="#0d9488"/>
+<text x="799.1" y="294.3" font-size="12" text-anchor="middle" fill="#0f2a43">-3.2</text>
+<text x="799.1" y="402" font-size="10.5" text-anchor="middle" fill="#334155">commercial 2026Q2</text>
+<rect x="822.1" y="240.0" width="21.9" height="23.9" fill="#d97706"/>
+<text x="833.0" y="279.9" font-size="12" text-anchor="middle" fill="#0f2a43">-2</text>
+<text x="833.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">commercial 2026Q3</text>
+</svg><figcaption>REPI year-on-year change by sector (%)</figcaption></figure>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif">
+<rect width="920" height="460" fill="white"/>
+<text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">CPI November 2026 year-on-year (%)</text>
+<text x="70" y="58" font-size="12" fill="#475569">Published aggregates only; unit: percent. See data/published_aggregates.csv for the source of every bar.</text>
+<line x1="70" y1="380" x2="850" y2="380" stroke="#94a3b8"/>
+<rect x="76.0" y="235.0" width="248.0" height="145.0" fill="#0f2a43"/>
+<text x="200.0" y="229.0" font-size="12" text-anchor="middle" fill="#0f2a43">1.7</text>
+<text x="200.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">all_items 2026-11</text>
+<rect x="336.0" y="90.0" width="248.0" height="290.0" fill="#0d9488"/>
+<text x="460.0" y="84.0" font-size="12" text-anchor="middle" fill="#0f2a43">3.4</text>
+<text x="460.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">housing_water_elec</text>
+<text x="460.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">tricity_gas_fuels </text>
+<text x="460.0" y="430" font-size="10.5" text-anchor="middle" fill="#334155">2026-11</text>
+<rect x="596.0" y="98.5" width="248.0" height="281.5" fill="#d97706"/>
+<text x="720.0" y="92.5" font-size="12" text-anchor="middle" fill="#0f2a43">3.3</text>
+<text x="720.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">actual_rentals_for</text>
+<text x="720.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">_housing 2026-11</text>
+</svg><figcaption>CPI November 2026 year-on-year (%)</figcaption></figure>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif">
+<rect width="920" height="460" fill="white"/>
+<text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">Ejar contracts by type, Sep 2024 (%)</text>
+<text x="70" y="58" font-size="12" fill="#475569">Published aggregates only; unit: percent. See data/published_aggregates.csv for the source of every bar.</text>
+<line x1="70" y1="380" x2="850" y2="380" stroke="#94a3b8"/>
+<rect x="76.0" y="90.0" width="378.0" height="290.0" fill="#0f2a43"/>
+<text x="265.0" y="84.0" font-size="12" text-anchor="middle" fill="#0f2a43">82.3</text>
+<text x="265.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2024-0</text>
+<text x="265.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">9-29</text>
+<rect x="466.0" y="318.0" width="378.0" height="62.0" fill="#0d9488"/>
+<text x="655.0" y="312.0" font-size="12" text-anchor="middle" fill="#0f2a43">17.6</text>
+<text x="655.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">commercial 2024-09</text>
+<text x="655.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">-29</text>
+</svg><figcaption>Ejar contracts by type, Sep 2024 (%)</figcaption></figure>
+<h2>Limitations</h2><ul><li>REPI measures price change from registered transactions (base 2023), not price levels; it cannot value a specific unit.</li><li>CPI actual rentals measure rents paid by sampled households nationally, not new-contract rents in a city or district.</li><li>Q1-Q2 2026 REPI rows are press-reported (press_only=true) pending the primary bulletin; Q1 2025 commercial was revised in later bulletins — the own-quarter figure is kept and flagged in the source name.</li><li>Ejar contract counts are cumulative registrations, not active leases; shares need not sum to 100% due to rounding/other categories.</li><li>No causal claim is made about the Riyadh freeze and later index moves; timing alone does not prove effect.</li></ul>
+<h2>Data and sources</h2>
+<table><thead><tr><th>Period</th><th>Metric</th><th>Segment</th><th>Value</th><th>Unit</th>
+<th>Source type</th><th>Press only</th><th>Source</th></tr></thead><tbody><tr><td>2024Q4</td><td>repi_yoy_change</td><td>general</td><td>3.6</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/documents/20117/2435267/RPI_Q4_2024_EN.pdf_fixed_2507357/42b2b3dd-309c-91de-0117-89060f413782?version=1.0&amp;t=1737031308603&amp;download=true">GASTAT Real Estate Price Index Q4 2024</a></td></tr>
+<tr><td>2024Q4</td><td>repi_yoy_change</td><td>residential</td><td>3.1</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/documents/20117/2435267/RPI_Q4_2024_EN.pdf_fixed_2507357/42b2b3dd-309c-91de-0117-89060f413782?version=1.0&amp;t=1737031308603&amp;download=true">GASTAT Real Estate Price Index Q4 2024</a></td></tr>
+<tr><td>2025Q1</td><td>repi_yoy_change</td><td>general</td><td>4.3</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://www.stats.gov.sa/documents/20117/2435267/RPI+Q1+2025+EN.pdf/6385a45f-e30d-5744-0b2d-661512e15bec?t=1744621968371">GASTAT Real Estate Price Index Q1 2025</a></td></tr>
+<tr><td>2025Q1</td><td>repi_yoy_change</td><td>residential</td><td>5.1</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://www.stats.gov.sa/documents/20117/2435267/RPI+Q1+2025+EN.pdf/6385a45f-e30d-5744-0b2d-661512e15bec?t=1744621968371">GASTAT Real Estate Price Index Q1 2025</a></td></tr>
+<tr><td>2025Q1</td><td>repi_yoy_change</td><td>commercial</td><td>-2.1</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://www.stats.gov.sa/documents/20117/2435267/RPI+Q1+2025+EN.pdf/6385a45f-e30d-5744-0b2d-661512e15bec?t=1744621968371">GASTAT Real Estate Price Index Q1 2025 (own-quarter bulletin; later bulletins revise this figure)</a></td></tr>
+<tr><td>2025Q1</td><td>repi_yoy_change</td><td>riyadh_region_general</td><td>10.7</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://www.stats.gov.sa/documents/20117/2435267/RPI+Q1+2025+EN.pdf/6385a45f-e30d-5744-0b2d-661512e15bec?t=1744621968371">GASTAT Real Estate Price Index Q1 2025</a></td></tr>
+<tr><td>2025Q1</td><td>repi_yoy_change</td><td>makkah_region_general</td><td>1.5</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://www.stats.gov.sa/documents/20117/2435267/RPI+Q1+2025+EN.pdf/6385a45f-e30d-5744-0b2d-661512e15bec?t=1744621968371">GASTAT Real Estate Price Index Q1 2025</a></td></tr>
+<tr><td>2025Q1</td><td>repi_yoy_change</td><td>eastern_region_general</td><td>-5.5</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://www.stats.gov.sa/documents/20117/2435267/RPI+Q1+2025+EN.pdf/6385a45f-e30d-5744-0b2d-661512e15bec?t=1744621968371">GASTAT Real Estate Price Index Q1 2025</a></td></tr>
+<tr><td>2025Q2</td><td>repi_yoy_change</td><td>general</td><td>3.2</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/documents/20117/2435267/RPI+Q2+2025+EN+(1).pdf/7f84a535-b9f7-9eb2-917d-a4c483096144?t=1754202887510">GASTAT Real Estate Price Index Q2 2025</a></td></tr>
+<tr><td>2025Q2</td><td>repi_yoy_change</td><td>residential</td><td>0.4</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/documents/20117/2435267/RPI+Q2+2025+EN+(1).pdf/7f84a535-b9f7-9eb2-917d-a4c483096144?t=1754202887510">GASTAT Real Estate Price Index Q2 2025</a></td></tr>
+<tr><td>2025Q2</td><td>repi_yoy_change</td><td>commercial</td><td>11.7</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/documents/20117/2435267/RPI+Q2+2025+EN+(1).pdf/7f84a535-b9f7-9eb2-917d-a4c483096144?t=1754202887510">GASTAT Real Estate Price Index Q2 2025</a></td></tr>
+<tr><td>2025Q3</td><td>repi_yoy_change</td><td>general</td><td>1.3</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/documents/20117/2435267/RPI+Q3+2025+EN.pdf/8ce33fb9-b5ce-8a8d-8b50-4ffaddd7b277">GASTAT Real Estate Price Index Q3 2025</a></td></tr>
+<tr><td>2025Q3</td><td>repi_yoy_change</td><td>residential</td><td>-0.9</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/documents/20117/2435267/RPI+Q3+2025+EN.pdf/8ce33fb9-b5ce-8a8d-8b50-4ffaddd7b277">GASTAT Real Estate Price Index Q3 2025</a></td></tr>
+<tr><td>2025Q3</td><td>repi_yoy_change</td><td>commercial</td><td>6.8</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/documents/20117/2435267/RPI+Q3+2025+EN.pdf/8ce33fb9-b5ce-8a8d-8b50-4ffaddd7b277">GASTAT Real Estate Price Index Q3 2025</a></td></tr>
+<tr><td>2025Q3</td><td>repi_yoy_change</td><td>riyadh_region_general</td><td>1.0</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/documents/20117/2435267/RPI+Q3+2025+EN.pdf/8ce33fb9-b5ce-8a8d-8b50-4ffaddd7b277">GASTAT Real Estate Price Index Q3 2025</a></td></tr>
+<tr><td>2025Q4</td><td>repi_yoy_change</td><td>general</td><td>-0.7</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/en/w/news/157">GASTAT Real Estate Price Index Q4 2025 (GASTAT news release)</a></td></tr>
+<tr><td>2025Q4</td><td>repi_yoy_change</td><td>residential</td><td>-2.2</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/en/w/news/157">GASTAT Real Estate Price Index Q4 2025 (GASTAT news release)</a></td></tr>
+<tr><td>2025Q4</td><td>repi_yoy_change</td><td>commercial</td><td>3.6</td><td>percent</td><td>secondary</td><td>false</td><td><a href="https://ent.news/2026/1/836.pdf">GASTAT Real Estate Price Index Q4 2025 via secondary reproduction of bulletin</a></td></tr>
+<tr><td>2025Q4</td><td>repi_yoy_change</td><td>riyadh_region_general</td><td>-3.0</td><td>percent</td><td>secondary</td><td>false</td><td><a href="https://ent.news/2026/1/836.pdf">GASTAT Real Estate Price Index Q4 2025 via secondary reproduction of bulletin</a></td></tr>
+<tr><td>2025Q4</td><td>repi_yoy_change</td><td>residential_land</td><td>-2.4</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/en/w/news/157">GASTAT Real Estate Price Index Q4 2025 (GASTAT news release)</a></td></tr>
+<tr><td>2025Q4</td><td>repi_yoy_change</td><td>apartment</td><td>-2.5</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/en/w/news/157">GASTAT Real Estate Price Index Q4 2025 (GASTAT news release)</a></td></tr>
+<tr><td>2025Q4</td><td>repi_yoy_change</td><td>villa</td><td>-1.3</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/en/w/news/157">GASTAT Real Estate Price Index Q4 2025 (GASTAT news release)</a></td></tr>
+<tr><td>2026Q1</td><td>repi_yoy_change</td><td>general</td><td>-1.6</td><td>percent</td><td>secondary</td><td>true</td><td><a href="https://economymiddleeast.com/news/saudi-real-estate-prices-rise-1-3-percent-in-q2-as-may-business-revenues-climb-11-4-percent/">GASTAT REPI Q1 2026 as reported in press</a></td></tr>
+<tr><td>2026Q1</td><td>repi_yoy_change</td><td>residential</td><td>-3.6</td><td>percent</td><td>secondary</td><td>true</td><td><a href="https://economymiddleeast.com/news/saudi-real-estate-prices-rise-1-3-percent-in-q2-as-may-business-revenues-climb-11-4-percent/">GASTAT REPI Q1 2026 as reported in press</a></td></tr>
+<tr><td>2026Q1</td><td>repi_yoy_change</td><td>commercial</td><td>3.4</td><td>percent</td><td>secondary</td><td>true</td><td><a href="https://economymiddleeast.com/news/saudi-real-estate-prices-rise-1-3-percent-in-q2-as-may-business-revenues-climb-11-4-percent/">GASTAT REPI Q1 2026 as reported in press</a></td></tr>
+<tr><td>2026Q2</td><td>repi_yoy_change</td><td>general</td><td>1.3</td><td>percent</td><td>secondary</td><td>true</td><td><a href="https://www.arabnews.pk/node/2651585/business-economy">GASTAT REPI Q2 2026 as reported in press</a></td></tr>
+<tr><td>2026Q2</td><td>repi_yoy_change</td><td>residential</td><td>2.6</td><td>percent</td><td>secondary</td><td>true</td><td><a href="https://www.arabnews.pk/node/2651585/business-economy">GASTAT REPI Q2 2026 as reported in press</a></td></tr>
+<tr><td>2026Q2</td><td>repi_yoy_change</td><td>commercial</td><td>-3.2</td><td>percent</td><td>secondary</td><td>true</td><td><a href="https://www.arabnews.pk/node/2651585/business-economy">GASTAT REPI Q2 2026 as reported in press</a></td></tr>
+<tr><td>2026Q2</td><td>repi_yoy_change</td><td>villa</td><td>-9.7</td><td>percent</td><td>secondary</td><td>true</td><td><a href="https://www.arabnews.pk/node/2651585/business-economy">GASTAT REPI Q2 2026 as reported in press</a></td></tr>
+<tr><td>2026Q3</td><td>repi_yoy_change</td><td>general</td><td>1.2</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/documents/20117/2435267/RPI+Q3+2026-EN.pdf/bb3d3d86-89c4-d57a-c6a0-c2f0995b6312?t=1792395027642">GASTAT Real Estate Price Index Q3 2026</a></td></tr>
+<tr><td>2026Q3</td><td>repi_yoy_change</td><td>residential</td><td>2.3</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/documents/20117/2435267/RPI+Q3+2026-EN.pdf/bb3d3d86-89c4-d57a-c6a0-c2f0995b6312?t=1792395027642">GASTAT Real Estate Price Index Q3 2026</a></td></tr>
+<tr><td>2026Q3</td><td>repi_yoy_change</td><td>commercial</td><td>-2.0</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/documents/20117/2435267/RPI+Q3+2026-EN.pdf/bb3d3d86-89c4-d57a-c6a0-c2f0995b6312?t=1792395027642">GASTAT Real Estate Price Index Q3 2026</a></td></tr>
+<tr><td>2026-11</td><td>cpi_yoy_change</td><td>all_items</td><td>1.7</td><td>percent</td><td>secondary</td><td>true</td><td><a href="https://www.arabnews.com/business/saudi-inflation-and-wpi-story-3016508">GASTAT CPI November 2026 as reported in press</a></td></tr>
+<tr><td>2026-11</td><td>cpi_yoy_change</td><td>housing_water_electricity_gas_fuels</td><td>3.4</td><td>percent</td><td>secondary</td><td>true</td><td><a href="https://www.arabnews.com/business/saudi-inflation-and-wpi-story-3016508">GASTAT CPI November 2026 as reported in press</a></td></tr>
+<tr><td>2026-11</td><td>cpi_yoy_change</td><td>actual_rentals_for_housing</td><td>3.3</td><td>percent</td><td>secondary</td><td>true</td><td><a href="https://www.arabnews.com/business/saudi-inflation-and-wpi-story-3016508">GASTAT CPI November 2026 as reported in press</a></td></tr>
+<tr><td>2026-11</td><td>cpi_mom_change</td><td>actual_rentals_for_housing</td><td>0.2</td><td>percent</td><td>secondary</td><td>true</td><td><a href="https://www.arabnews.com/business/saudi-inflation-and-wpi-story-3016508">GASTAT CPI November 2026 as reported in press</a></td></tr>
+<tr><td>2024-09-29</td><td>ejar_contracts_since_launch_at_least</td><td>all</td><td>10.0</td><td>million_contracts</td><td>primary</td><td>false</td><td><a href="https://rega.gov.sa/en/media-center/news-announcements/ejar-registers-over-10-million-rental-contracts-since-launch/">REGA: Ejar registers over 10 million rental contracts since launch</a></td></tr>
+<tr><td>2024-09-29</td><td>ejar_contract_share</td><td>residential</td><td>82.3</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://rega.gov.sa/en/media-center/news-announcements/ejar-registers-over-10-million-rental-contracts-since-launch/">REGA: Ejar registers over 10 million rental contracts since launch</a></td></tr>
+<tr><td>2024-09-29</td><td>ejar_contract_share</td><td>commercial</td><td>17.6</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://rega.gov.sa/en/media-center/news-announcements/ejar-registers-over-10-million-rental-contracts-since-launch/">REGA: Ejar registers over 10 million rental contracts since launch</a></td></tr>
+<tr><td>2024-09-29</td><td>ejar_daily_average_contracts</td><td>all</td><td>19000.0</td><td>contracts_per_day</td><td>primary</td><td>false</td><td><a href="https://rega.gov.sa/en/media-center/news-announcements/ejar-registers-over-10-million-rental-contracts-since-launch/">REGA: Ejar registers over 10 million rental contracts since launch</a></td></tr>
+<tr><td>2024YTD_to_2024-09-29</td><td>ejar_contracts_documented_at_least</td><td>all</td><td>1.5</td><td>million_contracts</td><td>primary</td><td>false</td><td><a href="https://rega.gov.sa/en/media-center/news-announcements/ejar-registers-over-10-million-rental-contracts-since-launch/">REGA: Ejar registers over 10 million rental contracts since launch</a></td></tr>
+<tr><td>2025-09-25</td><td>riyadh_rent_increase_freeze_duration</td><td>residential_and_commercial_riyadh_urban_boundary</td><td>5.0</td><td>years</td><td>primary</td><td>false</td><td><a href="https://rega.gov.sa/en/media-center/news-announcements/in-line-with-hrh-crown-prince-s-directive-to-take-several-measures-to-achieve-balance-in-the-real-estate-sector-in-riyadh-approval-has-been-issued-for-regulatory-provisions-aimed-at-regulating-the-relationship-between-landlords-and-tenants">REGA regulatory provisions for landlord-tenant relationship in Riyadh</a></td></tr></tbody></table>
+<p>Method: descriptive statistics only. No forecast headline; no causal claim.
+Derived values are labelled derived in reports/results.json.</p>
+</body></html>

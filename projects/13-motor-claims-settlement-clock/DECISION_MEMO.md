@@ -1,15 +1,11 @@
-# Decision memo — Motor Claims Settlement Clock
+# Decision memo — Saudi Motor Insurance: Premiums, Claims and the Settlement Clock
 
-**Problem.** See the framing in [README.md](README.md).
+**Problem.** Public data cannot say how long Saudi motor claims actually take to settle. It can say how much pressure the line is under and what deadline rules apply. This memo keeps those two apart.
 
-**Finding.** Median FNOL→payment was 15.7 days (p90 30.3) in the simulated claim lifecycle; parts wait was the largest bottleneck and import-parts claims took 24.1 vs 12.5 days in-stock.
+**Data basis.** Fully real published data, no simulated layer. 45 aggregate rows (39 primary Insurance Authority/SAMA, 6 secondary, 3 of those press-only), one source URL plus `source_type` and `press_only` flags on every row. The previous simulated claim lifecycle was deleted and none of its numbers should be quoted.
 
-**Data basis.** Mixed: published aggregates + simulated claim lifecycle. Simulated layers are labelled simulated and are never presented as a real company's data; published aggregates are sourced per row in `data/`.
+**Finding.** Net combined ratio 87.2% (2024) → 107.3% (2025) → 102.5% (2026-Q1). Claims chart value grew about 22.2% in 2025 (derived from rounded chart values), ahead of GWP (+12.2%) and insured vehicles (+6.8%). Motor complaint intensity was the highest of the three lines in 2025 (12.4 per 10,000 active insured; 76% of all complaints claims-related).
 
-**Recommendation.** Attack parts availability and inspection-evidence quality first; the combined scenario cut median settlement to 12.2 days and SLA breach to 4.5%.
+**Decision.** Fund the internal-data investigation before any operational claim: claim frequency/severity split, stage timestamps against the complete-file deadline rules, and complaint root causes. Public aggregates justify the investigation; they do not identify the bottleneck or prove a cause.
 
-**Sensitivity.** No published Saudi stage-level settlement distribution exists, so stage times are simulated and must not be quoted as market performance. Operations only: no fraud, pricing or driver profiling.
-
-**Evidence.** [Live dashboard](https://gita2023.github.io/Data-Analysis-Projects/projects/13-motor-claims-settlement-clock/dashboard/) · [Full README](README.md) · [Arabic summary](README_AR.md) · [results.json](reports/results.json) · headline figure: `reports/figures/bottleneck_pareto.svg`
-
-**Before acting on real operations:** replace simulated layers with the organisation's own data, refit, and re-check the sensitivity note above. Scenario riyal figures are arithmetic under stated assumptions, not guaranteed savings.
+**Before acting externally:** re-verify the secondary Unified Policy deadline rows against the primary policy text and the press-only Najm figures against a primary Najm release. Do not quote a settlement duration, an SLA breach rate, or a single forecast from this project — none is supported by the published rows.

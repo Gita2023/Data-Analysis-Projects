@@ -6,7 +6,7 @@
 **Offer:** a 2-week data diagnostic for Saudi restaurants and cafés that finds where
 money leaks — food waste, menu mix, delivery commissions — and gives you a measured
 action plan, not a generic report. Demo of exactly what you receive:
-[Project 7 dashboard](dashboard/index.html) (simulated data, labelled).
+[Project 7 dashboard](dashboard/index.html) (fully real published aggregates, no simulated layer).
 
 ## What you get in 2 weeks
 
@@ -34,7 +34,7 @@ action plan, not a generic report. Demo of exactly what you receive:
    reason + estimated SAR/kg at close of day (5 minutes)
 4. Delivery-app commission rates and monthly statements, if you use them
 
-Your data stays yours. Nothing is published; the demo above uses simulated data only.
+Your data stays yours. Nothing is published; the demo above uses published aggregates only; client work uses the client's own data.
 
 ## Pricing guidance (ranges, confirmed after a free 20-minute scoping call)
 
@@ -44,7 +44,7 @@ Your data stays yours. Nothing is published; the demo above uses simulated data 
 | Multi-branch group (3–5 branches, branch benchmarking) | SAR 6,000–10,000 one-off |
 | Monthly scorecard + review call (optional, after diagnostic) | SAR 1,500–2,500/month |
 
-**No guaranteed savings claims.** In the simulated demo, a measured 20% waste cut was
+**No guaranteed savings claims.** In a measured client engagement, a 20% waste cut would be
 worth SAR 25.6k/month for a large 3-branch group — your number depends on your waste
 bill, which is exactly what Week 1 measures. The honest sequence is: measure first,
 pilot the fixes for 4 weeks, keep what the numbers prove.

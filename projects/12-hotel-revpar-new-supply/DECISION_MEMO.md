@@ -1,15 +1,9 @@
-# Decision memo — Hotel RevPAR and New Supply Absorption
+# Decision Memo — 12 Hotel RevPAR & New Supply
 
-**Problem.** See the framing in [README.md](README.md).
+**Decision supported:** whether new Saudi hotel supply should be underwritten on occupancy growth or rate resilience.
 
-**Finding.** 2025 simulated RevPAR was SAR 433 in Makkah, 417 in Jeddah, 392 in Riyadh and 361 in Madinah; Riyadh's supply-absorption gap was −4.5pp and its 2028 base-case RevPAR (SAR 370) fell below break-even.
+**Evidence (published only):** GASTAT Q4 occupancy 56.0%→57.3% with ADR SAR 440→389 and derived RevPAR −9.5%; Knight Frank pipeline under construction/advanced planning 94,500 rooms = 55% of quality stock (derived); regional RevPAR (secondary) Madinah SAR 310, Riyadh SAR 295, Makkah SAR 196.
 
-**Data basis.** Mixed: published aggregates + simulated hotel panel. Simulated layers are labelled simulated and are never presented as a real company's data; published aggregates are sourced per row in `data/`.
+**Recommendation:** (1) Stress-test openings at flat-to-falling ADR even if occupancy holds. (2) Differentiate by market: Madinah occupancy-led, Makkah volume-heavy with the largest room base and lowest occupancy. (3) Re-verify secondary city/region figures against primary Ministry/GASTAT releases before committing capital.
 
-**Recommendation.** Defend rate in supply-heavy Riyadh/Jeddah; pilgrimage markets can chase occupancy. Underwrite new supply against the absorption gap, not demand growth alone.
-
-**Sensitivity.** The quarterly supply–RevPAR regression was honestly weak (p = 0.48); elasticities and 2028 figures are scenario arithmetic on a simulated panel calibrated to published anchors, not forecasts of record.
-
-**Evidence.** [Live dashboard](https://gita2023.github.io/Data-Analysis-Projects/projects/12-hotel-revpar-new-supply/dashboard/) · [Full README](README.md) · [Arabic summary](README_AR.md) · [results.json](reports/results.json) · headline figure: `reports/figures/revpar_trend_by_city.svg`
-
-**Before acting on real operations:** replace simulated layers with the organisation's own data, refit, and re-check the sensitivity note above. Scenario riyal figures are arithmetic under stated assumptions, not guaranteed savings.
+**Risks & limits:** definitions differ by source and must not be blended; pipeline is announced supply, not guaranteed openings; no causal supply→rate claim and no blended RevPAR forecast.

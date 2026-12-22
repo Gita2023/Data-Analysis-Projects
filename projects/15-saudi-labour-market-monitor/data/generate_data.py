@@ -14,7 +14,9 @@ flagged source_type="secondary" on every row.
 
 Run: python data/generate_data.py
 Writes: data/published_labour_market.csv (one row per indicator observation,
-with source_url and source_type on every row).
+with source_url, source_type and press_only on every row).
+press_only is false on every row: the secondary quarter is a reproduction
+of the full GASTAT bulletin, not a figure known only from press reporting.
 """
 import csv
 from pathlib import Path
@@ -120,6 +122,7 @@ def main():
                         "source": source,
                         "source_url": url,
                         "source_type": stype,
+                        "press_only": "false",
                         "retrieved": RETRIEVED,
                     })
     rows.sort(key=lambda r: (r["quarter"], r["measure"], r["population"], r["sex"]))

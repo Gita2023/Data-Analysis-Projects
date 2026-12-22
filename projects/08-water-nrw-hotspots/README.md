@@ -1,187 +1,67 @@
-# Project 8 — Water NRW Hotspots
+# Project 8 — Saudi Water Losses (NRW) & Supply — Published Aggregates Monitor
 
 ## At a glance
 
-**Headline finding:** Non-revenue water was 30.2% of input in the simulated network; the top 10 of 84 DMAs held 43.4% of real losses, and pressure management was cheapest at SAR 0.31/m³ saved.
+**Headline finding:** Published figures put National Water Company non-revenue water at 35% in February 2026 against a 27% company target, with national losses reported at 36% in 2024 against a 15% programme target — roughly one in three cubic metres distributed is not billed, in a system where desalinated water was 50% of distributed water in 2023.
 
-**Data:** Simulated (context: published national figures). Simulated layers are labelled simulated everywhere they appear and are never presented as a real company's data.
+**Data:** Fully real. Published Saudi public aggregates only; no simulated layer.
+27 sourced rows in [`data/published_aggregates.csv`](data/published_aggregates.csv)
+(0 primary, 27 secondary, 0 press-only), one source URL per row,
+retrieved 2026-12-22.
 
-**Decision:** Send leak crews to the Pareto hotspot DMAs first and sequence pressure management before meter replacement.
+**Scope:** Published national/utility aggregates only: NRW and loss targets (NWC/MEWA via secondary reports), GASTAT Water Accounts supply mix, coverage, reuse and network scale. No DMA, city or network hotspot ranking is possible from public data — that needs the utility's district-metered flow and billing records.
 
-**Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/08-water-nrw-hotspots/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/08-water-nrw-hotspots/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md)
+**Decision:** Sequence by published gap, not invented hotspots: close the 35%-to-27% NRW gap first where the utility's own DMA data shows physical vs apparent losses, and judge new supply against loss reduction — every point of NRW recovered is desalinated water already produced.
 
-![Water NRW Hotspots — headline figure](reports/figures/dma_pareto.svg)
+**Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/08-water-nrw-hotspots/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/08-water-nrw-hotspots/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md) · **SQL:** [sql/kpi_queries.sql](sql/kpi_queries.sql)
 
-> **Sensitivity — what is assumed vs robust:** Hotspot concentration is a generator property calibrated to published loss levels; the ranking method and intervention sequencing are the transferable output. No real network data is represented.
+![Saudi Water Losses (NRW) & Supply — Published Aggregates Monitor — headline figure](reports/figures/figure_1_non_revenue_water.svg)
 
-**Finding the leaks before the water is lost:** which district metered areas
-(DMAs) lose the most water, why, and where leak crews, pressure management and
-meter replacement should go first.
+## How to run
 
-> ⚠ **Simulated data.** A fictional network of 84 DMAs (28 each in Riyadh,
-> Jeddah, Dammam), 451,169 connections, 2,828 km of mains, 24 months of
-> DMA-month records (2,016 clean rows). No National Water Company data or real
-> network is represented. The simulation is calibrated to the order of
-> magnitude of published Saudi NRW levels; savings are labelled scenarios with
-> stated unit-cost assumptions, never guaranteed riyals.
+```bash
+python data/generate_data.py   # validates the committed CSV only; generates nothing
+python notebooks/analysis.py   # reports/results.json + reports/figures/*.svg + dashboard/index.html
+python sql/run_sql.py          # KPI queries on the published CSV
+```
 
-## The problem (pain)
+## Method
 
-Non-revenue water (NRW) — water put into the network but never billed — is
-desalinated, pumped and treated at real cost, then lost to leakage, metering
-error or unbilled use. Published Saudi figures put losses far above target:
-KAPSARC reports a government investment programme to cut water-system losses
-from **36% in 2024 to 15% by 2031**, and Strategy& Middle East estimates NRW at
-about **33% in 2025** against the same 15%-by-2031 ambition (secondary sources;
-verify against primary MEWA/NWC releases before quoting externally — links
-below). A national percentage does not tell a crew where to dig. DMA-level
-analysis does: it separates physical leakage from metering losses, ranks
-districts by recoverable volume, and prices each intervention.
-
-## Questions
-
-1. How big is NRW, and how does it split into real losses, apparent losses and
-   unbilled authorised use?
-2. How concentrated are real losses — how few DMAs carry most of the leakage?
-3. What drives leakage: pipe age, pressure, material, soil, density?
-4. Which DMAs lose far more than their characteristics predict (inspection list)?
-5. What are pressure management, active leakage control and meter replacement
-   worth, per m³ and per riyal, under stated assumptions?
-
-## Headline findings (simulated, computed)
-
-- **NRW 30.2% of system input** (bootstrap 95% CI 26.8–33.8%, resampling DMAs),
-  60.6M m³/year on 200.5M m³/year input. Water balance: billed authorised
-  69.8%, **real losses 25.0%** (50.1M m³/yr), apparent losses 3.8%
-  (7.7M m³/yr), unbilled authorised 1.4%. NRW is mostly physical leakage, so
-  crews and pressure outrank billing fixes — but apparent losses are still
-  large enough to justify targeted meter work.
-- At stated unit values (real losses SAR 3.2/m³ avoided production/pumping
-  cost; apparent losses SAR 2.0/m³ recovered revenue), losses are worth about
-  **SAR 175.6M/year** at this simulated network scale.
-- **Losses are concentrated:** the **top 10 DMAs carry 43.4% of all real
-  losses** and the top 20 carry 60.3%, out of 84 DMAs. An evenly spread
-  network-wide programme would spend most of its budget where little water is
-  recoverable.
-- **Jeddah runs hottest:** NRW 39.3% (CI 33.3–44.5) vs Riyadh 26.9% and Dammam
-  22.1%; median pipe age 28 years and 68% of Jeddah DMAs on corrosive soil.
-  Real losses per connection: Jeddah 490 vs Dammam 174 L/connection/day.
-- **Drivers behave like the field story:** leakage tracks pipe age (Spearman
-  ρ = 0.63, p ≈ 1.6×10⁻¹⁰) and pressure (ρ = 0.45, p ≈ 1.8×10⁻⁵). Old-network
-  DMAs (≥25 years) leak a median **317 vs 140 L/connection/day** for newer
-  DMAs (<15 years), Mann-Whitney p ≈ 9.2×10⁻⁶, rank-biserial −0.80.
-  Kruskal-Wallis confirms credible differences by city (p ≈ 4.5×10⁻⁴) and by
-  dominant pipe material (p ≈ 4.8×10⁻⁶; cast iron median 302, asbestos cement
-  262, ductile iron 167, PVC/HDPE 121 L/connection/day).
-- **Corrosive soil bursts more:** 60.1% of DMA-months on corrosive soil record
-  at least one burst vs 45.2% elsewhere (chi-square p ≈ 3.6×10⁻¹¹, Cramér's
-  V = 0.15 — real but modest; soil is one factor, not destiny).
-  Network bursts total 1,264/year, 0.45 per km per year.
-- Minimum night flow and meter-age relationships are near-mechanical in this
-  simulation (ρ ≈ 0.996 and 0.995) because night flow and apparent losses were
-  generated from leakage and meter age. Real SCADA/billing data will be
-  noisier; the direction — night flow as the field leakage signal, meter age
-  as the apparent-loss driver — is the point.
-- **Driver model** (linear regression, DMA level, held-out test): R² = 0.55,
-  MAE 128 L/connection/day vs 211 baseline. Largest standardised effects:
-  corrosive soil +98, pipe age +73, pressure +70 L/connection/day per +1 SD;
-  PVC/HDPE −70. The model explains the systematic part; the residual is the
-  inspection list.
-- **Priority queue:** JED-22 (NRW 61.7%, excess ≈ 1.99M m³/yr above model
-  prediction), RIY-25 (≈ 1.75M m³/yr), JED-23 (≈ 1.26M m³/yr), JED-08 and
-  JED-03 follow. Six DMAs sit more than 1.5 residual SDs above prediction.
-
-## Intervention scenarios (labelled assumptions)
-
-| Scenario | Saved / recovered | Value | Cost assumption | Payback |
-|---|---:|---:|---|---|
-| Active leakage control, top-20 DMAs (−18% real losses there) | 5.44M m³/yr | SAR 17.4M/yr | SAR 420k per DMA-year survey + repair | Within year 1 (annual programme cost SAR 8.4M) |
-| Pressure management, −0.5 bar in 52 DMAs above 4.5 bar | 4.00M m³/yr | SAR 12.8M/yr | SAR 180k per DMA valves/controllers + SAR 300k/yr O&M | 0.7 years |
-| Meter replacement, 21 highest apparent-loss DMAs (−45% apparent losses there) | 1.14M m³/yr recovered | SAR 2.3M/yr | SAR 320 per meter installed + SAR 250k/yr QA | 17.3 years |
-
-Cost per m³ saved (capex amortised over 10 years + annual cost): pressure
-management SAR 0.31/m³, leakage control SAR 1.54/m³, meter replacement
-SAR 3.31/m³ recovered. Meter replacement is honestly the weakest pure-payback
-play at these unit values — its case rests on revenue assurance, billing
-fairness and data quality, not volume alone. Scenarios are **not additive**:
-cut pressure first, re-measure night flow, then size the survey programme on
-what remains.
-
-## Crew playbook (decision rules)
-
-1. **Verify before digging:** minimum-night-flow step test in each priority
-   DMA; if night flow does not confirm the balance, fix DMA boundary/metering
-   first — a balance that adds up is not proof its inputs are correct.
-2. **Survey in queue order:** acoustic survey + pinpointing in the top-20
-   real-loss DMAs, starting with the excess-vs-model list (JED-22, RIY-25,
-   JED-23…). Repair, then re-measure night flow within one month.
-3. **Cut pressure where zones run hot:** DMAs averaging above 4.5 bar get
-   pressure-reducing valves/controllers, protecting minimum service pressure
-   at the critical point; watch low-pressure complaints weekly.
-4. **Replace meters where apparent losses concentrate,** oldest-meter DMAs
-   first; pair with billing-data QA so recovered volume actually bills.
-5. **Renew, don't repeatedly repair,** cast-iron/asbestos-cement mains in
-   corrosive soil where burst rate stays high after leakage control — the
-   civil-works decision this analysis hands to asset planning.
-6. **Report monthly by DMA:** NRW %, real L/connection/day, night flow,
-   bursts/km, complaints. Judge the programme on DMA movement, not only the
-   national percentage.
-
-## Methods
-
-IWA-style water balance with row-level closure checks; logged cleaning of
-documented messy data (duplicates, ×10 input typos caught by the balance,
-missing billed volumes rebuilt from components, median imputation); Pareto
-concentration; Spearman correlations; Mann-Whitney, Kruskal-Wallis and
-chi-square tests with effect sizes; DMA-resampling bootstrap CIs; linear
-driver model with held-out evaluation and residual anomaly flags; scenario
-economics with cost-per-m³ and payback. Full data design and dictionary:
-[data/README.md](data/README.md).
+Descriptive statistics on published aggregates only (counts by source type,
+per-series first/last/min/max/mean and first-to-last change in
+`reports/results.json`). Derived values are labelled derived. No single
+forecast headline and no causal claim: short, definition-changing public
+series cannot support either.
 
 ## Limitations
 
-- Simulated microdata: DMA values, hotspot identities and effect sizes
-  illustrate method at a realistic NRW level; they are not measurements of
-  any real network and must not be quoted as such.
-- Published Saudi NRW context comes from secondary sources (below); primary
-  MEWA/NWC figures should be re-verified before external use, and definitions
-  (NRW vs distribution losses) checked for comparability.
-- Real deployment needs DMA boundary integrity checks, bulk-meter accuracy
-  assessment, pressure logging at critical points, and field confirmation
-  (night-flow step tests, acoustic survey) before excavation budgets.
-- Unit values and intervention costs/effectiveness are stated assumptions for
-  ranking, not tariffs, quotations or guaranteed savings; local costs and
-  measured pilot results should replace them.
-- The driver model is associational; pressure and age effects are consistent
-  with leakage physics but DMA-level regression alone does not prove causation
-  for any single district.
+- NRW figures come from secondary reports citing NWC/MEWA (no primary NWC table retrieved); definitions (NRW vs technical losses vs national losses) and reference dates differ and are kept as separate rows.
+- Targets (27% NWC, 15% programme/national) have different owners and years — they are not a single trajectory.
+- GASTAT Water Accounts shares depend on the denominator (distributed water vs natural-resource supply vs urban distribution); each row names its segment.
+- Tariff cost-recovery figures are estimates (ANB/KAPSARC via secondary summaries), not audited utility accounts.
+- No causal or DMA-level claim is made; hotspot analysis requires non-public utility data.
 
-## Sources (context, accessed for this project)
+## Sources
 
-- KAPSARC, *The Cost of Water in a Desert: How Much Can Saudi Arabia Save From
-  Water Loss Reduction?* — losses 36% in 2024, programme target 15% by 2031:
-  https://www.kapsarc.org/our-offerings/publications/the-cost-of-water-in-a-desert-how-much-can-saudi-arabia-save-from-water-loss-reduction/
-- Strategy& Middle East, *Cognitive Water Ecosystem* — NRW estimated 33% in
-  2025, target 15% by 2031:
-  https://www.strategyand.pwc.com/m1/en/industries/telecommunications/the-cognitive-water-ecosystem.html
-- Alliance for Water Efficiency, *The Water Audit* — IWA/AWWA water-balance
-  definitions (authorised consumption, apparent vs real losses, NRW):
-  https://allianceforwaterefficiency.org/resource/water-audit/
+Every row carries its own `source_url`, `source_type` (primary/secondary) and
+`press_only` flag in the CSV. Press-only rows must be verified against the
+primary release before operational use.
 
-## Run it
-
-```bash
-python data/generate_data.py     # regenerate simulated CSVs (seed 42)
-python notebooks/analysis.py     # cleaning, statistics, model, scenarios,
-                                 # results.json, SVG figures, dashboard data
-# then open dashboard/index.html in any browser (standalone, offline)
-```
-
-## Skills demonstrated
-
-Python (pandas, NumPy, SciPy, scikit-learn, matplotlib) · water-balance
-accounting · data cleaning/validation · hypothesis testing with effect sizes ·
-bootstrap confidence intervals · regression with held-out evaluation · anomaly
-detection for inspection prioritisation · scenario economics (cost per m³,
-payback) · standalone HTML dashboard · civil-network domain knowledge applied
-to utility operations.
+- [ANB Capital Saudi Utilities Sector report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [ANB Capital estimate in Saudi Utilities Sector report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [GASTAT Water Accounts 2023, via secondary summary](https://menawaterreview.com/countries/saudi-arabia)
+- [KAPSARC estimate via OFW Intelligence summary](https://ourfuturewaterintelligence.com/reports/water-security-and-supply-outlook-in-saudi-arabia)
+- [MEWA Statistical Book via secondary summary](https://ourfuturewaterintelligence.com/news/national-water-company-network-building-slows)
+- [MEWA figure cited in ANB Capital report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [MEWA tables via secondary summary](https://ourfuturewaterintelligence.com/news/national-water-company-desalinated-share-urban-supply)
+- [MEWA/NWC statistics via secondary summary](https://ourfuturewaterintelligence.com/news/national-water-company-desalinated-share-urban-supply)
+- [NWC 2030 target cited in ANB Capital report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [NWC figure cited in ANB Capital Saudi Utilities Sector report (Nov 2026)](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [NWC figure cited in ANB Capital report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [NWC figure via secondary summary](https://ourfuturewaterintelligence.com/reports/national-water-company-utility-intelligence-profile-executive-summary)
+- [OFW Intelligence summary of official figures](https://ourfuturewaterintelligence.com/reports/water-security-and-supply-outlook-in-saudi-arabia)
+- [OFW Intelligence summary of programme target](https://ourfuturewaterintelligence.com/reports/water-security-and-supply-outlook-in-saudi-arabia)
+- [Saudi Water Authority figure cited in ANB Capital report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
+- [Strategy& Middle East estimate](https://www.strategyand.pwc.com/m1/en/industries/telecommunications/the-cognitive-water-ecosystem.html)
+- [Strategy& Middle East, citing national target](https://www.strategyand.pwc.com/m1/en/industries/telecommunications/the-cognitive-water-ecosystem.html)
+- [UN SDG indicator 6.4.2 via OFW Intelligence summary](https://ourfuturewaterintelligence.com/reports/water-security-and-supply-outlook-in-saudi-arabia)

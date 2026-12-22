@@ -28,6 +28,8 @@ WHERE p.measure = 'participation_rate' AND e.measure = 'employment_ratio'
 ORDER BY p.quarter;
 
 -- Source audit: rows by source type (primary GASTAT PDF vs secondary)
-SELECT source_type, COUNT(*) AS rows, COUNT(DISTINCT source_url) AS distinct_urls
+SELECT source_type, press_only, COUNT(*) AS rows,
+       COUNT(DISTINCT source_url) AS distinct_urls,
+       SUM(source_url IS NULL OR source_url = '') AS missing_urls
 FROM published_labour_market
-GROUP BY source_type;
+GROUP BY source_type, press_only;

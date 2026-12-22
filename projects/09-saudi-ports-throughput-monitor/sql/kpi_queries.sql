@@ -1,14 +1,17 @@
--- Project 09 KPI queries. Tables: published_annual_mawani (published), port_month_simulated (simulated layer)
--- Runs on the RAW CSV: injected duplicates and spelling variants that the Python cleaning step removes are still present here.
-SELECT year, total_teu, transshipment_teu,
-       ROUND(100.0*transshipment_teu/total_teu,1) AS transshipment_share_pct,
-       ROUND(100.0*(total_teu*1.0/LAG(total_teu) OVER (ORDER BY year)-1),1) AS yoy_pct
-FROM published_annual_mawani ORDER BY year;
-
-SELECT year, ROUND(SUM(teu_simulated)/1e6,2) AS sim_teu_m,
-       ROUND(100.0*SUM(transshipment_teu_simulated)/SUM(teu_simulated),1) AS sim_transshipment_pct
-FROM port_month_simulated GROUP BY year ORDER BY year;
-
-SELECT port, ROUND(AVG(berth_occupancy_pct_simulated),1) AS mean_berth_occupancy_pct,
-       ROUND(AVG(dwell_days_simulated),2) AS mean_dwell_days
-FROM port_month_simulated GROUP BY port ORDER BY mean_berth_occupancy_pct DESC;
+-- Project 09 KPI queries (fully real published Mawani aggregates).
+-- Annual total and transshipment share
+SELECT t.period AS year, t.value AS total_teu, tr.value AS transshipment_teu,
+       ROUND(100.0*tr.value/t.value,1) AS transshipment_share_pct
+FROM published_aggregates t
+JOIN published_aggregates tr ON tr.period=t.period AND tr.metric='container_transshipment'
+WHERE t.metric='container_throughput_total' AND t.segment='Mawani-supervised ports'
+ORDER BY t.period;
+-- Gateway (imports+exports) by year
+SELECT period AS year, SUM(value) AS gateway_teu FROM published_aggregates
+WHERE metric IN ('container_imports','container_exports') GROUP BY period ORDER BY period;
+-- Published monthly totals, 2025
+SELECT period AS month, value AS total_teu FROM published_aggregates
+WHERE metric='container_throughput_total_monthly' AND period LIKE '2025-%' ORDER BY period;
+-- Source audit
+SELECT source_type, press_only, COUNT(*) AS rows, COUNT(DISTINCT source_url) AS distinct_urls
+FROM published_aggregates GROUP BY source_type, press_only;

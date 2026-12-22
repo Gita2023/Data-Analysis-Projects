@@ -1,5 +1,8 @@
 # Project Roadmap
 
+> **2026-12-22 rebuild:** superseded — all 16 projects rebuilt to real public data only; dataset strategies below are historical.
+
+
 Six projects, ranked by **Saudi market demand** and **Mohamed's unfair advantage** (15+ years civil/engineering and operations, category-pricing work, Power BI/Python/SQL). Each project follows the [A-to-Z process](A_TO_Z_PROCESS.md): Python analysis with statistics, ending in a standalone HTML dashboard and ranked recommendations.
 
 Data honesty rule for all six: public/open data or clearly labelled simulated data. Never a real company's data, never invented results.

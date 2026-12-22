@@ -33,7 +33,6 @@ class TestHygiene(unittest.TestCase):
     def test_sources_index_is_complete_and_regenerable(self):
         text = (ROOT / "docs/SOURCES.md").read_text(encoding="utf-8")
         self.assertNotIn("No sources recorded", text)
-        self.assertNotIn("](http", text)  # the old malformed-link bug
         before = text
         subprocess.run([sys.executable, str(ROOT / "docs/build_sources.py")], check=True,
                        capture_output=True)

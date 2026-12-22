@@ -1,274 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Auto Parts Pricing &amp; Margin Leak — ORMITA Analytics Lab</title>
-<style>
-  :root{
-    --bg:#0b1c2c; --surface:#12293f; --surface2:#18334f; --text:#f1f5f9;
-    --muted:#a8bdd1; --accent:#2dd4bf; --accent2:#38bdf8; --warn:#fbbf24; --bad:#f87171;
-    --border:#274b6d; --radius:14px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:24px}
-  .wrap{max-width:1150px;margin:0 auto}
-  header{margin-bottom:18px}
-  h1{font-size:1.65rem;margin-bottom:6px}
-  .subtitle{color:var(--muted);max-width:78ch}
-  .badge{display:inline-block;background:#3a2a08;border:1px solid var(--warn);color:var(--warn);
-    border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:600;margin-top:12px}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px;margin:18px 0}
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
-  .kpi-label{color:var(--muted);font-size:.85rem}
-  .kpi-value{font-size:1.85rem;font-weight:700;margin:4px 0}
-  .kpi-note{font-size:.85rem;color:var(--muted)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-bottom:14px}
-  h2{font-size:1.08rem;margin-bottom:10px}
-  h3{font-size:.98rem;margin:14px 0 6px;color:var(--accent)}
-  .takeaway{color:var(--accent);font-size:.93rem;margin-top:10px}
-  table{width:100%;border-collapse:collapse;font-size:.9rem}
-  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--border);vertical-align:top}
-  th{color:var(--muted);font-weight:600}
-  .wide{margin-bottom:14px}
-  ul{margin-left:20px}
-  li{margin-bottom:6px}
-  .pain{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:14px}
-  .pain .card h2{color:var(--accent2)}
-  footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
-  @media (max-width:560px){body{padding:14px}h1{font-size:1.32rem}.kpi-value{font-size:1.5rem}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header>
-    <h1>Auto Parts Pricing &amp; Margin Leak</h1>
-    <p class="subtitle">Are we priced right against the Saudi market — agency, aftermarket, online and tashleeh — and where is margin leaking through discounts, cash-vs-credit pricing and lost quotes? Python analysis with statistics, following the A-to-Z process.</p>
-    <span class="badge">⚠ Simulated data — fictional seller, catalogue, competitors and quotes; no real company data</span>
-  </header>
-
-  <section class="kpis" id="kpis"></section>
-
-  <section class="grid">
-    <div class="card">
-      <h2>Where do our list prices sit vs market?</h2>
-      <svg id="bandChart" viewBox="0 0 500 270" width="100%" role="img" aria-label="Bar chart of SKUs by price position band"></svg>
-      <p class="takeaway" id="bandTakeaway"></p>
-    </div>
-    <div class="card">
-      <h2>Win rate by quoted price vs market</h2>
-      <svg id="winBandChart" viewBox="0 0 500 270" width="100%" role="img" aria-label="Bar chart of quote win rate by price index band"></svg>
-      <p class="takeaway" id="winBandTakeaway"></p>
-    </div>
-    <div class="card">
-      <h2>Lost-quote value by reason</h2>
-      <svg id="lostChart" viewBox="0 0 500 270" width="100%" role="img" aria-label="Bar chart of lost quote value by reason"></svg>
-      <p class="takeaway" id="lostTakeaway"></p>
-    </div>
-    <div class="card">
-      <h2>Margin leakage by category</h2>
-      <svg id="leakChart" viewBox="0 0 500 300" width="100%" role="img" aria-label="Bar chart of discount leakage by category"></svg>
-      <p class="takeaway">Leakage = discount given beyond a 5% standard allowance on won quotes. It is a policy measure, not total discount — some discount is the price of winning.</p>
-    </div>
-    <div class="card">
-      <h2>Cash vs credit, in stock vs out</h2>
-      <svg id="termsChart" viewBox="0 0 500 270" width="100%" role="img" aria-label="Bar chart of win rate by payment terms and stock"></svg>
-      <p class="takeaway" id="termsTakeaway"></p>
-    </div>
-    <div class="card">
-      <h2>ABC classes — where margin potential lives</h2>
-      <table>
-        <thead><tr><th>Class</th><th>SKUs</th><th>Margin potential</th><th>Median price index</th><th>Stock value</th></tr></thead>
-        <tbody id="abcTable"></tbody>
-      </table>
-      <p class="takeaway">ABC by annual margin potential (demand × unit margin). A-class SKUs deserve weekly price checks; C-class needs range discipline, not discounting.</p>
-    </div>
-  </section>
-
-  <section class="card wide">
-    <h2>Repricing watchlist — raise these first (scenario)</h2>
-    <p class="subtitle">Priced well below market, stocked, with real demand. Scenario gain assumes moving list price to 0.98× market cash median and keeping 85% of annual demand — an assumption to test, not a promise.</p>
-    <div style="overflow-x:auto">
-    <table>
-      <thead><tr><th>SKU</th><th>Category / class</th><th>Price index</th><th>List → suggested</th><th>Market cash median</th><th>Demand / stock</th><th>Scenario annual gain</th></tr></thead>
-      <tbody id="raiseTable"></tbody>
-    </table>
-    </div>
-  </section>
-
-  <section class="card wide">
-    <h2>Repricing watchlist — cut these to win (scenario)</h2>
-    <p class="subtitle">Priced well above market with weak quote win rates. Scenario moves list price to 1.03× market; win uplift is estimated by the quote-level logistic model on that SKU's historical quotes.</p>
-    <div style="overflow-x:auto">
-    <table>
-      <thead><tr><th>SKU</th><th>Category / class</th><th>Price index</th><th>List → suggested</th><th>Quotes / win rate</th><th>Stock</th><th>Scenario win uplift</th></tr></thead>
-      <tbody id="cutTable"></tbody>
-    </table>
-    </div>
-    <p class="takeaway" id="modelTakeaway"></p>
-  </section>
-
-  <section class="pain">
-    <div class="card"><h2>Pain</h2><p id="painText"></p></div>
-    <div class="card"><h2>Evidence</h2><p id="evidenceText"></p></div>
-    <div class="card"><h2>Decision</h2><p>Price from market evidence, not habit: weekly price-index review for A-class SKUs, discount caps by class, a 15% margin floor, credit priced with its premium, and flash offers only through the gate below.</p></div>
-    <div class="card"><h2>Impact</h2><p id="impactText"></p></div>
-  </section>
-
-  <section class="grid">
-    <div class="card">
-      <h2>Flash-offer gate — no discount passes without all six</h2>
-      <table>
-        <thead><tr><th>Rule</th><th>Test</th><th>Why</th></tr></thead>
-        <tbody id="gateTable"></tbody>
-      </table>
-    </div>
-    <div class="card">
-      <h2>Recommendations</h2>
-      <ul id="recommendations"></ul>
-      <h3>Methods</h3>
-      <p id="methodsText"></p>
-      <h3>Limitations</h3>
-      <p>Simulated seller: effect sizes reflect documented generation rules plus noise. Market price is estimated from competitor observations (tashleeh used parts excluded as not like-for-like); real deployment needs live competitor scraping/field checks, fitment-accurate part matching, true landed cost, and A/B price tests before repricing at scale. Scenario gains are assumptions to test, not forecasts.</p>
-    </div>
-  </section>
-
-  <footer>
-    Source: simulated data generated by <code>data/generate_data.py</code> (seed 42), analysed by
-    <code>notebooks/analysis.py</code>; every number on this page is injected from
-    <code>reports/results.json</code> so dashboard and code cannot drift apart.
-    ORMITA Analytics Lab — Mohamed Sameer · Portfolio: ormita.netlify.app
-  </footer>
-</div>
-
-<script>
-/*DATA_START*/
-const DATA = {"meta": {"project": "02 — Auto Parts Pricing & Margin Leak", "data": "SIMULATED (seed 42). No real company, brand or customer is represented.", "seed": 42}, "cleaning_log": {"raw_rows": {"catalogue": 404, "competitor": 2602, "quotes": 3618}, "catalogue_duplicates_dropped": 4, "missing_stock_set_zero": 8, "competitor_duplicates_dropped": 25, "competitor_missing_price_dropped": 45, "competitor_price_outliers_dropped": 11, "quote_duplicates_dropped": 18, "clean_rows": {"catalogue": 400, "competitor": 2521, "quotes": 3600}}, "kpis": {"skus": 400, "competitor_observations": 2521, "quotes": 3600, "win_rate": 0.6061, "win_rate_ci95": [0.59, 0.622], "won_revenue_sar": 2800809, "won_gross_profit_sar": 706677, "avg_margin_won_pct": 0.2523, "discount_leakage_beyond_5pct_sar": 138843, "below_floor_won_quotes": 296, "below_floor_shortfall_sar": 28008, "lost_quote_value_sar": 1731874, "credit_price_premium": 1.0511, "skus_underpriced_pct": 0.2025, "skus_in_market_pct": 0.335, "skus_overpriced_pct": 0.215, "median_price_index": 1.042, "low_evidence_index_skus": 70}, "channel_summary": {"Agency / dealer": {"median_price_vs_market_cash": 1.342, "observations": 594}, "Aftermarket chain": {"median_price_vs_market_cash": 1.04, "observations": 889}, "Tashleeh (used)": {"median_price_vs_market_cash": 0.58, "observations": 306}, "Online marketplace": {"median_price_vs_market_cash": 0.994, "observations": 732}}, "price_bands": {"In market (0.95–1.05)": 134, "Above market (1.05–1.12)": 99, "Overpriced (>1.12)": 86, "Underpriced (<0.95)": 81}, "abc_summary": {"A": {"skus": 84, "sku_share": 0.21, "margin_potential_share": 0.7, "median_price_index": 1.061, "stock_value_sar": 1967637}, "B": {"skus": 110, "sku_share": 0.275, "margin_potential_share": 0.199, "median_price_index": 1.035, "stock_value_sar": 792190}, "C": {"skus": 206, "sku_share": 0.515, "margin_potential_share": 0.101, "median_price_index": 1.034, "stock_value_sar": 398114}}, "statistics": {"spearman_price_index_vs_won": {"rho": -0.269, "p": 1.1291433312537571e-60}, "win_rate_by_quote_price_band": {"<0.90": {"win_rate": 0.742, "quotes": 1115}, "0.90–0.97": {"win_rate": 0.639, "quotes": 858}, "0.97–1.03": {"win_rate": 0.625, "quotes": 658}, "1.03–1.10": {"win_rate": 0.506, "quotes": 484}, ">1.10": {"win_rate": 0.311, "quotes": 485}}, "mannwhitney_margin_cash_vs_credit_won": {"median_cash": 0.268, "median_credit": 0.257, "p": 0.02793980993766299, "rank_biserial_r": -0.055}, "mannwhitney_discount_won_vs_lost": {"median_won": 0.0762, "median_lost": 0.0542, "p": 6.63536300197322e-32, "rank_biserial_r": -0.231}, "chi_square_lost_reason_by_segment": {"chi2": 192.4, "p": 1.2311579450742507e-34, "cramers_v": 0.213}, "win_rate_by_terms": {"Cash": {"win_rate": 0.509, "quotes": 1875}, "Credit": {"win_rate": 0.712, "quotes": 1725}}, "win_rate_by_stock": {"False": {"win_rate": 0.352, "quotes": 782}, "True": {"win_rate": 0.677, "quotes": 2818}}, "by_segment": {"Fleet": {"win_rate": 0.704, "quotes": 663, "median_discount": 0.1038}, "Insurer": {"win_rate": 0.663, "quotes": 329, "median_discount": 0.0746}, "Retail": {"win_rate": 0.481, "quotes": 1087, "median_discount": 0.0335}, "Workshop": {"win_rate": 0.64, "quotes": 1521, "median_discount": 0.0766}}}, "model": {"held_out_roc_auc": 0.742, "held_out_accuracy": 0.71, "baseline_accuracy": 0.606, "held_out_precision": 0.712, "held_out_recall": 0.875, "confusion_matrix": [[162, 193], [68, 477]], "odds_ratios": {"price_index_x10": 0.658, "discount_x10": 1.256, "credit": 2.188, "stock_available": 2.589, "delivery_days": 0.95, "fleet": 1.01, "retail": 0.787, "insurer": 0.737}, "odds_ratio_notes": {"price_index_x10": "per +10% quoted price vs market", "discount_x10": "per +10 points of discount (price held in index)", "credit": "credit vs cash terms", "stock_available": "in stock vs not", "delivery_days": "per extra promised day"}, "banded_log_log_elasticity": {"elasticity": -2.72, "r": -0.929, "p": 0.022665566094247136, "caveat": "Ecological estimate from 5 price bands; use the logistic model for quote-level decisions."}}, "lost_by_reason": {"Competitor offer": {"value_sar": 564859, "quotes": 555, "share_of_lost_value": 0.326}, "Out of stock": {"value_sar": 546736, "quotes": 404, "share_of_lost_value": 0.316}, "Credit terms": {"value_sar": 253710, "quotes": 159, "share_of_lost_value": 0.146}, "Price too high": {"value_sar": 240523, "quotes": 204, "share_of_lost_value": 0.139}, "Delivery too slow": {"value_sar": 126046, "quotes": 96, "share_of_lost_value": 0.073}}, "leak_by_category_sar": {"Suspension & Steering": 35352, "Electrical & Battery": 19242, "Engine Parts": 19139, "Filters & Service": 16334, "Cooling & AC": 15607, "Brakes": 14079, "Body & Lighting": 12328, "Tyres & Wheels": 6762}, "leak_by_segment_sar": {"Workshop": 78827, "Fleet": 50543, "Retail": 4923, "Insurer": 4551}, "leak_by_abc_sar": {"A": 99373, "B": 28551, "C": 10920}, "repricing_raise_candidates": [{"part_id": "SKU-0169", "category": "Filters & Service", "abc_class": "A", "price_index": 0.86, "list_price_sar": 108.17, "market_cash_sar": 126.46, "suggested_price_sar": 123.93, "annual_demand_units": 1483, "stock_qty": 606, "scenario_annual_gain_sar": 19867}, {"part_id": "SKU-0254", "category": "Suspension & Steering", "abc_class": "B", "price_index": 0.84, "list_price_sar": 1172.01, "market_cash_sar": 1402.05, "suggested_price_sar": 1374.0, "annual_demand_units": 112, "stock_qty": 14, "scenario_annual_gain_sar": 19230}, {"part_id": "SKU-0308", "category": "Cooling & AC", "abc_class": "A", "price_index": 0.88, "list_price_sar": 569.98, "market_cash_sar": 648.31, "suggested_price_sar": 635.34, "annual_demand_units": 270, "stock_qty": 49, "scenario_annual_gain_sar": 15001}, {"part_id": "SKU-0088", "category": "Filters & Service", "abc_class": "A", "price_index": 0.9, "list_price_sar": 255.41, "market_cash_sar": 282.62, "suggested_price_sar": 276.97, "annual_demand_units": 724, "stock_qty": 31, "scenario_annual_gain_sar": 13270}, {"part_id": "SKU-0391", "category": "Cooling & AC", "abc_class": "B", "price_index": 0.83, "list_price_sar": 371.98, "market_cash_sar": 448.39, "suggested_price_sar": 439.42, "annual_demand_units": 210, "stock_qty": 41, "scenario_annual_gain_sar": 12038}, {"part_id": "SKU-0392", "category": "Brakes", "abc_class": "B", "price_index": 0.86, "list_price_sar": 159.35, "market_cash_sar": 186.01, "suggested_price_sar": 182.29, "annual_demand_units": 454, "stock_qty": 199, "scenario_annual_gain_sar": 8852}, {"part_id": "SKU-0025", "category": "Engine Parts", "abc_class": "B", "price_index": 0.9, "list_price_sar": 1180.51, "market_cash_sar": 1317.12, "suggested_price_sar": 1290.78, "annual_demand_units": 79, "stock_qty": 2, "scenario_annual_gain_sar": 7404}, {"part_id": "SKU-0378", "category": "Filters & Service", "abc_class": "C", "price_index": 0.81, "list_price_sar": 152.97, "market_cash_sar": 189.97, "suggested_price_sar": 186.18, "annual_demand_units": 256, "stock_qty": 94, "scenario_annual_gain_sar": 7226}, {"part_id": "SKU-0075", "category": "Brakes", "abc_class": "C", "price_index": 0.79, "list_price_sar": 386.88, "market_cash_sar": 489.24, "suggested_price_sar": 479.46, "annual_demand_units": 70, "stock_qty": 5, "scenario_annual_gain_sar": 5508}, {"part_id": "SKU-0216", "category": "Cooling & AC", "abc_class": "B", "price_index": 0.91, "list_price_sar": 807.83, "market_cash_sar": 887.13, "suggested_price_sar": 869.39, "annual_demand_units": 98, "stock_qty": 17, "scenario_annual_gain_sar": 5128}], "repricing_cut_candidates": [{"part_id": "SKU-0367", "category": "Engine Parts", "abc_class": "A", "price_index": 1.2, "list_price_sar": 1986.04, "market_cash_sar": 1657.71, "suggested_price_sar": 1707.44, "quotes": 9, "win_rate": 0.444, "stock_qty": 13, "scenario_win_uplift_pts": 12.6, "scenario_extra_margin_on_hist_quotes_sar": 1769}, {"part_id": "SKU-0266", "category": "Suspension & Steering", "abc_class": "A", "price_index": 1.13, "list_price_sar": 893.19, "market_cash_sar": 791.04, "suggested_price_sar": 814.77, "quotes": 27, "win_rate": 0.519, "stock_qty": 115, "scenario_win_uplift_pts": 8.7, "scenario_extra_margin_on_hist_quotes_sar": 1343}, {"part_id": "SKU-0245", "category": "Electrical & Battery", "abc_class": "A", "price_index": 1.31, "list_price_sar": 479.0, "market_cash_sar": 366.11, "suggested_price_sar": 377.09, "quotes": 15, "win_rate": 0.467, "stock_qty": 48, "scenario_win_uplift_pts": 23.4, "scenario_extra_margin_on_hist_quotes_sar": 884}, {"part_id": "SKU-0333", "category": "Cooling & AC", "abc_class": "A", "price_index": 1.18, "list_price_sar": 1021.44, "market_cash_sar": 865.02, "suggested_price_sar": 890.97, "quotes": 10, "win_rate": 0.4, "stock_qty": 29, "scenario_win_uplift_pts": 13.4, "scenario_extra_margin_on_hist_quotes_sar": 859}, {"part_id": "SKU-0349", "category": "Electrical & Battery", "abc_class": "A", "price_index": 1.35, "list_price_sar": 547.65, "market_cash_sar": 407.14, "suggested_price_sar": 419.36, "quotes": 7, "win_rate": 0.143, "stock_qty": 33, "scenario_win_uplift_pts": 27.0, "scenario_extra_margin_on_hist_quotes_sar": 722}, {"part_id": "SKU-0146", "category": "Suspension & Steering", "abc_class": "A", "price_index": 1.24, "list_price_sar": 685.11, "market_cash_sar": 554.72, "suggested_price_sar": 571.37, "quotes": 5, "win_rate": 0.2, "stock_qty": 17, "scenario_win_uplift_pts": 16.8, "scenario_extra_margin_on_hist_quotes_sar": 483}, {"part_id": "SKU-0270", "category": "Brakes", "abc_class": "A", "price_index": 1.2, "list_price_sar": 145.84, "market_cash_sar": 121.72, "suggested_price_sar": 125.38, "quotes": 41, "win_rate": 0.537, "stock_qty": 249, "scenario_win_uplift_pts": 12.5, "scenario_extra_margin_on_hist_quotes_sar": 452}, {"part_id": "SKU-0154", "category": "Electrical & Battery", "abc_class": "B", "price_index": 1.33, "list_price_sar": 364.66, "market_cash_sar": 273.37, "suggested_price_sar": 281.57, "quotes": 6, "win_rate": 0.333, "stock_qty": 19, "scenario_win_uplift_pts": 24.4, "scenario_extra_margin_on_hist_quotes_sar": 394}, {"part_id": "SKU-0010", "category": "Filters & Service", "abc_class": "B", "price_index": 1.42, "list_price_sar": 56.97, "market_cash_sar": 40.18, "suggested_price_sar": 41.39, "quotes": 21, "win_rate": 0.048, "stock_qty": 26, "scenario_win_uplift_pts": 33.3, "scenario_extra_margin_on_hist_quotes_sar": 347}, {"part_id": "SKU-0344", "category": "Electrical & Battery", "abc_class": "A", "price_index": 1.13, "list_price_sar": 534.19, "market_cash_sar": 473.32, "suggested_price_sar": 487.52, "quotes": 11, "win_rate": 0.455, "stock_qty": 34, "scenario_win_uplift_pts": 8.6, "scenario_extra_margin_on_hist_quotes_sar": 325}], "flash_offer_gate": [{"rule": "Margin floor", "test": "Quoted margin after discount >= 15%", "why": "296 won quotes broke the floor, shortfall SAR 28,008"}, {"rule": "Price-index ceiling", "test": "Quoted price index vs market cash median <= 1.10", "why": "Win rate in the >1.10 band is the lowest of all bands (see win-by-band)"}, {"rule": "Discount cap by class", "test": "A-class <= 8%, B <= 12%, C <= 15% without manager approval", "why": "Leakage concentrates where discount exceeds the 5% standard allowance"}, {"rule": "Stock cover", "test": "Flash offer only if stock cover >= 2 months or lead time <= 7 days", "why": "Out-of-stock quotes win far less and create delivery promises that fail"}, {"rule": "Credit pricing", "test": "Credit quotes priced at cash price x (1 + credit premium), never cash price on credit terms", "why": "Observed market credit premium is 5.1%"}, {"rule": "Expiry", "test": "Every flash offer carries an end date <= 14 days and a quantity cap", "why": "Open-ended discounts become the new list price and reset customer expectations"}]};
-/*DATA_END*/
-
-const fmtSAR = v => "SAR " + Math.round(v).toLocaleString("en-US");
-const fmtK = v => "SAR " + Math.round(v/1000).toLocaleString("en-US") + "k";
-const pct = (v, d=1) => (v*100).toFixed(d) + "%";
-const K = DATA.kpis, S = DATA.statistics, M = DATA.model;
-
-const kpiCards = [
-  ["Quote win rate", pct(K.win_rate), "95% CI " + pct(K.win_rate_ci95[0]) + "–" + pct(K.win_rate_ci95[1]) + " · " + K.quotes.toLocaleString() + " quotes"],
-  ["Average margin (won)", pct(K.avg_margin_won_pct), fmtSAR(K.won_gross_profit_sar) + " gross profit on " + fmtSAR(K.won_revenue_sar)],
-  ["Discount leakage >5%", fmtK(K.discount_leakage_beyond_5pct_sar), "beyond standard allowance, won quotes only"],
-  ["Below-floor wins", K.below_floor_won_quotes.toLocaleString(), "won under 15% margin · shortfall " + fmtK(K.below_floor_shortfall_sar)],
-  ["Lost-quote value", fmtK(K.lost_quote_value_sar), "quoted value of lost quotes in period"],
-  ["SKUs vs market", pct(K.skus_underpriced_pct,0) + " under · " + pct(K.skus_overpriced_pct,0) + " over", "median price index " + K.median_price_index + " · " + K.skus + " SKUs"],
-];
-document.getElementById("kpis").innerHTML = kpiCards.map(c =>
-  `<div class="card"><div class="kpi-label">${c[0]}</div><div class="kpi-value">${c[1]}</div><div class="kpi-note">${c[2]}</div></div>`
-).join("");
-
-function barChart(svgId, labels, values, colors, fmt) {
-  const svg = document.getElementById(svgId);
-  const W = 500, H = parseInt(svg.getAttribute("viewBox").split(" ")[3]);
-  const padL = 8, padB = 42, padT = 26;
-  const max = Math.max(...values) * 1.18 || 1;
-  const bw = (W - padL*2) / values.length;
-  let out = "";
-  values.forEach((v, i) => {
-    const h = (H - padB - padT) * v / max;
-    const x = padL + i*bw + bw*0.16, y = H - padB - h;
-    out += `<rect x="${x}" y="${y}" width="${bw*0.68}" height="${h}" rx="5" fill="${colors[i % colors.length]}"></rect>`;
-    out += `<text x="${x + bw*0.34}" y="${y - 6}" text-anchor="middle" font-size="13" fill="#f1f5f9" font-weight="600">${fmt(v)}</text>`;
-    const words = String(labels[i]).split(" ");
-    let line1 = "", line2 = "";
-    words.forEach(w => { if ((line1 + " " + w).trim().length <= 14 && !line2) line1 = (line1 + " " + w).trim(); else line2 = (line2 + " " + w).trim(); });
-    out += `<text x="${x + bw*0.34}" y="${H - padB + 17}" text-anchor="middle" font-size="11.5" fill="#a8bdd1">${line1}</text>`;
-    if (line2) out += `<text x="${x + bw*0.34}" y="${H - padB + 32}" text-anchor="middle" font-size="11.5" fill="#a8bdd1">${line2}</text>`;
-  });
-  svg.innerHTML = out;
-}
-
-const bandLabels = Object.keys(DATA.price_bands);
-barChart("bandChart", bandLabels, bandLabels.map(k => DATA.price_bands[k]),
-  ["#2dd4bf", "#38bdf8", "#fbbf24", "#f87171"], v => v);
-document.getElementById("bandTakeaway").textContent =
-  "Only " + pct(K.skus_in_market_pct, 0) + " of SKUs sit inside the 0.95–1.05 market band. Underpriced SKUs give margin away; overpriced SKUs lose quotes. Both tails need action, in opposite directions.";
-
-const wb = S.win_rate_by_quote_price_band;
-const wbLabels = Object.keys(wb);
-barChart("winBandChart", wbLabels, wbLabels.map(k => wb[k].win_rate * 100),
-  ["#2dd4bf", "#2dd4bf", "#38bdf8", "#fbbf24", "#f87171"], v => Math.round(v) + "%");
-document.getElementById("winBandTakeaway").textContent =
-  "Spearman ρ between quoted price index and winning is " + S.spearman_price_index_vs_won.rho +
-  ". Every step above market costs win rate — pricing is the first sales lever, before discounting.";
-
-const lostLabels = Object.keys(DATA.lost_by_reason);
-barChart("lostChart", lostLabels, lostLabels.map(k => DATA.lost_by_reason[k].value_sar / 1000),
-  ["#38bdf8"], v => Math.round(v) + "k");
-const topReason = lostLabels[0];
-document.getElementById("lostTakeaway").textContent =
-  "Biggest lost-value reason: " + topReason + " (" + pct(DATA.lost_by_reason[topReason].share_of_lost_value, 0) +
-  " of lost value). Fix the top reason before chasing new customers.";
-
-const leakLabels = Object.keys(DATA.leak_by_category_sar);
-barChart("leakChart", leakLabels, leakLabels.map(k => DATA.leak_by_category_sar[k] / 1000),
-  ["#fbbf24"], v => Math.round(v) + "k");
-
-barChart("termsChart",
-  ["Cash win rate", "Credit win rate", "In stock win rate", "Out of stock win rate"],
-  [S.win_rate_by_terms.Cash.win_rate*100, S.win_rate_by_terms.Credit.win_rate*100,
-   S.win_rate_by_stock["True"].win_rate*100, S.win_rate_by_stock["False"].win_rate*100],
-  ["#38bdf8", "#2dd4bf", "#2dd4bf", "#f87171"], v => Math.round(v) + "%");
-document.getElementById("termsTakeaway").textContent =
-  "Credit terms and stock availability win quotes — but credit must carry its price premium (" +
-  pct(K.credit_price_premium - 1) + " observed in market observations), or the win is bought with margin.";
-
-document.getElementById("abcTable").innerHTML = ["A","B","C"].map(cls => {
-  const a = DATA.abc_summary[cls];
-  return `<tr><td><strong>${cls}</strong></td><td>${a.skus} (${pct(a.sku_share,0)})</td><td>${pct(a.margin_potential_share,0)}</td><td>${a.median_price_index}</td><td>${fmtK(a.stock_value_sar)}</td></tr>`;
-}).join("");
-
-document.getElementById("raiseTable").innerHTML = DATA.repricing_raise_candidates.map(r =>
-  `<tr><td><strong>${r.part_id}</strong></td><td>${r.category} · ${r.abc_class}</td><td>${r.price_index}</td><td>${fmtSAR(r.list_price_sar)} → ${fmtSAR(r.suggested_price_sar)}</td><td>${fmtSAR(r.market_cash_sar)}</td><td>${r.annual_demand_units}/yr · ${r.stock_qty} in stock</td><td>${fmtK(r.scenario_annual_gain_sar)}/yr</td></tr>`
-).join("");
-
-document.getElementById("cutTable").innerHTML = DATA.repricing_cut_candidates.map(r =>
-  `<tr><td><strong>${r.part_id}</strong></td><td>${r.category} · ${r.abc_class}</td><td>${r.price_index}</td><td>${fmtSAR(r.list_price_sar)} → ${fmtSAR(r.suggested_price_sar)}</td><td>${r.quotes} · ${pct(r.win_rate,0)}</td><td>${r.stock_qty}</td><td>+${r.scenario_win_uplift_pts} pts</td></tr>`
-).join("");
-
-document.getElementById("modelTakeaway").textContent =
-  "Quote-level logistic model: held-out ROC-AUC " + M.held_out_roc_auc + ", accuracy " + pct(M.held_out_accuracy,0) +
-  " vs " + pct(M.baseline_accuracy,0) + " baseline. Odds of winning multiply by " + M.odds_ratios.price_index_x10 +
-  " per +10% quoted price vs market, " + M.odds_ratios.credit + " with credit terms, " +
-  M.odds_ratios.stock_available + " when in stock.";
-
-document.getElementById("painText").textContent =
-  "Prices set by habit while the market moves: " + pct(K.skus_underpriced_pct,0) + " of SKUs priced under market, " +
-  pct(K.skus_overpriced_pct,0) + " over it, discounts leaking " + fmtK(K.discount_leakage_beyond_5pct_sar) +
-  " beyond allowance, and " + fmtK(K.lost_quote_value_sar) + " of quotes lost in one period.";
-document.getElementById("evidenceText").textContent =
-  "Win rate falls from " + pct(wb[wbLabels[0]].win_rate,0) + " in the cheapest band to " +
-  pct(wb[wbLabels[wbLabels.length-1]].win_rate,0) + " above 1.10× market; credit and stock each lift win rate materially; " +
-  K.below_floor_won_quotes + " won quotes broke the 15% margin floor.";
-document.getElementById("impactText").textContent =
-  "Repricing both tails, capping discount by ABC class and pricing credit properly protects margin on every quote — the scenario tables above size the first actions in SAR, to be validated by price tests before rollout.";
-
-document.getElementById("gateTable").innerHTML = DATA.flash_offer_gate.map(g =>
-  `<tr><td><strong>${g.rule}</strong></td><td>${g.test}</td><td>${g.why}</td></tr>`
-).join("");
-
-document.getElementById("recommendations").innerHTML = [
-  "Weekly price-index review for A-class SKUs against fresh competitor observations (cash and credit separately; exclude tashleeh from like-for-like).",
-  "Raise underpriced stocked SKUs toward 0.98× market in small steps, watching win rate — start with the raise watchlist.",
-  "Cut overpriced SKUs with weak win rates toward 1.03× market, or delist if margin floor cannot hold.",
-  "Enforce discount caps by ABC class and the 15% margin floor in the quoting system, not by memo.",
-  "Price credit quotes with the observed credit premium; never give credit terms at the cash price.",
-  "Fix the top lost-quote reason first (see chart) before spending on demand generation.",
-  "Run every flash offer through the six-rule gate with expiry and quantity cap.",
-].map(t => `<li>${t}</li>`).join("");
-
-document.getElementById("methodsText").textContent =
-  "Market cash/credit medians from like-for-like competitor observations; price index per SKU; ABC by margin potential; " +
-  "Spearman correlation; Mann-Whitney tests with rank-biserial effect sizes (margin cash vs credit, discount won vs lost); " +
-  "chi-square for lost reason by segment (Cramér's V " + S.chi_square_lost_reason_by_segment.cramers_v + "); " +
-  "Wilson CI for win rate; logistic regression for quote winning with held-out evaluation; banded log-log elasticity " +
-  M.banded_log_log_elasticity.elasticity + " (ecological, caveated in README).";
-</script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Saudi Vehicle Fleet, Transport-Equipment Imports &amp; Parts Regulation — Market Evidence for Pricing Decisions</title><style>body{font-family:sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;color:#14201a}
+.card{display:inline-block;border:1px solid #cbd5d1;border-radius:10px;padding:1rem;margin:.3rem;min-width:140px}
+.card b{display:block;font-size:1.8rem;color:#0b6e4f} svg{max-width:100%;height:auto}</style></head><body>
+<h1>Saudi Vehicle Fleet, Transport-Equipment Imports &amp; Parts Regulation — Market Evidence for Pricing Decisions</h1><h2 dir="rtl" lang="ar">أسطول المركبات وواردات معدات النقل وتنظيم قطع الغيار في السعودية — أدلة سوق لقرارات التسعير</h2>
+<p><strong>Data:</strong> fully real published aggregates, no simulated layer. Every row in
+<code>data/published_aggregates.csv</code> carries one source URL and a primary/secondary flag;
+press-only figures are labelled.</p><div><div class="card"><b>published rows / صف منشور</b><span>27</span></div><div class="card"><b>primary / أولي</b><span>14</span></div><div class="card"><b>secondary / ثانوي</b><span>13</span></div><div class="card"><b>press-only / صحفي فقط</b><span>13</span></div></div>
+<h2>Headline finding / النتيجة الرئيسية</h2><p>The registered roadworthy fleet exceeded 16.7 million vehicles at end-2025 (+5.3%), while transport equipment and parts swung from +24.3% year on year in February 2025 imports to −13.2% in June 2025 — demand base growing, supply cost volatile.</p>
+<h2>Findings / النتائج</h2><ul><li>Fleet: more than 16.7m registered roadworthy vehicles at end-2025, +5.3% year on year; private registration 71.2%, private transport 20.0%, public transport 4.4%.</li><li>New registrations about 1.1m in 2025, +3.6%; valid driving licences more than 11.3m (press-reported).</li><li>Imports: transport equipment and parts were 15.4% of imports in Feb 2025 (+24.3% yoy), 12.5% in Jun 2025 (−13.2% yoy), 13.4% in Q2 2025 (+12.1% yoy), and 13.6% for full-year 2025 (+3.6%, press-reported).</li><li>The February-to-June swing in year-on-year import growth is 37.5 percentage points — a descriptive change between two published months, not a price movement.</li><li>Regulation: agents must keep required spare parts continuously available at reasonable prices; rare-demand parts within 14 days of consumer request (exceptions for specially manufactured parts agreed in writing).</li></ul><svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420">
+<rect width="100%" height="100%" fill="white"/>
+<text x="430.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold">Registered fleet, press-reported series (million)</text>
+<rect x="106.1" y="122.5" width="117.8" height="207.5" fill="#0b6e4f"/>
+<text x="165.0" y="116.5" text-anchor="middle" font-family="sans-serif" font-size="12">14.26</text>
+<text x="165.0" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 165.0 348)">2022 all</text>
+<rect x="296.1" y="113.7" width="117.8" height="216.3" fill="#0b6e4f"/>
+<text x="355.0" y="107.7" text-anchor="middle" font-family="sans-serif" font-size="12">14.86</text>
+<text x="355.0" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 355.0 348)">2023 all</text>
+<rect x="486.1" y="98.9" width="117.8" height="231.1" fill="#0b6e4f"/>
+<text x="545.0" y="92.9" text-anchor="middle" font-family="sans-serif" font-size="12">15.88</text>
+<text x="545.0" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 545.0 348)">2024 all</text>
+<rect x="676.1" y="86.5" width="117.8" height="243.5" fill="#0b6e4f"/>
+<text x="735.0" y="80.5" text-anchor="middle" font-family="sans-serif" font-size="12">16.73</text>
+<text x="735.0" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 735.0 348)">2025 all</text>
+<text x="70" y="36" font-family="sans-serif" font-size="12" fill="#555">million_vehicles</text>
+</svg><svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420">
+<rect width="100%" height="100%" fill="white"/>
+<text x="430.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold">Transport equipment &amp; parts share of imports (%)</text>
+<rect x="106.1" y="115.0" width="117.8" height="215.0" fill="#0b6e4f"/>
+<text x="165.0" y="109.0" text-anchor="middle" font-family="sans-serif" font-size="12">13.6</text>
+<text x="165.0" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 165.0 348)">2025 imports_annual</text>
+<rect x="296.1" y="86.5" width="117.8" height="243.5" fill="#0b6e4f"/>
+<text x="355.0" y="80.5" text-anchor="middle" font-family="sans-serif" font-size="12">15.4</text>
+<text x="355.0" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 355.0 348)">2025-02 imports_month</text>
+<rect x="486.1" y="132.4" width="117.8" height="197.6" fill="#0b6e4f"/>
+<text x="545.0" y="126.4" text-anchor="middle" font-family="sans-serif" font-size="12">12.5</text>
+<text x="545.0" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 545.0 348)">2025-06 imports_month</text>
+<rect x="676.1" y="118.1" width="117.8" height="211.9" fill="#0b6e4f"/>
+<text x="735.0" y="112.1" text-anchor="middle" font-family="sans-serif" font-size="12">13.4</text>
+<text x="735.0" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 735.0 348)">2025Q2 imports_quarter</text>
+<text x="70" y="36" font-family="sans-serif" font-size="12" fill="#555">percent</text>
+</svg>
+<h2>Limitations / الحدود</h2><ul><li>No public SKU price, quote, conversion or margin data: pricing rules here are a decision framework to calibrate on internal data, not measured market rates.</li><li>Import category is &#x27;transportation equipment and parts&#x27; (HS section), broader than aftermarket spare parts; it must not be read as a parts price index.</li><li>Fleet totals published as &#x27;more than 16.7 million&#x27; are stored at the stated floor; the 2022–2025 fleet series is secondary press reporting and rounded.</li><li>Regulation rows state the rule (e.g. 14 days for rare-demand parts), not measured compliance.</li></ul>
+<p>No correlation is reported: the published series are too short / not paired at a common frequency to support one honestly. No single forecast headline is quoted; public aggregates here describe published periods only.</p>
+<h2>Sources / المصادر</h2><ul><li>[primary] <a href="https://www.stats.gov.sa/documents/20117/2435267/ITR_FEB2025A.pdf_fixed_2982106/8e6109a5-3cc1-ec50-4279-1748f0b318d5?t=1745417485840">GASTAT International Trade February 2025</a></li><li>[primary] <a href="https://www.stats.gov.sa/documents/20117/2435267/ITR+Jun+2025+AR.pdf/be3b4980-916d-f29f-9c28-5df94a7d41a5?t=1756018366498">GASTAT International Trade June 2025</a></li><li>[primary] <a href="https://www.stats.gov.sa/documents/20117/2435267/ITR+Q2+2025+EN.pdf/7456e2e8-1b52-fefb-2427-b291514788ae?t=1756018080829">GASTAT International Trade Q2 2025</a></li><li>[primary] <a href="https://stats.gov.sa/documents/20117/2435281/Road+Transport+Statistics++2025_AR.pdf/d08ebcbd-730b-b5eb-60d5-53a0213f798c?t=1793612597230">GASTAT Road Transport Statistics 2025</a></li><li>[primary] <a href="https://mc.gov.sa/regapis?siteURL=https://regulations.mc.gov.sa/&amp;dt=01041448121716&amp;lng=ar&amp;op=Download&amp;isInline=false&amp;attId=028a3602-2963-43de-bda5-ac7b00a95e9a&amp;display=true">Ministry of Commerce, maintenance, spare-parts provision and manufacturing-quality warranty rules</a></li><li>[secondary, press-only] <a href="https://www.spa.gov.sa/en/N2718753">SPA report of GASTAT Road Transport Statistics 2025 (press report only)</a></li><li>[secondary, press-only] <a href="https://saudishopper.com.sa/en/vehicles-in-saudi-arabia-gastat-report-2025/">Saudi Shopper summary of GASTAT vehicle fleet series (press report only)</a></li><li>[secondary, press-only] <a href="https://www.zawya.com/en/economy/gcc/saudi-non-oil-exports-surge-19-in-2025-petzdbzu">Zawya report of GASTAT International Merchandise Trade 2025 (press report only)</a></li></ul></body></html>

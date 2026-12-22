@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif">
+<rect width="920" height="460" fill="white"/>
+<text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">CPI November 2026 year-on-year (%)</text>
+<text x="70" y="58" font-size="12" fill="#475569">Published aggregates only; unit: percent. See data/published_aggregates.csv for the source of every bar.</text>
+<line x1="70" y1="380" x2="850" y2="380" stroke="#94a3b8"/>
+<rect x="76.0" y="235.0" width="248.0" height="145.0" fill="#0f2a43"/>
+<text x="200.0" y="229.0" font-size="12" text-anchor="middle" fill="#0f2a43">1.7</text>
+<text x="200.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">all_items 2026-11</text>
+<rect x="336.0" y="90.0" width="248.0" height="290.0" fill="#0d9488"/>
+<text x="460.0" y="84.0" font-size="12" text-anchor="middle" fill="#0f2a43">3.4</text>
+<text x="460.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">housing_water_elec</text>
+<text x="460.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">tricity_gas_fuels </text>
+<text x="460.0" y="430" font-size="10.5" text-anchor="middle" fill="#334155">2026-11</text>
+<rect x="596.0" y="98.5" width="248.0" height="281.5" fill="#d97706"/>
+<text x="720.0" y="92.5" font-size="12" text-anchor="middle" fill="#0f2a43">3.3</text>
+<text x="720.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">actual_rentals_for</text>
+<text x="720.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">_housing 2026-11</text>
+</svg>

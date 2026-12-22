@@ -1,122 +1,62 @@
-# Project 5 — Saudi Real Estate Rent & Price Monitor
+# Project 5 — Saudi Real Estate Prices & Rents — Published Aggregates Monitor
 
 ## At a glance
 
-**Headline finding:** Median apartment sale price was SAR 5,150/m² in Riyadh vs SAR 3,345/m² in Jeddah (simulated microdata calibrated to published GASTAT/REGA aggregates); gross yields were 5.6–5.8%.
+**Headline finding:** GASTAT's Real Estate Price Index swung from +4.3% year-on-year in Q1 2025 to -0.7% in Q4 2025 and +1.2% in Q3 2026, while actual housing rents in the CPI were still rising 3.3% year-on-year in November 2026 — sale prices and rents are different statistical worlds and must not be read as one number.
 
-**Data:** Mixed: published aggregates + simulated microdata. Simulated layers are labelled simulated everywhere they appear and are never presented as a real company's data.
+**Data:** Fully real. Published Saudi public aggregates only; no simulated layer.
+42 sourced rows in [`data/published_aggregates.csv`](data/published_aggregates.csv)
+(29 primary, 13 secondary, 11 press-only), one source URL per row,
+retrieved 2026-12-22.
 
-**Decision:** Negotiate inside a hedonic price interval by city × tier × type and check yield against financing cost.
+**Scope:** Quarterly GASTAT Real Estate Price Index (REPI) year-on-year changes by sector/region, GASTAT CPI rent components, and REGA/Ejar contract aggregates and the Riyadh rent-freeze rule. No unit-level listings, district medians, yields or hedonic models: those need contract microdata that is not public.
 
-**Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/05-saudi-real-estate-rent-price-monitor/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/05-saudi-real-estate-rent-price-monitor/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md)
+**Decision:** Before pricing, renting or valuing: check whether the property is inside Riyadh's urban boundary (5-year freeze on rent increases from 25 Sep 2025), whether a prior Ejar contract sets a reference rent, and read REPI as a national/sector direction — then use documented local comparables, not a single asking price.
 
-![Saudi Real Estate Rent & Price Monitor — headline figure](reports/figures/gross_yield_by_city_type.svg)
+**Live dashboard:** [https://gita2023.github.io/Data-Analysis-Projects/projects/05-saudi-real-estate-rent-price-monitor/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/05-saudi-real-estate-rent-price-monitor/dashboard/) · **Arabic summary:** [README_AR.md](README_AR.md) · **Decision memo:** [DECISION_MEMO.md](DECISION_MEMO.md) · **SQL:** [sql/kpi_queries.sql](sql/kpi_queries.sql)
 
-> **Sensitivity — what is assumed vs robust:** City rankings are anchored to published aggregates; hedonic R² (0.94–0.95) is optimistic because simulated prices are generated from the same attributes the model fits. Use intervals, not point estimates.
-
-**Pain:** rents and prices move at different speeds by city, district and
-property type, yet tenants, landlords and small investors decide on anecdotes.
-**Evidence → decision → impact:** price from SAR/m² by city × tier × type,
-check gross yield against financing cost, and negotiate inside a hedonic
-interval instead of around a single asking price.
-
-> ⚠ **Labelling:** microdata is **simulated** (7,922 clean fictional records,
-> 2023–2025, seed 42) calibrated to published aggregates. The published layer
-> is real: GASTAT REPI year-on-year changes Q1–Q4 2025 (official releases;
-> Q4 via SPA) and REGA/Ejar-based Q1 2026 city levels via secondary reporting,
-> transcribed with sources in [data/published_aggregates.csv](data/published_aggregates.csv).
-> Real transaction/lease microdata is not openly downloadable (REGA platform
-> requires Nafath sign-in), so none is used or scraped. See
-> [data/README.md](data/README.md) for the ETL design that replaces the
-> simulated layer with real feeds.
-
-## Questions
-
-1. What does a square metre cost to buy and to rent, by city and type?
-2. How have city prices moved quarter by quarter — and does the national
-   index hide opposite city stories?
-3. What gross yield does each city/type offer, and where is rent unaffordable?
-4. What drives price (hedonic model), and what is a given property worth
-   within an honest interval?
-
-## Headline findings (simulated microdata, calibrated)
-
-- **City gap is the story:** median apartment sale SAR **5,150/m² Riyadh**
-  (95% CI 5,020–5,266) vs **3,345 Jeddah**, 3,027 Dammam/Khobar, 3,625
-  Makkah, 2,961 Madinah. Rent SAR/m²/yr: Riyadh **298** vs Jeddah **187**
-  (Mann-Whitney p ≈ 4×10⁻⁸², rank-biserial −0.44).
-- **Hedonic-adjusted quarterly index** (2023Q1=100): Riyadh peaks ~130 in
-  2025Q1 then cools to **123.4** by 2025Q4; Dammam/Khobar drifts to **94.7**;
-  Jeddah ends **105.0**. Simulated 2025 growth: Riyadh −0.6%, Jeddah +2.3%,
-  Eastern −0.1% — directionally consistent with published GASTAT cooling
-  (national +4.3% YoY Q1 2025 → −0.7% Q4 2025; Riyadh region +10.7% and
-  Eastern −5.5% in Q1 2025), not a measurement of it.
-- **Gross yields** cluster 5.6–5.8% for apartments across cities (villas
-  4.1–4.8%) before vacancy, service charges and fees — price and rent
-  premiums largely cancel, so yield alone rarely justifies the Riyadh premium.
-- **District tier dominates within cities:** prime +64% vs suburban median
-  SAR/m², central +22%, emerging −21%.
-- **Affordability:** median Riyadh apartment rent SAR 39,332/yr is **41% of
-  income at SAR 8k/month**, 27% at 12k, 18% at 18k (stated income scenarios).
-  Jeddah median SAR 25,368/yr is 26% / 18% / 12% at the same incomes.
-- Bigger homes cost less per metre (Spearman area vs SAR/m² ρ = −0.07):
-  compare total price and SAR/m² together.
-
-## Hedonic model
-
-Log-price regression (area, rooms, age, furnished, city, tier, type, quarter),
-held-out: **sale R² 0.94**, MAE SAR 141,552; **rent R² 0.95**, MAE SAR
-9,803/yr. Largest sale effects: retail +103% and office +54% vs apartment
-baseline type mix, Riyadh +62% vs baseline city, prime tier +31%, emerging
-−35%, villa −16% per the model's reference coding. High R² partly reflects
-simulated data's clean causal structure — real listings would fit worse, and
-the README/dashboard say so.
-
-Example: Riyadh central 120 m² apartment, 3 rooms, 5 years old, unfurnished →
-estimated rent **SAR 39,905/yr**, 80% interval SAR 31,788–50,094. The
-dashboard calculator exposes the same model interactively.
-
-## Decision rules
-
-1. Compare SAR/m² within city × tier × type; medians, not means.
-2. Gross yield must clear financing + vacancy + maintenance, or appreciation
-   is doing all the work — state it.
-3. Track city indices separately; national flat can hide Riyadh up / East down.
-4. Negotiate inside the hedonic interval; an asking price above the interval
-   needs a feature the model can't see (view, finishing, exact location).
-5. Rent-to-income >30% at your band = affordability flag.
-
-## A-to-Z process used
-
-Problem framing → published-aggregate research → simulated microdata with
-documented calibration → cleaning log → SAR/m² standardisation → KPIs with
-bootstrap CIs → hedonic-adjusted city indices → Mann-Whitney/Kruskal-Wallis
-with effect sizes → hedonic regression + valuation calculator → yield &
-affordability scenarios → standalone HTML dashboard. Method detail:
-[../../docs/A_TO_Z_PROCESS.md](../../docs/A_TO_Z_PROCESS.md).
+![Saudi Real Estate Prices & Rents — Published Aggregates Monitor — headline figure](reports/figures/figure_1_repi_yoy_change.svg)
 
 ## How to run
 
 ```bash
-pip install -r ../../requirements.txt
-python data/generate_data.py     # regenerate simulated + published CSVs (seed 42)
-python notebooks/analysis.py     # KPIs, indices, tests, hedonic model, figures, dashboard data
-# then open dashboard/index.html in a browser (works offline)
+python data/generate_data.py   # validates the committed CSV only; generates nothing
+python notebooks/analysis.py   # reports/results.json + reports/figures/*.svg + dashboard/index.html
+python sql/run_sql.py          # KPI queries on the published CSV
 ```
 
-## Limitations & real deployment
+## Method
 
-Simulated microdata demonstrates method, not market levels; district tiers are
-fictional groupings, not real districts; yields are gross; the hedonic fit is
-optimistic versus real listings. Real deployment: quarterly ETL of GASTAT REPI
-tables and REGA rental indicators, Ministry of Justice aggregates where
-published, Arabic/English header harmonisation, source-stamped tidy tables,
-and aggregate-level reporting unless lawful microdata access is granted
-(design in [data/README.md](data/README.md)).
+Descriptive statistics on published aggregates only (counts by source type,
+per-series first/last/min/max/mean and first-to-last change in
+`reports/results.json`). Derived values are labelled derived. No single
+forecast headline and no causal claim: short, definition-changing public
+series cannot support either.
 
-## Skills demonstrated
+## Limitations
 
-Open-data research and honest real-vs-simulated labelling, ETL design,
-index construction (hedonic-adjusted), bootstrap CIs, non-parametric tests
-with effect sizes, hedonic regression with interpretable % effects, yield and
-affordability analysis, interactive HTML dashboard with a working calculator.
+- REPI measures price change from registered transactions (base 2023), not price levels; it cannot value a specific unit.
+- CPI actual rentals measure rents paid by sampled households nationally, not new-contract rents in a city or district.
+- Q1-Q2 2026 REPI rows are press-reported (press_only=true) pending the primary bulletin; Q1 2025 commercial was revised in later bulletins — the own-quarter figure is kept and flagged in the source name.
+- Ejar contract counts are cumulative registrations, not active leases; shares need not sum to 100% due to rounding/other categories.
+- No causal claim is made about the Riyadh freeze and later index moves; timing alone does not prove effect.
+
+## Sources
+
+Every row carries its own `source_url`, `source_type` (primary/secondary) and
+`press_only` flag in the CSV. Press-only rows must be verified against the
+primary release before operational use.
+
+- [GASTAT CPI November 2026 as reported in press](https://www.arabnews.com/business/saudi-inflation-and-wpi-story-3016508)
+- [GASTAT REPI Q1 2026 as reported in press](https://economymiddleeast.com/news/saudi-real-estate-prices-rise-1-3-percent-in-q2-as-may-business-revenues-climb-11-4-percent/)
+- [GASTAT REPI Q2 2026 as reported in press](https://www.arabnews.pk/node/2651585/business-economy)
+- [GASTAT Real Estate Price Index Q1 2025](https://www.stats.gov.sa/documents/20117/2435267/RPI+Q1+2025+EN.pdf/6385a45f-e30d-5744-0b2d-661512e15bec?t=1744621968371)
+- [GASTAT Real Estate Price Index Q1 2025 (own-quarter bulletin; later bulletins revise this figure)](https://www.stats.gov.sa/documents/20117/2435267/RPI+Q1+2025+EN.pdf/6385a45f-e30d-5744-0b2d-661512e15bec?t=1744621968371)
+- [GASTAT Real Estate Price Index Q2 2025](https://stats.gov.sa/documents/20117/2435267/RPI+Q2+2025+EN+(1).pdf/7f84a535-b9f7-9eb2-917d-a4c483096144?t=1754202887510)
+- [GASTAT Real Estate Price Index Q3 2025](https://stats.gov.sa/documents/20117/2435267/RPI+Q3+2025+EN.pdf/8ce33fb9-b5ce-8a8d-8b50-4ffaddd7b277)
+- [GASTAT Real Estate Price Index Q3 2026](https://stats.gov.sa/documents/20117/2435267/RPI+Q3+2026-EN.pdf/bb3d3d86-89c4-d57a-c6a0-c2f0995b6312?t=1792395027642)
+- [GASTAT Real Estate Price Index Q4 2024](https://stats.gov.sa/documents/20117/2435267/RPI_Q4_2024_EN.pdf_fixed_2507357/42b2b3dd-309c-91de-0117-89060f413782?version=1.0&t=1737031308603&download=true)
+- [GASTAT Real Estate Price Index Q4 2025 (GASTAT news release)](https://stats.gov.sa/en/w/news/157)
+- [GASTAT Real Estate Price Index Q4 2025 via secondary reproduction of bulletin](https://ent.news/2026/1/836.pdf)
+- [REGA regulatory provisions for landlord-tenant relationship in Riyadh](https://rega.gov.sa/en/media-center/news-announcements/in-line-with-hrh-crown-prince-s-directive-to-take-several-measures-to-achieve-balance-in-the-real-estate-sector-in-riyadh-approval-has-been-issued-for-regulatory-provisions-aimed-at-regulating-the-relationship-between-landlords-and-tenants)
+- [REGA: Ejar registers over 10 million rental contracts since launch](https://rega.gov.sa/en/media-center/news-announcements/ejar-registers-over-10-million-rental-contracts-since-launch/)

@@ -23,7 +23,12 @@ LABELS = {"general": "General index", "retail": "Retail (excl. motor vehicles)",
           "wholesale": "Wholesale (excl. motor vehicles)",
           "motor_vehicles": "Sale/repair of motor vehicles"}
 
-df = pd.read_csv(ROOT / "data" / "published_retail_trade.csv")
+df = pd.read_csv(ROOT / "data" / "published_retail_trade.csv",
+                 dtype={"press_only": str})
+assert set(df.source_type) <= {"primary", "secondary"}
+assert set(df.press_only) <= {"true", "false"}
+assert df.source_url.str.startswith("http").all()
+assert not ((df.press_only == "true") & (df.source_type == "primary")).any()
 quarters = sorted(df.quarter.unique())
 
 def series(measure, activity):
@@ -76,6 +81,7 @@ kpis = {
     "rows": int(len(df)),
     "primary_rows": int((df.source_type == "primary").sum()),
     "secondary_rows": int((df.source_type == "secondary").sum()),
+    "press_only_rows": int((df.press_only == "true").sum()),
     "general_revenue_yoy_first": float(gen[0]),
     "general_revenue_yoy_last": float(gen[-1]),
     "general_revenue_yoy_min": float(gen.min()),

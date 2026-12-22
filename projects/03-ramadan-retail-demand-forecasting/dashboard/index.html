@@ -1,217 +1,75 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ramadan Retail Demand Forecasting — ORMITA Analytics Lab</title>
-<style>
-  :root{
-    --bg:#0b1c2c; --surface:#12293f; --surface2:#18334f; --text:#f1f5f9;
-    --muted:#a8bdd1; --accent:#2dd4bf; --accent2:#38bdf8; --warn:#fbbf24; --bad:#f87171;
-    --border:#274b6d; --radius:14px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:24px}
-  .wrap{max-width:1150px;margin:0 auto}
-  header{margin-bottom:18px}
-  h1{font-size:1.65rem;margin-bottom:6px}
-  .subtitle{color:var(--muted);max-width:78ch}
-  .badge{display:inline-block;background:#3a2a08;border:1px solid var(--warn);color:var(--warn);
-    border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:600;margin-top:12px}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px;margin:18px 0}
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
-  .kpi-label{color:var(--muted);font-size:.85rem}
-  .kpi-value{font-size:1.85rem;font-weight:700;margin:4px 0}
-  .kpi-note{font-size:.85rem;color:var(--muted)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-bottom:14px}
-  h2{font-size:1.08rem;margin-bottom:10px}
-  h3{font-size:.98rem;margin:14px 0 6px;color:var(--accent)}
-  .takeaway{color:var(--accent);font-size:.93rem;margin-top:10px}
-  table{width:100%;border-collapse:collapse;font-size:.9rem}
-  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--border);vertical-align:top}
-  th{color:var(--muted);font-weight:600}
-  .wide{margin-bottom:14px}
-  ul{margin-left:20px}
-  li{margin-bottom:6px}
-  .pain{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:14px}
-  .pain .card h2{color:var(--accent2)}
-  footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
-  @media (max-width:560px){body{padding:14px}h1{font-size:1.32rem}.kpi-value{font-size:1.5rem}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header>
-    <h1>Ramadan Retail Demand Forecasting</h1>
-    <p class="subtitle">Saudi retail demand follows a Hijri calendar global models miss: Ramadan stock-up, Eid gifting, White Friday. How big is each surge by category, how well can we forecast the next Ramadan, and what should we order — and when? Python analysis with statistics, following the A-to-Z process.</p>
-    <span class="badge">⚠ Simulated data — fictional retailer, 2023–2025 daily category sales; no real company data</span>
-  </header>
-
-  <section class="kpis" id="kpis"></section>
-
-  <section class="card wide">
-    <h2>Weekly demand 2023–2025 — Ramadan windows shaded</h2>
-    <svg id="seriesChart" viewBox="0 0 1000 320" width="100%" role="img" aria-label="Weekly total units sold with Ramadan periods highlighted"></svg>
-    <p class="takeaway" id="seriesTakeaway"></p>
-  </section>
-
-  <section class="grid">
-    <div class="card">
-      <h2>Ramadan uplift by category (median daily units vs baseline)</h2>
-      <svg id="upliftChart" viewBox="0 0 500 300" width="100%" role="img" aria-label="Bar chart of Ramadan uplift by category"></svg>
-      <p class="takeaway" id="upliftTakeaway"></p>
-    </div>
-    <div class="card">
-      <h2>Forecast vs actual — Ramadan 2025 hold-out (total daily units)</h2>
-      <svg id="forecastChart" viewBox="0 0 500 300" width="100%" role="img" aria-label="Line chart of forecast versus actual daily units in the test window"></svg>
-      <p class="takeaway" id="forecastTakeaway"></p>
-    </div>
-  </section>
-
-  <section class="card wide">
-    <h2>Forecast model comparison — Ramadan 2025 hold-out</h2>
-    <div id="modelTable"></div>
-    <p class="takeaway" id="modelTakeaway"></p>
-  </section>
-
-  <section class="card wide">
-    <h2>Next Ramadan order plan by category (scenario)</h2>
-    <div id="inventoryTable"></div>
-    <p class="takeaway" id="inventoryTakeaway"></p>
-  </section>
-
-  <section class="pain" id="pain"></section>
-
-  <section class="grid">
-    <div class="card">
-      <h2>Ramadan planning rules</h2>
-      <ul id="rules"></ul>
-    </div>
-    <div class="card">
-      <h2>Methods &amp; limitations</h2>
-      <ul id="methods"></ul>
-    </div>
-  </section>
-
-  <footer id="footer"></footer>
-</div>
-
-<script>
-/*DATA_START*/
-const DATA = {"meta": {"project": "03 \u2014 Ramadan Retail Demand Forecasting", "data": "SIMULATED (seed 42), 2023-2025 daily category sales. No real retailer is represented. Ramadan windows are approximations.", "footer": "ORMITA Analytics Lab \u00b7 Project 03 \u00b7 Simulated data (seed 42) \u00b7 Ramadan windows approximate (moon sighting) \u00b7 Methods and limitations in the project README."}, "cleaning_log": {"raw_rows": 8796, "duplicates_dropped": 28, "negative_units_set_missing": 3, "price_outliers_replaced_with_category_median": 9, "missing_discount_filled": 40, "missing_units_imputed_category_phase_median": 38, "revenue_recomputed": 34, "clean_rows": 8768, "period": ["2023-01-01", "2025-12-31"]}, "kpis": {"days": 1096, "categories": 8, "rows": 8768, "total_revenue_sar": 334592862, "ramadan_revenue_share": 0.09287640718939845, "ramadan_days_per_year": 29.3, "stockout_rate_peak": 0.048561151079136694, "stockout_rate_baseline": 0.01765873015873016, "online_share_ramadan": 0.3393068181818182, "online_share_baseline": 0.24038134920634918, "top_uplift_category": "Dates & Ramadan Foods", "top_uplift": 0.845679012345679, "eid_peak_category": "Sweets & Chocolate", "eid_peak_uplift": 1.6072289156626507}, "uplift_by_category": {"Beauty & Personal Care": {"baseline_median_units": 411.0, "ramadan_median_units": 462.0, "ramadan_uplift": 0.12408759124087587, "ramadan_uplift_ci95": [0.020755126868265483, 0.3102231654853838], "ramadan_uplift_excl_stockouts": 0.12408759124087587, "pre_ramadan_uplift": 0.19221411192214122, "eid_uplift": 0.5182481751824817, "white_friday_uplift": 1.6447688564476888, "mannwhitney_p": 3.699564872658054e-06, "rank_biserial_r": 0.30427489177489186, "stockout_rate_ramadan": 0.045454545454545456}, "Beverages": {"baseline_median_units": 1149.0, "ramadan_median_units": 1826.5, "ramadan_uplift": 0.5896431679721497, "ramadan_uplift_ci95": [0.5379981404392041, 0.6482884958619017], "ramadan_uplift_excl_stockouts": 0.6026979982593559, "pre_ramadan_uplift": 0.8046127067014794, "eid_uplift": -0.06005221932114879, "white_friday_uplift": 0.392515230635335, "mannwhitney_p": 4.428943669086651e-42, "rank_biserial_r": 0.8937229437229437, "stockout_rate_ramadan": 0.06818181818181818}, "Dates & Ramadan Foods": {"baseline_median_units": 486.0, "ramadan_median_units": 897.0, "ramadan_uplift": 0.845679012345679, "ramadan_uplift_ci95": [0.7427385306098176, 0.9803928747045324], "ramadan_uplift_excl_stockouts": 0.8580246913580247, "pre_ramadan_uplift": 1.1574074074074074, "eid_uplift": -0.2510288065843621, "white_friday_uplift": 0.43004115226337447, "mannwhitney_p": 1.2223935289111085e-48, "rank_biserial_r": 0.9636724386724387, "stockout_rate_ramadan": 0.03409090909090909}, "Electronics": {"baseline_median_units": 116.0, "ramadan_median_units": 105.5, "ramadan_uplift": -0.09051724137931039, "ramadan_uplift_ci95": [-0.15517241379310343, 0.09482758620689657], "ramadan_uplift_excl_stockouts": -0.09051724137931039, "pre_ramadan_uplift": 0.06034482758620685, "eid_uplift": 0.4310344827586208, "white_friday_uplift": 3.3103448275862073, "mannwhitney_p": 0.05151836407698184, "rank_biserial_r": -0.12803030303030305, "stockout_rate_ramadan": 0.0}, "Fashion": {"baseline_median_units": 361.5, "ramadan_median_units": 353.0, "ramadan_uplift": -0.023513139695712337, "ramadan_uplift_ci95": [-0.07010479725450341, 0.177145523481359], "ramadan_uplift_excl_stockouts": -0.026279391424619658, "pre_ramadan_uplift": 0.1908713692946058, "eid_uplift": 1.2240663900414939, "white_friday_uplift": 2.4439834024896268, "mannwhitney_p": 0.33324362042159783, "rank_biserial_r": 0.06363636363636371, "stockout_rate_ramadan": 0.056818181818181816}, "Home & Kitchen": {"baseline_median_units": 252.0, "ramadan_median_units": 335.5, "ramadan_uplift": 0.3313492063492063, "ramadan_uplift_ci95": [0.28235177172260567, 0.4352988614800759], "ramadan_uplift_excl_stockouts": 0.3392857142857142, "pre_ramadan_uplift": 0.6805555555555556, "eid_uplift": 0.2777777777777777, "white_friday_uplift": 1.3650793650793651, "mannwhitney_p": 1.21632206451561e-22, "rank_biserial_r": 0.6438311688311689, "stockout_rate_ramadan": 0.022727272727272728}, "Sweets & Chocolate": {"baseline_median_units": 415.0, "ramadan_median_units": 612.0, "ramadan_uplift": 0.4746987951807229, "ramadan_uplift_ci95": [0.4021491510162079, 0.6181668919113208], "ramadan_uplift_excl_stockouts": 0.5060240963855422, "pre_ramadan_uplift": 0.5421686746987953, "eid_uplift": 1.6072289156626507, "white_friday_uplift": 0.4530120481927711, "mannwhitney_p": 8.14469116999651e-35, "rank_biserial_r": 0.8092893217893218, "stockout_rate_ramadan": 0.07954545454545454}, "Toys & Gifts": {"baseline_median_units": 187.0, "ramadan_median_units": 208.5, "ramadan_uplift": 0.11497326203208558, "ramadan_uplift_ci95": [0.0236326458036984, 0.22011673094904152], "ramadan_uplift_excl_stockouts": 0.11497326203208558, "pre_ramadan_uplift": 0.11229946524064172, "eid_uplift": 1.299465240641711, "white_friday_uplift": 1.3850267379679146, "mannwhitney_p": 0.002160650846909206, "rank_biserial_r": 0.20167748917748907, "stockout_rate_ramadan": 0.06818181818181818}}, "promotion_stats": {"spearman_discount_vs_units_index": 0.5346251307263585, "p": 1e-300, "median_units_index_promo": 1.3950617283950617, "median_units_index_no_promo": 0.9827586206896551}, "dow_pattern": {"Mon": 0.976, "Tue": 0.983, "Wed": 0.977, "Thu": 1.103, "Fri": 1.182, "Sat": 1.126, "Sun": 0.924}, "decomposition": {"method": "31-day centred moving-average trend; seasonal index = median category-normalised units by calendar phase; residual = detrended / phase index", "phase_seasonal_index": {"back_to_school": 1.059, "baseline": 1.0, "eid": 1.493, "national_day": 1.172, "pre_ramadan": 1.429, "ramadan_early": 1.201, "ramadan_last10": 1.829, "ramadan_mid": 1.188, "summer": 1.026, "white_friday": 2.064}, "residual_std": 0.1318792185083089, "trend_start_units": 3175.0, "trend_end_units": 3769.6875}, "weekly_series": [{"week_start": "2022-12-26", "units": 2827}, {"week_start": "2023-01-02", "units": 22105}, {"week_start": "2023-01-09", "units": 23077}, {"week_start": "2023-01-16", "units": 21983}, {"week_start": "2023-01-23", "units": 23291}, {"week_start": "2023-01-30", "units": 21402}, {"week_start": "2023-02-06", "units": 21827}, {"week_start": "2023-02-13", "units": 21606}, {"week_start": "2023-02-20", "units": 21273}, {"week_start": "2023-02-27", "units": 22347}, {"week_start": "2023-03-06", "units": 32442}, {"week_start": "2023-03-13", "units": 37632}, {"week_start": "2023-03-20", "units": 33039}, {"week_start": "2023-03-27", "units": 32920}, {"week_start": "2023-04-03", "units": 30468}, {"week_start": "2023-04-10", "units": 39809}, {"week_start": "2023-04-17", "units": 40090}, {"week_start": "2023-04-24", "units": 24116}, {"week_start": "2023-05-01", "units": 23324}, {"week_start": "2023-05-08", "units": 23498}, {"week_start": "2023-05-15", "units": 23548}, {"week_start": "2023-05-22", "units": 24290}, {"week_start": "2023-05-29", "units": 24327}, {"week_start": "2023-06-05", "units": 25817}, {"week_start": "2023-06-12", "units": 24937}, {"week_start": "2023-06-19", "units": 24099}, {"week_start": "2023-06-26", "units": 25284}, {"week_start": "2023-07-03", "units": 24268}, {"week_start": "2023-07-10", "units": 25108}, {"week_start": "2023-07-17", "units": 25733}, {"week_start": "2023-07-24", "units": 24682}, {"week_start": "2023-07-31", "units": 23788}, {"week_start": "2023-08-07", "units": 24426}, {"week_start": "2023-08-14", "units": 25046}, {"week_start": "2023-08-21", "units": 23321}, {"week_start": "2023-08-28", "units": 24507}, {"week_start": "2023-09-04", "units": 23031}, {"week_start": "2023-09-11", "units": 22702}, {"week_start": "2023-09-18", "units": 26230}, {"week_start": "2023-09-25", "units": 24919}, {"week_start": "2023-10-02", "units": 24066}, {"week_start": "2023-10-09", "units": 23064}, {"week_start": "2023-10-16", "units": 23177}, {"week_start": "2023-10-23", "units": 24653}, {"week_start": "2023-10-30", "units": 23432}, {"week_start": "2023-11-06", "units": 25718}, {"week_start": "2023-11-13", "units": 24107}, {"week_start": "2023-11-20", "units": 44679}, {"week_start": "2023-11-27", "units": 27518}, {"week_start": "2023-12-04", "units": 23428}, {"week_start": "2023-12-11", "units": 24939}, {"week_start": "2023-12-18", "units": 24452}, {"week_start": "2023-12-25", "units": 26738}, {"week_start": "2024-01-01", "units": 24330}, {"week_start": "2024-01-08", "units": 24094}, {"week_start": "2024-01-15", "units": 23949}, {"week_start": "2024-01-22", "units": 23137}, {"week_start": "2024-01-29", "units": 24974}, {"week_start": "2024-02-05", "units": 24281}, {"week_start": "2024-02-12", "units": 23317}, {"week_start": "2024-02-19", "units": 26061}, {"week_start": "2024-02-26", "units": 43017}, {"week_start": "2024-03-04", "units": 37558}, {"week_start": "2024-03-11", "units": 36762}, {"week_start": "2024-03-18", "units": 31902}, {"week_start": "2024-03-25", "units": 35885}, {"week_start": "2024-04-01", "units": 43531}, {"week_start": "2024-04-08", "units": 35431}, {"week_start": "2024-04-15", "units": 24511}, {"week_start": "2024-04-22", "units": 24967}, {"week_start": "2024-04-29", "units": 24431}, {"week_start": "2024-05-06", "units": 24331}, {"week_start": "2024-05-13", "units": 23731}, {"week_start": "2024-05-20", "units": 23524}, {"week_start": "2024-05-27", "units": 25680}, {"week_start": "2024-06-03", "units": 25899}, {"week_start": "2024-06-10", "units": 25619}, {"week_start": "2024-06-17", "units": 25733}, {"week_start": "2024-06-24", "units": 28359}, {"week_start": "2024-07-01", "units": 27526}, {"week_start": "2024-07-08", "units": 26682}, {"week_start": "2024-07-15", "units": 27003}, {"week_start": "2024-07-22", "units": 27634}, {"week_start": "2024-07-29", "units": 26254}, {"week_start": "2024-08-05", "units": 25947}, {"week_start": "2024-08-12", "units": 26117}, {"week_start": "2024-08-19", "units": 25394}, {"week_start": "2024-08-26", "units": 25985}, {"week_start": "2024-09-02", "units": 24065}, {"week_start": "2024-09-09", "units": 22863}, {"week_start": "2024-09-16", "units": 25706}, {"week_start": "2024-09-23", "units": 27147}, {"week_start": "2024-09-30", "units": 26191}, {"week_start": "2024-10-07", "units": 26942}, {"week_start": "2024-10-14", "units": 25501}, {"week_start": "2024-10-21", "units": 24637}, {"week_start": "2024-10-28", "units": 25537}, {"week_start": "2024-11-04", "units": 24742}, {"week_start": "2024-11-11", "units": 25637}, {"week_start": "2024-11-18", "units": 25492}, {"week_start": "2024-11-25", "units": 43223}, {"week_start": "2024-12-02", "units": 27934}, {"week_start": "2024-12-09", "units": 26073}, {"week_start": "2024-12-16", "units": 26416}, {"week_start": "2024-12-23", "units": 26648}, {"week_start": "2024-12-30", "units": 24277}, {"week_start": "2025-01-06", "units": 21567}, {"week_start": "2025-01-13", "units": 23392}, {"week_start": "2025-01-20", "units": 22894}, {"week_start": "2025-01-27", "units": 24311}, {"week_start": "2025-02-03", "units": 23828}, {"week_start": "2025-02-10", "units": 27606}, {"week_start": "2025-02-17", "units": 39473}, {"week_start": "2025-02-24", "units": 41185}, {"week_start": "2025-03-03", "units": 34083}, {"week_start": "2025-03-10", "units": 33088}, {"week_start": "2025-03-17", "units": 37971}, {"week_start": "2025-03-24", "units": 48289}, {"week_start": "2025-03-31", "units": 29060}, {"week_start": "2025-04-07", "units": 24960}, {"week_start": "2025-04-14", "units": 24286}, {"week_start": "2025-04-21", "units": 24263}, {"week_start": "2025-04-28", "units": 26548}, {"week_start": "2025-05-05", "units": 26017}, {"week_start": "2025-05-12", "units": 25990}, {"week_start": "2025-05-19", "units": 26898}, {"week_start": "2025-05-26", "units": 26990}, {"week_start": "2025-06-02", "units": 27865}, {"week_start": "2025-06-09", "units": 27401}, {"week_start": "2025-06-16", "units": 29072}, {"week_start": "2025-06-23", "units": 29268}, {"week_start": "2025-06-30", "units": 28912}, {"week_start": "2025-07-07", "units": 27860}, {"week_start": "2025-07-14", "units": 29837}, {"week_start": "2025-07-21", "units": 29048}, {"week_start": "2025-07-28", "units": 29232}, {"week_start": "2025-08-04", "units": 27361}, {"week_start": "2025-08-11", "units": 28100}, {"week_start": "2025-08-18", "units": 26301}, {"week_start": "2025-08-25", "units": 29271}, {"week_start": "2025-09-01", "units": 28289}, {"week_start": "2025-09-08", "units": 26569}, {"week_start": "2025-09-15", "units": 27471}, {"week_start": "2025-09-22", "units": 29937}, {"week_start": "2025-09-29", "units": 26634}, {"week_start": "2025-10-06", "units": 24662}, {"week_start": "2025-10-13", "units": 25672}, {"week_start": "2025-10-20", "units": 26341}, {"week_start": "2025-10-27", "units": 26124}, {"week_start": "2025-11-03", "units": 24832}, {"week_start": "2025-11-10", "units": 24239}, {"week_start": "2025-11-17", "units": 25655}, {"week_start": "2025-11-24", "units": 47159}, {"week_start": "2025-12-01", "units": 28868}, {"week_start": "2025-12-08", "units": 26897}, {"week_start": "2025-12-15", "units": 25630}, {"week_start": "2025-12-22", "units": 26765}, {"week_start": "2025-12-29", "units": 11409}], "ramadan_windows": [{"start": "2023-03-23", "end": "2023-04-20"}, {"start": "2024-03-11", "end": "2024-04-09"}, {"start": "2025-03-01", "end": "2025-03-29"}], "forecast": {"test_window": ["2025-02-15", "2025-04-05"], "train_rows": 6208, "test_rows": 400, "growth_factor": 1.0277282507501344, "models": [{"model": "Calendar regression", "mae": 85.21026139038375, "rmse": 144.4338115343474, "mape": 0.12841686126309698, "mape_ramadan": 0.13498461776809514, "mape_eid": 0.1404570630275045}, {"model": "Hijri seasonal-naive (lag 354d)", "mae": 190.159308474466, "rmse": 322.7442964698387, "mape": 0.29449344423731033, "mape_ramadan": 0.291971438303142, "mape_eid": 0.27431140967108686}, {"model": "Exponential smoothing", "mae": 262.8330126125038, "rmse": 426.2844198911945, "mape": 0.3071166715224024, "mape_ramadan": 0.32594679916062574, "mape_eid": 0.425023974903785}, {"model": "Moving average (28d)", "mae": 273.3207142857143, "rmse": 445.8154323262656, "mape": 0.3112686111107888, "mape_ramadan": 0.33048534419132664, "mape_eid": 0.4335182221452539}], "best_model": "Calendar regression", "best_mape_ramadan": 0.13498461776809514, "daily_total": [{"date": "2025-02-15", "actual": 5163, "regression": 5450, "seasonal_naive": 5371}, {"date": "2025-02-16", "actual": 5395, "regression": 5814, "seasonal_naive": 6085}, {"date": "2025-02-17", "actual": 4734, "regression": 4908, "seasonal_naive": 6938}, {"date": "2025-02-18", "actual": 5746, "regression": 5722, "seasonal_naive": 6641}, {"date": "2025-02-19", "actual": 5569, "regression": 5484, "seasonal_naive": 7361}, {"date": "2025-02-20", "actual": 5970, "regression": 6119, "seasonal_naive": 6586}, {"date": "2025-02-21", "actual": 7054, "regression": 6605, "seasonal_naive": 5562}, {"date": "2025-02-22", "actual": 5323, "regression": 5894, "seasonal_naive": 5366}, {"date": "2025-02-23", "actual": 5077, "regression": 4955, "seasonal_naive": 5044}, {"date": "2025-02-24", "actual": 6899, "regression": 6272, "seasonal_naive": 5733}, {"date": "2025-02-25", "actual": 5902, "regression": 5585, "seasonal_naive": 6439}, {"date": "2025-02-26", "actual": 4939, "regression": 5344, "seasonal_naive": 5491}, {"date": "2025-02-27", "actual": 7416, "regression": 6891, "seasonal_naive": 4965}, {"date": "2025-02-28", "actual": 6950, "regression": 6382, "seasonal_naive": 4635}, {"date": "2025-03-01", "actual": 4076, "regression": 4991, "seasonal_naive": 6110}, {"date": "2025-03-02", "actual": 5003, "regression": 5021, "seasonal_naive": 4496}, {"date": "2025-03-03", "actual": 4316, "regression": 4629, "seasonal_naive": 6193}, {"date": "2025-03-04", "actual": 5235, "regression": 5204, "seasonal_naive": 6841}, {"date": "2025-03-05", "actual": 4648, "regression": 4660, "seasonal_naive": 5033}, {"date": "2025-03-06", "actual": 4711, "regression": 5182, "seasonal_naive": 4474}, {"date": "2025-03-07", "actual": 5936, "regression": 5965, "seasonal_naive": 4550}, {"date": "2025-03-08", "actual": 4935, "regression": 5059, "seasonal_naive": 4550}, {"date": "2025-03-09", "actual": 4302, "regression": 4874, "seasonal_naive": 4357}, {"date": "2025-03-10", "actual": 4860, "regression": 4635, "seasonal_naive": 4367}, {"date": "2025-03-11", "actual": 4500, "regression": 4311, "seasonal_naive": 5003}, {"date": "2025-03-12", "actual": 4708, "regression": 4854, "seasonal_naive": 5027}, {"date": "2025-03-13", "actual": 4810, "regression": 5245, "seasonal_naive": 4934}, {"date": "2025-03-14", "actual": 5071, "regression": 5652, "seasonal_naive": 4897}, {"date": "2025-03-15", "actual": 4937, "regression": 4776, "seasonal_naive": 4450}, {"date": "2025-03-16", "actual": 4202, "regression": 3996, "seasonal_naive": 5087}, {"date": "2025-03-17", "actual": 4100, "regression": 4288, "seasonal_naive": 5286}, {"date": "2025-03-18", "actual": 4648, "regression": 4609, "seasonal_naive": 5274}, {"date": "2025-03-19", "actual": 4734, "regression": 4360, "seasonal_naive": 5713}, {"date": "2025-03-20", "actual": 4648, "regression": 4793, "seasonal_naive": 6173}, {"date": "2025-03-21", "actual": 7677, "regression": 7892, "seasonal_naive": 6398}, {"date": "2025-03-22", "actual": 6329, "regression": 6249, "seasonal_naive": 7083}, {"date": "2025-03-23", "actual": 5835, "regression": 6438, "seasonal_naive": 5834}, {"date": "2025-03-24", "actual": 6724, "regression": 6717, "seasonal_naive": 6478}, {"date": "2025-03-25", "actual": 6246, "regression": 6447, "seasonal_naive": 6918}, {"date": "2025-03-26", "actual": 6238, "regression": 5993, "seasonal_naive": 5869}, {"date": "2025-03-27", "actual": 7832, "regression": 7139, "seasonal_naive": 6158}, {"date": "2025-03-28", "actual": 8118, "regression": 7418, "seasonal_naive": 6082}, {"date": "2025-03-29", "actual": 8813, "regression": 8184, "seasonal_naive": 6071}, {"date": "2025-03-30", "actual": 4318, "regression": 5028, "seasonal_naive": 5308}, {"date": "2025-03-31", "actual": 4984, "regression": 5051, "seasonal_naive": 6209}, {"date": "2025-04-01", "actual": 4556, "regression": 4769, "seasonal_naive": 5680}, {"date": "2025-04-02", "actual": 3451, "regression": 3661, "seasonal_naive": 3604}, {"date": "2025-04-03", "actual": 3994, "regression": 3826, "seasonal_naive": 3459}, {"date": "2025-04-04", "actual": 4068, "regression": 3881, "seasonal_naive": 3372}, {"date": "2025-04-05", "actual": 4513, "regression": 4356, "seasonal_naive": 3099}]}, "inventory": {"policy": "Weekly review, order-up-to = forecast demand over lead time + 7 days + safety stock (z=1.65, forecast-error sigma); naive policy uses baseline median demand instead of the forecast. Supplier fill rate 92%, lead-time jitter 0-3 days, same shocks for both policies. Simulated on Ramadan 2025 hold-out actuals.", "service_naive_policy": 0.6739218809384222, "service_forecast_policy": 0.9520488585127123, "lost_units_naive": 88111, "lost_units_forecast": 12957, "ending_inventory_naive": 8176, "ending_inventory_forecast": 20174, "recommendations": [{"category": "Beverages", "forecast_units": 90549, "band_low": 76050, "band_high": 107812, "peak_week_units": 15706, "lead_time_days": 7, "safety_stock": 967, "first_order_units": 47183, "order_by": "2026-01-21", "service_naive": 0.6296973841883811, "service_forecast": 0.9316939412553611}, {"category": "Dates & Ramadan Foods", "forecast_units": 49117, "band_low": 41639, "band_high": 57938, "peak_week_units": 9991, "lead_time_days": 10, "safety_stock": 427, "first_order_units": 29839, "order_by": "2026-01-18", "service_naive": 0.5662103349127322, "service_forecast": 0.9784851257819477}, {"category": "Sweets & Chocolate", "forecast_units": 35371, "band_low": 29955, "band_high": 41766, "peak_week_units": 7897, "lead_time_days": 14, "safety_stock": 407, "first_order_units": 15490, "order_by": "2026-01-14", "service_naive": 0.6124804855367838, "service_forecast": 0.9501953581035744}, {"category": "Beauty & Personal Care", "forecast_units": 27131, "band_low": 22865, "band_high": 32193, "peak_week_units": 6738, "lead_time_days": 21, "safety_stock": 480, "first_order_units": 10521, "order_by": "2026-01-07", "service_naive": 0.836465964989166, "service_forecast": 0.9422931380607931}, {"category": "Fashion", "forecast_units": 24116, "band_low": 20144, "band_high": 28870, "peak_week_units": 6506, "lead_time_days": 35, "safety_stock": 543, "first_order_units": 8204, "order_by": "2025-12-24", "service_naive": 0.7637334520440211, "service_forecast": 0.9667303527545189}, {"category": "Home & Kitchen", "forecast_units": 17521, "band_low": 14772, "band_high": 20783, "peak_week_units": 3038, "lead_time_days": 21, "safety_stock": 293, "first_order_units": 9410, "order_by": "2026-01-07", "service_naive": 0.8031880126459212, "service_forecast": 1.0}, {"category": "Toys & Gifts", "forecast_units": 11767, "band_low": 9896, "band_high": 13992, "peak_week_units": 2888, "lead_time_days": 28, "safety_stock": 247, "first_order_units": 4375, "order_by": "2025-12-31", "service_naive": 0.7539435314853948, "service_forecast": 0.9219893686537225}, {"category": "Electronics", "forecast_units": 5922, "band_low": 5006, "band_high": 7007, "peak_week_units": 1336, "lead_time_days": 28, "safety_stock": 149, "first_order_units": 2443, "order_by": "2025-12-31", "service_naive": 0.8904681172307931, "service_forecast": 0.9754748766152165}]}, "next_ramadan": {"window": ["2026-02-04", "2026-03-22"], "total_forecast_units": 261494, "total_band": [220326, 310360]}, "takeaways": {"series": "Ramadan is a moving target: it starts ~11 days earlier each year, so a fixed Gregorian seasonality model plans the surge in the wrong month. Ramadan is ~29 days but carries 9.3% of revenue.", "uplift": "Dates & Ramadan Foods surges most in Ramadan (+85% median daily units); electronics dips during Ramadan and spikes at White Friday (+331%). One chain-wide uplift factor would mis-order every category.", "forecast": "On the Ramadan 2025 hold-out, Calendar regression wins with 13.5% MAPE in Ramadan. Baselines that ignore the Hijri shift miss the surge timing.", "model": "MAPE is reported overall, in Ramadan, and in the last-10-days/Eid window \u2014 the weeks where errors become stockouts or waste.", "inventory": "Forecast-based ordering lifts simulated service level from 67.4% to 95.2% and cuts lost units from 88,111 to 12,957 in the hold-out window (scenario, stated assumptions)."}, "pain_evidence_decision_impact": [{"title": "Pain", "text": "Ramadan demand surges by category at different times \u2014 food stock-up before Ramadan, fashion and gifts in the last 10 days \u2014 while Gregorian seasonality plans it in the wrong month. Stockouts in peak weeks, waste after Eid."}, {"title": "Evidence", "text": "Dates & Ramadan Foods median daily units rise +85% in Ramadan; stockouts hit 4.9% of peak-week category-days vs 1.8% baseline; Ramadan carries 9.3% of revenue."}, {"title": "Decision", "text": "Plan on the Hijri calendar: category-specific phase uplifts, calendar-regression forecast, order-by dates = Ramadan start minus lead time minus buffer, safety stock scaled to forecast uncertainty."}, {"title": "Impact", "text": "In simulation, forecast-based ordering lifts service level 67.4% \u2192 95.2% and cuts lost units by 75,154 in one Ramadan window (scenario, not a promise)."}], "planning_rules": ["Anchor the plan to Ramadan start (Hijri), never to a Gregorian month; re-date every year (~11 days earlier).", "Order food/beverage stock-up cover to land 2\u20133 weeks before Ramadan; fashion/beauty/toys cover for the last 10 days + Eid.", "Use category phase uplifts, not one chain-wide factor \u2014 electronics needs White Friday cover, not Ramadan cover.", "Safety stock from forecast error (residual sigma), higher for long-lead categories (fashion, electronics, toys).", "Treat stockout days as censored demand: uplift excluding stockouts is the planning number, not raw sales.", "Freeze promotions into the forecast: discount depth is a demand lever, so the promo plan must be an input, not a surprise.", "After Eid, stop replenishing Ramadan lines immediately; pre-plan markdown/return-to-vendor for perishables."], "methods_limitations": ["Simulated data with documented generation rules; Ramadan windows approximate (moon sighting shifts real dates by a day or two).", "Forecast validated on one hold-out Ramadan (2025); one season is evidence, not proof \u2014 re-validate every year.", "Calendar regression assumes planned promotions are known; unplanned competitor promos are not modelled.", "Stockouts censor observed sales, so raw uplift understates true demand; both figures are reported.", "Inventory simulation assumes stated lead times, weekly review and no supplier capacity limits; ending inventory is not costed for waste/markdown.", "Category-level only: SKU/store allocation, price elasticity per SKU and weather need real POS data."]};
-/*DATA_END*/
-
-const fmt = n => Math.round(n).toLocaleString("en-US");
-const pct = (n, d=1) => (n*100).toFixed(d) + "%";
-const sar = n => "SAR " + fmt(n);
-const TEAL="#2dd4bf", SKY="#38bdf8", AMBER="#fbbf24", RED="#f87171", MUTED="#a8bdd1", GRID="#274b6d";
-
-function barChart(id, rows, opts){
-  const svg = document.getElementById(id);
-  const W=500,H=300,padL=opts.padL||150,padR=55,padT=8,padB=8;
-  const max = Math.max(...rows.map(r=>r.value), opts.ref||0) * 1.08;
-  const min = Math.min(0, ...rows.map(r=>r.value));
-  const x = v => padL + (v-min)/(max-min)*(W-padL-padR);
-  const bh = (H-padT-padB)/rows.length;
-  let s = "";
-  if(opts.ref!==undefined){
-    s += `<line x1="${x(opts.ref)}" y1="${padT}" x2="${x(opts.ref)}" y2="${H-padB}" stroke="${AMBER}" stroke-dasharray="4 3"/>`;
-  }
-  rows.forEach((r,i)=>{
-    const y = padT + i*bh + bh*0.18, h = bh*0.64;
-    const x0 = x(Math.min(0,r.value)), w = Math.abs(x(r.value)-x(0));
-    s += `<text x="${padL-8}" y="${y+h/2+4}" fill="${MUTED}" font-size="12" text-anchor="end">${r.label}</text>`;
-    s += `<rect x="${x0}" y="${y}" width="${Math.max(w,1)}" height="${h}" rx="3" fill="${r.color||TEAL}"/>`;
-    s += `<text x="${x(r.value)+(r.value>=0?6:-6)}" y="${y+h/2+4}" fill="#f1f5f9" font-size="12" text-anchor="${r.value>=0?"start":"end"}">${opts.format(r.value)}</text>`;
-  });
-  svg.innerHTML = s;
-}
-
-function lineChart(id, series, opts){
-  const svg = document.getElementById(id);
-  const W=opts.w||500,H=opts.h||300,padL=58,padR=14,padT=14,padB=30;
-  const all = series.flatMap(s=>s.points.map(p=>p.y));
-  let ymax = Math.max(...all)*1.08, ymin = Math.min(0, Math.min(...all)*0.92);
-  const n = Math.max(...series.map(s=>s.points.length));
-  const x = i => padL + i/(n-1)*(W-padL-padR);
-  const y = v => padT + (ymax-v)/(ymax-ymin)*(H-padT-padB);
-  let s = "";
-  (opts.shades||[]).forEach(sh=>{
-    s += `<rect x="${x(sh.from)}" y="${padT}" width="${Math.max(x(sh.to)-x(sh.from),2)}" height="${H-padT-padB}" fill="${AMBER}" opacity="0.13"/>`;
-    if(sh.label) s += `<text x="${(x(sh.from)+x(sh.to))/2}" y="${padT+12}" fill="${AMBER}" font-size="11" text-anchor="middle">${sh.label}</text>`;
-  });
-  for(let g=0; g<=4; g++){
-    const v = ymin + (ymax-ymin)*g/4;
-    s += `<line x1="${padL}" y1="${y(v)}" x2="${W-padR}" y2="${y(v)}" stroke="${GRID}" stroke-width="0.6"/>`;
-    s += `<text x="${padL-6}" y="${y(v)+4}" fill="${MUTED}" font-size="11" text-anchor="end">${fmt(v)}</text>`;
-  }
-  series.forEach(sr=>{
-    const pts = sr.points.map((p,i)=>`${x(i)},${y(p.y)}`).join(" ");
-    s += `<polyline points="${pts}" fill="none" stroke="${sr.color}" stroke-width="${sr.width||2}" ${sr.dash?`stroke-dasharray="${sr.dash}"`:""}/>`;
-  });
-  (opts.xticks||[]).forEach(t=>{
-    s += `<text x="${x(t.i)}" y="${H-8}" fill="${MUTED}" font-size="11" text-anchor="middle">${t.label}</text>`;
-  });
-  let lx = padL;
-  series.forEach(sr=>{
-    s += `<rect x="${lx}" y="${H-padB+16}" width="14" height="3" fill="${sr.color}"/><text x="${lx+19}" y="${H-padB+20}" fill="${MUTED}" font-size="11">${sr.name}</text>`;
-    lx += 19 + sr.name.length*6.6 + 22;
-  });
-  svg.innerHTML = s;
-}
-
-const K = DATA.kpis;
-document.getElementById("kpis").innerHTML = [
-  ["Ramadan revenue share", pct(K.ramadan_revenue_share), "of 3-year revenue in ~30 days/year"],
-  ["Top uplift category", K.top_uplift_category, "+" + pct(K.top_uplift,0) + " median daily units in Ramadan"],
-  ["Eid peak category", K.eid_peak_category, "+" + pct(K.eid_peak_uplift,0) + " median daily units at Eid"],
-  ["Stockout rate, peak weeks", pct(K.stockout_rate_peak), "vs " + pct(K.stockout_rate_baseline) + " in baseline weeks"],
-  ["Best forecast MAPE", pct(DATA.forecast.best_mape_ramadan), DATA.forecast.best_model + ", Ramadan 2025 hold-out"],
-  ["Service level, forecast policy", pct(DATA.inventory.service_forecast_policy), "vs " + pct(DATA.inventory.service_naive_policy) + " naive policy (simulated)"],
-].map(([l,v,n])=>`<div class="card"><div class="kpi-label">${l}</div><div class="kpi-value">${v}</div><div class="kpi-note">${n}</div></div>`).join("");
-
-const weekly = DATA.weekly_series;
-const shades = DATA.ramadan_windows.map(w=>{
-  const from = weekly.findIndex(p=>p.week_start>=w.start);
-  let to = weekly.findIndex(p=>p.week_start>w.end); if(to<0) to = weekly.length-1;
-  return {from:Math.max(from,0), to, label:"Ramadan "+w.start.slice(0,4)};
-});
-lineChart("seriesChart",
-  [{name:"Weekly units (all categories)", color:TEAL, points:weekly.map(p=>({y:p.units}))}],
-  {w:1000,h:320,shades,xticks:[0,52,104,weekly.length-1].map(i=>({i,label:weekly[i].week_start.slice(0,7)}))});
-document.getElementById("seriesTakeaway").textContent = DATA.takeaways.series;
-
-const upliftRows = Object.entries(DATA.uplift_by_category)
-  .sort((a,b)=>b[1].ramadan_uplift-a[1].ramadan_uplift)
-  .map(([cat,v])=>({label:cat, value:v.ramadan_uplift, color:v.ramadan_uplift>=0?TEAL:RED}));
-barChart("upliftChart", upliftRows, {format:v=>(v>=0?"+":"")+pct(v,0), padL:165});
-document.getElementById("upliftTakeaway").textContent = DATA.takeaways.uplift;
-
-const fc = DATA.forecast.daily_total;
-lineChart("forecastChart", [
-  {name:"Actual", color:SKY, points:fc.map(p=>({y:p.actual}))},
-  {name:"Calendar regression", color:TEAL, points:fc.map(p=>({y:p.regression}))},
-  {name:"Hijri seasonal-naive", color:AMBER, dash:"5 4", points:fc.map(p=>({y:p.seasonal_naive}))},
-], {xticks:[0,Math.floor(fc.length/2),fc.length-1].map(i=>({i,label:fc[i].date.slice(5)}))});
-document.getElementById("forecastTakeaway").textContent = DATA.takeaways.forecast;
-
-document.getElementById("modelTable").innerHTML =
-  "<table><tr><th>Model</th><th>MAE (units/day)</th><th>RMSE</th><th>MAPE overall</th><th>MAPE Ramadan</th><th>MAPE Eid week</th></tr>" +
-  DATA.forecast.models.map(m=>`<tr><td>${m.model}</td><td>${fmt(m.mae)}</td><td>${fmt(m.rmse)}</td><td>${pct(m.mape)}</td><td>${pct(m.mape_ramadan)}</td><td>${pct(m.mape_eid)}</td></tr>`).join("") +
-  "</table>";
-document.getElementById("modelTakeaway").textContent = DATA.takeaways.model;
-
-document.getElementById("inventoryTable").innerHTML =
-  "<table><tr><th>Category</th><th>Forecast units (pre-Ramadan→Eid)</th><th>80% band</th><th>Peak week units</th><th>Lead time</th><th>Safety stock</th><th>Suggested first order</th><th>Order by</th></tr>" +
-  DATA.inventory.recommendations.map(r=>`<tr><td>${r.category}</td><td>${fmt(r.forecast_units)}</td><td>${fmt(r.band_low)}–${fmt(r.band_high)}</td><td>${fmt(r.peak_week_units)}</td><td>${r.lead_time_days}d</td><td>${fmt(r.safety_stock)}</td><td><strong>${fmt(r.first_order_units)}</strong></td><td>${r.order_by}</td></tr>`).join("") +
-  "</table>";
-document.getElementById("inventoryTakeaway").textContent = DATA.takeaways.inventory;
-
-document.getElementById("pain").innerHTML = DATA.pain_evidence_decision_impact.map(s=>
-  `<div class="card"><h2>${s.title}</h2><p>${s.text}</p></div>`).join("");
-document.getElementById("rules").innerHTML = DATA.planning_rules.map(r=>`<li>${r}</li>`).join("");
-document.getElementById("methods").innerHTML = DATA.methods_limitations.map(r=>`<li>${r}</li>`).join("");
-document.getElementById("footer").textContent = DATA.meta.footer;
-</script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Ramadan Retail Demand in Saudi Arabia — SAMA Point-of-Sale Weeks by Phase and Category</title><style>body{font-family:sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;color:#14201a}
+.card{display:inline-block;border:1px solid #cbd5d1;border-radius:10px;padding:1rem;margin:.3rem;min-width:140px}
+.card b{display:block;font-size:1.8rem;color:#0b6e4f} svg{max-width:100%;height:auto}</style></head><body>
+<h1>Ramadan Retail Demand in Saudi Arabia — SAMA Point-of-Sale Weeks by Phase and Category</h1><h2 dir="rtl" lang="ar">طلب التجزئة في رمضان بالسعودية — أسابيع نقاط بيع SAMA حسب المرحلة والفئة</h2>
+<p><strong>Data:</strong> fully real published aggregates, no simulated layer. Every row in
+<code>data/published_aggregates.csv</code> carries one source URL and a primary/secondary flag;
+press-only figures are labelled.</p><div><div class="card"><b>published rows / صف منشور</b><span>46</span></div><div class="card"><b>primary / أولي</b><span>6</span></div><div class="card"><b>secondary / ثانوي</b><span>40</span></div><div class="card"><b>press-only / صحفي فقط</b><span>10</span></div></div>
+<h2>Headline finding / النتيجة الرئيسية</h2><p>POS spending peaked twice, not once: SAR 17.58bn in the pre-Ramadan week (food-led) and SAR 20.10bn in Ramadan&#x27;s last week (clothing/jewellery-led), then fell to SAR 10.54bn in Eid week.</p>
+<h2>Findings / النتائج</h2><ul><li>All-sector POS: 17.58 (pre-Ramadan) → 13.10 → 13.62 → 14.48 → 20.10 (last week) → 10.54 SAR bn (Eid week).</li><li>Food &amp; beverages led preparation: SAR 3.33bn pre-Ramadan (+74.9% week on week, press-reported), easing to 1.89bn by Ramadan days 16–22 (−2% that week, press-reported).</li><li>Clothing &amp; footwear rose from 1.23bn (days 2–8) to 3.16bn in the last week, then 0.57bn in Eid week; jewellery 0.32bn → 0.99bn → 0.25bn over the same phases.</li><li>Last-week total was 53.4% above Ramadan days 2–8 and Eid week was 47.6% below the last week (computed from the published weekly levels).</li><li>Electronic payments were 85% of individual retail payment transactions in 2025 vs 79% in 2024 (SAMA, primary) — POS/card data therefore cover most, but not all, retail payment activity.</li><li>Sector context: wholesale/retail/restaurants/hotels real growth 6.2% in 2025, 12.3% of GDP — a combined activity, not retail alone.</li></ul><svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420">
+<rect width="100%" height="100%" fill="white"/>
+<text x="430.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold">POS spending, all sectors (SAR bn/week)</text>
+<rect x="94.1" y="117.0" width="78.5" height="213.0" fill="#0b6e4f"/>
+<text x="133.3" y="111.0" text-anchor="middle" font-family="sans-serif" font-size="12">17.58</text>
+<text x="133.3" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 133.3 348)">2025-02-23/2025-03-01 (pre_ramadan_week) all_sectors</text>
+<rect x="220.7" y="171.3" width="78.5" height="158.7" fill="#0b6e4f"/>
+<text x="260.0" y="165.3" text-anchor="middle" font-family="sans-serif" font-size="12">13.1</text>
+<text x="260.0" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 260.0 348)">2025-03-02/2025-03-08 (ramadan_days_2_8) all_sectors</text>
+<rect x="347.4" y="165.0" width="78.5" height="165.0" fill="#0b6e4f"/>
+<text x="386.7" y="159.0" text-anchor="middle" font-family="sans-serif" font-size="12">13.62</text>
+<text x="386.7" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 386.7 348)">2025-03-09/2025-03-15 (ramadan_days_9_15) all_sectors</text>
+<rect x="474.1" y="154.6" width="78.5" height="175.4" fill="#0b6e4f"/>
+<text x="513.3" y="148.6" text-anchor="middle" font-family="sans-serif" font-size="12">14.48</text>
+<text x="513.3" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 513.3 348)">2025-03-16/2025-03-22 (ramadan_days_16_22) all_sectors</text>
+<rect x="600.7" y="86.5" width="78.5" height="243.5" fill="#0b6e4f"/>
+<text x="640.0" y="80.5" text-anchor="middle" font-family="sans-serif" font-size="12">20.1</text>
+<text x="640.0" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 640.0 348)">2025-03-23/2025-03-29 (ramadan_days_23_29_last_week) all_sectors</text>
+<rect x="727.4" y="202.3" width="78.5" height="127.7" fill="#0b6e4f"/>
+<text x="766.7" y="196.3" text-anchor="middle" font-family="sans-serif" font-size="12">10.54</text>
+<text x="766.7" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 766.7 348)">2025-03-30/2025-04-05 (eid_al_fitr_week) all_sectors</text>
+<text x="70" y="36" font-family="sans-serif" font-size="12" fill="#555">SAR_billion</text>
+</svg><svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420">
+<rect width="100%" height="100%" fill="white"/>
+<text x="430.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold">Food vs clothing POS spending (SAR bn/week)</text>
+<rect x="82.0" y="86.5" width="39.3" height="243.5" fill="#0b6e4f"/>
+<text x="101.7" y="80.5" text-anchor="middle" font-family="sans-serif" font-size="12">3.33</text>
+<text x="101.7" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 101.7 348)">pre_ramadan_week:food</text>
+<rect x="145.4" y="237.9" width="39.3" height="92.1" fill="#0b6e4f"/>
+<text x="165.0" y="231.9" text-anchor="middle" font-family="sans-serif" font-size="12">1.26</text>
+<text x="165.0" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 165.0 348)">pre_ramadan_week:clothing</text>
+<rect x="208.7" y="179.4" width="39.3" height="150.6" fill="#0b6e4f"/>
+<text x="228.3" y="173.4" text-anchor="middle" font-family="sans-serif" font-size="12">2.06</text>
+<text x="228.3" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 228.3 348)">ramadan_days_2_8:food</text>
+<rect x="272.0" y="240.1" width="39.3" height="89.9" fill="#0b6e4f"/>
+<text x="291.7" y="234.1" text-anchor="middle" font-family="sans-serif" font-size="12">1.23</text>
+<text x="291.7" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 291.7 348)">ramadan_days_2_8:clothing</text>
+<rect x="335.4" y="188.9" width="39.3" height="141.1" fill="#0b6e4f"/>
+<text x="355.0" y="182.9" text-anchor="middle" font-family="sans-serif" font-size="12">1.93</text>
+<text x="355.0" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 355.0 348)">ramadan_days_9_15:food</text>
+<rect x="398.7" y="219.6" width="39.3" height="110.4" fill="#0b6e4f"/>
+<text x="418.3" y="213.6" text-anchor="middle" font-family="sans-serif" font-size="12">1.51</text>
+<text x="418.3" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 418.3 348)">ramadan_days_9_15:clothing</text>
+<rect x="462.0" y="191.8" width="39.3" height="138.2" fill="#0b6e4f"/>
+<text x="481.7" y="185.8" text-anchor="middle" font-family="sans-serif" font-size="12">1.89</text>
+<text x="481.7" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 481.7 348)">ramadan_days_16_22:food</text>
+<rect x="525.4" y="192.5" width="39.3" height="137.5" fill="#0b6e4f"/>
+<text x="545.0" y="186.5" text-anchor="middle" font-family="sans-serif" font-size="12">1.88</text>
+<text x="545.0" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 545.0 348)">ramadan_days_16_22:clothing</text>
+<rect x="588.7" y="141.4" width="39.3" height="188.6" fill="#0b6e4f"/>
+<text x="608.3" y="135.4" text-anchor="middle" font-family="sans-serif" font-size="12">2.58</text>
+<text x="608.3" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 608.3 348)">ramadan_days_23_29_last_week:food</text>
+<rect x="652.0" y="99.0" width="39.3" height="231.0" fill="#0b6e4f"/>
+<text x="671.7" y="93.0" text-anchor="middle" font-family="sans-serif" font-size="12">3.16</text>
+<text x="671.7" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 671.7 348)">ramadan_days_23_29_last_week:clothing</text>
+<rect x="715.4" y="209.4" width="39.3" height="120.6" fill="#0b6e4f"/>
+<text x="735.0" y="203.4" text-anchor="middle" font-family="sans-serif" font-size="12">1.65</text>
+<text x="735.0" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 735.0 348)">eid_al_fitr_week:food</text>
+<rect x="778.7" y="288.3" width="39.3" height="41.7" fill="#0b6e4f"/>
+<text x="798.3" y="282.3" text-anchor="middle" font-family="sans-serif" font-size="12">0.57</text>
+<text x="798.3" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" transform="rotate(-28 798.3 348)">eid_al_fitr_week:clothing</text>
+<text x="70" y="36" font-family="sans-serif" font-size="12" fill="#555">SAR billion per week</text>
+</svg>
+<h2>Limitations / الحدود</h2><ul><li>POS measures executed card transactions at terminals; cash, some online channels and informal sales are outside it, so levels understate total retail.</li><li>Weekly category levels are a secondary compilation of SAMA weekly releases (flagged secondary); week-on-week press figures are press-only rows and rounded (e.g. SAR 17.5bn vs 17.58bn).</li><li>One Ramadan (2025) only: phase pattern is descriptive for that year; salary timing, promotions and calendar shift can move it. No forecast headline is quoted.</li><li>Category definitions are SAMA POS sectors, not a retailer&#x27;s departments or SKUs.</li></ul>
+<p>No correlation is reported: the published series are too short / not paired at a common frequency to support one honestly. No single forecast headline is quoted; public aggregates here describe published periods only.</p>
+<h2>Sources / المصادر</h2><ul><li>[secondary, press-only] <a href="https://www.arabnews.com/finance/saudi-consumer-spending-surges-35-to-46bn-ahead-of-ramadan-2592495">Arab News report of SAMA weekly point-of-sale data, week to 1 Mar 2025 (press report only)</a></li><li>[secondary, press-only] <a href="https://www.arrajol.com/content/370812/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A5%D9%86%D9%81%D8%A7%D9%82-%D9%81%D9%8A-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D9%8A%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D8%B5%D8%B9%D9%88%D8%AF-%D9%84%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB-%D8%A8%D9%82%D9%8A%D9%85%D8%A9-144-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%B1%D9%8A%D8%A7%D9%84">Arrajol report of SAMA weekly point-of-sale data, 16-22 Mar 2025 (press report only)</a></li><li>[primary] <a href="https://stats.gov.sa/documents/20117/2435267/GDP_Q4_2024_AR.pdf_fixed_12322956/0991fabd-97e6-449d-7293-027068aeba80?version=1.0&amp;t=1773037126161&amp;download=true">GASTAT GDP Q4 and full-year 2025 bulletin</a></li><li>[primary] <a href="https://sama.gov.sa/ar-sa/MediaCenter/News/pages/news-1139.aspx">SAMA, electronic payments share of retail payments 2025</a></li><li>[secondary] <a href="https://bigalc.ae/sa/ramadan-2027">Secondary compilation of SAMA Weekly Points of Sale Transactions (22 Mar and 5 Apr 2025 releases), tabulated by week</a></li></ul></body></html>

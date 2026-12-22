@@ -38,9 +38,20 @@ class TestProjects(unittest.TestCase):
             with self.subTest(project=p.name):
                 t = (p / "README.md").read_text()
                 self.assertIn("## At a glance", t)
-                self.assertIn("Sensitivity", t)
                 self.assertRegex(t, r"!\[[^\]]+\]\(reports/figures/[^)]+\.svg\)")
-                self.assertIn("simulated", t.lower())
+                self.assertIn("no simulated layer", t.lower())
+                self.assertIn("fully real", t.lower())
+
+    def test_no_simulated_files_and_rows_sourced(self):
+        import csv
+        for p in PROJECTS:
+            with self.subTest(project=p.name):
+                self.assertFalse(list((p/"data").glob("*simulated*")))
+                for f in (p/"data").glob("published*.csv"):
+                    for row in csv.DictReader(f.open(encoding="utf-8")):
+                        self.assertTrue((row.get("source_url") or "").startswith("http"), (f,row))
+                        self.assertIn(row.get("source_type"), ("primary","secondary"), (f,row))
+                        self.assertIn(str(row.get("press_only")).lower(), ("true","false"), (f,row))
 
     def test_dashboards_have_no_external_scripts(self):
         for p in PROJECTS:

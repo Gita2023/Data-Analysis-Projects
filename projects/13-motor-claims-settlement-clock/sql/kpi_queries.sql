@@ -1,16 +1,38 @@
--- Project 13 KPI queries (simulated claim lifecycle). Table: motor_claims_simulated
--- Runs on the RAW CSV: injected duplicates and spelling variants that the Python cleaning step removes are still present here.
--- Timestamps are 'YYYY-MM-DD HH:MM' so julianday() works in SQLite.
-SELECT parts_availability, COUNT(*) AS claims,
-       ROUND(AVG(julianday(payment_ts)-julianday(fnol_ts)),1) AS mean_days_fnol_to_payment
-FROM motor_claims_simulated WHERE payment_ts IS NOT NULL GROUP BY parts_availability ORDER BY mean_days_fnol_to_payment DESC;
+-- Project 13 KPI queries (fully real published aggregates).
+-- Table: published_aggregates (one row per published figure, with
+-- source_url, source_type and press_only on every row).
 
-SELECT ROUND(AVG(julianday(inspection_done_ts)-julianday(fnol_ts)),1) AS fnol_to_inspection_days,
-       ROUND(AVG(julianday(estimate_approved_ts)-julianday(inspection_done_ts)),1) AS inspection_to_approval_days,
-       ROUND(AVG(julianday(parts_ready_ts)-julianday(workshop_start_ts)),1) AS workshop_to_parts_ready_days,
-       ROUND(AVG(julianday(payment_ts)-julianday(repair_done_ts)),1) AS repair_to_payment_days
-FROM motor_claims_simulated WHERE payment_ts IS NOT NULL;
+-- Q1: source audit (every row must carry one URL and flags)
+SELECT source_type, press_only, COUNT(*) AS rows,
+       COUNT(DISTINCT source_url) AS distinct_urls,
+       SUM(source_url IS NULL OR source_url = '') AS missing_urls
+FROM published_aggregates
+GROUP BY source_type, press_only;
 
-SELECT workshop_tier, COUNT(*) AS claims,
-       ROUND(100.0*AVG(CASE WHEN julianday(payment_ts)-julianday(fnol_ts)>30 THEN 1.0 ELSE 0 END),1) AS over_30_day_pct
-FROM motor_claims_simulated WHERE payment_ts IS NOT NULL GROUP BY workshop_tier ORDER BY over_30_day_pct DESC;
+-- Q2: motor premiums, claims (chart) and insured vehicles by year
+SELECT period, metric, value, unit, source_type, press_only
+FROM published_aggregates
+WHERE metric IN ('Motor gross written premiums',
+                 'Motor insurance claims (chart value)',
+                 'Insured vehicles')
+ORDER BY metric, period;
+
+-- Q3: motor ratios (combined above 100 = above breakeven)
+SELECT period, metric, value AS pct
+FROM published_aggregates
+WHERE metric IN ('Motor net combined ratio', 'Motor gross claims ratio',
+                 'Motor attributable expense ratio')
+ORDER BY metric, period;
+
+-- Q4: complaint intensity by line, 2025
+SELECT metric, value AS per_10000_active_insured
+FROM published_aggregates
+WHERE metric LIKE '%complaint intensity' AND period = '2025'
+ORDER BY value DESC;
+
+-- Q5: settlement-deadline rules (rules, not measured durations)
+SELECT period, metric, value, unit, source_type, press_only
+FROM published_aggregates
+WHERE metric LIKE 'Settlement%' OR metric LIKE 'Acknowledgement%'
+   OR metric LIKE 'Vehicle inspection obligation%'
+ORDER BY value;

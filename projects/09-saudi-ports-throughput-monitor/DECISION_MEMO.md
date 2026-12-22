@@ -1,15 +1,9 @@
-# Decision memo — Saudi Ports Throughput Monitor
+# Decision Memo — 09 Saudi Ports Throughput Monitor
 
-**Problem.** See the framing in [README.md](README.md).
+**Decision supported:** how to plan port/logistics capacity when headline TEU recovers but the mix has changed.
 
-**Finding.** Published Mawani throughput was 8.32M TEU in 2025 (+10.6% YoY) but below the 2023 peak; transshipment share fell from 38.3% to 23.2% while gateway cargo grew 22.7% (2023–2025).
+**Evidence (published only):** 2025 total 8,317,235 TEU (+10.6% YoY, below 2023's 8,443,746); gateway TEU +22.7% 2023→2025; transshipment −40.5% over the same period, share 38.3%→23.2%; 2025 monthly peak/trough 1.45× (Dec 800,089 vs Feb 552,484). 86 sourced rows, 12 primary / 74 secondary-press-only.
 
-**Data basis.** Mixed: published Mawani aggregates + simulated port layer. Simulated layers are labelled simulated and are never presented as a real company's data; published aggregates are sourced per row in `data/`.
+**Recommendation:** (1) Base fixed capacity on gateway volumes, treat transshipment as variable upside/downside in scenarios — do not capitalise a return to a 38% share without carrier commitments. (2) Staff/equip for the published monthly swing, not the annual average. (3) Track each new Mawani monthly release against the 19.8–27.2% transshipment-share band before revising plans.
 
-**Recommendation.** Plan capacity on durable gateway growth, not headline TEU, and stress-test transshipment recovery and further loss.
-
-**Sensitivity.** Annual totals, mix and shares are published figures; the monthly port split is a labelled simulated layer reconciled to those totals. The trend model failed across the structural break (MAPE 19.6%) — reported, not hidden.
-
-**Evidence.** [Live dashboard](https://gita2023.github.io/Data-Analysis-Projects/projects/09-saudi-ports-throughput-monitor/dashboard/) · [Full README](README.md) · [Arabic summary](README_AR.md) · [results.json](reports/results.json) · headline figure: `reports/figures/annual_teu_mix.svg`
-
-**Before acting on real operations:** replace simulated layers with the organisation's own data, refit, and re-check the sensitivity note above. Scenario riyal figures are arithmetic under stated assumptions, not guaranteed savings.
+**Risks & limits:** mostly press-transcribed figures; no audited per-port series exists in the sources, so berth-level decisions need operator data; two monthly splits and the 2024 total carry small printed inconsistencies (flagged, not fixed). No forecast headline is offered.
