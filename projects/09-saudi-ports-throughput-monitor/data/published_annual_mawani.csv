@@ -1,5 +1,0 @@
-year,total_teu,imports_teu,exports_teu,transshipment_teu,cargo_tonnes,vessel_calls,source,scope,retrieved,note
-2022,7534307,2324684,2238390,2971233,316570515,11320,Mawani 2023 annual release via Hellenic Shipping News / Maritime Gateway,Mawani-supervised ports,2026-12-20,"Kingdom-wide total incl. non-Mawani ports was 10,439,620 TEU (same release)"
-2023,8443746,2619534,2586722,3237490,300542872,12130,Mawani 2023 annual release via Hellenic Shipping News / Maritime Gateway,Mawani-supervised ports,2026-12-20,"Kingdom-wide total incl. non-Mawani ports was 11,380,302 TEU (same release)"
-2024,7521306,2981063,2816059,1724184,320784757,11592,Mawani 2024 annual release via SPA / Argaam (15 Jan 2025),Mawani-supervised ports,2026-12-20,Cargo tonnage scope as reported; compare 2025 tonnage with care (see README)
-2025,8317235,3243884,3146003,1927348,242068641,9508,Mawani 2025 annual release via Argaam / Container News (17 Jan 2026),Mawani-supervised ports,2026-12-20,"Tonnage as reported in 2025 release; scope differs from 2024 release figure — flagged, not reconciled"
