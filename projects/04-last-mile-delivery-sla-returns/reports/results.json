@@ -1,5 +1,5 @@
 {
-  "title": "Saudi Delivery & Parcel Logistics Aggregates — Volume, Geography and Payment Context",
+  "title": "Saudi Last-Mile Delivery — Huge Volume, Three-Region Concentration, COD Risk",
   "title_ar": "مجمعات التوصيل والطرود اللوجستية في السعودية — الحجم والجغرافيا وسياق الدفع",
   "data": "fully real published aggregates, no simulated layer",
   "rows": 23,
@@ -15,6 +15,245 @@
     "From January 2026 parcel companies must not accept/transport postal shipments without the national address (Transport General Authority).",
     "Electronic payments 85% of individual retail transactions in 2025 vs 79% in 2024 (SAMA) — prepaid is mainstream, but this does not measure COD share in delivery."
   ],
+  "problem": "A Saudi e-commerce or delivery operator must decide where to place capacity, how to condition cash-on-delivery, and what service promise is credible — in a market doing 409m+ delivery orders a year, growing 42.1%, with 82.1% of orders in three regions and a national-address requirement now in force. What do the public aggregates prove, and what must be measured internally before changing COD policy?",
+  "decision": "Keep COD risk-conditioned (complete national address, order confirmation, category/region limits measured internally) and manage cost per successful delivery — public aggregates prove scale and concentration, not a firm's refusal rate.",
+  "recommendations": [
+    [
+      "Design capacity by region, not by national average.",
+      "With 82.1% of orders in three regions (HHI in the statistics table), hub, fleet and cut-off design should start in Riyadh/Makkah/Eastern and treat the rest as a different service problem."
+    ],
+    [
+      "Condition COD, do not ban or blanket-allow it.",
+      "Require complete national address (now a regulatory gate for parcels) and order confirmation; set category/region COD limits from your own refusal data — public data cannot set them for you."
+    ],
+    [
+      "Manage cost per successful delivery.",
+      "At 42.1% volume growth, failed attempts scale with orders; track first-attempt success and return-to-origin by region before promising tighter SLAs."
+    ]
+  ],
+  "method_stages": [
+    {
+      "stage": "Problem",
+      "what_was_done": "Framed as capacity-placement and COD-policy decisions under extreme regional concentration and 42.1% volume growth."
+    },
+    {
+      "stage": "Data",
+      "what_was_done": "23 published aggregates: GASTAT warehousing/logistics statistics, regional delivery shares, national-address rule, SAMA electronic-payment context."
+    },
+    {
+      "stage": "Cleaning / validation",
+      "what_was_done": "Flag/source validation per row; delivery orders (35 min) and parcels (2 days) kept as separate activities; 'more than X' counts at stated floors, so derived growth is labelled floor-based."
+    },
+    {
+      "stage": "EDA",
+      "what_was_done": "Volume growth, regional concentration, licence distribution by port type, logistics-centre scale, payment context."
+    },
+    {
+      "stage": "Statistics",
+      "what_was_done": "Descriptive statistics on regional shares, customs licences and published growth rates; concentration (HHI); chi-square goodness-of-fit on customs-licence counts with Cohen's w; bootstrap CIs; growth decomposition with implied 2024 bases."
+    },
+    {
+      "stage": "Modelling / evaluation",
+      "what_was_done": "Trend/correlation models are explicitly not estimable: every paired series has n=2 (2024–2025), where OLS has zero degrees of freedom and correlation is spuriously ±1. Reporting that guard is the evaluation."
+    },
+    {
+      "stage": "Dashboard",
+      "what_was_done": "Hero concentration figure, KPI cards, regional/payment charts, growth-rate comparison chart, method stages, statistics table, recommendations; sources and limitations last."
+    },
+    {
+      "stage": "Recommendation",
+      "what_was_done": "Region-first capacity design, risk-conditioned COD with national-address gating, and cost-per-successful-delivery management."
+    }
+  ],
+  "statistics": {
+    "descriptive": [
+      {
+        "series": "Delivery-order share, top-3 regions",
+        "unit": "percent",
+        "n": 3,
+        "mean": 27.3667,
+        "median": 22.1,
+        "sd": 14.8194,
+        "iqr": 14.1,
+        "q1": 19.0,
+        "q3": 33.1,
+        "cv": 0.5415,
+        "min": 15.9,
+        "max": 44.1,
+        "range": 28.2
+      },
+      {
+        "series": "Valid customs clearance licences by port type",
+        "unit": "licences",
+        "n": 3,
+        "mean": 915.6667,
+        "median": 843.0,
+        "sd": 413.8132,
+        "iqr": 409.0,
+        "q1": 693.0,
+        "q3": 1102.0,
+        "cv": 0.4519,
+        "min": 543.0,
+        "max": 1361.0,
+        "range": 818.0
+      },
+      {
+        "series": "Published growth rates (heterogeneous metrics, descriptive only)",
+        "unit": "percent yoy",
+        "n": 5,
+        "mean": 20.9502,
+        "median": 15.873,
+        "sd": 14.4935,
+        "iqr": 12.8778,
+        "q1": 14.9,
+        "q3": 27.7778,
+        "cv": 0.6918,
+        "min": 4.1,
+        "max": 42.1,
+        "range": 38.0
+      }
+    ],
+    "concentration_hhi": {
+      "hhi": 3006.44,
+      "top3_share_pct": 82.1,
+      "shares_pct": {
+        "riyadh": 44.1,
+        "makkah": 22.1,
+        "eastern_region": 15.9,
+        "rest_of_kingdom": 17.9
+      }
+    },
+    "group_comparison_chi_square_customs_licences": {
+      "categories": [
+        "seaports",
+        "airports",
+        "land_ports"
+      ],
+      "observed": [
+        1361.0,
+        843.0,
+        543.0
+      ],
+      "expected_equal": 915.6667,
+      "n_total": 2747.0,
+      "chi2": 374.0255,
+      "df": 2,
+      "p": 6.045030039234135e-82,
+      "cohen_w": 0.369
+    },
+    "bootstrap_mean_regional_share": {
+      "statistic": "mean",
+      "n": 3,
+      "estimate": 27.3667,
+      "ci_95": [
+        15.9,
+        44.1
+      ],
+      "reps": 10000,
+      "seed": 20261222,
+      "method": "percentile bootstrap, resampling published aggregates"
+    },
+    "bootstrap_mean_growth_rate": {
+      "statistic": "mean",
+      "n": 5,
+      "estimate": 20.9502,
+      "ci_95": [
+        10.7746,
+        33.5067
+      ],
+      "reps": 10000,
+      "seed": 20261222,
+      "method": "percentile bootstrap, resampling published aggregates"
+    },
+    "growth_decomposition": {
+      "implied_2024_delivery_orders_million_floor_based": 287.8255,
+      "implied_delivery_order_increment_million": 121.1745,
+      "parcels_increment_million_floor_based": 50.0,
+      "implied_2024_licensed_companies": 46.9974,
+      "regional_implied_orders_million_floor_based": {
+        "riyadh": 180.369,
+        "makkah": 90.389,
+        "eastern_region": 65.031
+      },
+      "rest_of_kingdom_share_pct": 17.9,
+      "hhi_including_rest_of_kingdom": 3006.44,
+      "logistics_area_per_centre_million_sqm": 1.4458,
+      "customs_licence_shares_pct": {
+        "seaports": 49.545,
+        "airports": 30.688,
+        "land_ports": 19.767
+      },
+      "published_growth_rates_pct": {
+        "delivery_orders": 42.1,
+        "parcels_floor_based": 27.7778,
+        "licensed_parcel_companies": 14.9,
+        "electronic_transactions": 15.873,
+        "transport_storage_communication_gdp": 4.1
+      }
+    },
+    "not_estimable": [
+      {
+        "analysis": "OLS trend, Pearson/Spearman correlation, Mann-Kendall",
+        "reason": "All paired published series have n=2 (2024, 2025); slope inference df=0 and correlation is identically +/-1."
+      }
+    ],
+    "tests": [
+      {
+        "test": "Concentration: HHI of regional delivery shares (incl. rest of Kingdom)",
+        "statistic_label": "HHI",
+        "statistic": 3006.44,
+        "p_value": null,
+        "effect_size_label": "top-3 share %",
+        "effect_size": 82.1,
+        "n": "3 regions + rest",
+        "interpretation": "HHI above 2,500 is 'highly concentrated' in antitrust convention — here it simply means capacity, fleet and COD policy must be designed for three regions first."
+      },
+      {
+        "test": "Chi-square goodness-of-fit: customs licences vs equal by port type",
+        "statistic_label": "chi2",
+        "statistic": 374.0255,
+        "p_value": 6.045030039234135e-82,
+        "effect_size_label": "Cohen w",
+        "effect_size": 0.369,
+        "n": 2747,
+        "interpretation": "Clearance capacity is seaport-heavy (1,361 of 2,747 licences) — import-entry geography is uneven, which matters for where parcel supply enters the network."
+      },
+      {
+        "test": "Bootstrap 95% CI, mean top-3 regional share",
+        "statistic_label": "mean %",
+        "statistic": 27.3667,
+        "p_value": null,
+        "effect_size_label": "95% CI",
+        "effect_size": "15.9 to 44.1",
+        "n": 3,
+        "interpretation": "At n=3 the interval is illustrative only; the decision-grade fact is the 82.1% top-3 share itself, not the mean region."
+      },
+      {
+        "test": "Bootstrap 95% CI, mean published growth rate",
+        "statistic_label": "mean %",
+        "statistic": 20.9502,
+        "p_value": null,
+        "effect_size_label": "95% CI",
+        "effect_size": "10.7746 to 33.5067",
+        "n": 5,
+        "interpretation": "Growth is broad-based across volume, companies, payments and sector GDP — but delivery orders (+42.1%) are the outlier that strains capacity."
+      },
+      {
+        "test": "OLS trend / Pearson-Spearman correlation / Mann-Kendall",
+        "statistic_label": "not estimable",
+        "statistic": null,
+        "p_value": null,
+        "effect_size_label": "n per paired series",
+        "effect_size": 2,
+        "n": 2,
+        "interpretation": "Every paired series is 2024–2025 only: OLS would have zero degrees of freedom and correlation would be a spurious ±1. None is reported — that guard is part of the method."
+      }
+    ],
+    "notes": [
+      "Regional shares are press-reported; counts are 'more than X' floors, so implied 2024 bases and regional order counts are floor-based approximations, labelled as such.",
+      "Growth-rate descriptive mixes different metrics and is labelled heterogeneous; it is not a single market growth rate."
+    ]
+  },
   "series_changes_first_to_last": [
     {
       "metric": "electronic_payments_share_retail",
@@ -97,6 +336,6 @@
       "press_only": false
     }
   ],
-  "correlation_note": "No correlation is reported: the published series are too short / not paired at a common frequency to support one honestly.",
-  "forecast_note": "No single forecast headline is quoted; public aggregates here describe published periods only."
+  "correlation_note": "No correlation or trend model is reported: paired published series here have n=2, where correlation is always ±1 and OLS has no degrees of freedom — both would be fabrication.",
+  "forecast_note": "No single forecast headline is quoted; public aggregates here describe published periods only, and every statistic states its n."
 }

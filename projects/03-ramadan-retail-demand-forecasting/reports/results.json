@@ -1,5 +1,5 @@
 {
-  "title": "Ramadan Retail Demand in Saudi Arabia — SAMA Point-of-Sale Weeks by Phase and Category",
+  "title": "Ramadan Retail Demand in Saudi Arabia — Two Peaks, Two Different Baskets",
   "title_ar": "طلب التجزئة في رمضان بالسعودية — أسابيع نقاط بيع SAMA حسب المرحلة والفئة",
   "data": "fully real published aggregates, no simulated layer",
   "rows": 46,
@@ -15,6 +15,435 @@
     "Electronic payments were 85% of individual retail payment transactions in 2025 vs 79% in 2024 (SAMA, primary) — POS/card data therefore cover most, but not all, retail payment activity.",
     "Sector context: wholesale/retail/restaurants/hotels real growth 6.2% in 2025, 12.3% of GDP — a combined activity, not retail alone."
   ],
+  "problem": "A Saudi retailer planning Ramadan must decide when to build food availability, when to deepen clothing and jewellery, and when to stop buying. The published POS weeks show two peaks with opposite baskets and a cliff after Eid — how should stock, staffing and exit dates follow the phases instead of a single monthly average?",
+  "decision": "Plan Ramadan as phases with category-specific stock and exit dates — food availability before the month, clothing/jewellery depth for the last week, and a hard stop on late buying before Eid-week demand drops.",
+  "recommendations": [
+    [
+      "Buy by phase, not by month.",
+      "Food depth before Ramadan, clothing/jewellery depth into the last week, restaurants/cafes held through Eid — each category has a different peak week in the data."
+    ],
+    [
+      "Set a hard exit date before Eid.",
+      "Total POS fell 47.6% in Eid week and clothing fell from 3.16bn to 0.57bn; late seasonal buying converts straight to markdown."
+    ],
+    [
+      "Staff and replenish to the phase curve.",
+      "The linear trend explains almost nothing (see statistics); roster and replenishment should follow the two-peak phase pattern, validated on your own till data."
+    ]
+  ],
+  "method_stages": [
+    {
+      "stage": "Problem",
+      "what_was_done": "Framed as phase-based stock/staffing/exit decisions for Ramadan, against the default of a single monthly average."
+    },
+    {
+      "stage": "Data",
+      "what_was_done": "46 published aggregates: SAMA weekly POS spending by category around Ramadan 2025, press-reported week-on-week changes, electronic-payment share, sector GDP context."
+    },
+    {
+      "stage": "Cleaning / validation",
+      "what_was_done": "Flag/source validation per row; weekly levels aligned to six named phases (pre-Ramadan, days 2–8, 9–15, 16–22, 23–29, Eid week); press-only rounded figures kept separate from weekly levels."
+    },
+    {
+      "stage": "EDA",
+      "what_was_done": "Phase curve for the total, category curves and volatility (CV), last-week surge decomposition by category, Eid-week cliff."
+    },
+    {
+      "stage": "Statistics",
+      "what_was_done": "Descriptive statistics per category; OLS time trend with CI/p/R²; Spearman and Mann-Kendall trend tests; Pearson/Spearman clothing–jewellery correlation with Fisher CI; Kruskal-Wallis across categories; bootstrap CIs for mean weekly spend and clothing share."
+    },
+    {
+      "stage": "Modelling / evaluation",
+      "what_was_done": "Linear trend vs phase-mean model compared by R² — the evaluation that proves a straight line is the wrong planning model for Ramadan."
+    },
+    {
+      "stage": "Dashboard",
+      "what_was_done": "Hero cliff figure, KPI cards, weekly/category charts, clothing–jewellery scatter with OLS fit, method stages, statistics table, recommendations; sources and limitations last."
+    },
+    {
+      "stage": "Recommendation",
+      "what_was_done": "Phase-specific buying, a hard pre-Eid exit date, and staffing/replenishment matched to the two-peak curve."
+    }
+  ],
+  "statistics": {
+    "descriptive": [
+      {
+        "series": "All-sector POS by week",
+        "unit": "SAR bn/week",
+        "n": 6,
+        "mean": 14.9033,
+        "median": 14.05,
+        "sd": 3.4143,
+        "iqr": 3.575,
+        "q1": 13.23,
+        "q3": 16.805,
+        "cv": 0.2291,
+        "min": 10.54,
+        "max": 20.1,
+        "range": 9.56
+      },
+      {
+        "series": "POS food beverages by week",
+        "unit": "SAR bn/week",
+        "n": 6,
+        "mean": 2.24,
+        "median": 1.995,
+        "sd": 0.6169,
+        "iqr": 0.55,
+        "q1": 1.9,
+        "q3": 2.45,
+        "cv": 0.2754,
+        "min": 1.65,
+        "max": 3.33,
+        "range": 1.68
+      },
+      {
+        "series": "POS clothing footwear by week",
+        "unit": "SAR bn/week",
+        "n": 6,
+        "mean": 1.6017,
+        "median": 1.385,
+        "sd": 0.8756,
+        "iqr": 0.55,
+        "q1": 1.2375,
+        "q3": 1.7875,
+        "cv": 0.5467,
+        "min": 0.57,
+        "max": 3.16,
+        "range": 2.59
+      },
+      {
+        "series": "POS jewellery by week",
+        "unit": "SAR bn/week",
+        "n": 6,
+        "mean": 0.475,
+        "median": 0.375,
+        "sd": 0.2713,
+        "iqr": 0.1875,
+        "q1": 0.3225,
+        "q3": 0.51,
+        "cv": 0.5713,
+        "min": 0.25,
+        "max": 0.99,
+        "range": 0.74
+      },
+      {
+        "series": "POS restaurants cafes by week",
+        "unit": "SAR bn/week",
+        "n": 6,
+        "mean": 1.795,
+        "median": 1.8,
+        "sd": 0.422,
+        "iqr": 0.6975,
+        "q1": 1.4625,
+        "q3": 2.16,
+        "cv": 0.2351,
+        "min": 1.3,
+        "max": 2.24,
+        "range": 0.94
+      }
+    ],
+    "ols_total_trend": {
+      "x": "week index (pre-Ramadan=0)",
+      "y": "all-sector POS, SAR bn/week",
+      "n": 6,
+      "slope": -0.3811,
+      "intercept": 15.8562,
+      "slope_se": 0.8924,
+      "slope_95ci": [
+        -2.8588,
+        2.0965
+      ],
+      "slope_p": 0.6913,
+      "r_squared": 0.0436,
+      "adj_r_squared": -0.1955,
+      "residual_sd": 3.7331,
+      "mean_response_95ci_band": [
+        {
+          "x": 0,
+          "fit": 15.8562,
+          "ci_low": 8.3547,
+          "ci_high": 23.3577
+        },
+        {
+          "x": 1,
+          "fit": 15.475,
+          "ci_low": 9.8433,
+          "ci_high": 21.1068
+        },
+        {
+          "x": 2,
+          "fit": 15.0939,
+          "ci_low": 10.6849,
+          "ci_high": 19.5029
+        },
+        {
+          "x": 3,
+          "fit": 14.7128,
+          "ci_low": 10.3037,
+          "ci_high": 19.1218
+        },
+        {
+          "x": 4,
+          "fit": 14.3316,
+          "ci_low": 8.6998,
+          "ci_high": 19.9634
+        },
+        {
+          "x": 5,
+          "fit": 13.9505,
+          "ci_low": 6.449,
+          "ci_high": 21.452
+        }
+      ]
+    },
+    "spearman_time_trend_total": {
+      "x": "week index",
+      "y": "all-sector POS",
+      "n": 6,
+      "pearson_r": -0.2088,
+      "pearson_p": 0.6913,
+      "pearson_fisher_95ci": [
+        -0.8725,
+        0.7257
+      ],
+      "spearman_rho": -0.2,
+      "spearman_p": 0.7139,
+      "spearman_p_method": "exact permutation"
+    },
+    "mann_kendall_total": {
+      "n": 6,
+      "S": -1,
+      "tau": -0.0667,
+      "p": 1.0,
+      "p_method": "exact permutation"
+    },
+    "correlation_clothing_jewellery": {
+      "x": "clothing POS SAR bn",
+      "y": "jewellery POS SAR bn",
+      "n": 6,
+      "pearson_r": 0.9806,
+      "pearson_p": 0.0006,
+      "pearson_fisher_95ci": [
+        0.828,
+        0.998
+      ],
+      "spearman_rho": 1.0,
+      "spearman_p": 0.0028,
+      "spearman_p_method": "exact permutation"
+    },
+    "correlation_food_clothing": {
+      "x": "food POS SAR bn",
+      "y": "clothing POS SAR bn",
+      "n": 6,
+      "pearson_r": 0.2829,
+      "pearson_p": 0.587,
+      "pearson_fisher_95ci": [
+        -0.6862,
+        0.8901
+      ],
+      "spearman_rho": 0.3143,
+      "spearman_p": 0.5639,
+      "spearman_p_method": "exact permutation"
+    },
+    "ols_jewellery_on_clothing": {
+      "x": "clothing POS SAR bn",
+      "y": "jewellery POS SAR bn",
+      "n": 6,
+      "slope": 0.3039,
+      "intercept": -0.0117,
+      "slope_se": 0.0304,
+      "slope_95ci": [
+        0.2196,
+        0.3882
+      ],
+      "slope_p": 0.0006,
+      "r_squared": 0.9616,
+      "adj_r_squared": 0.952,
+      "residual_sd": 0.0594,
+      "mean_response_95ci_band": [
+        {
+          "x": 1.26,
+          "fit": 0.3712,
+          "ci_low": 0.2979,
+          "ci_high": 0.4445
+        },
+        {
+          "x": 1.23,
+          "fit": 0.3621,
+          "ci_low": 0.2877,
+          "ci_high": 0.4364
+        },
+        {
+          "x": 1.51,
+          "fit": 0.4471,
+          "ci_low": 0.3793,
+          "ci_high": 0.515
+        },
+        {
+          "x": 1.88,
+          "fit": 0.5596,
+          "ci_low": 0.4882,
+          "ci_high": 0.6309
+        },
+        {
+          "x": 3.16,
+          "fit": 0.9486,
+          "ci_low": 0.8009,
+          "ci_high": 1.0962
+        },
+        {
+          "x": 0.57,
+          "fit": 0.1615,
+          "ci_low": 0.0515,
+          "ci_high": 0.2715
+        }
+      ]
+    },
+    "group_comparison_kruskal_wallis": {
+      "groups": {
+        "food_beverages": 6,
+        "clothing_footwear": 6,
+        "jewellery": 6,
+        "restaurants_cafes": 6
+      },
+      "n_total": 24,
+      "H": 14.7667,
+      "df": 3,
+      "p": 0.002,
+      "epsilon_squared": 0.642
+    },
+    "bootstrap_mean_weekly_pos": {
+      "statistic": "mean",
+      "n": 6,
+      "estimate": 14.9033,
+      "ci_95": [
+        12.5633,
+        17.4333
+      ],
+      "reps": 10000,
+      "seed": 20261222,
+      "method": "percentile bootstrap, resampling published aggregates"
+    },
+    "bootstrap_clothing_share": {
+      "estimate": 0.1075,
+      "n_pairs": 6,
+      "ci_95": [
+        0.0771,
+        0.1358
+      ],
+      "reps": 10000,
+      "seed": 20261222,
+      "method": "paired percentile bootstrap over published weeks"
+    },
+    "growth_decomposition": {
+      "six_week_total_sar_bn": 89.42,
+      "last_week_share_of_six_weeks_pct": 22.4782,
+      "last_week_vs_days_2_8_pct": 53.4351,
+      "eid_week_vs_last_week_pct": -47.5622,
+      "pre_ramadan_vs_days_2_8_pct": 34.1985,
+      "phase_model_r_squared": 0.9833,
+      "linear_trend_r_squared": 0.0436,
+      "last_week_surge_decomposition_vs_days_2_8": {
+        "food_beverages": {
+          "delta_sar_bn": 0.52,
+          "share_of_last_week_surge_pct": 7.4286
+        },
+        "clothing_footwear": {
+          "delta_sar_bn": 1.93,
+          "share_of_last_week_surge_pct": 27.5714
+        },
+        "jewellery": {
+          "delta_sar_bn": 0.67,
+          "share_of_last_week_surge_pct": 9.5714
+        },
+        "restaurants_cafes": {
+          "delta_sar_bn": 0.88,
+          "share_of_last_week_surge_pct": 12.5714
+        },
+        "other_sectors_residual": {
+          "delta_sar_bn": 3.0,
+          "share_of_last_week_surge_pct": 42.8571
+        }
+      }
+    },
+    "tests": [
+      {
+        "test": "OLS linear trend, all-sector POS over 6 weeks",
+        "statistic_label": "slope SAR bn/wk",
+        "statistic": -0.3811,
+        "p_value": 0.6913,
+        "effect_size_label": "R-squared",
+        "effect_size": 0.0436,
+        "n": 6,
+        "interpretation": "A straight line explains almost nothing (slope 95% CI [-2.8588, 2.0965]) — Ramadan demand is a phase pattern, not a trend. Planning on a trend or monthly average is the error this analysis removes."
+      },
+      {
+        "test": "Phase-mean model vs linear trend (model evaluation)",
+        "statistic_label": "phase R-squared",
+        "statistic": 0.9833,
+        "p_value": null,
+        "effect_size_label": "linear R-squared",
+        "effect_size": 0.0436,
+        "n": 6,
+        "interpretation": "Four phase means (pre / early-mid / last week / Eid) explain the overwhelming share of weekly variance — buy and staff by phase."
+      },
+      {
+        "test": "Mann-Kendall / Spearman time trend, total POS",
+        "statistic_label": "tau",
+        "statistic": -0.0667,
+        "p_value": 1.0,
+        "effect_size_label": "Spearman rho",
+        "effect_size": -0.2,
+        "n": 6,
+        "interpretation": "No monotonic trend across the six weeks, confirming the two-peak shape rather than growth or decline."
+      },
+      {
+        "test": "Spearman/Pearson: clothing vs jewellery POS",
+        "statistic_label": "rho",
+        "statistic": 1.0,
+        "p_value": 0.0028,
+        "effect_size_label": "Pearson r",
+        "effect_size": 0.9806,
+        "n": 6,
+        "interpretation": "Perfect rank co-movement across phases (Fisher 95% CI for r: [0.828, 0.998]) — one late-Ramadan basket, planned together."
+      },
+      {
+        "test": "Kruskal-Wallis across 4 POS categories",
+        "statistic_label": "H",
+        "statistic": 14.7667,
+        "p_value": 0.002,
+        "effect_size_label": "epsilon-squared",
+        "effect_size": 0.642,
+        "n": "6 per category",
+        "interpretation": "Category spending levels differ strongly; combined with opposite peak timing, a single Ramadan uplift factor per store would misallocate stock."
+      },
+      {
+        "test": "Bootstrap 95% CI, mean weekly POS",
+        "statistic_label": "mean SAR bn",
+        "statistic": 14.9033,
+        "p_value": null,
+        "effect_size_label": "95% CI",
+        "effect_size": "12.5633 to 17.4333",
+        "n": 6,
+        "interpretation": "Even the mean week is uncertain at n=6 — another reason to plan by phase ranges, not a point average."
+      },
+      {
+        "test": "Bootstrap 95% CI, clothing share of POS",
+        "statistic_label": "share",
+        "statistic": 0.1075,
+        "p_value": null,
+        "effect_size_label": "95% CI",
+        "effect_size": "0.0771 to 0.1358",
+        "n": "6 paired weeks",
+        "interpretation": "Clothing share swings by phase; the paired bootstrap interval quantifies how unstable a fixed share assumption would be."
+      }
+    ],
+    "notes": [
+      "One Ramadan (2025), six published weeks; categories share the same weeks, so Kruskal-Wallis is a level comparison, not independent samples.",
+      "POS card aggregates, not store/SKU microdata; no single forecast is quoted."
+    ]
+  },
   "series_changes_first_to_last": [
     {
       "metric": "electronic_payments_share_retail",
@@ -187,6 +616,6 @@
       "press_only": false
     }
   ],
-  "correlation_note": "No correlation is reported: the published series are too short / not paired at a common frequency to support one honestly.",
-  "forecast_note": "No single forecast headline is quoted; public aggregates here describe published periods only."
+  "correlation_note": "Correlations use the 6 published POS weeks of Ramadan 2025; they describe that year's phase co-movement, not a causal or forecasting relationship.",
+  "forecast_note": "No single forecast headline is quoted; public aggregates here describe published periods only, and every statistic states its n."
 }

@@ -1,6 +1,8 @@
 # Data Analysis Projects — ORMITA Analytics Lab
 
-**Data analytics projects solving real business problems in Saudi Arabia — Python analysis, statistics, SQL and HTML dashboards, end to end.**
+**Saudi business problems, solved with data — problem first, full analysis stages, statistics that hold up, a decision at the end.**
+
+Live dashboards: https://gita2023.github.io/Data-Analysis-Projects/ — each opens with a striking headline finding, shows the method and statistical evidence, and puts sources and limitations last.
 
 By **Mohamed Sameer** — Data Analyst / Power BI Developer based in Saudi Arabia.
 

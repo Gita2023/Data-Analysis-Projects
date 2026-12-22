@@ -5,7 +5,21 @@ and `data/published*.csv`. Do not edit by hand: fix the source files and regener
 Per-row verification flags stay in the CSVs. Secondary reporting of official releases is
 flagged there; re-verify against the primary release before operational use.
 
-## 01 — Saudi Construction Activity & Cost Indices — Early-Warning Evidence from Public Aggregates
+## 01 — Saudi Construction Cost Early Warning — Where Delay and Overrun Risk Really Sits
+
+Fully real published data, no simulated layer. 36 rows in
+[`data/published_aggregates.csv`](data/published_aggregates.csv)
+(33 primary, 3 secondary,
+0 press-only). Every row carries one source URL, a
+primary/secondary flag and a press-only flag.
+
+- No public project-level planned-vs-actual schedule or cost data: no national delay rate or overrun rate is estimated here.
+- Licence definitions differ between the 2024 and 2025 ministry releases, so licence counts are not treated as one continuous series.
+- CCI measures input prices (51 items, 13 regions, base 2023), not project cost outcomes; component weights differ by project.
+- Delay-factor counts come from a published review of 16 studies (secondary), not an official census of projects.
+- Counts published as 'more than X' are stored at the stated floor (e.g. 574000) and labelled as such in the metric/segment names.
+
+Correlation is reported only for the 5 matched residential/non-residential CCI components, with the energy-outlier sensitivity stated; no time-series correlation is claimed (CCI general n=2). No single forecast headline is quoted; public aggregates here describe published periods only, and every statistic states its n.
 
 - [primary] GASTAT Construction Cost Index December 2025 — https://www.stats.gov.sa/documents/20117/2435267/CCI+Dec+2025-AR.pdf/a1732a0b-0256-3cc1-55d3-48224296497a?t=1769057879115
 - [primary] GASTAT GDP Q4 and full-year 2025 bulletin — https://stats.gov.sa/documents/20117/2435267/GDP_Q4_2024_AR.pdf_fixed_12322956/0991fabd-97e6-449d-7293-027068aeba80?version=1.0&t=1773037126161&download=true
@@ -23,7 +37,20 @@ flagged there; re-verify against the primary release before operational use.
 - Published review of Saudi construction-delay studies (2024), via OUCI record — https://ouci.dntb.gov.ua/en/works/42r0j884/ (retrieved 2026-12-22)  
   _in published_aggregates.csv_
 
-## 02 — Saudi Vehicle Fleet, Transport-Equipment Imports & Parts Regulation — Market Evidence for Pricing Decisions
+## 02 — Saudi Auto-Parts Pricing — Growing Fleet, Volatile Supply, Where Margin Leaks
+
+Fully real published data, no simulated layer. 27 rows in
+[`data/published_aggregates.csv`](data/published_aggregates.csv)
+(14 primary, 13 secondary,
+13 press-only). Every row carries one source URL, a
+primary/secondary flag and a press-only flag.
+
+- No public SKU price, quote, conversion or margin data: pricing rules here are a decision framework to calibrate on internal data, not measured market rates.
+- Import category is 'transportation equipment and parts' (HS section), broader than aftermarket spare parts; it must not be read as a parts price index.
+- Fleet totals published as 'more than 16.7 million' are stored at the stated floor; the 2022–2025 fleet series is secondary press reporting and rounded.
+- Regulation rows state the rule (e.g. 14 days for rare-demand parts), not measured compliance.
+
+Import share vs growth correlation uses 4 published periods of mixed frequency (Feb, Jun, Q2, full-year 2025) and is descriptive only; it is not a price elasticity. No single forecast headline is quoted; public aggregates here describe published periods only, and every statistic states its n.
 
 - [primary] GASTAT International Trade February 2025 — https://www.stats.gov.sa/documents/20117/2435267/ITR_FEB2025A.pdf_fixed_2982106/8e6109a5-3cc1-ec50-4279-1748f0b318d5?t=1745417485840
 - [primary] GASTAT International Trade June 2025 — https://www.stats.gov.sa/documents/20117/2435267/ITR+Jun+2025+AR.pdf/be3b4980-916d-f29f-9c28-5df94a7d41a5?t=1756018366498
@@ -50,7 +77,20 @@ flagged there; re-verify against the primary release before operational use.
 - Ministry of Commerce, maintenance, spare-parts provision and manufacturing-quality warranty rules — https://mc.gov.sa/regapis?siteURL=https://regulations.mc.gov.sa/&dt=01041448121716&lng=ar&op=Download&isInline=false&attId=028a3602-2963-43de-bda5-ac7b00a95e9a&display=true (retrieved 2026-12-22)  
   _in published_aggregates.csv_
 
-## 03 — Ramadan Retail Demand in Saudi Arabia — SAMA Point-of-Sale Weeks by Phase and Category
+## 03 — Ramadan Retail Demand in Saudi Arabia — Two Peaks, Two Different Baskets
+
+Fully real published data, no simulated layer. 46 rows in
+[`data/published_aggregates.csv`](data/published_aggregates.csv)
+(6 primary, 40 secondary,
+10 press-only). Every row carries one source URL, a
+primary/secondary flag and a press-only flag.
+
+- POS measures executed card transactions at terminals; cash, some online channels and informal sales are outside it, so levels understate total retail.
+- Weekly category levels are a secondary compilation of SAMA weekly releases (flagged secondary); week-on-week press figures are press-only rows and rounded (e.g. SAR 17.5bn vs 17.58bn).
+- One Ramadan (2025) only: phase pattern is descriptive for that year; salary timing, promotions and calendar shift can move it. No forecast headline is quoted.
+- Category definitions are SAMA POS sectors, not a retailer's departments or SKUs.
+
+Correlations use the 6 published POS weeks of Ramadan 2025; they describe that year's phase co-movement, not a causal or forecasting relationship. No single forecast headline is quoted; public aggregates here describe published periods only, and every statistic states its n.
 
 - [secondary, press-only] Arab News report of SAMA weekly point-of-sale data, week to 1 Mar 2025 (press report only) — https://www.arabnews.com/finance/saudi-consumer-spending-surges-35-to-46bn-ahead-of-ramadan-2592495
 - [secondary, press-only] Arrajol report of SAMA weekly point-of-sale data, 16-22 Mar 2025 (press report only) — https://www.arrajol.com/content/370812/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A5%D9%86%D9%81%D8%A7%D9%82-%D9%81%D9%8A-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D9%8A%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D8%B5%D8%B9%D9%88%D8%AF-%D9%84%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB-%D8%A8%D9%82%D9%8A%D9%85%D8%A9-144-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%B1%D9%8A%D8%A7%D9%84
@@ -68,7 +108,20 @@ flagged there; re-verify against the primary release before operational use.
 - GASTAT GDP Q4 and full-year 2025 bulletin — https://stats.gov.sa/documents/20117/2435267/GDP_Q4_2024_AR.pdf_fixed_12322956/0991fabd-97e6-449d-7293-027068aeba80?version=1.0&t=1773037126161&download=true (retrieved 2026-12-22)  
   _in published_aggregates.csv_
 
-## 04 — Saudi Delivery & Parcel Logistics Aggregates — Volume, Geography and Payment Context
+## 04 — Saudi Last-Mile Delivery — Huge Volume, Three-Region Concentration, COD Risk
+
+Fully real published data, no simulated layer. 23 rows in
+[`data/published_aggregates.csv`](data/published_aggregates.csv)
+(14 primary, 9 secondary,
+9 press-only). Every row carries one source URL, a
+primary/secondary flag and a press-only flag.
+
+- Delivery orders (largely on-demand/food-type fulfilment, average 35 minutes) and parcels/postal shipments (average 2 days) are different activities; they must not be added or treated as one e-commerce series.
+- No public unified COD refusal, failed-attempt, return-to-origin or SLA-breach rate: internal measurement is required before changing COD policy.
+- Regional shares are press-reported (secondary, press-only) from the GASTAT release; counts published as 'more than X' are stored at the stated floor.
+- Electronic-payment share is for individual retail payment transactions, not the payment mix of delivery orders.
+
+No correlation or trend model is reported: paired published series here have n=2, where correlation is always ±1 and OLS has no degrees of freedom — both would be fabrication. No single forecast headline is quoted; public aggregates here describe published periods only, and every statistic states its n.
 
 - [secondary, press-only] Al Watan report of GASTAT logistics statistics, regional delivery shares (press report only) — https://www.alwatan.com.sa/article/1190994
 - [primary] GASTAT GDP Q4 and full-year 2025 bulletin — https://stats.gov.sa/documents/20117/2435267/GDP_Q4_2024_AR.pdf_fixed_12322956/0991fabd-97e6-449d-7293-027068aeba80?version=1.0&t=1773037126161&download=true
@@ -91,9 +144,14 @@ flagged there; re-verify against the primary release before operational use.
 
 ## 05 — Saudi Real Estate Prices & Rents — Published Aggregates Monitor
 
-Every row carries its own `source_url`, `source_type` (primary/secondary) and
-`press_only` flag in the CSV. Press-only rows must be verified against the
-primary release before operational use.
+Fully real data: published Saudi public aggregates only; no simulated layer.
+42 sourced rows (29 primary, 13 secondary, 11 press-only), one source URL per row in [`data/published_aggregates.csv`](data/published_aggregates.csv), retrieved 2026-12-22. Press-only rows must be verified against the primary release before operational use.
+
+- REPI measures price change from registered transactions (base 2023), not price levels; it cannot value a specific unit.
+- CPI actual rentals measure rents paid by sampled households nationally, not new-contract rents in a city or district.
+- Q1-Q2 2026 REPI rows are press-reported (press_only=true) pending the primary bulletin; Q1 2025 commercial was revised in later bulletins — the own-quarter figure is kept and flagged in the source name.
+- Ejar contract counts are cumulative registrations, not active leases; shares need not sum to 100% due to rounding/other categories.
+- No causal claim is made about the Riyadh freeze and later index moves; timing alone does not prove effect.
 
 - [GASTAT CPI November 2026 as reported in press](https://www.arabnews.com/business/saudi-inflation-and-wpi-story-3016508)
 - [GASTAT REPI Q1 2026 as reported in press](https://economymiddleeast.com/news/saudi-real-estate-prices-rise-1-3-percent-in-q2-as-may-business-revenues-climb-11-4-percent/)
@@ -150,9 +208,14 @@ primary release before operational use.
 
 ## 06 — Saudi Private-Sector Workforce Composition & Saudization — Published Aggregates
 
-Every row carries its own `source_url`, `source_type` (primary/secondary) and
-`press_only` flag in the CSV. Press-only rows must be verified against the
-primary release before operational use.
+Fully real data: published Saudi public aggregates only; no simulated layer.
+41 sourced rows (5 primary, 36 secondary, 5 press-only), one source URL per row in [`data/published_aggregates.csv`](data/published_aggregates.csv), retrieved 2026-12-22. Press-only rows must be verified against the primary release before operational use.
+
+- Register-based counts cover GOSI-registered private-sector workers; they exclude military/security, unregistered self-employment and domestic workers per GASTAT notes.
+- Occupation rows use the all-employment universe (total 3,004,118 in Q3 2025), not private sector only — do not divide them by private-sector totals.
+- GLMM tabulations are secondary reproductions of GASTAT register statistics; verify against the primary GASTAT bulletin before operational use.
+- Profession growth figures (accounting, engineering) are press-reported ministerial statements with an approximate base year.
+- No turnover, early-exit or causal Saudization effect can be inferred from these aggregates.
 
 - [GASTAT Register-based Labour Market Statistics (GOSI records), tabulated by GLMM](https://gulfmigration.grc.net/saudi-arabia-population-employed-in-the-private-sector-by-nationality-saudi-non-saudi-and-sex-q1-2021-q1-2025/?print=print)
 - [GASTAT Register-based Labour Market Statistics (GOSI records), tabulated by GLMM](https://gulfmigration.grc.net/saudi-arabia-population-employed-in-the-private-sector-by-nationality-saudi-non-saudi-q2-2018-q2-2025/?print=print)
@@ -193,9 +256,14 @@ primary release before operational use.
 
 ## 07 — Saudi Food Loss & Waste and Restaurant Activity — Published Aggregates
 
-Every row carries its own `source_url`, `source_type` (primary/secondary) and
-`press_only` flag in the CSV. Press-only rows must be verified against the
-primary release before operational use.
+Fully real data: published Saudi public aggregates only; no simulated layer.
+25 sourced rows (0 primary, 25 secondary, 15 press-only), one source URL per row in [`data/published_aggregates.csv`](data/published_aggregates.csv), retrieved 2026-12-22. Press-only rows must be verified against the primary release before operational use.
+
+- Definitions differ: GASTAT combined loss+waste %, SAGO per-capita kg over targeted commodities, and UNEP household-only kg are not interchangeable and are never averaged here.
+- Several headline figures are press-reported (press_only=true); verify against the primary GASTAT/GFSA release before operational use.
+- POS shares cover card payments in the stated week only — not cash, not delivery-platform orders, and not a full year.
+- Cost figures (e.g. SAR 40.4bn) are study estimates with stated scope, not audited national accounts.
+- No causal claim links restaurant activity to waste levels from these aggregates.
 
 - [GASTAT Food Security Statistics 2025, via SPA release](https://www.spa.gov.sa/en/N2751913)
 - [GASTAT Structural Business Statistics 2025, via secondary summary](https://www.qoyod.com/en/reports/saudi-structural-business-statistics/)
@@ -240,9 +308,14 @@ primary release before operational use.
 
 ## 08 — Saudi Water Losses (NRW) & Supply — Published Aggregates Monitor
 
-Every row carries its own `source_url`, `source_type` (primary/secondary) and
-`press_only` flag in the CSV. Press-only rows must be verified against the
-primary release before operational use.
+Fully real data: published Saudi public aggregates only; no simulated layer.
+27 sourced rows (0 primary, 27 secondary, 0 press-only), one source URL per row in [`data/published_aggregates.csv`](data/published_aggregates.csv), retrieved 2026-12-22. Press-only rows must be verified against the primary release before operational use.
+
+- NRW figures come from secondary reports citing NWC/MEWA (no primary NWC table retrieved); definitions (NRW vs technical losses vs national losses) and reference dates differ and are kept as separate rows.
+- Targets (27% NWC, 15% programme/national) have different owners and years — they are not a single trajectory.
+- GASTAT Water Accounts shares depend on the denominator (distributed water vs natural-resource supply vs urban distribution); each row names its segment.
+- Tariff cost-recovery figures are estimates (ANB/KAPSARC via secondary summaries), not audited utility accounts.
+- No causal or DMA-level claim is made; hotspot analysis requires non-public utility data.
 
 - [ANB Capital Saudi Utilities Sector report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
 - [ANB Capital estimate in Saudi Utilities Sector report](https://anbcapital.com.sa/documents/182269/0/Saudi+Utilities+Sector+-+Initiation+of+Coverage+Report.pdf/ef6f37f2-1335-93aa-5ee9-fead713bc67d?t=1795013567210)
@@ -319,6 +392,15 @@ primary release before operational use.
 
 ## 09 — Saudi Ports Throughput Monitor: Gateway Strength, Transshipment Risk
 
+**Data:** fully real published data, no simulated layer. `data/published_aggregates.csv`: 86 rows (12 primary SPA, 74 secondary/press-only transcriptions of Mawani releases), annual 2022–2025 and published months 2024-02–2026-02. Every row carries one source URL plus `source_type` and `press_only` flags.
+
+- Mawani 2023 annual release via Hellenic Shipping News (secondary) — https://www.hellenicshippingnews.com/saudi-ports-authority-mawani-announced-a-12-07-increase-in-container-handling-across-the-ports-under-its-management-in-2023/
+- Mawani 2024 annual release via Saudi Press Agency (primary) — https://www.spa.gov.sa/en/N2243447
+- Mawani 2025 annual release via Container News (secondary) — https://container-news.com/mawani-reports-10-58-growth-in-container-throughput-in-2025/
+- Mawani Jan 2026 monthly release via Saudi Press Agency (primary) — https://www.spa.gov.sa/en/N2510877
+- Mawani monthly releases compiled by Riyadh Cargo data desk (secondary) — https://riyadhcargo.com/saudi-cargo-data
+
+**Limitations:** 74 of 86 rows are secondary/press-only transcriptions (flagged per row); re-verify against Mawani primary releases before operational use. No per-port throughput is published, so none is estimated. Two monthly splits as printed do not reconcile (Feb 2024 components exceed the total by 40,000 TEU; Oct 2025 exports leave a 128,515 TEU residual) — kept as published and flagged. The 2024 SPA-printed total (7,521,085) differs by 221 TEU from the component sum. Cargo-tonnage scope differs between releases; tonnage is tabulated, not trended. Association only: no causal claim about why transshipment fell, and no forecast headline.
 - Mawani 2023 annual release via Hellenic Shipping News — https://www.hellenicshippingnews.com/saudi-ports-authority-mawani-announced-a-12-07-increase-in-container-handling-across-the-ports-under-its-management-in-2023/ (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 - Mawani 2024 annual release via Saudi Press Agency (15 Jan 2025); component sum 7,521,306 vs SPA-printed total 7,521,085 flagged — https://www.spa.gov.sa/en/N2243447 (retrieved 2026-12-20)  
@@ -348,8 +430,17 @@ primary release before operational use.
 - Mawani monthly release as compiled by Riyadh Cargo data desk (Mawani Feb 2026 release via Borsat Al Khaleej) — https://riyadhcargo.com/saudi-cargo-data (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 
-## 10 — Hajj & Umrah Peak Capacity: Published Counts vs the 2030 Target
+## 10 — Hajj & Umrah Peak Capacity: Two Peaks, Two Different Capacity Problems
 
+**Data:** fully real published data, no simulated layer. `data/published_aggregates.csv`: 13 rows (6 primary GASTAT/SPA, 7 secondary/press-only), each with one source URL plus `source_type` and `press_only` flags.
+
+- GASTAT Hajj Statistics Publication 2025 (primary) — https://www.stats.gov.sa/documents/d/guest/hajj-report-1446h-en
+- Saudi Press Agency, Haramain capacity (primary) — https://www.spa.gov.sa/en/N2584378
+- GASTAT Hajj totals via secondary summary (secondary, press-only) — https://en.annahar.com/en/313049/hajj-from-a-thousand-to-18-million-how-did-saudi-arabia-regain-the-largest-human-gathering
+- Pilgrim Experience Program / GASTAT Umrah figures via Qoyod report (secondary, press-only) — https://www.qoyod.com/wp-content/uploads/2026/06/serving-pilgrims-vision-2030-qoyod-en.pdf
+- GASTAT 2026 Hajj total via secondary reporting (secondary, press-only) — https://wadanago.com/blog/hajj-2026-1447-in-numbers-pilgrim-statistics
+
+**Limitations:** only 13 published aggregate rows; Hajj 2023/2024, Umrah and 2026 Hajj rows are secondary/press-only transcriptions (flagged per row). No peak-hour, queue or waiting-time estimate is possible from published aggregates. Derived figures (domestic residual, required CAGR/path, seats per pilgrim) are arithmetic on published values, labelled derived. The 30M figure is a policy target, not a forecast; no single forecast headline is quoted and no causal claim is made.
 - GASTAT Hajj statistics (via secondary summary) — https://en.annahar.com/en/313049/hajj-from-a-thousand-to-18-million-how-did-saudi-arabia-regain-the-largest-human-gathering (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 - Pilgrim Experience Program figures via Qoyod report (secondary) — https://www.qoyod.com/wp-content/uploads/2026/06/serving-pilgrims-vision-2030-qoyod-en.pdf (retrieved 2026-12-20)  
@@ -365,8 +456,18 @@ primary release before operational use.
 - Vision 2030 / Pilgrim Experience Program target — https://www.qoyod.com/wp-content/uploads/2026/06/serving-pilgrims-vision-2030-qoyod-en.pdf (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 
-## 11 — Solar Cleaning Risk: Real Weather, Published Soiling Evidence
+## 11 — Solar Cleaning Risk: Great Sun, Almost No Rain to Help
 
+**Data:** fully real data, no simulated layer. (1) `data/nasa_power_daily_real.csv`: 4,384 real daily rows (Sakaka, Riyadh, NEOM area, Jeddah × 1,096 days), NASA POWER API URL, `source_type=primary` and `press_only=false` on every row. (2) `data/published_aggregates.csv`: 28 rows (13 primary peer-reviewed soiling studies, 15 secondary/press-only GASTAT/IRENA capacity transcriptions), one source URL per row.
+
+- NASA POWER Daily API (primary, per-site URL on every daily row) — https://power.larc.nasa.gov/docs/services/api/
+- Sakaka soiling/cleaning study, IOP (primary) — https://iopscience.iop.org/article/10.1088/2631-8695/ae7d96
+- Al Garni (2022), Energies 15, 8033 (primary) — https://doi.org/10.3390/en15218033
+- Stenchikov et al. (2023), KAUST (primary) — https://repository.kaust.edu.sa/server/api/core/bitstreams/a3cf48c1-a662-458a-a7a1-1d03d28bd111/content
+- GASTAT Renewable Energy Statistics via Qoyod (secondary, press-only) — https://www.qoyod.com/wp-content/uploads/2026/09/qoyod-saudi-renewable-energy-en.pdf
+- IRENA Renewable Energy Statistics 2026 via progrss (secondary, press-only) — https://progrss.com/p/437-saudi-overtook-uae-gulf-solar?t=new-routes
+
+**Limitations:** NASA POWER is gridded satellite/reanalysis at point coordinates, not ground pyranometer or plant SCADA data. Dry-spell, wind and heat counts are weather-risk proxies from real daily data — dust deposition and soiling are not measured here, and no causal wind→soiling claim is made. Daily weather is seasonal/autocorrelated, so correlation and trend inference is descriptive. Soiling figures are from published studies at specific sites/periods and must not be used as site soiling rates. Capacity rows are secondary transcriptions; IRENA 2025 may be provisional. A real cleaning schedule needs measured soiling ratio, cleaning cost, water limits and tariff — none published here, so none invented.
 - Stenchikov et al. (2023) KAUST dust soiling/dimming study, Arabian Peninsula (peer-reviewed) — https://repository.kaust.edu.sa/server/api/core/bitstreams/a3cf48c1-a662-458a-a7a1-1d03d28bd111/content (retrieved 2026-12-22)  
   _in published_aggregates.csv_
 - Sakaka 300 MW soiling/cleaning study, IOP (peer-reviewed) — https://iopscience.iop.org/article/10.1088/2631-8695/ae7d96 (retrieved 2026-12-22)  
@@ -378,8 +479,17 @@ primary release before operational use.
 - GASTAT Renewable Energy Statistics via Qoyod report (secondary) — https://www.qoyod.com/wp-content/uploads/2026/09/qoyod-saudi-renewable-energy-en.pdf (retrieved 2026-12-22)  
   _in published_aggregates.csv_
 
-## 12 — Hotel RevPAR & New Supply: Published Occupancy, ADR and Pipeline
+## 12 — Hotel RevPAR & New Supply: Fuller Hotels, Lower Rate
 
+**Data:** fully real published data, no simulated layer. `data/published_aggregates.csv`: 60 rows (24 primary GASTAT/DataSaudi/Knight Frank, 36 secondary/press-only JLL/Ministry/AJ&Co reporting), one source URL per row with `source_type` and `press_only` flags. Sources cover different universes and are never blended.
+
+- GASTAT Tourism Establishments Statistics Q4 2025 (primary) — https://stats.gov.sa/documents/20117/2435281/Tourism+Establishments+Statistics+Q4+of+2025+EN.pdf/08283ea6-b020-e20e-a0c8-e8b6c0539eaf?t=1775958820923
+- DataSaudi tourism sector page (primary) — https://datasaudi.sa/en/sector/tourism
+- Knight Frank The Saudi Report, hospitality (primary) — https://www.knightfrank.ae/newsroom/article/2026/2/the-saudi-report-part-2-hospitality
+- JLL / Ministry of Tourism figures via Hotelier Middle East (secondary, press-only) — https://dev.hoteliermiddleeast.com/saudi-arabia/what-2025-data-says-about-western-saudi-hotel-performance
+- AJ&Co analysis of Ministry of Tourism 2025 data (secondary, press-only) — https://ajcosa.com/project/the-hospitality-sector-in-the-saudi-market/
+
+**Limitations:** occupancy/ADR/RevPAR levels are not comparable across sources (GASTAT licensed establishments vs Knight Frank quality stock vs secondary licensed-facility sets); compare within a source only. 36 of 60 rows are secondary/press-only (flagged per row). Pipeline rooms are announced/planned supply, not openings; per-project timing is not published here. Derived RevPAR, log decomposition and pipeline ratios are arithmetic on published rounded inputs, labelled derived. No causal claim that new supply caused ADR/RevPAR moves, and no blended RevPAR forecast.
 - GASTAT Tourism Establishments Statistics Q4 2025 — https://stats.gov.sa/documents/20117/2435281/Tourism+Establishments+Statistics+Q4+of+2025+EN.pdf/08283ea6-b020-e20e-a0c8-e8b6c0539eaf?t=1775958820923 (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 - AJ&Co. analysis of Ministry of Tourism 2025 data — https://ajcosa.com/project/the-hospitality-sector-in-the-saudi-market/ (retrieved 2026-12-20)  
@@ -401,8 +511,24 @@ primary release before operational use.
 - Pipeline data via Hotelier Middle East — https://dev.hoteliermiddleeast.com/saudi-arabia/what-2025-data-says-about-western-saudi-hotel-performance (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 
-## 13 — Saudi Motor Insurance: Premiums, Claims and the Settlement Clock
+## 13 — Saudi Motor Insurance: Claims Outran Premiums, Combined Ratio Above Breakeven
 
+**Fully real data, no simulated layer.** Every row carries one source URL, a primary/secondary flag (`source_type`) and a press-only flag (`press_only`); derived figures are arithmetic on published values and labelled derived. Period: 2024-2025 annual, 2026-Q1 pulse, plus dated settlement rules.
+
+- Insurance Authority, The Saudi Insurance Market Report 2025 — https://www.ia.gov.sa/SectorReports/The%20Saudi%20Insurance%20Market%20Report%202025.pdf (primary, 30 rows)
+- Insurance Authority, Saudi Arabia Insurance Market Pulse Q1 2026 — https://www.ia.gov.sa/SectorReports/Quarterly%20Insurance%20Sector%20Report%20for%201st%20Quarter%202026.pdf (primary, 7 rows)
+- SAMA announcement on procedures for settlement of compulsory motor insurance claims for individuals — https://www.sama.gov.sa/en-us/mediacenter/news/pages/news01122016.aspx (primary, 2 rows)
+- Unified Compulsory Motor Insurance Policy Article 7 via legal summary — https://hindlaws.com/en/blog/saudi-insurance-claim-file-denial-notice-deadlines.html (secondary, 3 rows)
+- Atlas Magazine reporting Najm Insurance Services CEO statement — https://www.atlas-mag.net/en/articles/traffic-accidents-surge-saudi-roads-2025 (secondary, press-only, 3 rows)
+
+### Limitations
+
+- No claim-level or stage-level timing is published in the sources used, so settlement speed, bottlenecks and SLA performance cannot be measured here. Any such claim needs internal insurer data.
+- Annual aggregates (2024–2025) plus one quarter cannot identify causes: frequency, severity, mix, reserving and expense effects cannot be separated from these rows alone, and no causal claim is made.
+- Claims totals are chart values and several figures are rounded or approximate; derived growth and per-vehicle numbers inherit that rounding.
+- Secondary deadline rows and press-only Najm rows must be re-verified against primary texts before external or operational use.
+- Complaint intensity uses active-insured (annual) and policies (quarterly) denominators; the two are not interchangeable, and complaint volume also reflects awareness and access.
+- No forecast is quoted: two annual observations and one quarter cannot support a single-number outlook.
 - Insurance Authority The Saudi Insurance Market Report 2025 p.19 — https://www.ia.gov.sa/SectorReports/The%20Saudi%20Insurance%20Market%20Report%202025.pdf (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 - Insurance Authority The Saudi Insurance Market Report 2025 p.19-20 — https://www.ia.gov.sa/SectorReports/The%20Saudi%20Insurance%20Market%20Report%202025.pdf (retrieved 2026-12-20)  
@@ -426,8 +552,24 @@ primary release before operational use.
 - Atlas Magazine reporting Najm Insurance Services CEO statement — https://www.atlas-mag.net/en/articles/traffic-accidents-surge-saudi-roads-2025 (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 
-## 14 — Saudi Grid Peak, Transformer Fleet and Summer Heat
+## 14 — Saudi Grid Peak, Transformer Fleet and Summer Heat: Exposure Is Public, Unit Overload Is Not
 
+**Fully real data, no simulated layer.** Every row carries one source URL, a primary/secondary flag (`source_type`) and a press-only flag (`press_only`); derived figures are arithmetic on published values and labelled derived. Period: 2023-2024 primary aggregates, 2025 press-only, NASA POWER 2023-2025.
+
+- Saudi Electricity Company FY2024 earnings release, 6 Mar 2025 — https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx (primary, 16 rows)
+- GASTAT Electrical Energy Statistics 2024 — https://stats.gov.sa/documents/20117/2435281/Electrical+Energy+Statistics+2024+EN.pdf/fe9d3d6f-809b-cdb9-7559-3f2a21f4e415?t=1765087585713 (primary, 11 rows)
+- GASTAT Household Energy Statistics 2024 — https://stats.gov.sa/documents/20117/2435281/Household_Energy_Statistics_2024_EN.pdf_fixed_9761053/e75adba8-4b9c-ed71-7683-6468baf2744b?t=1764136506880 (primary, 1 row)
+- Saudi Energy FY2025 results via Saudi Press Agency reporting — https://saudiarabiatribune.com/saudi-energy-reports-highest-ever-operating-revenues-of-sar102-2-billion/ (secondary, press-only, 8 rows)
+- Arab News reporting Saudi Energy VP Smart Grid, Saudi Smart Grid Conference 15 Dec 2026 — https://www.arabnews.pk/saudi-arabia/saudi-energy-taps-smart-meter-data-to-forecast-grid-overloads-3010046 (secondary, press-only, 6 rows)
+- NASA POWER Daily API (MERRA2/SYN1DEG reanalysis), per-city API URLs on every row of `data/nasa_power_daily_real.csv` (3,288 rows)
+
+### Limitations
+
+- No public unit-level loading, feeder topology, nameplate-by-unit or failure data was found, so overload location, thermal ageing and failure risk cannot be estimated here. National peak divided by summed nameplate capacity is not a load factor and is not quoted as one.
+- All 2025 results and smart-meter figures are press-only secondary reporting; re-verify against primary Saudi Energy releases before operational or investment use.
+- NASA POWER is gridded reanalysis at three city points, not substation ambient measurement; coastal humidity, urban heat islands and microclimates are not resolved.
+- Two primary annual fleet points and three summers cannot support a trend or a single forecast headline; none is quoted.
+- Consumption shares are annual; they do not give the hourly or seasonal load shape that actually stresses transformers.
 - Saudi Electricity Company FY2024 earnings release 6 Mar 2025 — https://www.se.com.sa/-/media/sec/Investors/Earning-Reports/earnings-release-updated-fy-2024.ashx (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 - Saudi Energy FY2025 results via Saudi Press Agency reporting — https://saudiarabiatribune.com/saudi-energy-reports-highest-ever-operating-revenues-of-sar102-2-billion/ (retrieved 2026-12-20)  
@@ -439,8 +581,23 @@ primary release before operational use.
 - GASTAT Household Energy Statistics 2024 — https://stats.gov.sa/documents/20117/2435281/Household_Energy_Statistics_2024_EN.pdf_fixed_9761053/e75adba8-4b9c-ed71-7683-6468baf2744b?t=1764136506880 (retrieved 2026-12-20)  
   _in published_aggregates.csv_
 
-## 15 — Saudi Labour Market Monitor
+## 15 — Saudi Labour Market Monitor: Unemployment Down, Participation Down Too
 
+**Fully real data, no simulated layer.** Every row carries one source URL, a primary/secondary flag (`source_type`) and a press-only flag (`press_only`); derived figures are arithmetic on published values and labelled derived. Period: 2024Q2 to 2026Q2.
+
+- GASTAT Labor Market Statistics Q2 2025, Table 1 — https://www.stats.gov.sa/documents/20117/2435273/LMS+Q2_2025_EN.pdf/c596f7f3-bfce-007a-b0ed-83792da1654f (primary)
+- GASTAT Labor Market Statistics Q3 2025, Table 1 — https://stats.gov.sa/documents/d/guest/lms-q3_2025-en-pdf (primary)
+- GASTAT Labor Market Statistics Q4 2025, Table 1 — https://www.stats.gov.sa/documents/20117/2435273/LMS_Q4_2025_PR_EN_Press_Release.pdf_fixed_13014555/0864f377-d570-e8bd-a899-114b41ae572e?version=1.0&t=1774932615506&download=true (primary)
+- GASTAT Labor Market Statistics Q1 2026, Table 1 — https://stats.gov.sa/documents/20117/2435273/Labor+Market+Statistics-+Q1+2026-EN+1.pdf/30ff8f67-d121-d9f8-4740-c68d394c38f9?t=1782815866165 (primary)
+- GASTAT Labor Market Statistics Q2 2026, Table 1, via secondary reproduction of the bulletin — https://ent.news/2026/09/1325.pdf (secondary; primary PDF not retrievable from stats.gov.sa at retrieval)
+
+### Limitations
+
+- Nine quarters is short: trend p-values and seasonal means are fragile, and no causal claim is made about why participation fell.
+- Rates are published to one decimal; changes of 0.1 pp are within rounding plus survey error. GASTAT does not publish standard errors in the bulletin table used here.
+- 2026Q2 rows are secondary-flagged (primary PDF not retrievable at retrieval). Re-verify against the primary bulletin before operational use.
+- Labour Force Survey estimates (household survey, ILO definitions, age 15+, ~96,000 dwellings/quarter) are not register-based employment counts; GASTAT warns the two do not match in level.
+- No wage, hours, region or sector breakdown — Table 1 only, by design, so every row stays traceable to one published table.
 - GASTAT Labor Market Statistics Q2 2025, Table 1 — https://www.stats.gov.sa/documents/20117/2435273/LMS+Q2_2025_EN.pdf/c596f7f3-bfce-007a-b0ed-83792da1654f (retrieved 2026-12-20)  
   _in published_labour_market.csv_
 - GASTAT Labor Market Statistics Q3 2025, Table 1 — https://stats.gov.sa/documents/d/guest/lms-q3_2025-en-pdf (retrieved 2026-12-20)  
@@ -452,10 +609,20 @@ primary release before operational use.
 - GASTAT Labor Market Statistics Q2 2026, Table 1, via secondary reproduction of the bulletin (primary PDF not retrievable from stats.gov.sa at retrieval) — https://ent.news/2026/09/1325.pdf (retrieved 2026-12-20)  
   _in published_labour_market.csv_
 
-## 16 — Saudi Retail Trade Monitor
+## 16 — Saudi Retail Trade Monitor: Growth Cooling, E-Commerce Still Ahead — Barely
+
+**Fully real data, no simulated layer.** Every row carries one source URL, a primary/secondary flag (`source_type`) and a press-only flag (`press_only`); derived figures are arithmetic on published values and labelled derived. Period: 2025Q3 to 2026Q3.
 
 - GASTAT Wholesale and Retail Trade Statistics bulletins Q3 2025, Q4 2025, Q1 2026, Q3 2026 (primary PDFs, stats.gov.sa) and Q2 2026 (secondary reproduction, ent.news) — per-row URLs in `data/published_retail_trade.csv`.
 - GASTAT Methodology and Quality Report for Wholesale and Retail Trade Statistics (Short-Term Business Statistics Survey; index = quarter value / base-year average).
+
+### Limitations
+
+- Five quarters is short: this bulletin series starts at 2025Q3, so trend p-values are fragile and no causal claim is made about why growth cooled.
+- Values are preliminary as first published and get revised; 2026Q2 general growth was later reported at 4.0% on the revised series vs 3.2% originally.
+- 2026Q2 rows are secondary-flagged; re-verify against the primary GASTAT bulletin before operational use.
+- Indices are 2023 = 100 (quarter value over base-year average); growth rates are nominal as published, no price adjustment.
+- No levels, market shares, regions or store formats — bulletin growth rates only, by design.
 - GASTAT Wholesale and Retail Trade Statistics Q3 2025 — https://www.stats.gov.sa/documents/20117/2435267/Wholesale+and+Retail+Trade+Statistics-Q3-+2025+EN.pdf/b93b2a7a-482c-0c7d-28a3-1f047904cd77 (retrieved 2026-12-20)  
   _in published_retail_trade.csv_
 - GASTAT Wholesale and Retail Trade Statistics Q4 2025 — https://stats.gov.sa/documents/20117/2435267/WR_T._Q4_2025_EN.pdf_fixed_11995404/f8a629ee-c924-79c9-2b73-dce554ab4bb1?t=1772106316761 (retrieved 2026-12-20)  

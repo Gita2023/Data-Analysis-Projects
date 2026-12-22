@@ -1,5 +1,5 @@
 {
-  "title": "Saudi Construction Activity & Cost Indices — Early-Warning Evidence from Public Aggregates",
+  "title": "Saudi Construction Cost Early Warning — Where Delay and Overrun Risk Really Sits",
   "title_ar": "نشاط وتكاليف البناء في السعودية — أدلة إنذار مبكر من المجمعات العامة",
   "data": "fully real published aggregates, no simulated layer",
   "rows": 36,
@@ -15,6 +15,315 @@
     "Licensing volume is large: more than 574,000 municipal licences in 2025 including 78,000 building permits and about 199,000 excavation licences; average municipal licence issuance about 24 hours.",
     "Published review evidence: 16 studies, 140 delay factors, 7 rated unacceptable-risk — centred on material delivery, approvals/decisions, subcontractors, price escalation and equipment/material shortages (secondary evidence, not an official rate)."
   ],
+  "problem": "A contractor pricing a Saudi project today faces a calm headline cost index (+1.1%) but violent component moves underneath it (energy +9.9%, basic materials +0.2%). Which inputs deserve early-warning triggers and contingency, and which are noise — before delay and overrun are locked into the programme?",
+  "decision": "Track input-cost exposure by component (energy, labour, equipment) and approval/procurement lead times as early-warning triggers; do not budget contingency from the 1.1% headline index alone.",
+  "recommendations": [
+    [
+      "Price contingency by component, not by headline.",
+      "Weight contingency by your bill of quantities: energy-exposed and labour-exposed packages carry the Dec 2025 pressure (+9.9% / +1.7%); basic-materials packages do not (+0.2%)."
+    ],
+    [
+      "Set trigger thresholds.",
+      "Re-price or lock supply when a tracked component moves beyond the spread seen here (component IQR and range are in the statistics table); review monthly with each CCI release."
+    ],
+    [
+      "Attack the unacceptable-risk delay factors first.",
+      "Material delivery, approvals/decisions and subcontractor capacity are the published high-risk factors — put lead-time buffers and decision deadlines there, not evenly across the programme."
+    ]
+  ],
+  "method_stages": [
+    {
+      "stage": "Problem",
+      "what_was_done": "Framed as a pricing/contingency decision: which cost components need early-warning triggers, given a calm headline index."
+    },
+    {
+      "stage": "Data",
+      "what_was_done": "36 published aggregates: GASTAT GDP and Construction Cost Index, municipal licence counts, and a published delay-factor review."
+    },
+    {
+      "stage": "Cleaning / validation",
+      "what_was_done": "Schema, source-URL and primary/secondary/press-only flag validation on every row; 'more than X' counts kept at their stated floor and labelled; 2024 vs 2025 licence definitions kept apart."
+    },
+    {
+      "stage": "EDA",
+      "what_was_done": "Component spread vs headline, residential vs non-residential comparison, licence composition, first-to-last changes for repeated series."
+    },
+    {
+      "stage": "Statistics",
+      "what_was_done": "Descriptive statistics on the 12 CCI components; Mann-Whitney residential vs non-residential; Pearson/Spearman on 5 matched components with Fisher CI; bootstrap CI for the mean component change; Wilson CI for the unacceptable-risk delay-factor share."
+    },
+    {
+      "stage": "Modelling / evaluation",
+      "what_was_done": "OLS of non-residential on residential component change with slope CI, p and R² — plus a sensitivity check excluding the energy outlier, which is what makes the model honest. Time-trend OLS is not estimable (CCI general n=2) and is reported as such."
+    },
+    {
+      "stage": "Dashboard",
+      "what_was_done": "Hero insight, KPI cards, component/licence charts, a matched-component scatter with OLS fit, method stages, statistics table, recommendations; sources and limitations last."
+    },
+    {
+      "stage": "Recommendation",
+      "what_was_done": "Component-weighted contingency, monthly CCI trigger review, and buffers concentrated on the published unacceptable-risk delay factors."
+    }
+  ],
+  "statistics": {
+    "descriptive": [
+      {
+        "series": "CCI component change, all components Dec 2025",
+        "unit": "percent yoy",
+        "n": 12,
+        "mean": 2.7167,
+        "median": 1.4,
+        "sd": 3.4184,
+        "iqr": 0.825,
+        "q1": 1.125,
+        "q3": 1.95,
+        "cv": 1.2583,
+        "min": 0.2,
+        "max": 9.9,
+        "range": 9.7
+      },
+      {
+        "series": "CCI component change, residential",
+        "unit": "percent yoy",
+        "n": 6,
+        "mean": 2.5333,
+        "median": 1.25,
+        "sd": 3.6434,
+        "iqr": 0.625,
+        "q1": 0.975,
+        "q3": 1.6,
+        "cv": 1.4382,
+        "min": 0.2,
+        "max": 9.9,
+        "range": 9.7
+      },
+      {
+        "series": "CCI component change, non-residential",
+        "unit": "percent yoy",
+        "n": 6,
+        "mean": 2.9,
+        "median": 1.6,
+        "sd": 3.5145,
+        "iqr": 1.1,
+        "q1": 1.35,
+        "q3": 2.45,
+        "cv": 1.2119,
+        "min": 0.3,
+        "max": 9.9,
+        "range": 9.6
+      }
+    ],
+    "ols_matched_components": {
+      "x": "residential component change % yoy",
+      "y": "non-residential component change % yoy",
+      "n": 5,
+      "slope": 0.9757,
+      "intercept": 0.208,
+      "slope_se": 0.0536,
+      "slope_95ci": [
+        0.8051,
+        1.1464
+      ],
+      "slope_p": 0.0004,
+      "r_squared": 0.991,
+      "adj_r_squared": 0.988,
+      "residual_sd": 0.4298,
+      "mean_response_95ci_band": [
+        {
+          "x": 1.7,
+          "fit": 1.8667,
+          "ci_low": 1.2269,
+          "ci_high": 2.5065
+        },
+        {
+          "x": 1.3,
+          "fit": 1.4764,
+          "ci_low": 0.8134,
+          "ci_high": 2.1395
+        },
+        {
+          "x": 9.9,
+          "fit": 9.8676,
+          "ci_low": 8.5103,
+          "ci_high": 11.2248
+        },
+        {
+          "x": 0.2,
+          "fit": 0.4031,
+          "ci_low": -0.3525,
+          "ci_high": 1.1588
+        },
+        {
+          "x": 0.9,
+          "fit": 1.0861,
+          "ci_low": 0.3939,
+          "ci_high": 1.7784
+        }
+      ]
+    },
+    "correlation_matched_components": {
+      "x": "residential component change % yoy",
+      "y": "non-residential component change % yoy",
+      "n": 5,
+      "pearson_r": 0.9955,
+      "pearson_p": 0.0004,
+      "pearson_fisher_95ci": [
+        0.9304,
+        0.9997
+      ],
+      "spearman_rho": 0.7,
+      "spearman_p": 0.2333,
+      "spearman_p_method": "exact permutation"
+    },
+    "correlation_sensitivity_excluding_energy": {
+      "x": "residential (ex-energy)",
+      "y": "non-residential (ex-energy)",
+      "n": 4,
+      "pearson_r": 0.7626,
+      "pearson_p": 0.2374,
+      "pearson_fisher_95ci": [
+        -0.7432,
+        0.9947
+      ],
+      "spearman_rho": 0.4,
+      "spearman_p": 0.75,
+      "spearman_p_method": "exact permutation"
+    },
+    "group_comparison_mann_whitney": {
+      "group_a": "residential components",
+      "group_b": "non-residential components",
+      "n_a": 6,
+      "n_b": 6,
+      "U": 12.5,
+      "p": 0.4134,
+      "p_method": "exact enumeration",
+      "rank_biserial_r": -0.3056,
+      "median_a": 1.25,
+      "median_b": 1.6
+    },
+    "bootstrap_mean_component_change": {
+      "statistic": "mean",
+      "n": 12,
+      "estimate": 2.7167,
+      "ci_95": [
+        1.125,
+        4.8333
+      ],
+      "reps": 10000,
+      "seed": 20261222,
+      "method": "percentile bootstrap, resampling published aggregates"
+    },
+    "bootstrap_median_component_change": {
+      "statistic": "median",
+      "n": 12,
+      "estimate": 1.4,
+      "ci_95": [
+        1.05,
+        2.2
+      ],
+      "reps": 10000,
+      "seed": 20261222,
+      "method": "percentile bootstrap, resampling published aggregates"
+    },
+    "delay_factor_unacceptable_share_wilson": {
+      "k": 7,
+      "n": 140,
+      "proportion": 0.05,
+      "wilson_95ci": [
+        0.0244,
+        0.0996
+      ]
+    },
+    "growth_decomposition": {
+      "energy_vs_headline_ratio": 9.0,
+      "component_spread_pp": 9.7,
+      "construction_gdp_implied_sar_bn": 383.12,
+      "construction_growth_gap_vs_all_activities_pp": -0.4,
+      "building_permits_share_of_municipal_licences_pct": 13.5889
+    },
+    "not_estimable": [
+      {
+        "analysis": "CCI time trend (OLS/Spearman/Mann-Kendall)",
+        "reason": "CCI general published for 2 months only in this dataset (2025-11, 2025-12, both +1.1%); df=0 for OLS slope inference."
+      }
+    ],
+    "tests": [
+      {
+        "test": "Mann-Whitney U: residential vs non-residential components",
+        "statistic_label": "U",
+        "statistic": 12.5,
+        "p_value": 0.4134,
+        "effect_size_label": "rank-biserial r",
+        "effect_size": -0.3056,
+        "n": "6 vs 6",
+        "interpretation": "No evidence the two sectors face different component pressure overall — the same energy shock hits both; price the component, not the sector."
+      },
+      {
+        "test": "Spearman correlation, 5 matched components",
+        "statistic_label": "rho",
+        "statistic": 0.7,
+        "p_value": 0.2333,
+        "effect_size_label": "rho (effect)",
+        "effect_size": 0.7,
+        "n": 5,
+        "interpretation": "Moderate rank agreement between sectors, not significant at n=5 — treat as directional, not proof."
+      },
+      {
+        "test": "Pearson correlation, 5 matched components (energy-driven)",
+        "statistic_label": "r",
+        "statistic": 0.9955,
+        "p_value": 0.0004,
+        "effect_size_label": "r (effect)",
+        "effect_size": 0.9955,
+        "n": 5,
+        "interpretation": "Looks near-perfect only because energy (+9.9%) is an outlier in both sectors; excluding energy r falls to 0.7626 (p=0.237). Do not quote the headline r without that caveat."
+      },
+      {
+        "test": "OLS: non-residential on residential component change",
+        "statistic_label": "slope",
+        "statistic": 0.9757,
+        "p_value": 0.0004,
+        "effect_size_label": "R-squared",
+        "effect_size": 0.991,
+        "n": 5,
+        "interpretation": "Slope 95% CI [0.8051, 1.1464] — again energy-leveraged; useful as a consistency check, not a forecasting model."
+      },
+      {
+        "test": "Bootstrap 95% CI, mean component change",
+        "statistic_label": "mean %",
+        "statistic": 2.7167,
+        "p_value": null,
+        "effect_size_label": "95% CI",
+        "effect_size": "1.125 to 4.8333",
+        "n": 12,
+        "interpretation": "The average component rose far more than the +1.1% headline, but the interval is wide because energy dominates — component-level pricing beats any single average."
+      },
+      {
+        "test": "Wilson 95% CI, unacceptable-risk delay factors",
+        "statistic_label": "share",
+        "statistic": 0.05,
+        "p_value": null,
+        "effect_size_label": "95% CI",
+        "effect_size": "0.0244 to 0.0996",
+        "n": 140,
+        "interpretation": "About 1 in 20 published delay factors is rated unacceptable-risk — a short, named list to manage first, not a diffuse risk register."
+      },
+      {
+        "test": "OLS / Mann-Kendall time trend of CCI general",
+        "statistic_label": "not estimable",
+        "statistic": null,
+        "p_value": null,
+        "effect_size_label": "n",
+        "effect_size": 2,
+        "n": 2,
+        "interpretation": "Only Nov and Dec 2025 (+1.1% both) are published here; a trend test on n=2 would be fabrication, so none is reported."
+      }
+    ],
+    "notes": [
+      "Aggregates, not project microdata; component n=12 is a cross-section of input categories, not a sample of projects.",
+      "Pearson/OLS on matched components are leveraged by the energy outlier; Spearman and the ex-energy sensitivity are the honest read."
+    ]
+  },
   "series_changes_first_to_last": [
     {
       "metric": "cci_change_yoy",
@@ -68,6 +377,6 @@
       "press_only": false
     }
   ],
-  "correlation_note": "No correlation is reported: the published series are too short / not paired at a common frequency to support one honestly.",
-  "forecast_note": "No single forecast headline is quoted; public aggregates here describe published periods only."
+  "correlation_note": "Correlation is reported only for the 5 matched residential/non-residential CCI components, with the energy-outlier sensitivity stated; no time-series correlation is claimed (CCI general n=2).",
+  "forecast_note": "No single forecast headline is quoted; public aggregates here describe published periods only, and every statistic states its n."
 }

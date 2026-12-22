@@ -81,3 +81,17 @@ class TestProjects(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestClientFacingUpgrade(unittest.TestCase):
+    def test_statistics_method_cta_sources_last(self):
+        for p in PROJECTS:
+            with self.subTest(project=p.name):
+                data = json.loads((p / "reports/results.json").read_text())
+                self.assertIn("statistics", data)
+                self.assertIn("method_stages", data)
+                html = (p / "dashboard/index.html").read_text()
+                self.assertIn("ormita.netlify.app", html)
+                low = html.lower()
+                src = max(low.rfind("sources &"), low.rfind("sources and"), low.rfind("المصادر"))
+                cta = low.find("ormita.netlify.app")
+                self.assertGreater(src, cta, "sources must come after CTA / at end")

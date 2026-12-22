@@ -1,5 +1,5 @@
 {
-  "title": "Saudi Vehicle Fleet, Transport-Equipment Imports & Parts Regulation — Market Evidence for Pricing Decisions",
+  "title": "Saudi Auto-Parts Pricing — Growing Fleet, Volatile Supply, Where Margin Leaks",
   "title_ar": "أسطول المركبات وواردات معدات النقل وتنظيم قطع الغيار في السعودية — أدلة سوق لقرارات التسعير",
   "data": "fully real published aggregates, no simulated layer",
   "rows": 27,
@@ -14,6 +14,278 @@
     "The February-to-June swing in year-on-year import growth is 37.5 percentage points — a descriptive change between two published months, not a price movement.",
     "Regulation: agents must keep required spare parts continuously available at reasonable prices; rare-demand parts within 14 days of consumer request (exceptions for specially manufactured parts agreed in writing)."
   ],
+  "problem": "A Saudi parts seller quotes today and delivers weeks later, while replacement cost swings with import conditions and the vehicle parc keeps growing. How long can a quote safely stay open, where does availability risk sit, and what does the 14-day rare-parts rule force into the promise?",
+  "decision": "Price with fitment/availability gates and short quote validity tied to replacement cost; the 14-day rare-parts rule makes lead-time promises a regulated commitment, not a sales tactic.",
+  "recommendations": [
+    [
+      "Shorten quote validity, tie it to replacement cost.",
+      "With a 37.5pp import-growth swing inside four months, long fixed quotes donate margin. Re-price on supplier confirmation, not on the calendar."
+    ],
+    [
+      "Gate quotes on fitment and availability first.",
+      "Private vehicles are 71.2% of the parc — depth in fast-moving private fitments beats breadth; check stock/lead time before price."
+    ],
+    [
+      "Build the 14-day rule into the promise.",
+      "Rare-demand parts must be provided within 14 days; quote lead times you can evidence, with the written-exception route for special manufacture."
+    ]
+  ],
+  "method_stages": [
+    {
+      "stage": "Problem",
+      "what_was_done": "Framed as a quote-validity and availability decision under volatile replacement cost and a growing vehicle parc."
+    },
+    {
+      "stage": "Data",
+      "what_was_done": "27 published aggregates: GASTAT road-transport and international-trade releases, fleet series, and Ministry of Commerce spare-parts rules."
+    },
+    {
+      "stage": "Cleaning / validation",
+      "what_was_done": "Flag/source validation per row; 'more than' fleet kept at floor; monthly, quarterly and annual import figures kept labelled by period — never silently pooled as one frequency."
+    },
+    {
+      "stage": "EDA",
+      "what_was_done": "Fleet level/composition, import share vs growth across published periods, Feb–Jun swing, registration mix concentration."
+    },
+    {
+      "stage": "Statistics",
+      "what_was_done": "Descriptive statistics; OLS fleet trend with slope CI/p/R²; Spearman and Mann-Kendall time trend; Pearson/Spearman import share vs growth with Fisher CI; Mann-Whitney monthly vs aggregated-period growth; bootstrap CI for mean import growth."
+    },
+    {
+      "stage": "Modelling / evaluation",
+      "what_was_done": "Fleet trend model evaluated by R², residual SD and CI width at n=4 — strong fit, wide interval, stated plainly. Import correlation flagged as mixed-frequency (month/quarter/year) and descriptive only."
+    },
+    {
+      "stage": "Dashboard",
+      "what_was_done": "Hero swing figure, KPI cards, fleet/import charts, trend-with-95%-CI chart, method stages, statistics table, recommendations; sources and limitations last."
+    },
+    {
+      "stage": "Recommendation",
+      "what_was_done": "Short replacement-cost-linked quote validity, fitment/availability gates, and lead-time promises built around the 14-day rule."
+    }
+  ],
+  "statistics": {
+    "descriptive": [
+      {
+        "series": "Registered fleet 2022-2025 (press-reported series)",
+        "unit": "million vehicles",
+        "n": 4,
+        "mean": 15.4325,
+        "median": 15.37,
+        "sd": 1.0934,
+        "iqr": 1.3825,
+        "q1": 14.71,
+        "q3": 16.0925,
+        "cv": 0.0708,
+        "min": 14.26,
+        "max": 16.73,
+        "range": 2.47
+      },
+      {
+        "series": "Transport equipment & parts import growth, published periods",
+        "unit": "percent yoy",
+        "n": 4,
+        "mean": 6.7,
+        "median": 7.85,
+        "sd": 15.7537,
+        "iqr": 15.75,
+        "q1": -0.6,
+        "q3": 15.15,
+        "cv": 2.3513,
+        "min": -13.2,
+        "max": 24.3,
+        "range": 37.5
+      },
+      {
+        "series": "Transport equipment & parts share of imports, published periods",
+        "unit": "percent",
+        "n": 4,
+        "mean": 13.725,
+        "median": 13.5,
+        "sd": 1.2148,
+        "iqr": 0.875,
+        "q1": 13.175,
+        "q3": 14.05,
+        "cv": 0.0885,
+        "min": 12.5,
+        "max": 15.4,
+        "range": 2.9
+      }
+    ],
+    "ols_fleet_trend": {
+      "x": "year index (2022=0)",
+      "y": "registered fleet, million",
+      "n": 4,
+      "slope": 0.843,
+      "intercept": 14.168,
+      "slope_se": 0.0575,
+      "slope_95ci": [
+        0.5957,
+        1.0903
+      ],
+      "slope_p": 0.0046,
+      "r_squared": 0.9908,
+      "adj_r_squared": 0.9862,
+      "residual_sd": 0.1285,
+      "mean_response_95ci_band": [
+        {
+          "x": 0,
+          "fit": 14.168,
+          "ci_low": 13.7054,
+          "ci_high": 14.6306
+        },
+        {
+          "x": 1,
+          "fit": 15.011,
+          "ci_low": 14.7081,
+          "ci_high": 15.3139
+        },
+        {
+          "x": 2,
+          "fit": 15.854,
+          "ci_low": 15.5511,
+          "ci_high": 16.1569
+        },
+        {
+          "x": 3,
+          "fit": 16.697,
+          "ci_low": 16.2344,
+          "ci_high": 17.1596
+        }
+      ]
+    },
+    "spearman_time_trend_fleet": {
+      "x": "year index",
+      "y": "fleet, million",
+      "n": 4,
+      "pearson_r": 0.9954,
+      "pearson_p": 0.0046,
+      "pearson_fisher_95ci": [
+        0.7912,
+        0.9999
+      ],
+      "spearman_rho": 1.0,
+      "spearman_p": 0.0833,
+      "spearman_p_method": "exact permutation"
+    },
+    "mann_kendall_fleet": {
+      "n": 4,
+      "S": 6,
+      "tau": 1.0,
+      "p": 0.0833,
+      "p_method": "exact permutation"
+    },
+    "correlation_import_share_vs_growth": {
+      "x": "import share %",
+      "y": "import growth % yoy",
+      "n": 4,
+      "pearson_r": 0.9142,
+      "pearson_p": 0.0858,
+      "pearson_fisher_95ci": [
+        -0.3862,
+        0.9982
+      ],
+      "spearman_rho": 0.8,
+      "spearman_p": 0.3333,
+      "spearman_p_method": "exact permutation"
+    },
+    "group_comparison_mann_whitney": {
+      "group_a": "monthly import growth",
+      "group_b": "quarterly/annual import growth",
+      "n_a": 2,
+      "n_b": 2,
+      "U": 2.0,
+      "p": 1.0,
+      "p_method": "exact enumeration",
+      "rank_biserial_r": 0.0,
+      "median_a": 5.55,
+      "median_b": 7.85
+    },
+    "bootstrap_mean_import_growth": {
+      "statistic": "mean",
+      "n": 4,
+      "estimate": 6.7,
+      "ci_95": [
+        -6.875,
+        19.125
+      ],
+      "reps": 10000,
+      "seed": 20261222,
+      "method": "percentile bootstrap, resampling published aggregates"
+    },
+    "growth_decomposition": {
+      "fleet_cagr_2022_2025_pct": 5.4692,
+      "fleet_total_change_million": 2.47,
+      "fleet_yearly_increments_million": [
+        0.6,
+        1.02,
+        0.85
+      ],
+      "fleet_yearly_growth_pct": [
+        4.2076,
+        6.8641,
+        5.3526
+      ],
+      "import_growth_swing_feb_to_jun_pp": 37.5,
+      "private_share_of_fleet_pct": 71.2
+    },
+    "tests": [
+      {
+        "test": "OLS fleet trend 2022-2025",
+        "statistic_label": "slope m/yr",
+        "statistic": 0.843,
+        "p_value": 0.0046,
+        "effect_size_label": "R-squared",
+        "effect_size": 0.9908,
+        "n": 4,
+        "interpretation": "About +0.843m vehicles a year (95% CI [0.5957, 1.0903]) — demand base growth you can plan stock depth against, with n=4 precision limits."
+      },
+      {
+        "test": "Mann-Kendall / Spearman time trend, fleet",
+        "statistic_label": "tau",
+        "statistic": 1.0,
+        "p_value": 0.0833,
+        "effect_size_label": "Spearman rho",
+        "effect_size": 1.0,
+        "n": 4,
+        "interpretation": "Perfectly monotonic growth in the published series; at n=4 the exact p cannot go below 0.083, so direction is clear, formal significance is capped by sample size."
+      },
+      {
+        "test": "Pearson/Spearman: import share vs import growth",
+        "statistic_label": "r",
+        "statistic": 0.9142,
+        "p_value": 0.0858,
+        "effect_size_label": "Spearman rho",
+        "effect_size": 0.8,
+        "n": 4,
+        "interpretation": "Share and growth move together in these 4 mixed-frequency periods (Fisher 95% CI [-0.3862, 0.9982]) — descriptive co-movement, not a pricing elasticity."
+      },
+      {
+        "test": "Mann-Whitney: monthly vs quarterly/annual import growth",
+        "statistic_label": "U",
+        "statistic": 2.0,
+        "p_value": 1.0,
+        "effect_size_label": "rank-biserial r",
+        "effect_size": 0.0,
+        "n": "2 vs 2",
+        "interpretation": "No detectable difference — monthly figures are simply more extreme in both directions, which is exactly why quote validity should be short."
+      },
+      {
+        "test": "Bootstrap 95% CI, mean import growth",
+        "statistic_label": "mean %",
+        "statistic": 6.7,
+        "p_value": null,
+        "effect_size_label": "95% CI",
+        "effect_size": "-6.875 to 19.125",
+        "n": 4,
+        "interpretation": "The interval straddles zero: average import growth tells you nothing safe to price on — the swing, not the mean, is the risk."
+      }
+    ],
+    "notes": [
+      "Fleet series is press-reported and rounded; import periods mix month/quarter/year frequencies and overlap, so correlation n=4 is descriptive.",
+      "Aggregates, not SKU/quote microdata; no margin-leak rate is estimated."
+    ]
+  },
   "series_changes_first_to_last": [
     {
       "metric": "fleet_series_press_reported",
@@ -108,6 +380,6 @@
       "press_only": true
     }
   ],
-  "correlation_note": "No correlation is reported: the published series are too short / not paired at a common frequency to support one honestly.",
-  "forecast_note": "No single forecast headline is quoted; public aggregates here describe published periods only."
+  "correlation_note": "Import share vs growth correlation uses 4 published periods of mixed frequency (Feb, Jun, Q2, full-year 2025) and is descriptive only; it is not a price elasticity.",
+  "forecast_note": "No single forecast headline is quoted; public aggregates here describe published periods only, and every statistic states its n."
 }

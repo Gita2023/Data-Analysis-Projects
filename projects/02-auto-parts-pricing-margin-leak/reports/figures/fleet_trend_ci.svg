@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="440" viewBox="0 0 860 440" role="img">
+<rect width="100%" height="100%" fill="white"/>
+<text x="430.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#0b2440">Registered fleet trend with 95% CI (million vehicles)</text>
+<text x="80" y="36" font-family="sans-serif" font-size="12" fill="#5a6b7a">million vehicles (press-reported series)</text>
+<line x1="80" y1="370.0" x2="820" y2="370.0" stroke="#e3eaf0"/>
+<text x="74" y="374.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#5a6b7a">13.29</text>
+<line x1="80" y1="290.0" x2="820" y2="290.0" stroke="#e3eaf0"/>
+<text x="74" y="294.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#5a6b7a">14.39</text>
+<line x1="80" y1="210.0" x2="820" y2="210.0" stroke="#e3eaf0"/>
+<text x="74" y="214.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#5a6b7a">15.48</text>
+<line x1="80" y1="130.0" x2="820" y2="130.0" stroke="#e3eaf0"/>
+<text x="74" y="134.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#5a6b7a">16.58</text>
+<line x1="80" y1="50.0" x2="820" y2="50.0" stroke="#e3eaf0"/>
+<text x="74" y="54.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#5a6b7a">17.67</text>
+<polygon points="80.0,272.4 326.7,222.4 573.3,160.9 820.0,87.6 820.0,155.2 573.3,205.1 326.7,266.7 80.0,340.0" fill="#0e7c7b" opacity="0.18"/>
+<polyline points="80.0,306.2 326.7,244.6 573.3,183.0 820.0,121.4" fill="none" stroke="#e8a13a" stroke-width="2.5"/>
+<polyline points="80.0,299.4 326.7,255.6 573.3,181.1 820.0,119.0" fill="none" stroke="#0b2440" stroke-width="2.5"/>
+<circle cx="80.0" cy="299.4" r="6" fill="#0e7c7b" stroke="#0b2440" stroke-width="1.5"/>
+<text x="80.0" y="287.4" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0b2440">14.26</text>
+<text x="80.0" y="390" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#33475b">2022</text>
+<circle cx="326.7" cy="255.6" r="6" fill="#0e7c7b" stroke="#0b2440" stroke-width="1.5"/>
+<text x="326.7" y="243.6" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0b2440">14.86</text>
+<text x="326.7" y="390" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#33475b">2023</text>
+<circle cx="573.3" cy="181.1" r="6" fill="#0e7c7b" stroke="#0b2440" stroke-width="1.5"/>
+<text x="573.3" y="169.1" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0b2440">15.88</text>
+<text x="573.3" y="390" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#33475b">2024</text>
+<circle cx="820.0" cy="119.0" r="6" fill="#0e7c7b" stroke="#0b2440" stroke-width="1.5"/>
+<text x="820.0" y="107.0" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0b2440">16.73</text>
+<text x="820.0" y="390" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#33475b">2025</text>
+<text x="816" y="66" text-anchor="end" font-family="sans-serif" font-size="12" fill="#33475b">— observed · — OLS trend · shaded = 95% CI (mean response)</text>
+</svg>
