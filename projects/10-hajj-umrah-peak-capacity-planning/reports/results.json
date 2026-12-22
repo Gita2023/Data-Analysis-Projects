@@ -41,5 +41,219 @@
     "No published hourly arrival, queue or wait-time series was sourced, so peak-hour capacity and waiting times are not estimated.",
     "Derived figures (domestic Umrah residual, required CAGR, seats per pilgrim) are arithmetic on published values, not published statistics.",
     "2026 Hajj total is secondary-flagged; re-verify against the GASTAT primary release before operational use."
+  ],
+  "statistics": {
+    "note": "Only 13 published aggregate rows. Hajj n=4, Umrah-from-abroad n=2: trend/correlation tests are descriptive at best and several are not estimable \u2014 that is reported, not papered over. The 30M figure is a policy target; the required path is derived arithmetic, not a forecast.",
+    "descriptive": {
+      "hajj_pilgrims_total": {
+        "n": 4,
+        "mean": 1764685.0,
+        "median": 1770232.5,
+        "sd": 87185.7089,
+        "min": 1673230.0,
+        "max": 1845045.0,
+        "q1": 1698783.25,
+        "q3": 1836134.25,
+        "iqr": 137351.0,
+        "cv_pct": 4.94,
+        "skewness": -0.0661
+      },
+      "hajj_yoy_change_pct": {
+        "n": 3,
+        "mean": -2.4441,
+        "median": -0.6439,
+        "sd": 5.6017,
+        "min": -8.7245,
+        "max": 2.0362,
+        "q1": -4.6842,
+        "q3": 0.6962,
+        "iqr": 5.3804,
+        "cv_pct": null,
+        "skewness": -0.5294
+      },
+      "umrah_from_abroad": {
+        "n": 2,
+        "mean": 15240000.0,
+        "median": 15240000.0,
+        "sd": 2375878.7848,
+        "min": 13560000.0,
+        "max": 16920000.0,
+        "q1": 14400000.0,
+        "q3": 16080000.0,
+        "iqr": 1680000.0,
+        "cv_pct": 15.59,
+        "skewness": null
+      }
+    },
+    "trend_hajj_total": {
+      "ols": {
+        "n": 4,
+        "slope_per_x_unit": -57316.6,
+        "intercept": 117802141.7,
+        "slope_ci95": [
+          -165979.499205,
+          51346.299205
+        ],
+        "p_value": 0.15129,
+        "r_squared": 0.7203
+      },
+      "spearman_vs_time": {
+        "rho": -0.8,
+        "p_value": 0.2
+      },
+      "mann_kendall": {
+        "n": 4,
+        "S": -4,
+        "tau": -0.6667,
+        "z": -1.019,
+        "p_value": 0.30818,
+        "note": "Normal approximation with tie correction; small n = descriptive only."
+      }
+    },
+    "trend_umrah_from_abroad": {
+      "ols": {
+        "n": 2,
+        "slope_per_x_unit": 3360000.0,
+        "slope_ci95": null,
+        "p_value": null,
+        "r_squared": null,
+        "note": "Fewer than 3 points: slope is the observed change only; CI/p/R2 are not estimable (0 residual df)."
+      },
+      "spearman_vs_time": {
+        "rho": null,
+        "p_value": null,
+        "note": "n<3: rank correlation is degenerate."
+      },
+      "mann_kendall": {
+        "n": 2,
+        "S": null,
+        "tau": null,
+        "p_value": null,
+        "note": "Mann-Kendall not reported for n<4: no meaningful significance resolution."
+      }
+    },
+    "correlation_hajj_vs_umrah_from_abroad_2023_2024": {
+      "n": 2,
+      "pearson_r": null,
+      "spearman_rho": null,
+      "note": "Fewer than 3 paired points: correlation is degenerate and is not reported."
+    },
+    "shares_wilson": {
+      "hajj_2025_external": {
+        "share_pct": 90.04,
+        "wilson_ci95_pct": [
+          89.99,
+          90.09
+        ],
+        "k": 1506576.0,
+        "n": 1673230.0
+      },
+      "hajj_2025_air_of_external": {
+        "share_pct": 95.25,
+        "wilson_ci95_pct": [
+          95.22,
+          95.28
+        ],
+        "k": 1435017.0,
+        "n": 1506576.0
+      },
+      "umrah_2024_from_abroad_of_total": {
+        "share_pct": 47.26,
+        "wilson_ci95_pct": [
+          47.24,
+          47.28
+        ],
+        "k": 16920000.0,
+        "n": 35802452.0
+      },
+      "haramain_season_seats_per_2026_pilgrim": 1.294
+    },
+    "group_test_composition_hajj2025_vs_umrah2024": {
+      "test": "Chi-square (composition)",
+      "chi2": 1170557.72,
+      "dof": 1,
+      "p_value": 0.0,
+      "cramers_v": 0.1767,
+      "note": "Counts are published population aggregates, not independent sampled trials: the p-value is not sampling inference; Cramer's V / share gap is the interpretable effect.",
+      "table": "rows: Hajj 2025 [external, domestic implied], Umrah 2024 [from abroad, domestic residual derived]",
+      "external_share_gap_pp": 42.78,
+      "odds_ratio_external": 10.089
+    },
+    "bootstrap_median_hajj_total": {
+      "statistic": "median",
+      "estimate": 1770232.5,
+      "ci95_percentile": [
+        1673230.0,
+        1845045.0
+      ],
+      "reps": 10000,
+      "seed": 42,
+      "n": 4,
+      "note": "Percentile bootstrap resampling the observed published values; with tiny n it shows fragility, not population precision."
+    },
+    "bootstrap_mean_hajj_total": {
+      "statistic": "mean",
+      "estimate": 1764685.0,
+      "ci95_percentile": [
+        1690265.5,
+        1839104.5
+      ],
+      "reps": 10000,
+      "seed": 42,
+      "n": 4,
+      "note": "Percentile bootstrap resampling the observed published values; with tiny n it shows fragility, not population precision."
+    },
+    "cagr_pct": {
+      "umrah_from_abroad_2023_2024_observed_one_year": 24.78,
+      "umrah_required_2024_2030_to_target_derived": 10.02,
+      "hajj_2023_2026": -2.55,
+      "hajj_2023_2025": -4.77
+    },
+    "decomposition": {
+      "umrah_2024_total": 35802452.0,
+      "umrah_2024_from_abroad": 16920000.0,
+      "umrah_2024_domestic_residual_derived": 18882452.0,
+      "gap_2024_to_2030_target": 13080000.0,
+      "gap_as_pct_of_2024_from_abroad": 77.3,
+      "required_path_from_abroad_derived_not_forecast": {
+        "2025": 18614606,
+        "2026": 20478933,
+        "2027": 22529980,
+        "2028": 24786448,
+        "2029": 27268910,
+        "2030": 30000000
+      }
+    },
+    "mann_whitney_note": "Mann-Whitney/Kruskal are not run between Hajj and Umrah totals: they are unlike quantities (fixed-date peak vs year-round programme), so a rank test would answer no decision question. Composition is compared by chi-square effect size instead."
+  },
+  "method_stages": [
+    [
+      "1 \u00b7 Frame the decision",
+      "Two different capacity problems \u2014 a fixed-date Hajj peak and a year-round Umrah growth programme \u2014 must not be merged into one number."
+    ],
+    [
+      "2 \u00b7 Collect published aggregates only",
+      "13 rows (GASTAT/SPA primary, flagged secondary transcriptions), one source URL per row; no hourly layer is invented."
+    ],
+    [
+      "3 \u00b7 Reconcile and derive transparently",
+      "Domestic residuals, shares, seats-per-pilgrim and required CAGR are arithmetic on published values, labelled derived."
+    ],
+    [
+      "4 \u00b7 Describe",
+      "Levels, year-on-year changes, composition shares with Wilson intervals."
+    ],
+    [
+      "5 \u00b7 Test what the tiny sample allows",
+      "OLS/Spearman/Mann-Kendall on 4 Hajj points (descriptive), chi-square composition effect, bootstrap intervals (seed 42); n=2 Umrah trend/correlation declared not estimable."
+    ],
+    [
+      "6 \u00b7 Decompose the target gap",
+      "Gap to 30M, required compound path by year, and observed one-year growth vs the required rate."
+    ],
+    [
+      "7 \u00b7 Decide with limits stated",
+      "Air-arrival focus for Hajj, annual path-tracking for Umrah; sources and limitations close the report."
+    ]
   ]
 }

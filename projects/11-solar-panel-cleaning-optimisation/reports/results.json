@@ -167,5 +167,937 @@
     "Soiling figures come from published studies at specific sites/periods (Sakaka 2020-2024; review ranges; 2016 Arabian Peninsula modelling) \u2014 they are not measurements at the four weather sites and must not be applied as site soiling rates.",
     "Dry-spell/wind/heat counts are weather-risk proxies computed from real daily data, not dust-event or soiling measurements; no causal claim that wind caused soiling.",
     "A cleaning schedule for a real plant needs measured soiling ratio, cleaning cost, water limits and tariff \u2014 none published here, so none invented."
+  ],
+  "statistics": {
+    "note": "4,384 real NASA POWER daily rows (4 sites x 1,096 days, 2023-2025). Daily weather is seasonal and autocorrelated: correlations partly reflect the shared annual cycle, trend CIs are optimistic, and no causal wind/dust/soiling claim is made. Soiling itself is not measured in the daily data.",
+    "by_site": {
+      "Jeddah": {
+        "descriptive": {
+          "ghi_kwh_m2_day": {
+            "n": 1096,
+            "mean": 6.0732,
+            "median": 6.1845,
+            "sd": 1.2949,
+            "min": 2.0225,
+            "max": 8.3508,
+            "q1": 4.9584,
+            "q3": 7.2106,
+            "iqr": 2.2523,
+            "cv_pct": 21.32,
+            "skewness": -0.3831
+          },
+          "temperature_c": {
+            "n": 1096,
+            "mean": 30.4532,
+            "median": 31.06,
+            "sd": 4.5391,
+            "min": 19.0,
+            "max": 38.6,
+            "q1": 26.4275,
+            "q3": 34.51,
+            "iqr": 8.0825,
+            "cv_pct": 14.91,
+            "skewness": -0.3486
+          },
+          "precipitation_mm_day": {
+            "n": 1096,
+            "mean": 0.3916,
+            "median": 0.0,
+            "sd": 2.1147,
+            "min": 0.0,
+            "max": 45.22,
+            "q1": 0.0,
+            "q3": 0.02,
+            "iqr": 0.02,
+            "cv_pct": 540.08,
+            "skewness": 13.5549
+          },
+          "wind_speed_10m_ms": {
+            "n": 1096,
+            "mean": 4.1839,
+            "median": 3.98,
+            "sd": 1.1608,
+            "min": 1.67,
+            "max": 8.68,
+            "q1": 3.29,
+            "q3": 4.89,
+            "iqr": 1.6,
+            "cv_pct": 27.74,
+            "skewness": 0.7101
+          },
+          "relative_humidity_pct": {
+            "n": 1096,
+            "mean": 47.157,
+            "median": 47.345,
+            "sd": 11.4567,
+            "min": 15.7,
+            "max": 82.09,
+            "q1": 38.935,
+            "q3": 55.395,
+            "iqr": 16.46,
+            "cv_pct": 24.29,
+            "skewness": 0.0764
+          }
+        },
+        "harmonic_trend_ghi": {
+          "model": "OLS daily GHI ~ years + sin/cos annual cycle",
+          "n_days": 1096,
+          "slope_kwh_m2_day_per_year": 0.06442,
+          "slope_ci95": [
+            0.01896,
+            0.10989
+          ],
+          "p_value": 0.005524,
+          "r_squared": 0.7551,
+          "note": "Seasonality is modelled, but daily weather is autocorrelated, so the CI/p are optimistic; treat as descriptive drift over 3 years, not climate trend."
+        },
+        "monthly_anomaly_trend": {
+          "ols": {
+            "n": 36,
+            "slope_per_x_unit": 0.004189,
+            "intercept": -0.0733,
+            "slope_ci95": [
+              -0.001299,
+              0.009677
+            ],
+            "p_value": 0.130147,
+            "r_squared": 0.0661
+          },
+          "spearman_vs_time": {
+            "rho": 0.297,
+            "p_value": 0.078528
+          },
+          "mann_kendall": {
+            "n": 36,
+            "S": 126,
+            "tau": 0.2,
+            "z": 1.7026,
+            "p_value": 0.088641,
+            "note": "Normal approximation with tie correction."
+          }
+        },
+        "correlation_ghi_temperature": {
+          "n": 1096,
+          "pearson_r": 0.589,
+          "pearson_p_value": 0.0,
+          "pearson_fisher_ci95": [
+            0.549,
+            0.6264
+          ],
+          "spearman_rho": 0.5875,
+          "spearman_p_value": 0.0,
+          "spearman_fisher_ci95_approx": [
+            0.5474,
+            0.625
+          ],
+          "note": "Asymptotic p."
+        },
+        "correlation_ghi_relative_humidity": {
+          "n": 1096,
+          "pearson_r": -0.6834,
+          "pearson_p_value": 0.0,
+          "pearson_fisher_ci95": [
+            -0.7138,
+            -0.6505
+          ],
+          "spearman_rho": -0.6748,
+          "spearman_p_value": 0.0,
+          "spearman_fisher_ci95_approx": [
+            -0.7059,
+            -0.6413
+          ],
+          "note": "Asymptotic p."
+        },
+        "correlation_wind_precipitation": {
+          "n": 1096,
+          "pearson_r": -0.0311,
+          "pearson_p_value": 0.304192,
+          "pearson_fisher_ci95": [
+            -0.0901,
+            0.0282
+          ],
+          "spearman_rho": -0.1538,
+          "spearman_p_value": 0.0,
+          "spearman_fisher_ci95_approx": [
+            -0.211,
+            -0.0954
+          ],
+          "note": "Asymptotic p."
+        },
+        "bootstrap_mean_ghi_block": {
+          "statistic": "mean daily GHI (30-day circular block bootstrap of deseasonalised anomalies)",
+          "estimate": 6.0732,
+          "ci95_percentile": [
+            6.0153,
+            6.1279
+          ],
+          "reps": 2000,
+          "seed": 42,
+          "n": 1096,
+          "note": "Calendar-month means removed before resampling so seasonal imbalance does not masquerade as uncertainty; blocks preserve short-run weather autocorrelation."
+        },
+        "dry_spells": {
+          "count": 48,
+          "length_days": {
+            "n": 48,
+            "mean": 21.0208,
+            "median": 10.0,
+            "sd": 26.3257,
+            "min": 1.0,
+            "max": 137.0,
+            "q1": 3.0,
+            "q3": 32.25,
+            "iqr": 29.25,
+            "cv_pct": 125.24,
+            "skewness": 2.2913
+          },
+          "share_of_dry_days_in_spells_ge30d_pct": 69.9,
+          "share_of_dry_days_in_spells_ge90d_pct": 13.6,
+          "spells_ge30d": 13,
+          "spells_ge90d": 1
+        }
+      },
+      "NEOM area": {
+        "descriptive": {
+          "ghi_kwh_m2_day": {
+            "n": 1096,
+            "mean": 6.2679,
+            "median": 6.4984,
+            "sd": 1.667,
+            "min": 1.5012,
+            "max": 8.8553,
+            "q1": 4.6919,
+            "q3": 7.8441,
+            "iqr": 3.1522,
+            "cv_pct": 26.6,
+            "skewness": -0.2635
+          },
+          "temperature_c": {
+            "n": 1096,
+            "mean": 27.3327,
+            "median": 27.85,
+            "sd": 5.6248,
+            "min": 15.57,
+            "max": 39.73,
+            "q1": 22.09,
+            "q3": 32.3,
+            "iqr": 10.21,
+            "cv_pct": 20.58,
+            "skewness": -0.134
+          },
+          "precipitation_mm_day": {
+            "n": 1096,
+            "mean": 0.0444,
+            "median": 0.0,
+            "sd": 0.357,
+            "min": 0.0,
+            "max": 6.44,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "cv_pct": 804.04,
+            "skewness": 11.6713
+          },
+          "wind_speed_10m_ms": {
+            "n": 1096,
+            "mean": 4.3058,
+            "median": 4.04,
+            "sd": 1.5379,
+            "min": 1.45,
+            "max": 10.33,
+            "q1": 3.18,
+            "q3": 5.16,
+            "iqr": 1.98,
+            "cv_pct": 35.72,
+            "skewness": 0.7932
+          },
+          "relative_humidity_pct": {
+            "n": 1096,
+            "mean": 43.1164,
+            "median": 42.785,
+            "sd": 6.7074,
+            "min": 23.75,
+            "max": 79.77,
+            "q1": 38.4975,
+            "q3": 47.4675,
+            "iqr": 8.97,
+            "cv_pct": 15.56,
+            "skewness": 0.3225
+          }
+        },
+        "harmonic_trend_ghi": {
+          "model": "OLS daily GHI ~ years + sin/cos annual cycle",
+          "n_days": 1096,
+          "slope_kwh_m2_day_per_year": 0.03783,
+          "slope_ci95": [
+            -0.00322,
+            0.07887
+          ],
+          "p_value": 0.07086,
+          "r_squared": 0.8796,
+          "note": "Seasonality is modelled, but daily weather is autocorrelated, so the CI/p are optimistic; treat as descriptive drift over 3 years, not climate trend."
+        },
+        "monthly_anomaly_trend": {
+          "ols": {
+            "n": 36,
+            "slope_per_x_unit": 0.004102,
+            "intercept": -0.0718,
+            "slope_ci95": [
+              0.000336,
+              0.007868
+            ],
+            "p_value": 0.033685,
+            "r_squared": 0.1259
+          },
+          "spearman_vs_time": {
+            "rho": 0.2994,
+            "p_value": 0.076117
+          },
+          "mann_kendall": {
+            "n": 36,
+            "S": 134,
+            "tau": 0.2127,
+            "z": 1.8116,
+            "p_value": 0.070051,
+            "note": "Normal approximation with tie correction."
+          }
+        },
+        "correlation_ghi_temperature": {
+          "n": 1096,
+          "pearson_r": 0.6656,
+          "pearson_p_value": 0.0,
+          "pearson_fisher_ci95": [
+            0.6312,
+            0.6973
+          ],
+          "spearman_rho": 0.6635,
+          "spearman_p_value": 0.0,
+          "spearman_fisher_ci95_approx": [
+            0.629,
+            0.6954
+          ],
+          "note": "Asymptotic p."
+        },
+        "correlation_ghi_relative_humidity": {
+          "n": 1096,
+          "pearson_r": -0.5915,
+          "pearson_p_value": 0.0,
+          "pearson_fisher_ci95": [
+            -0.6287,
+            -0.5516
+          ],
+          "spearman_rho": -0.5892,
+          "spearman_p_value": 0.0,
+          "spearman_fisher_ci95_approx": [
+            -0.6265,
+            -0.5491
+          ],
+          "note": "Asymptotic p."
+        },
+        "correlation_wind_precipitation": {
+          "n": 1096,
+          "pearson_r": -0.0118,
+          "pearson_p_value": 0.695838,
+          "pearson_fisher_ci95": [
+            -0.071,
+            0.0474
+          ],
+          "spearman_rho": -0.0245,
+          "spearman_p_value": 0.41762,
+          "spearman_fisher_ci95_approx": [
+            -0.0836,
+            0.0348
+          ],
+          "note": "Asymptotic p."
+        },
+        "bootstrap_mean_ghi_block": {
+          "statistic": "mean daily GHI (30-day circular block bootstrap of deseasonalised anomalies)",
+          "estimate": 6.2679,
+          "ci95_percentile": [
+            6.2108,
+            6.3157
+          ],
+          "reps": 2000,
+          "seed": 42,
+          "n": 1096,
+          "note": "Calendar-month means removed before resampling so seasonal imbalance does not masquerade as uncertainty; blocks preserve short-run weather autocorrelation."
+        },
+        "dry_spells": {
+          "count": 9,
+          "length_days": {
+            "n": 9,
+            "mean": 120.3333,
+            "median": 65.0,
+            "sd": 190.5171,
+            "min": 10.0,
+            "max": 616.0,
+            "q1": 31.0,
+            "q3": 72.0,
+            "iqr": 41.0,
+            "cv_pct": 158.32,
+            "skewness": 2.2614
+          },
+          "share_of_dry_days_in_spells_ge30d_pct": 96.9,
+          "share_of_dry_days_in_spells_ge90d_pct": 71.0,
+          "spells_ge30d": 7,
+          "spells_ge90d": 2
+        }
+      },
+      "Riyadh": {
+        "descriptive": {
+          "ghi_kwh_m2_day": {
+            "n": 1096,
+            "mean": 5.9665,
+            "median": 6.1865,
+            "sd": 1.5129,
+            "min": 1.0558,
+            "max": 8.4396,
+            "q1": 4.7409,
+            "q3": 7.3026,
+            "iqr": 2.5616,
+            "cv_pct": 25.36,
+            "skewness": -0.4811
+          },
+          "temperature_c": {
+            "n": 1096,
+            "mean": 26.3528,
+            "median": 26.655,
+            "sd": 8.4943,
+            "min": 8.67,
+            "max": 39.84,
+            "q1": 19.19,
+            "q3": 34.62,
+            "iqr": 15.43,
+            "cv_pct": 32.23,
+            "skewness": -0.2191
+          },
+          "precipitation_mm_day": {
+            "n": 1096,
+            "mean": 0.2891,
+            "median": 0.0,
+            "sd": 1.4312,
+            "min": 0.0,
+            "max": 19.88,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "cv_pct": 495.09,
+            "skewness": 7.4723
+          },
+          "wind_speed_10m_ms": {
+            "n": 1096,
+            "mean": 3.8767,
+            "median": 3.76,
+            "sd": 1.2006,
+            "min": 1.24,
+            "max": 8.12,
+            "q1": 2.9775,
+            "q3": 4.6825,
+            "iqr": 1.705,
+            "cv_pct": 30.97,
+            "skewness": 0.3761
+          },
+          "relative_humidity_pct": {
+            "n": 1096,
+            "mean": 28.4749,
+            "median": 23.105,
+            "sd": 17.1864,
+            "min": 6.33,
+            "max": 86.85,
+            "q1": 14.2275,
+            "q3": 38.52,
+            "iqr": 24.2925,
+            "cv_pct": 60.36,
+            "skewness": 1.0006
+          }
+        },
+        "harmonic_trend_ghi": {
+          "model": "OLS daily GHI ~ years + sin/cos annual cycle",
+          "n_days": 1096,
+          "slope_kwh_m2_day_per_year": 0.044,
+          "slope_ci95": [
+            -0.01028,
+            0.09829
+          ],
+          "p_value": 0.112012,
+          "r_squared": 0.7443,
+          "note": "Seasonality is modelled, but daily weather is autocorrelated, so the CI/p are optimistic; treat as descriptive drift over 3 years, not climate trend."
+        },
+        "monthly_anomaly_trend": {
+          "ols": {
+            "n": 36,
+            "slope_per_x_unit": 0.003628,
+            "intercept": -0.0635,
+            "slope_ci95": [
+              -0.004731,
+              0.011986
+            ],
+            "p_value": 0.38395,
+            "r_squared": 0.0224
+          },
+          "spearman_vs_time": {
+            "rho": 0.0819,
+            "p_value": 0.635083
+          },
+          "mann_kendall": {
+            "n": 36,
+            "S": 30,
+            "tau": 0.0476,
+            "z": 0.395,
+            "p_value": 0.692839,
+            "note": "Normal approximation with tie correction."
+          }
+        },
+        "correlation_ghi_temperature": {
+          "n": 1096,
+          "pearson_r": 0.7673,
+          "pearson_p_value": 0.0,
+          "pearson_fisher_ci95": [
+            0.7418,
+            0.7906
+          ],
+          "spearman_rho": 0.7695,
+          "spearman_p_value": 0.0,
+          "spearman_fisher_ci95_approx": [
+            0.7442,
+            0.7926
+          ],
+          "note": "Asymptotic p."
+        },
+        "correlation_ghi_relative_humidity": {
+          "n": 1096,
+          "pearson_r": -0.7541,
+          "pearson_p_value": 0.0,
+          "pearson_fisher_ci95": [
+            -0.7785,
+            -0.7274
+          ],
+          "spearman_rho": -0.769,
+          "spearman_p_value": 0.0,
+          "spearman_fisher_ci95_approx": [
+            -0.7921,
+            -0.7436
+          ],
+          "note": "Asymptotic p."
+        },
+        "correlation_wind_precipitation": {
+          "n": 1096,
+          "pearson_r": 0.0075,
+          "pearson_p_value": 0.803478,
+          "pearson_fisher_ci95": [
+            -0.0517,
+            0.0667
+          ],
+          "spearman_rho": 0.0454,
+          "spearman_p_value": 0.133225,
+          "spearman_fisher_ci95_approx": [
+            -0.0139,
+            0.1043
+          ],
+          "note": "Asymptotic p."
+        },
+        "bootstrap_mean_ghi_block": {
+          "statistic": "mean daily GHI (30-day circular block bootstrap of deseasonalised anomalies)",
+          "estimate": 5.9665,
+          "ci95_percentile": [
+            5.8812,
+            6.0428
+          ],
+          "reps": 2000,
+          "seed": 42,
+          "n": 1096,
+          "note": "Calendar-month means removed before resampling so seasonal imbalance does not masquerade as uncertainty; blocks preserve short-run weather autocorrelation."
+        },
+        "dry_spells": {
+          "count": 31,
+          "length_days": {
+            "n": 31,
+            "mean": 33.2903,
+            "median": 11.0,
+            "sd": 64.3046,
+            "min": 1.0,
+            "max": 265.0,
+            "q1": 2.5,
+            "q3": 30.5,
+            "iqr": 28.0,
+            "cv_pct": 193.16,
+            "skewness": 2.6659
+          },
+          "share_of_dry_days_in_spells_ge30d_pct": 85.6,
+          "share_of_dry_days_in_spells_ge90d_pct": 63.9,
+          "spells_ge30d": 9,
+          "spells_ge90d": 3
+        }
+      },
+      "Sakaka": {
+        "descriptive": {
+          "ghi_kwh_m2_day": {
+            "n": 1096,
+            "mean": 6.0629,
+            "median": 6.3129,
+            "sd": 1.7701,
+            "min": 1.0027,
+            "max": 8.8277,
+            "q1": 4.4493,
+            "q3": 7.741,
+            "iqr": 3.2917,
+            "cv_pct": 29.2,
+            "skewness": -0.3437
+          },
+          "temperature_c": {
+            "n": 1096,
+            "mean": 21.6179,
+            "median": 22.65,
+            "sd": 9.469,
+            "min": 2.35,
+            "max": 37.53,
+            "q1": 12.75,
+            "q3": 30.64,
+            "iqr": 17.89,
+            "cv_pct": 43.8,
+            "skewness": -0.1408
+          },
+          "precipitation_mm_day": {
+            "n": 1096,
+            "mean": 0.2527,
+            "median": 0.0,
+            "sd": 1.3657,
+            "min": 0.0,
+            "max": 19.02,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "cv_pct": 540.39,
+            "skewness": 7.6496
+          },
+          "wind_speed_10m_ms": {
+            "n": 1096,
+            "mean": 3.7877,
+            "median": 3.65,
+            "sd": 1.1903,
+            "min": 1.01,
+            "max": 8.61,
+            "q1": 2.91,
+            "q3": 4.53,
+            "iqr": 1.62,
+            "cv_pct": 31.43,
+            "skewness": 0.5001
+          },
+          "relative_humidity_pct": {
+            "n": 1096,
+            "mean": 35.9184,
+            "median": 30.46,
+            "sd": 19.5136,
+            "min": 8.19,
+            "max": 89.6,
+            "q1": 18.685,
+            "q3": 52.695,
+            "iqr": 34.01,
+            "cv_pct": 54.33,
+            "skewness": 0.5405
+          }
+        },
+        "harmonic_trend_ghi": {
+          "model": "OLS daily GHI ~ years + sin/cos annual cycle",
+          "n_days": 1096,
+          "slope_kwh_m2_day_per_year": 0.04331,
+          "slope_ci95": [
+            -0.00541,
+            0.09203
+          ],
+          "p_value": 0.081408,
+          "r_squared": 0.8495,
+          "note": "Seasonality is modelled, but daily weather is autocorrelated, so the CI/p are optimistic; treat as descriptive drift over 3 years, not climate trend."
+        },
+        "monthly_anomaly_trend": {
+          "ols": {
+            "n": 36,
+            "slope_per_x_unit": 0.004463,
+            "intercept": -0.0781,
+            "slope_ci95": [
+              -0.000632,
+              0.009558
+            ],
+            "p_value": 0.083969,
+            "r_squared": 0.0853
+          },
+          "spearman_vs_time": {
+            "rho": 0.1704,
+            "p_value": 0.320416
+          },
+          "mann_kendall": {
+            "n": 36,
+            "S": 76,
+            "tau": 0.1206,
+            "z": 1.0216,
+            "p_value": 0.306986,
+            "note": "Normal approximation with tie correction."
+          }
+        },
+        "correlation_ghi_temperature": {
+          "n": 1096,
+          "pearson_r": 0.7418,
+          "pearson_p_value": 0.0,
+          "pearson_fisher_ci95": [
+            0.7139,
+            0.7673
+          ],
+          "spearman_rho": 0.7325,
+          "spearman_p_value": 0.0,
+          "spearman_fisher_ci95_approx": [
+            0.7038,
+            0.7588
+          ],
+          "note": "Asymptotic p."
+        },
+        "correlation_ghi_relative_humidity": {
+          "n": 1096,
+          "pearson_r": -0.7849,
+          "pearson_p_value": 0.0,
+          "pearson_fisher_ci95": [
+            -0.8066,
+            -0.761
+          ],
+          "spearman_rho": -0.7672,
+          "spearman_p_value": 0.0,
+          "spearman_fisher_ci95_approx": [
+            -0.7905,
+            -0.7416
+          ],
+          "note": "Asymptotic p."
+        },
+        "correlation_wind_precipitation": {
+          "n": 1096,
+          "pearson_r": 0.1233,
+          "pearson_p_value": 4.3e-05,
+          "pearson_fisher_ci95": [
+            0.0645,
+            0.1812
+          ],
+          "spearman_rho": 0.139,
+          "spearman_p_value": 4e-06,
+          "spearman_fisher_ci95_approx": [
+            0.0805,
+            0.1966
+          ],
+          "note": "Asymptotic p."
+        },
+        "bootstrap_mean_ghi_block": {
+          "statistic": "mean daily GHI (30-day circular block bootstrap of deseasonalised anomalies)",
+          "estimate": 6.0629,
+          "ci95_percentile": [
+            6.0058,
+            6.1145
+          ],
+          "reps": 2000,
+          "seed": 42,
+          "n": 1096,
+          "note": "Calendar-month means removed before resampling so seasonal imbalance does not masquerade as uncertainty; blocks preserve short-run weather autocorrelation."
+        },
+        "dry_spells": {
+          "count": 34,
+          "length_days": {
+            "n": 34,
+            "mean": 30.7647,
+            "median": 11.5,
+            "sd": 56.3125,
+            "min": 1.0,
+            "max": 247.0,
+            "q1": 4.0,
+            "q3": 20.5,
+            "iqr": 16.5,
+            "cv_pct": 183.04,
+            "skewness": 2.7871
+          },
+          "share_of_dry_days_in_spells_ge30d_pct": 79.3,
+          "share_of_dry_days_in_spells_ge90d_pct": 56.7,
+          "spells_ge30d": 8,
+          "spells_ge90d": 3
+        }
+      }
+    },
+    "correlation_ghi_temperature_pooled": {
+      "n": 4384,
+      "pearson_r": 0.6416,
+      "pearson_p_value": 0.0,
+      "pearson_fisher_ci95": [
+        0.6238,
+        0.6587
+      ],
+      "spearman_rho": 0.6428,
+      "spearman_p_value": 0.0,
+      "spearman_fisher_ci95_approx": [
+        0.6251,
+        0.6599
+      ],
+      "note": "Asymptotic p."
+    },
+    "correlation_ghi_relative_humidity_pooled": {
+      "n": 4384,
+      "pearson_r": -0.6006,
+      "pearson_p_value": 0.0,
+      "pearson_fisher_ci95": [
+        -0.6192,
+        -0.5813
+      ],
+      "spearman_rho": -0.5891,
+      "spearman_p_value": 0.0,
+      "spearman_fisher_ci95_approx": [
+        -0.6081,
+        -0.5694
+      ],
+      "note": "Asymptotic p."
+    },
+    "kruskal_ghi_across_sites": {
+      "test": "Kruskal-Wallis",
+      "k_groups": 4,
+      "N": 4384,
+      "H": 26.9022,
+      "p_value": 6.17e-06,
+      "epsilon_squared": 0.0055,
+      "note": "Epsilon-squared ~0.01 small, 0.06 medium, 0.14 large (rough guide)."
+    },
+    "kruskal_temperature_across_sites": {
+      "test": "Kruskal-Wallis",
+      "k_groups": 4,
+      "N": 4384,
+      "H": 536.2976,
+      "p_value": 0.0,
+      "epsilon_squared": 0.1218,
+      "note": "Epsilon-squared ~0.01 small, 0.06 medium, 0.14 large (rough guide)."
+    },
+    "kruskal_dry_spell_length_across_sites": {
+      "test": "Kruskal-Wallis",
+      "k_groups": 4,
+      "N": 122,
+      "H": 11.1855,
+      "p_value": 0.01076378,
+      "epsilon_squared": 0.0694,
+      "note": "Epsilon-squared ~0.01 small, 0.06 medium, 0.14 large (rough guide)."
+    },
+    "pairwise_mann_whitney_ghi": {
+      "Jeddah vs NEOM area": {
+        "test": "Mann-Whitney U",
+        "n_a": 1096,
+        "n_b": 1096,
+        "U": 544118.0,
+        "p_value": 0.000137,
+        "rank_biserial_r": -0.0941,
+        "median_a": 6.1845,
+        "median_b": 6.4984,
+        "note": "Rank-biserial r: +1 means every a exceeds every b, -1 the reverse, 0 no separation."
+      },
+      "Jeddah vs Riyadh": {
+        "test": "Mann-Whitney U",
+        "n_a": 1096,
+        "n_b": 1096,
+        "U": 613134.5,
+        "p_value": 0.397876,
+        "rank_biserial_r": 0.0209,
+        "median_a": 6.1845,
+        "median_b": 6.1865,
+        "note": "Rank-biserial r: +1 means every a exceeds every b, -1 the reverse, 0 no separation."
+      },
+      "Jeddah vs Sakaka": {
+        "test": "Mann-Whitney U",
+        "n_a": 1096,
+        "n_b": 1096,
+        "U": 579550.5,
+        "p_value": 0.155257,
+        "rank_biserial_r": -0.0351,
+        "median_a": 6.1845,
+        "median_b": 6.3129,
+        "note": "Rank-biserial r: +1 means every a exceeds every b, -1 the reverse, 0 no separation."
+      },
+      "NEOM area vs Riyadh": {
+        "test": "Mann-Whitney U",
+        "n_a": 1096,
+        "n_b": 1096,
+        "U": 672285.0,
+        "p_value": 1e-06,
+        "rank_biserial_r": 0.1193,
+        "median_a": 6.4984,
+        "median_b": 6.1865,
+        "note": "Rank-biserial r: +1 means every a exceeds every b, -1 the reverse, 0 no separation."
+      },
+      "NEOM area vs Sakaka": {
+        "test": "Mann-Whitney U",
+        "n_a": 1096,
+        "n_b": 1096,
+        "U": 642276.0,
+        "p_value": 0.004919,
+        "rank_biserial_r": 0.0694,
+        "median_a": 6.4984,
+        "median_b": 6.3129,
+        "note": "Rank-biserial r: +1 means every a exceeds every b, -1 the reverse, 0 no separation."
+      },
+      "Riyadh vs Sakaka": {
+        "test": "Mann-Whitney U",
+        "n_a": 1096,
+        "n_b": 1096,
+        "U": 566565.5,
+        "p_value": 0.021584,
+        "rank_biserial_r": -0.0567,
+        "median_a": 6.1865,
+        "median_b": 6.3129,
+        "note": "Rank-biserial r: +1 means every a exceeds every b, -1 the reverse, 0 no separation."
+      }
+    },
+    "capacity": {
+      "installed_solar_pv_mw": {
+        "2022": 389.87,
+        "2023": 2389.87,
+        "2024": 6151.0,
+        "2025": 11882.0
+      },
+      "cagr_2022_2025_pct": 212.36,
+      "additions_mw_derived": {
+        "2022-2023": 2000.0,
+        "2023-2024": 3761.1,
+        "2024-2025": 5731.0
+      },
+      "note": "Secondary IRENA transcription; CAGR over a near-zero base is arithmetically huge and is reported for scale, not as a growth forecast."
+    },
+    "published_soiling_ranges": {
+      "sakaka_loss_pct": [
+        5,
+        20
+      ],
+      "review_performance_reduction_pct": [
+        2,
+        50
+      ],
+      "note": "Published study ranges at specific sites/periods; width itself is the finding \u2014 site measurement is required before scheduling."
+    }
+  },
+  "method_stages": [
+    [
+      "1 \u00b7 Frame the decision",
+      "When and how often to clean depends on solar resource, how rarely rain resets dust, and measured soiling \u2014 only the first two are in open data."
+    ],
+    [
+      "2 \u00b7 Collect real daily weather + published evidence",
+      "4,384 NASA POWER daily rows with API URL per row, plus 28 published capacity/soiling rows with primary/secondary flags; no simulated plant."
+    ],
+    [
+      "3 \u00b7 Validate coverage",
+      "4 sites x 1,096 days, 2023-01-01 to 2025-12-31, checked for completeness before any statistic."
+    ],
+    [
+      "4 \u00b7 Describe distributions",
+      "Per-site GHI/temperature/rain/wind/humidity distributions (median, IQR, CV, skewness) and dry-spell length distributions."
+    ],
+    [
+      "5 \u00b7 Test trend, association and site differences",
+      "Seasonality-adjusted OLS trend, monthly-anomaly Spearman/Mann-Kendall, Pearson/Spearman with Fisher CIs, Kruskal-Wallis + pairwise Mann-Whitney with effect sizes, 30-day block bootstrap (seed 42)."
+    ],
+    [
+      "6 \u00b7 Decompose growth and risk",
+      "Capacity additions and CAGR from published figures; share of dry days locked in long spells (>=30/>=90 days)."
+    ],
+    [
+      "7 \u00b7 Decide with limits stated",
+      "Published Sakaka intervals as prior, site soiling measurement next; sources and limitations close the report."
+    ]
   ]
 }

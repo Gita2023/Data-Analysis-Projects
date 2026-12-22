@@ -146,5 +146,339 @@
     "2024 SPA-printed total (7,521,085) differs by 221 TEU from the component sum / later releases (7,521,306).",
     "Cargo tonnage scope differs between the 2024 and 2025 releases; tonnage is tabulated, not trended.",
     "Association only: no causal claim about why transshipment fell."
+  ],
+  "statistics": {
+    "note": "Published months are irregular in 2024 (Feb/Apr/Dec only), so trend x is calendar months elapsed, not row order. Annual n=4 spans a structural break: annual tests are descriptive, not confirmatory. No causal claim.",
+    "descriptive": {
+      "monthly_total_teu": {
+        "n": 17,
+        "mean": 678998.0588,
+        "median": 700864.0,
+        "sd": 70998.7435,
+        "min": 552484.0,
+        "max": 800089.0,
+        "q1": 649286.0,
+        "q3": 722502.0,
+        "iqr": 73216.0,
+        "cv_pct": 10.46,
+        "skewness": -0.5325
+      },
+      "monthly_transshipment_share_pct": {
+        "n": 16,
+        "mean": 23.4754,
+        "median": 23.65,
+        "sd": 2.0596,
+        "min": 19.8237,
+        "max": 27.2257,
+        "q1": 22.0551,
+        "q3": 25.0502,
+        "iqr": 2.9951,
+        "cv_pct": 8.77,
+        "skewness": -0.1482
+      },
+      "annual_total_teu": {
+        "n": 4,
+        "mean": 7954148.5,
+        "median": 7925771.0,
+        "sd": 495027.6199,
+        "min": 7521306.0,
+        "max": 8443746.0,
+        "q1": 7531056.75,
+        "q3": 8348862.75,
+        "iqr": 817806.0,
+        "cv_pct": 6.22,
+        "skewness": 0.0321
+      },
+      "annual_gateway_teu": {
+        "n": 4,
+        "mean": 5489084.75,
+        "median": 5501689.0,
+        "sd": 783968.4628,
+        "min": 4563074.0,
+        "max": 6389887.0,
+        "q1": 5045460.5,
+        "q3": 5945313.25,
+        "iqr": 899852.75,
+        "cv_pct": 14.28,
+        "skewness": -0.0451
+      },
+      "annual_transshipment_teu": {
+        "n": 4,
+        "mean": 2465063.75,
+        "median": 2449290.5,
+        "sd": 750753.1004,
+        "min": 1724184.0,
+        "max": 3237490.0,
+        "q1": 1876557.0,
+        "q3": 3037797.25,
+        "iqr": 1161240.25,
+        "cv_pct": 30.46,
+        "skewness": 0.0258
+      },
+      "annual_transshipment_share_pct": {
+        "n": 4,
+        "mean": 30.9687,
+        "median": 30.7574,
+        "sd": 9.157,
+        "min": 22.924,
+        "max": 39.436,
+        "q1": 23.1107,
+        "q3": 38.6154,
+        "iqr": 15.5047,
+        "cv_pct": 29.57,
+        "skewness": 0.0068
+      }
+    },
+    "trend_monthly_total_teu": {
+      "ols": {
+        "n": 17,
+        "slope_per_x_unit": 6551.805836,
+        "intercept": 566846.5589,
+        "slope_ci95": [
+          2047.407071,
+          11056.204601
+        ],
+        "p_value": 0.007313,
+        "r_squared": 0.3905
+      },
+      "spearman_vs_time": {
+        "rho": 0.4069,
+        "p_value": 0.105064
+      },
+      "mann_kendall": {
+        "n": 17,
+        "S": 38,
+        "tau": 0.2794,
+        "z": 1.5241,
+        "p_value": 0.127477,
+        "note": "Normal approximation with tie correction."
+      }
+    },
+    "trend_monthly_transshipment_share_pct": {
+      "ols": {
+        "n": 16,
+        "slope_per_x_unit": 0.046821,
+        "intercept": 22.6707,
+        "slope_ci95": [
+          -0.119983,
+          0.213625
+        ],
+        "p_value": 0.556782,
+        "r_squared": 0.0252
+      },
+      "spearman_vs_time": {
+        "rho": 0.3235,
+        "p_value": 0.221574
+      },
+      "mann_kendall": {
+        "n": 16,
+        "S": 22,
+        "tau": 0.1833,
+        "z": 0.9455,
+        "p_value": 0.344418,
+        "note": "Normal approximation with tie correction."
+      }
+    },
+    "trend_annual_gateway_teu": {
+      "ols": {
+        "n": 4,
+        "slope_per_x_unit": 607130.5,
+        "intercept": -1223039482.0,
+        "slope_ci95": [
+          569071.310344,
+          645189.689656
+        ],
+        "p_value": 0.000212,
+        "r_squared": 0.9996
+      },
+      "spearman_vs_time": {
+        "rho": 1.0,
+        "p_value": 0.0
+      },
+      "mann_kendall": {
+        "n": 4,
+        "S": 6,
+        "tau": 1.0,
+        "z": 1.6984,
+        "p_value": 0.089429,
+        "note": "Normal approximation with tie correction; small n = descriptive only."
+      }
+    },
+    "trend_annual_transshipment_teu": {
+      "ols": {
+        "n": 4,
+        "slope_per_x_unit": -464496.1,
+        "intercept": 942372922.1,
+        "slope_ci95": [
+          -1529007.096923,
+          600014.896923
+        ],
+        "p_value": 0.201253,
+        "r_squared": 0.638
+      },
+      "spearman_vs_time": {
+        "rho": -0.6,
+        "p_value": 0.4
+      },
+      "mann_kendall": {
+        "n": 4,
+        "S": -2,
+        "tau": -0.3333,
+        "z": -0.3397,
+        "p_value": 0.734095,
+        "note": "Normal approximation with tie correction; small n = descriptive only."
+      }
+    },
+    "trend_annual_transshipment_share_pct": {
+      "ols": {
+        "n": 4,
+        "slope_per_x_unit": -6.420719,
+        "intercept": 13023.2944,
+        "slope_ci95": [
+          -15.590773,
+          2.749335
+        ],
+        "p_value": 0.094776,
+        "r_squared": 0.8194
+      },
+      "spearman_vs_time": {
+        "rho": -0.8,
+        "p_value": 0.2
+      },
+      "mann_kendall": {
+        "n": 4,
+        "S": -4,
+        "tau": -0.6667,
+        "z": -1.019,
+        "p_value": 0.30818,
+        "note": "Normal approximation with tie correction; small n = descriptive only."
+      }
+    },
+    "correlation_monthly_total_vs_transshipment_teu": {
+      "n": 16,
+      "pearson_r": 0.7543,
+      "pearson_p_value": 0.000735,
+      "pearson_fisher_ci95": [
+        0.4131,
+        0.9098
+      ],
+      "spearman_rho": 0.6471,
+      "spearman_p_value": 0.006742,
+      "spearman_fisher_ci95_approx": [
+        0.2228,
+        0.8652
+      ],
+      "note": "Asymptotic p."
+    },
+    "correlation_annual_gateway_vs_transshipment_teu": {
+      "n": 4,
+      "pearson_r": -0.7928,
+      "pearson_p_value": 0.20724,
+      "pearson_fisher_ci95": [
+        -0.9954,
+        0.707
+      ],
+      "spearman_rho": -0.6,
+      "spearman_p_value": 0.416667,
+      "spearman_fisher_ci95_approx": [
+        -0.9901,
+        0.8529
+      ],
+      "note": "Exact permutation p over 24 permutations (tiny n)."
+    },
+    "group_test_monthly_share_pre2025_vs_2025plus": {
+      "test": "Mann-Whitney U",
+      "n_a": 3,
+      "n_b": 13,
+      "U": 21.0,
+      "p_value": 0.9,
+      "rank_biserial_r": 0.0769,
+      "median_a": 22.286,
+      "median_b": 23.6782,
+      "note": "Rank-biserial r: +1 means every a exceeds every b, -1 the reverse, 0 no separation.",
+      "group_a": "published months before 2025 (2024-02, 2024-04, 2024-12)",
+      "group_b": "2025-01 to 2026-02 published months with a transshipment split"
+    },
+    "bootstrap_median_monthly_total_teu": {
+      "statistic": "median",
+      "estimate": 700864.0,
+      "ci95_percentile": [
+        649286.0,
+        722502.0
+      ],
+      "reps": 10000,
+      "seed": 42,
+      "n": 17,
+      "note": "Percentile bootstrap, fixed seed."
+    },
+    "bootstrap_median_monthly_share_pct": {
+      "statistic": "median",
+      "estimate": 23.65,
+      "ci95_percentile": [
+        22.0904,
+        24.9893
+      ],
+      "reps": 10000,
+      "seed": 42,
+      "n": 16,
+      "note": "Percentile bootstrap, fixed seed."
+    },
+    "bootstrap_mean_monthly_total_teu": {
+      "statistic": "mean",
+      "estimate": 678998.0588,
+      "ci95_percentile": [
+        646226.4544,
+        710677.2662
+      ],
+      "reps": 10000,
+      "seed": 42,
+      "n": 17,
+      "note": "Percentile bootstrap, fixed seed."
+    },
+    "cagr_pct": {
+      "total_2022_2025": 3.35,
+      "gateway_2022_2025": 11.88,
+      "transshipment_2022_2025": -13.44,
+      "gateway_2023_2025_annualised": 10.79,
+      "transshipment_2023_2025_annualised": -22.84
+    },
+    "decomposition_2023_2025_teu": {
+      "gateway_change": 1183631.0,
+      "transshipment_change": -1310142.0,
+      "net_total_change": -126511.0,
+      "gateway_share_of_gross_movement_pct": 47.5,
+      "transshipment_share_of_gross_movement_pct": 52.5
+    },
+    "chi_square_note": "Chi-square is deliberately not run on TEU counts: TEU are population totals, not independent sampled trials, so a chi-square p-value would be pseudo-replication. The mix shift is quantified by share, decomposition and the Mann-Whitney test instead."
+  },
+  "method_stages": [
+    [
+      "1 \u00b7 Frame the decision",
+      "Capacity planning needs the mix (gateway vs transshipment), not headline TEU alone \u2014 so the analysis separates the two from the start."
+    ],
+    [
+      "2 \u00b7 Collect published aggregates only",
+      "86 Mawani rows transcribed with one source URL, source_type and press_only flag per row; no simulated port layer, because Mawani publishes no audited per-port TEU."
+    ],
+    [
+      "3 \u00b7 Reconcile before analysing",
+      "Component sums vs published totals, monthly sum vs annual total, and printed inconsistencies are checked and flagged, never silently fixed."
+    ],
+    [
+      "4 \u00b7 Describe",
+      "Levels, shares, monthly swing (peak/trough), median/IQR/CV for the published months."
+    ],
+    [
+      "5 \u00b7 Test trend, association and groups",
+      "OLS trend with 95% CI, Spearman and Mann-Kendall, Pearson/Spearman correlation with Fisher CI, Mann-Whitney on monthly share, bootstrap intervals (seed 42)."
+    ],
+    [
+      "6 \u00b7 Decompose the change",
+      "2023\u21922025 change split into gateway vs transshipment contributions; CAGR by component."
+    ],
+    [
+      "7 \u00b7 Decide with limits stated",
+      "Recommendations use the gateway/transshipment split; sources and limitations close the report."
+    ]
   ]
 }

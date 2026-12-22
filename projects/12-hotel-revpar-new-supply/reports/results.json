@@ -65,5 +65,288 @@
     "Pipeline rooms are announced/planned supply, not openings; timing and completion are not published per project here.",
     "Derived RevPAR (occupancy x ADR) is an identity on published rounded inputs, so small differences vs published RevPAR are rounding.",
     "No causal claim that new supply caused ADR/RevPAR moves; both are reported as published co-movement only."
+  ],
+  "statistics": {
+    "note": "Cross-sections are tiny (3 regions, 3 cities) and GASTAT Q4 has 2 points; sources cover different universes and are never blended. Correlations/regressions on n=3 are descriptive only, Fisher CIs are undefined at n=3, and no causal supply->rate claim is made.",
+    "descriptive": {
+      "regions_occupancy_pct": {
+        "n": 3,
+        "mean": 62.3333,
+        "median": 62.0,
+        "sd": 10.504,
+        "min": 52.0,
+        "max": 73.0,
+        "q1": 57.0,
+        "q3": 67.5,
+        "iqr": 10.5,
+        "cv_pct": 16.85,
+        "skewness": 0.0582
+      },
+      "regions_adr_sar": {
+        "n": 3,
+        "mean": 427.6667,
+        "median": 425.0,
+        "sd": 49.0544,
+        "min": 380.0,
+        "max": 478.0,
+        "q1": 402.5,
+        "q3": 451.5,
+        "iqr": 49.0,
+        "cv_pct": 11.47,
+        "skewness": 0.0996
+      },
+      "regions_revpar_sar": {
+        "n": 3,
+        "mean": 267.0,
+        "median": 295.0,
+        "sd": 61.9435,
+        "min": 196.0,
+        "max": 310.0,
+        "q1": 245.5,
+        "q3": 302.5,
+        "iqr": 57.0,
+        "cv_pct": 23.2,
+        "skewness": -0.6607
+      },
+      "regions_rooms": {
+        "n": 3,
+        "mean": 171555.0,
+        "median": 76642.0,
+        "sd": 181066.7807,
+        "min": 57677.0,
+        "max": 380346.0,
+        "q1": 67159.5,
+        "q3": 228494.0,
+        "iqr": 161334.5,
+        "cv_pct": 105.54,
+        "skewness": 0.6984
+      },
+      "cities_occupancy_pct": {
+        "n": 3,
+        "mean": 68.0,
+        "median": 64.0,
+        "sd": 6.9282,
+        "min": 64.0,
+        "max": 76.0,
+        "q1": 64.0,
+        "q3": 70.0,
+        "iqr": 6.0,
+        "cv_pct": 10.19,
+        "skewness": 0.7071
+      },
+      "cities_adr_sar": {
+        "n": 3,
+        "mean": 586.0,
+        "median": 617.0,
+        "sd": 115.659,
+        "min": 458.0,
+        "max": 683.0,
+        "q1": 537.5,
+        "q3": 650.0,
+        "iqr": 112.5,
+        "cv_pct": 19.74,
+        "skewness": -0.457
+      },
+      "revpar_identity_residual_sar": {
+        "Makkah region": 1.6,
+        "Madinah region": 0.2,
+        "Riyadh region": 1.4
+      }
+    },
+    "trend_gastat_q4_occupancy": {
+      "ols": {
+        "n": 2,
+        "slope_per_x_unit": 1.3,
+        "slope_ci95": null,
+        "p_value": null,
+        "r_squared": null,
+        "note": "Fewer than 3 points: slope is the observed change only; CI/p/R2 are not estimable (0 residual df)."
+      },
+      "spearman_vs_time": {
+        "rho": null,
+        "p_value": null,
+        "note": "n<3: rank correlation is degenerate."
+      },
+      "mann_kendall": {
+        "n": 2,
+        "S": null,
+        "tau": null,
+        "p_value": null,
+        "note": "Mann-Kendall not reported for n<4: no meaningful significance resolution."
+      }
+    },
+    "trend_gastat_q4_adr": {
+      "ols": {
+        "n": 2,
+        "slope_per_x_unit": -51.0,
+        "slope_ci95": null,
+        "p_value": null,
+        "r_squared": null,
+        "note": "Fewer than 3 points: slope is the observed change only; CI/p/R2 are not estimable (0 residual df)."
+      },
+      "spearman_vs_time": {
+        "rho": null,
+        "p_value": null,
+        "note": "n<3: rank correlation is degenerate."
+      },
+      "mann_kendall": {
+        "n": 2,
+        "S": null,
+        "tau": null,
+        "p_value": null,
+        "note": "Mann-Kendall not reported for n<4: no meaningful significance resolution."
+      }
+    },
+    "ols_regions_revpar_on_occupancy": {
+      "n": 3,
+      "slope_per_x_unit": 5.361027,
+      "intercept": -67.1707,
+      "slope_ci95": [
+        -25.855464,
+        36.577518
+      ],
+      "p_value": 0.273561,
+      "r_squared": 0.8264
+    },
+    "ols_regions_revpar_on_adr": {
+      "n": 3,
+      "slope_per_x_unit": 0.972226,
+      "intercept": -148.7887,
+      "slope_ci95": [
+        -9.266473,
+        11.210925
+      ],
+      "p_value": 0.440586,
+      "r_squared": 0.5928
+    },
+    "correlation_regions_occupancy_revpar": {
+      "n": 3,
+      "pearson_r": 0.9091,
+      "pearson_p_value": 0.273561,
+      "pearson_fisher_ci95": null,
+      "spearman_rho": 1.0,
+      "spearman_p_value": 0.333333,
+      "spearman_fisher_ci95_approx": null,
+      "note": "Fisher CI undefined at n=3 (SE=1/sqrt(n-3)); r/rho are descriptive only. Exact permutation p over 6 permutations (tiny n)."
+    },
+    "correlation_regions_adr_revpar": {
+      "n": 3,
+      "pearson_r": 0.7699,
+      "pearson_p_value": 0.440586,
+      "pearson_fisher_ci95": null,
+      "spearman_rho": 0.5,
+      "spearman_p_value": 1.0,
+      "spearman_fisher_ci95_approx": null,
+      "note": "Fisher CI undefined at n=3 (SE=1/sqrt(n-3)); r/rho are descriptive only. Exact permutation p over 6 permutations (tiny n)."
+    },
+    "correlation_regions_rooms_revpar": {
+      "n": 3,
+      "pearson_r": -0.9849,
+      "pearson_p_value": 0.110625,
+      "pearson_fisher_ci95": null,
+      "spearman_rho": -0.5,
+      "spearman_p_value": 1.0,
+      "spearman_fisher_ci95_approx": null,
+      "note": "Fisher CI undefined at n=3 (SE=1/sqrt(n-3)); r/rho are descriptive only. Exact permutation p over 6 permutations (tiny n)."
+    },
+    "correlation_cities_occupancy_adr": {
+      "n": 3,
+      "pearson_r": -0.9584,
+      "pearson_p_value": 0.184201,
+      "pearson_fisher_ci95": null,
+      "spearman_rho": -0.866,
+      "spearman_p_value": 0.666667,
+      "spearman_fisher_ci95_approx": null,
+      "note": "Fisher CI undefined at n=3 (SE=1/sqrt(n-3)); r/rho are descriptive only. Exact permutation p over 6 permutations (tiny n)."
+    },
+    "group_test_occupied_room_composition_regions": {
+      "test": "Chi-square (composition)",
+      "chi2": 12304.05,
+      "dof": 2,
+      "p_value": 0.0,
+      "cramers_v": 0.1546,
+      "note": "Counts are published population aggregates, not independent sampled trials: the p-value is not sampling inference; Cramer's V / share gap is the interpretable effect.",
+      "table": "rows: Makkah/Madinah/Riyadh region; columns: occupied vs unoccupied rooms implied by published rooms x occupancy (derived)",
+      "occupancy_range_pp": 21.0
+    },
+    "bootstrap_median_regions_revpar": {
+      "statistic": "median",
+      "estimate": 295.0,
+      "ci95_percentile": [
+        196.0,
+        310.0
+      ],
+      "reps": 10000,
+      "seed": 42,
+      "n": 3,
+      "note": "Percentile bootstrap resampling the observed published values; with tiny n it shows fragility, not population precision."
+    },
+    "bootstrap_mean_cities_adr": {
+      "statistic": "mean",
+      "estimate": 586.0,
+      "ci95_percentile": [
+        458.0,
+        683.0
+      ],
+      "reps": 10000,
+      "seed": 42,
+      "n": 3,
+      "note": "Percentile bootstrap resampling the observed published values; with tiny n it shows fragility, not population precision."
+    },
+    "cagr_pct": {
+      "licensed_facilities_q4_2024_q4_2025_one_year": 34.17,
+      "note": "One-year change in licensed facility count (GASTAT primary); not a rooms CAGR and not a forecast."
+    },
+    "decomposition": {
+      "revpar_log_change_q4": {
+        "occupancy_log_points": 2.29,
+        "adr_log_points": -12.32,
+        "net_log_points": -10.02,
+        "adr_share_of_gross_movement_pct": 84.3
+      },
+      "pipeline": {
+        "under_construction_or_advanced": 94500.0,
+        "planned_all_stages": 358000.0,
+        "planned_not_yet_advanced_derived": 263500.0,
+        "advanced_share_of_planned_pct": 26.4,
+        "pipeline_vs_stock_pct_derived": 55.1,
+        "holy_city_mega_share_of_planned_pct_derived": 70.4
+      },
+      "tourist_mix_2025_pct": {
+        "inbound_share": 23.8,
+        "domestic_share": 75.9
+      }
+    },
+    "mann_whitney_note": "Mann-Whitney/Kruskal across regions vs cities is not run: the sets use different definitions (all licensed facilities vs city averages), so a rank test would compare definitions, not markets. Composition effect is shown by chi-square Cramer's V with its caveat."
+  },
+  "method_stages": [
+    [
+      "1 \u00b7 Frame the decision",
+      "Underwrite new supply on occupancy growth or on rate resilience? The published data must answer within each source's own definition."
+    ],
+    [
+      "2 \u00b7 Collect published aggregates only",
+      "60 rows (GASTAT/DataSaudi/Knight Frank primary; flagged secondary JLL/Ministry/AJ&Co), one source URL per row; no simulated hotel panel."
+    ],
+    [
+      "3 \u00b7 Reconcile identities",
+      "RevPAR = occupancy x ADR checked against published RevPAR per region; residuals are rounding, reported not hidden."
+    ],
+    [
+      "4 \u00b7 Describe within definitions",
+      "Region and city distributions kept separate; levels are never compared across sources."
+    ],
+    [
+      "5 \u00b7 Test what tiny cross-sections allow",
+      "OLS/correlation on n=3 declared descriptive, Fisher CI undefined at n=3, chi-square composition effect, bootstrap intervals (seed 42), Q4 trend declared not estimable from 2 points."
+    ],
+    [
+      "6 \u00b7 Decompose RevPAR and pipeline",
+      "Log decomposition of the Q4 RevPAR fall into occupancy vs ADR; pipeline split into advanced vs earlier-stage and holy-city share."
+    ],
+    [
+      "7 \u00b7 Decide with limits stated",
+      "Stress-test at flat-to-falling ADR; sources and limitations close the report."
+    ]
   ]
 }

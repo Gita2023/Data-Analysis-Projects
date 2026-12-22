@@ -1,20 +1,46 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Solar Cleaning Risk: Real Weather, Published Soiling Evidence</title><style>
-:root{--bg:#0b1c2c;--surface:#12293f;--text:#f1f5f9;--muted:#a8bdd1;--accent:#2dd4bf;--border:#274b6d;--radius:14px}
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:24px}
-.wrap{max-width:1150px;margin:0 auto}h1{font-size:1.6rem;margin-bottom:6px}.subtitle{color:var(--muted);max-width:92ch}
-.badge{display:inline-block;background:#06281f;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:600;margin-top:12px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin:18px 0}
+<title>Solar Cleaning Risk: Great Sun, Almost No Rain to Help</title><style>
+:root{--bg:#081826;--surface:#10283f;--surface2:#0d2136;--text:#f4f8fc;--muted:#a9c0d6;--accent:#2dd4bf;--accent2:#38bdf8;--amber:#fbbf24;--border:#27506f;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1100px 520px at 85% -10%,#164e63 0,var(--bg) 55%);color:var(--text);line-height:1.55;padding:28px 22px 36px}
+.wrap{max-width:1180px;margin:0 auto}.hero{padding:34px 6px 8px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.12;margin:12px 0 14px;max-width:22ch}
+.headline{font-size:clamp(1.05rem,2vw,1.3rem);color:#dcebf7;max-width:78ch}
+.decision{margin-top:20px;background:linear-gradient(120deg,rgba(45,212,191,.16),rgba(56,189,248,.10));border:1px solid var(--accent);border-radius:var(--radius);padding:18px 20px;max-width:92ch}
+.decision strong{color:var(--accent);text-transform:uppercase;letter-spacing:.1em;font-size:.8rem}.decision p{margin-top:6px;font-size:1.05rem}
+.badge{display:inline-block;background:#06281f;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:600;margin-top:16px}
+h2{font-size:1.45rem;margin:34px 0 6px}h2+.sub{color:var(--muted);margin-bottom:14px;max-width:88ch}h3{font-size:1.05rem;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:22px 0 6px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
-.kpi-label{color:var(--muted);font-size:.85rem}.kpi-value{font-size:1.45rem;font-weight:700;margin:4px 0}.kpi-note{font-size:.85rem;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-bottom:14px}h2{font-size:1.08rem;margin-bottom:10px}
-.takeaway{color:var(--accent);font-size:.93rem;margin-top:10px}table{width:100%;border-collapse:collapse;font-size:.9rem}
-th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--border)}th{color:var(--muted)}.wide{margin-bottom:14px}
-a{color:#38bdf8;word-break:break-all}ul{margin-left:18px}footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
-svg{width:100%;height:auto}@media(max-width:560px){body{padding:14px}h1{font-size:1.3rem}}</style></head>
-<body><div class="wrap"><header><h1>Solar Cleaning Risk: Real Weather, Published Soiling Evidence</h1><p class="subtitle">Fully real data: NASA POWER daily weather for Sakaka, Riyadh, NEOM area and Jeddah (2023-2025, API URL on every row), published Saudi solar capacity, and peer-reviewed soiling studies. No simulated plant; published Sakaka cleaning intervals are quoted, not re-optimised.</p>
-<span class="badge">Fully real published data · no simulated layer · per-row sources</span></header>
-<section class="kpis"><div class="card"><div class="kpi-label">NASA daily rows</div><div class="kpi-value">4,384</div><div class="kpi-note">4 sites x 1,096 days</div></div><div class="card"><div class="kpi-label">Solar PV 2025 (IRENA)</div><div class="kpi-value">11,882 MW</div><div class="kpi-note">secondary, may be provisional</div></div><div class="card"><div class="kpi-label">Sakaka soiling loss (published)</div><div class="kpi-value">5-20%</div><div class="kpi-note">2020-2024 study range</div></div><div class="card"><div class="kpi-label">Sourced aggregate rows</div><div class="kpi-value">28</div><div class="kpi-note">13 primary / 15 secondary</div></div></section><section class="grid"><div class="card"><h2>Solar resource by site</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui,sans-serif">
+.kpi{border-top:3px solid var(--accent)}.kpi:nth-child(2){border-top-color:var(--accent2)}.kpi:nth-child(3){border-top-color:var(--amber)}.kpi:nth-child(4){border-top-color:#f87171}
+.kpi-label{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}.kpi-value{font-size:1.7rem;font-weight:800;margin:4px 0}.kpi-note{font-size:.88rem;color:var(--muted)}
+.findings,.stages{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.findings li,.stages li{display:flex;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.num{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#04231d;font-weight:800;display:flex;align-items:center;justify-content:center}
+.stages p,.findings p{color:#dcebf7}.stages strong{color:var(--accent2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:14px}
+.takeaway{color:var(--accent);font-size:.94rem;margin-top:10px;border-left:3px solid var(--accent);padding-left:10px}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 18px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--muted);text-transform:uppercase;font-size:.78rem;letter-spacing:.06em}
+.statsnote{color:var(--amber);margin-top:12px;max-width:92ch}
+.recs{margin-left:20px;display:grid;gap:8px;max-width:92ch;font-size:1.02rem}
+.cta{margin-top:36px;background:linear-gradient(120deg,#0f766e,#0369a1);border-radius:20px;padding:30px;text-align:center}
+.cta h2{margin:0 0 8px}.cta p{color:#e0f2fe;max-width:70ch;margin:0 auto 18px}
+.cta a.btn{display:inline-block;background:#fff;color:#075985;font-weight:800;text-decoration:none;border-radius:999px;padding:13px 30px;font-size:1.05rem}
+.sources{margin-top:36px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;font-size:.9rem;color:var(--muted)}
+.sources h2{margin-top:0;font-size:1.15rem;color:var(--text)}.sources h3{margin-top:16px;color:var(--text)}
+.sources ul{margin-left:18px;display:grid;gap:5px}a{color:var(--accent2);word-break:break-all}
+footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
+svg{width:100%;height:auto;border-radius:10px}@media(max-width:560px){body{padding:16px 12px}h1{font-size:1.75rem}.cta{padding:22px 16px}}</style></head>
+<body><div class="wrap">
+<header class="hero"><p class="eyebrow">Project 11 · Solar panel cleaning optimisation</p><h1>Solar Cleaning Risk: Great Sun, Almost No Rain to Help</h1>
+<p class="headline">Four Saudi sites all receive over 2,100 kWh/m²/yr in real NASA POWER daily data — but dry days are 92–99% of the year and the longest dry spell reaches 616 days. Rain will not clean your panels. Published Sakaka evidence puts soiling losses at 5–20%, so cleaning cadence is a revenue decision, not housekeeping.</p>
+<div class="decision"><strong>The decision this supports</strong><p>Use the published Sakaka interval range as the starting hypothesis, measure site soiling ratio before fixing a schedule, and time cleans around the summer GHI peak and long dry spells.</p></div>
+<span class="badge">Fully real published data · no simulated layer</span></header>
+<section class="kpis"><div class="card kpi"><div class="kpi-label">NASA daily rows</div><div class="kpi-value">4,384</div><div class="kpi-note">4 sites x 1,096 days, real</div></div><div class="card kpi"><div class="kpi-label">Longest dry spell</div><div class="kpi-value">616 days</div><div class="kpi-note">NEOM-area point, 2023-2025</div></div><div class="card kpi"><div class="kpi-label">Sakaka soiling loss (published)</div><div class="kpi-value">5-20%</div><div class="kpi-note">2020-2024 study range</div></div><div class="card kpi"><div class="kpi-label">Solar PV 2025 (IRENA)</div><div class="kpi-value">11,882 MW</div><div class="kpi-note">secondary, may be provisional</div></div></section>
+<h2>Findings first</h2><p class="sub">What the published data actually show — before method, sources or caveats.</p>
+<ol class="findings"><li><span class="num">1</span><p>All four sites exceed 2,100 kWh/m²/yr in real NASA POWER daily data (2023–2025), and site medians differ little — the resource is not the differentiator.</p></li><li><span class="num">2</span><p>Rain rarely resets dust: dry days (&lt;1 mm) are 92–99% of days, and the longest dry spell reaches 616 days at the NEOM-area point vs 137 days at Jeddah.</p></li><li><span class="num">3</span><p>Kruskal-Wallis confirms site GHI differences are statistically detectable but tiny in effect (epsilon²≈0.006), while dry-spell regimes differ materially — cleaning cadence should follow dry-spell risk, not GHI rank.</p></li><li><span class="num">4</span><p>Published evidence puts Sakaka soiling losses at 5–20% with optimal mechanised intervals of 15 days (dry), 30 days (wet) and 18 days (yearly) — quoted from the study, not re-optimised here.</p></li><li><span class="num">5</span><p>Installed solar PV grew from 390 MW (2022) to 11,882 MW (2025) on published IRENA figures, so cleaning capacity is a fleet-scale problem, not a single-plant chore.</p></li></ol>
+<h2>Evidence in charts</h2><p class="sub">Every chart is drawn only from the sourced rows in this project; each takeaway states what to conclude — and what not to.</p>
+<section class="grid"><div class="card chart"><h3>Solar resource by site</h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui,sans-serif">
 <rect width="760" height="420" fill="#0b1c2c"/><text x="70" y="26" fill="#f1f5f9" font-size="17" font-weight="700">Mean annual GHI by site (NASA POWER 2023-2025)</text>
 <text x="70" y="42" fill="#a8bdd1" font-size="11">real daily data summed by year, averaged</text>
 <line x1="70" y1="356.0" x2="740" y2="356.0" stroke="#274b6d"/><text x="64" y="360.0" fill="#a8bdd1" font-size="10" text-anchor="end">0</text>
@@ -31,7 +57,7 @@ svg{width:100%;height:auto}@media(max-width:560px){body{padding:14px}h1{font-siz
 <rect x="603.9" y="88.3" width="92.1" height="267.7" fill="#2dd4bf"><title>kWh/m2/year Sakaka: 2,215</title></rect>
 <text x="656.2" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">Sakaka</text>
 <rect x="70" y="396" width="12" height="12" fill="#2dd4bf"/><text x="86" y="406" fill="#f1f5f9" font-size="11">kWh/m2/year</text>
-</svg><p class="takeaway">All four sites exceed 2,000 kWh/m2/yr in the real NASA POWER series.</p></div><div class="card"><h2>Seasonality of GHI</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui,sans-serif">
+</svg><p class="takeaway">All four sites exceed 2,000 kWh/m2/yr in the real NASA POWER series.</p></div><div class="card chart"><h3>Seasonality of GHI</h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui,sans-serif">
 <rect width="760" height="420" fill="#0b1c2c"/><text x="70" y="26" fill="#f1f5f9" font-size="17" font-weight="700">Monthly mean daily GHI by site</text>
 <text x="70" y="42" fill="#a8bdd1" font-size="11">kWh/m2/day</text>
 <line x1="70" y1="356.0" x2="740" y2="356.0" stroke="#274b6d"/><text x="64" y="360.0" fill="#a8bdd1" font-size="10" text-anchor="end">2.96</text>
@@ -107,7 +133,7 @@ svg{width:100%;height:auto}@media(max-width:560px){body{padding:14px}h1{font-siz
 <rect x="150" y="396" width="12" height="12" fill="#38bdf8"/><text x="166" y="406" fill="#f1f5f9" font-size="11">NEOM area</text>
 <rect x="251" y="396" width="12" height="12" fill="#fbbf24"/><text x="267" y="406" fill="#f1f5f9" font-size="11">Riyadh</text>
 <rect x="331" y="396" width="12" height="12" fill="#f87171"/><text x="347" y="406" fill="#f1f5f9" font-size="11">Sakaka</text>
-</svg><p class="takeaway">Summer peak and winter trough drive when soiling losses cost most energy — a weather fact, not a soiling measurement.</p></div><div class="card"><h2>Weather-risk proxies</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui,sans-serif">
+</svg><p class="takeaway">Summer peak and winter trough drive when soiling losses cost most energy — a weather fact, not a soiling measurement.</p></div><div class="card chart"><h3>Weather-risk proxies</h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui,sans-serif">
 <rect width="760" height="420" fill="#0b1c2c"/><text x="70" y="26" fill="#f1f5f9" font-size="17" font-weight="700">Weather-risk proxies by site</text>
 <text x="70" y="42" fill="#a8bdd1" font-size="11">computed from real daily NASA POWER data</text>
 <line x1="70" y1="356.0" x2="740" y2="356.0" stroke="#274b6d"/><text x="64" y="360.0" fill="#a8bdd1" font-size="10" text-anchor="end">0</text>
@@ -134,7 +160,7 @@ svg{width:100%;height:auto}@media(max-width:560px){body{padding:14px}h1{font-siz
 <rect x="70" y="396" width="12" height="12" fill="#2dd4bf"/><text x="86" y="406" fill="#f1f5f9" font-size="11">Longest dry spell (days)</text>
 <rect x="276" y="396" width="12" height="12" fill="#38bdf8"/><text x="292" y="406" fill="#f1f5f9" font-size="11">Hot days Tmax&gt;=45C /yr</text>
 <rect x="468" y="396" width="12" height="12" fill="#fbbf24"/><text x="484" y="406" fill="#f1f5f9" font-size="11">Windy days WS&gt;=6m/s /yr</text>
-</svg><p class="takeaway">Long dry spells mean rain rarely resets soiling; proxies only — dust itself is not measured here.</p></div><div class="card"><h2>Published solar capacity</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui,sans-serif">
+</svg><p class="takeaway">Long dry spells mean rain rarely resets soiling; proxies only — dust itself is not measured here.</p></div><div class="card chart"><h3>Published solar capacity</h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui,sans-serif">
 <rect width="760" height="420" fill="#0b1c2c"/><text x="70" y="26" fill="#f1f5f9" font-size="17" font-weight="700">Installed solar PV capacity, Saudi Arabia (IRENA via secondary)</text>
 <text x="70" y="42" fill="#a8bdd1" font-size="11">MW; 2025 may be provisional</text>
 <line x1="70" y1="356.0" x2="740" y2="356.0" stroke="#274b6d"/><text x="64" y="360.0" fill="#a8bdd1" font-size="10" text-anchor="end">0</text>
@@ -151,7 +177,117 @@ svg{width:100%;height:auto}@media(max-width:560px){body{padding:14px}h1{font-siz
 <rect x="603.9" y="79.2" width="92.1" height="276.8" fill="#2dd4bf"><title>MW 2025: 1.188e+04</title></rect>
 <text x="656.2" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025</text>
 <rect x="70" y="396" width="12" height="12" fill="#2dd4bf"/><text x="86" y="406" fill="#f1f5f9" font-size="11">MW</text>
-</svg><p class="takeaway">Capacity roughly doubled in each of 2024 and 2025 on published figures — cleaning demand scales with fleet size.</p></div></section><section class="card wide"><h2>Weather-risk summary by site (real NASA POWER)</h2><table><tr><th>Site</th><th>GHI kWh/m2/yr</th><th>Mean temp C</th><th>Rain mm/yr</th><th>Longest dry spell d</th><th>Hot days/yr</th><th>Windy days/yr</th></tr><tr><td>Jeddah</td><td>2,219</td><td>30.45</td><td>143.0</td><td>137</td><td>3.7</td><td>33.7</td></tr><tr><td>NEOM area</td><td>2,290</td><td>27.33</td><td>16.2</td><td>616</td><td>0.3</td><td>56.7</td></tr><tr><td>Riyadh</td><td>2,180</td><td>26.35</td><td>105.6</td><td>265</td><td>30.7</td><td>19.0</td></tr><tr><td>Sakaka</td><td>2,215</td><td>21.62</td><td>92.3</td><td>247</td><td>2.3</td><td>15.0</td></tr></table></section>
-<section class="card wide"><h2>Sources (one URL per data row in the CSV)</h2><ul><li>Al Garni (2022) Energies 15, 8033 review (peer-reviewed) (primary) — <a href="https://doi.org/10.3390/en15218033">https://doi.org/10.3390/en15218033</a></li><li>Sakaka 300 MW soiling/cleaning study, IOP (peer-reviewed) (primary) — <a href="https://iopscience.iop.org/article/10.1088/2631-8695/ae7d96">https://iopscience.iop.org/article/10.1088/2631-8695/ae7d96</a></li><li>Stenchikov et al. (2023) KAUST dust soiling/dimming study, Arabian Peninsula (peer-reviewed) (primary) — <a href="https://repository.kaust.edu.sa/server/api/core/bitstreams/a3cf48c1-a662-458a-a7a1-1d03d28bd111/content">https://repository.kaust.edu.sa/server/api/core/bitstreams/a3cf48c1-a662-458a-a7a1-1d03d28bd111/content</a></li><li>GASTAT Renewable Energy Statistics via Qoyod report (secondary) (secondary) — <a href="https://www.qoyod.com/wp-content/uploads/2026/09/qoyod-saudi-renewable-energy-en.pdf">https://www.qoyod.com/wp-content/uploads/2026/09/qoyod-saudi-renewable-energy-en.pdf</a></li><li>IRENA Renewable Energy Statistics 2026 (IRENASTAT) via progrss (secondary) (secondary) — <a href="https://progrss.com/p/437-saudi-overtook-uae-gulf-solar?t=new-routes">https://progrss.com/p/437-saudi-overtook-uae-gulf-solar?t=new-routes</a></li><li>NASA POWER Daily API (per-site request URL on every daily row) (primary) — <a href="https://power.larc.nasa.gov/docs/services/api/">https://power.larc.nasa.gov/docs/services/api/</a></li></ul></section>
-<section class="card wide"><h2>Limitations</h2><ul><li>NASA POWER is gridded satellite/reanalysis, not ground pyranometer or plant SCADA data; site coordinates are point extracts.</li><li>Capacity rows are secondary transcriptions of GASTAT/IRENA (flagged press-only); IRENA 2025 may be provisional.</li><li>Soiling figures come from published studies at specific sites/periods (Sakaka 2020-2024; review ranges; 2016 Arabian Peninsula modelling) — they are not measurements at the four weather sites and must not be applied as site soiling rates.</li><li>Dry-spell/wind/heat counts are weather-risk proxies computed from real daily data, not dust-event or soiling measurements; no causal claim that wind caused soiling.</li><li>A cleaning schedule for a real plant needs measured soiling ratio, cleaning cost, water limits and tariff — none published here, so none invented.</li></ul></section>
-<footer>ORMITA Analytics Lab · Project 11 · NASA retrieved 2026-12-20, aggregates 2026-12-22 · No single optimal interval claimed</footer></div></body></html>
+</svg><p class="takeaway">Capacity roughly doubled in each of 2024 and 2025 on published figures — cleaning demand scales with fleet size.</p></div><div class="card chart"><h3>GHI distribution</h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui,sans-serif">
+<rect width="760" height="420" fill="#0b1c2c"/><text x="70" y="26" fill="#f1f5f9" font-size="17" font-weight="700">Daily GHI distribution by site (% of days)</text>
+<text x="70" y="42" fill="#a8bdd1" font-size="11">kWh/m2/day bins; real NASA POWER daily rows 2023-2025</text>
+<line x1="70" y1="356.0" x2="740" y2="356.0" stroke="#274b6d"/><text x="64" y="360.0" fill="#a8bdd1" font-size="10" text-anchor="end">0</text>
+<line x1="70" y1="278.5" x2="740" y2="278.5" stroke="#274b6d"/><text x="64" y="282.5" fill="#a8bdd1" font-size="10" text-anchor="end">7.98</text>
+<line x1="70" y1="201.0" x2="740" y2="201.0" stroke="#274b6d"/><text x="64" y="205.0" fill="#a8bdd1" font-size="10" text-anchor="end">16</text>
+<line x1="70" y1="123.5" x2="740" y2="123.5" stroke="#274b6d"/><text x="64" y="127.5" fill="#a8bdd1" font-size="10" text-anchor="end">23.9</text>
+<line x1="70" y1="46.0" x2="740" y2="46.0" stroke="#274b6d"/><text x="64" y="50.0" fill="#a8bdd1" font-size="10" text-anchor="end">31.9</text>
+<rect x="75.5" y="356.0" width="16.0" height="0.0" fill="#2dd4bf"><title>Jeddah 0-2: 0</title></rect>
+<rect x="93.7" y="353.1" width="16.0" height="2.9" fill="#38bdf8"><title>NEOM area 0-2: 0.3</title></rect>
+<rect x="111.9" y="347.3" width="16.0" height="8.7" fill="#fbbf24"><title>Riyadh 0-2: 0.9</title></rect>
+<rect x="130.1" y="343.4" width="16.0" height="12.6" fill="#f87171"><title>Sakaka 0-2: 1.3</title></rect>
+<text x="111.9" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">0-2</text>
+<rect x="159.2" y="342.4" width="16.0" height="13.6" fill="#2dd4bf"><title>Jeddah 2-3: 1.4</title></rect>
+<rect x="177.4" y="341.4" width="16.0" height="14.6" fill="#38bdf8"><title>NEOM area 2-3: 1.5</title></rect>
+<rect x="195.6" y="336.6" width="16.0" height="19.4" fill="#fbbf24"><title>Riyadh 2-3: 2</title></rect>
+<rect x="213.8" y="333.7" width="16.0" height="22.3" fill="#f87171"><title>Sakaka 2-3: 2.3</title></rect>
+<text x="195.6" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2-3</text>
+<rect x="243.0" y="311.3" width="16.0" height="44.7" fill="#2dd4bf"><title>Jeddah 3-4: 4.6</title></rect>
+<rect x="261.2" y="291.9" width="16.0" height="64.1" fill="#38bdf8"><title>NEOM area 3-4: 6.6</title></rect>
+<rect x="279.4" y="280.2" width="16.0" height="75.8" fill="#fbbf24"><title>Riyadh 3-4: 7.8</title></rect>
+<rect x="297.6" y="240.4" width="16.0" height="115.6" fill="#f87171"><title>Sakaka 3-4: 11.9</title></rect>
+<text x="279.4" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">3-4</text>
+<rect x="326.7" y="158.9" width="16.0" height="197.1" fill="#2dd4bf"><title>Jeddah 4-5: 20.3</title></rect>
+<rect x="344.9" y="149.1" width="16.0" height="206.9" fill="#38bdf8"><title>NEOM area 4-5: 21.3</title></rect>
+<rect x="363.1" y="167.6" width="16.0" height="188.4" fill="#fbbf24"><title>Riyadh 4-5: 19.4</title></rect>
+<rect x="381.3" y="190.9" width="16.0" height="165.1" fill="#f87171"><title>Sakaka 4-5: 17</title></rect>
+<text x="363.1" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">4-5</text>
+<rect x="410.5" y="174.4" width="16.0" height="181.6" fill="#2dd4bf"><title>Jeddah 5-6: 18.7</title></rect>
+<rect x="428.7" y="228.8" width="16.0" height="127.2" fill="#38bdf8"><title>NEOM area 5-6: 13.1</title></rect>
+<rect x="446.9" y="203.5" width="16.0" height="152.5" fill="#fbbf24"><title>Riyadh 5-6: 15.7</title></rect>
+<rect x="465.1" y="232.7" width="16.0" height="123.3" fill="#f87171"><title>Sakaka 5-6: 12.7</title></rect>
+<text x="446.9" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">5-6</text>
+<rect x="494.2" y="118.1" width="16.0" height="237.9" fill="#2dd4bf"><title>Jeddah 6-7: 24.5</title></rect>
+<rect x="512.4" y="193.8" width="16.0" height="162.2" fill="#38bdf8"><title>NEOM area 6-7: 16.7</title></rect>
+<rect x="530.6" y="137.5" width="16.0" height="218.5" fill="#fbbf24"><title>Riyadh 6-7: 22.5</title></rect>
+<rect x="548.8" y="195.8" width="16.0" height="160.2" fill="#f87171"><title>Sakaka 6-7: 16.5</title></rect>
+<text x="530.6" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">6-7</text>
+<rect x="578.0" y="79.2" width="16.0" height="276.8" fill="#2dd4bf"><title>Jeddah 7-8: 28.5</title></rect>
+<rect x="596.2" y="160.8" width="16.0" height="195.2" fill="#38bdf8"><title>NEOM area 7-8: 20.1</title></rect>
+<rect x="614.4" y="91.8" width="16.0" height="264.2" fill="#fbbf24"><title>Riyadh 7-8: 27.2</title></rect>
+<rect x="632.6" y="148.2" width="16.0" height="207.8" fill="#f87171"><title>Sakaka 7-8: 21.4</title></rect>
+<text x="614.4" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">7-8</text>
+<rect x="661.7" y="335.6" width="16.0" height="20.4" fill="#2dd4bf"><title>Jeddah 8-10: 2.1</title></rect>
+<rect x="679.9" y="156.9" width="16.0" height="199.1" fill="#38bdf8"><title>NEOM area 8-10: 20.5</title></rect>
+<rect x="698.1" y="312.3" width="16.0" height="43.7" fill="#fbbf24"><title>Riyadh 8-10: 4.5</title></rect>
+<rect x="716.3" y="190.9" width="16.0" height="165.1" fill="#f87171"><title>Sakaka 8-10: 17</title></rect>
+<text x="698.1" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">8-10</text>
+<rect x="70" y="396" width="12" height="12" fill="#2dd4bf"/><text x="86" y="406" fill="#f1f5f9" font-size="11">Jeddah</text>
+<rect x="150" y="396" width="12" height="12" fill="#38bdf8"/><text x="166" y="406" fill="#f1f5f9" font-size="11">NEOM area</text>
+<rect x="251" y="396" width="12" height="12" fill="#fbbf24"/><text x="267" y="406" fill="#f1f5f9" font-size="11">Riyadh</text>
+<rect x="331" y="396" width="12" height="12" fill="#f87171"/><text x="347" y="406" fill="#f1f5f9" font-size="11">Sakaka</text>
+</svg><p class="takeaway">Most days cluster at 5–8 kWh/m²/day at every site; low-GHI days are the minority — soiling losses apply to a high baseline.</p></div><div class="card chart"><h3>Dry-spell exceedance</h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui,sans-serif">
+<rect width="760" height="420" fill="#0b1c2c"/><text x="70" y="26" fill="#f1f5f9" font-size="17" font-weight="700">Dry days locked in long spells (% of dry days)</text>
+<text x="70" y="42" fill="#a8bdd1" font-size="11">% of dry days belonging to spells at least this long; real daily data</text>
+<line x1="70" y1="356.0" x2="740" y2="356.0" stroke="#274b6d"/><text x="64" y="360.0" fill="#a8bdd1" font-size="10" text-anchor="end">-12</text>
+<line x1="70" y1="278.5" x2="740" y2="278.5" stroke="#274b6d"/><text x="64" y="282.5" fill="#a8bdd1" font-size="10" text-anchor="end">19</text>
+<line x1="70" y1="201.0" x2="740" y2="201.0" stroke="#274b6d"/><text x="64" y="205.0" fill="#a8bdd1" font-size="10" text-anchor="end">50</text>
+<line x1="70" y1="123.5" x2="740" y2="123.5" stroke="#274b6d"/><text x="64" y="127.5" fill="#a8bdd1" font-size="10" text-anchor="end">81</text>
+<line x1="70" y1="46.0" x2="740" y2="46.0" stroke="#274b6d"/><text x="64" y="50.0" fill="#a8bdd1" font-size="10" text-anchor="end">112</text>
+<text x="70.0" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">&gt;=7d</text>
+<text x="204.0" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">&gt;=14d</text>
+<text x="338.0" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">&gt;=30d</text>
+<text x="472.0" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">&gt;=60d</text>
+<text x="606.0" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">&gt;=90d</text>
+<text x="740.0" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">&gt;=180d</text>
+<polyline points="70.0,85.5 204.0,104.2 338.0,151.2 472.0,252.8 606.0,292.0 740.0,326.0" fill="none" stroke="#2dd4bf" stroke-width="2.5"/>
+<circle cx="70.0" cy="85.5" r="3.5" fill="#2dd4bf"><title>Jeddah &gt;=7d: 96.2</title></circle>
+<circle cx="204.0" cy="104.2" r="3.5" fill="#2dd4bf"><title>Jeddah &gt;=14d: 88.7</title></circle>
+<circle cx="338.0" cy="151.2" r="3.5" fill="#2dd4bf"><title>Jeddah &gt;=30d: 69.9</title></circle>
+<circle cx="472.0" cy="252.8" r="3.5" fill="#2dd4bf"><title>Jeddah &gt;=60d: 29.3</title></circle>
+<circle cx="606.0" cy="292.0" r="3.5" fill="#2dd4bf"><title>Jeddah &gt;=90d: 13.6</title></circle>
+<circle cx="740.0" cy="326.0" r="3.5" fill="#2dd4bf"><title>Jeddah &gt;=180d: 0</title></circle>
+<polyline points="70.0,76.0 204.0,78.3 338.0,83.7 472.0,100.2 606.0,148.5 740.0,183.8" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+<circle cx="70.0" cy="76.0" r="3.5" fill="#38bdf8"><title>NEOM area &gt;=7d: 100</title></circle>
+<circle cx="204.0" cy="78.3" r="3.5" fill="#38bdf8"><title>NEOM area &gt;=14d: 99.1</title></circle>
+<circle cx="338.0" cy="83.7" r="3.5" fill="#38bdf8"><title>NEOM area &gt;=30d: 96.9</title></circle>
+<circle cx="472.0" cy="100.2" r="3.5" fill="#38bdf8"><title>NEOM area &gt;=60d: 90.3</title></circle>
+<circle cx="606.0" cy="148.5" r="3.5" fill="#38bdf8"><title>NEOM area &gt;=90d: 71</title></circle>
+<circle cx="740.0" cy="183.8" r="3.5" fill="#38bdf8"><title>NEOM area &gt;=180d: 56.9</title></circle>
+<polyline points="70.0,82.5 204.0,96.8 338.0,112.0 472.0,166.2 606.0,166.2 740.0,166.2" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+<circle cx="70.0" cy="82.5" r="3.5" fill="#fbbf24"><title>Riyadh &gt;=7d: 97.4</title></circle>
+<circle cx="204.0" cy="96.8" r="3.5" fill="#fbbf24"><title>Riyadh &gt;=14d: 91.7</title></circle>
+<circle cx="338.0" cy="112.0" r="3.5" fill="#fbbf24"><title>Riyadh &gt;=30d: 85.6</title></circle>
+<circle cx="472.0" cy="166.2" r="3.5" fill="#fbbf24"><title>Riyadh &gt;=60d: 63.9</title></circle>
+<circle cx="606.0" cy="166.2" r="3.5" fill="#fbbf24"><title>Riyadh &gt;=90d: 63.9</title></circle>
+<circle cx="740.0" cy="166.2" r="3.5" fill="#fbbf24"><title>Riyadh &gt;=180d: 63.9</title></circle>
+<polyline points="70.0,87.5 204.0,96.2 338.0,127.8 472.0,169.8 606.0,184.2 740.0,219.2" fill="none" stroke="#f87171" stroke-width="2.5"/>
+<circle cx="70.0" cy="87.5" r="3.5" fill="#f87171"><title>Sakaka &gt;=7d: 95.4</title></circle>
+<circle cx="204.0" cy="96.2" r="3.5" fill="#f87171"><title>Sakaka &gt;=14d: 91.9</title></circle>
+<circle cx="338.0" cy="127.8" r="3.5" fill="#f87171"><title>Sakaka &gt;=30d: 79.3</title></circle>
+<circle cx="472.0" cy="169.8" r="3.5" fill="#f87171"><title>Sakaka &gt;=60d: 62.5</title></circle>
+<circle cx="606.0" cy="184.2" r="3.5" fill="#f87171"><title>Sakaka &gt;=90d: 56.7</title></circle>
+<circle cx="740.0" cy="219.2" r="3.5" fill="#f87171"><title>Sakaka &gt;=180d: 42.7</title></circle>
+<rect x="70" y="396" width="12" height="12" fill="#2dd4bf"/><text x="86" y="406" fill="#f1f5f9" font-size="11">Jeddah</text>
+<rect x="150" y="396" width="12" height="12" fill="#38bdf8"/><text x="166" y="406" fill="#f1f5f9" font-size="11">NEOM area</text>
+<rect x="251" y="396" width="12" height="12" fill="#fbbf24"/><text x="267" y="406" fill="#f1f5f9" font-size="11">Riyadh</text>
+<rect x="331" y="396" width="12" height="12" fill="#f87171"/><text x="347" y="406" fill="#f1f5f9" font-size="11">Sakaka</text>
+</svg><p class="takeaway">At the driest sites most dry days sit inside very long spells — rain cannot be the cleaning plan.</p></div></section>
+<h2>How the analysis was done</h2><p class="sub">All stages, in order, so any reviewer can rerun and check every number.</p>
+<ol class="stages"><li><span class="num">1</span><div><strong>1 · Frame the decision</strong><p>When and how often to clean depends on solar resource, how rarely rain resets dust, and measured soiling — only the first two are in open data.</p></div></li><li><span class="num">2</span><div><strong>2 · Collect real daily weather + published evidence</strong><p>4,384 NASA POWER daily rows with API URL per row, plus 28 published capacity/soiling rows with primary/secondary flags; no simulated plant.</p></div></li><li><span class="num">3</span><div><strong>3 · Validate coverage</strong><p>4 sites x 1,096 days, 2023-01-01 to 2025-12-31, checked for completeness before any statistic.</p></div></li><li><span class="num">4</span><div><strong>4 · Describe distributions</strong><p>Per-site GHI/temperature/rain/wind/humidity distributions (median, IQR, CV, skewness) and dry-spell length distributions.</p></div></li><li><span class="num">5</span><div><strong>5 · Test trend, association and site differences</strong><p>Seasonality-adjusted OLS trend, monthly-anomaly Spearman/Mann-Kendall, Pearson/Spearman with Fisher CIs, Kruskal-Wallis + pairwise Mann-Whitney with effect sizes, 30-day block bootstrap (seed 42).</p></div></li><li><span class="num">6</span><div><strong>6 · Decompose growth and risk</strong><p>Capacity additions and CAGR from published figures; share of dry days locked in long spells (&gt;=30/&gt;=90 days).</p></div></li><li><span class="num">7</span><div><strong>7 · Decide with limits stated</strong><p>Published Sakaka intervals as prior, site soiling measurement next; sources and limitations close the report.</p></div></li></ol>
+<h2>Statistics, in plain language</h2><p class="sub">Descriptive statistics, trend, correlation, group tests, bootstrap intervals and growth/decomposition — with honest small-sample limits. Association is never presented as causation.</p>
+<div class="tablewrap"><table><tr><th>Test / measure</th><th>Result</th><th>What it means</th></tr><tr><td>Daily GHI distribution by site (n=1,096 each)</td><td>Jeddah: median 6.1845, IQR 4.9584–7.2106 kWh/m²/day; NEOM area: median 6.4984, IQR 4.6919–7.8441 kWh/m²/day; Riyadh: median 6.1865, IQR 4.7409–7.3026 kWh/m²/day; Sakaka: median 6.3129, IQR 4.4493–7.741 kWh/m²/day</td><td>All four sites are high-resource; the spread within a site (season + weather) dwarfs the difference between site medians.</td></tr><tr><td>Site differences — Kruskal-Wallis (GHI)</td><td>H=26.9, p&lt;0.001, epsilon²=0.0055</td><td>Statistically detectable but tiny effect: site choice matters far less for GHI than season and soiling management.</td></tr><tr><td>Dry-spell length — Kruskal-Wallis + distribution</td><td>H=11.2, p=0.011, epsilon²=0.0694; longest spells: Jeddah 137d, NEOM area 616d, Riyadh 265d, Sakaka 247d</td><td>Rain-reset frequency differs much more by site than GHI does — cleaning cadence should be site-specific.</td></tr><tr><td>Correlation — GHI vs temperature (pooled daily)</td><td>Pearson r=0.6416 (Fisher 95% CI [0.6238, 0.6587]); Spearman rho=0.6428</td><td>Sunny days are hotter days, largely through the shared annual cycle — association, not a panel-efficiency estimate.</td></tr><tr><td>Correlation — GHI vs relative humidity (pooled)</td><td>Pearson r=-0.6006 (Fisher 95% CI [-0.6192, -0.5813]); Spearman rho=-0.5891</td><td>Humid periods are cloudier periods in this series; humidity is not a dust measurement.</td></tr><tr><td>Trend — seasonality-adjusted OLS GHI by site</td><td>Jeddah: +0.064/yr (p=0.006); NEOM area: +0.038/yr (p=0.071); Riyadh: +0.044/yr (p=0.112); Sakaka: +0.043/yr (p=0.081)</td><td>Three years cannot establish a solar-resource trend; slopes are descriptive drift with optimistic CIs (autocorrelation).</td></tr><tr><td>Block bootstrap — mean daily GHI (30-day blocks, seed 42)</td><td>Jeddah: 6.0732 [6.0153–6.1279]; NEOM area: 6.2679 [6.2108–6.3157]; Riyadh: 5.9665 [5.8812–6.0428]; Sakaka: 6.0629 [6.0058–6.1145]</td><td>Site mean GHI is precisely estimated from 3 years of daily data — uncertainty sits in soiling, not in the resource.</td></tr><tr><td>Capacity growth — CAGR + additions (published)</td><td>390 MW (2022) → 11,882 MW (2025); CAGR 212.36%/yr off a near-zero base; 2025 addition ~5,731 MW</td><td>Cleaning demand scales with a fleet that roughly doubled in each of the last two published years (secondary IRENA figures).</td></tr></table></div>
+<p class="statsnote">Honesty on rich data: 4,384 daily rows give precise weather statistics, but daily weather is seasonal/autocorrelated and soiling is not measured here. Published soiling ranges (Sakaka 5–20%) are site/period-specific — no single optimal interval or SAR saving is claimed without plant data.</p>
+<h2>Recommendations</h2><ol class="recs"><li>Adopt the published Sakaka interval range (15d dry / 30d wet / 18d yearly) as the prior, then instrument a soiling station and re-derive the interval from measured soiling ratio, cleaning cost, water limit and tariff.</li><li>Prioritise cleans ahead of the summer GHI peak and after long dry/windy spells identified in the real weather series — losses cost most when GHI is highest.</li><li>Set cadence by site dry-spell regime (NEOM-area/Riyadh/Sakaka long spells vs Jeddah shorter), not by small GHI differences.</li><li>Budget cleaning crews, water and mechanisation against the rapidly growing published fleet, and re-verify secondary capacity figures before procurement.</li></ol>
+<section class="cta"><h2>Want this analysis for your operation?</h2>
+<p>ORMITA Analytics Solutions builds decision dashboards like this one from real, sourced Saudi data — Power BI, Excel and Python, with every figure traceable to its source.</p>
+<a class="btn" href="https://ormita.netlify.app">Visit ORMITA Analytics Solutions →</a></section>
+<section class="sources"><h2>Sources &amp; limitations</h2>
+<p>Full provenance is deliberately last: the findings above stand on these sources, and these limits bound every claim.</p>
+<h3>Sources (one URL per data row in the CSV)</h3><ul><li>Al Garni (2022) Energies 15, 8033 review (peer-reviewed) (primary) — <a href="https://doi.org/10.3390/en15218033">https://doi.org/10.3390/en15218033</a></li><li>Sakaka 300 MW soiling/cleaning study, IOP (peer-reviewed) (primary) — <a href="https://iopscience.iop.org/article/10.1088/2631-8695/ae7d96">https://iopscience.iop.org/article/10.1088/2631-8695/ae7d96</a></li><li>Stenchikov et al. (2023) KAUST dust soiling/dimming study, Arabian Peninsula (peer-reviewed) (primary) — <a href="https://repository.kaust.edu.sa/server/api/core/bitstreams/a3cf48c1-a662-458a-a7a1-1d03d28bd111/content">https://repository.kaust.edu.sa/server/api/core/bitstreams/a3cf48c1-a662-458a-a7a1-1d03d28bd111/content</a></li><li>GASTAT Renewable Energy Statistics via Qoyod report (secondary) (secondary) — <a href="https://www.qoyod.com/wp-content/uploads/2026/09/qoyod-saudi-renewable-energy-en.pdf">https://www.qoyod.com/wp-content/uploads/2026/09/qoyod-saudi-renewable-energy-en.pdf</a></li><li>IRENA Renewable Energy Statistics 2026 (IRENASTAT) via progrss (secondary) (secondary) — <a href="https://progrss.com/p/437-saudi-overtook-uae-gulf-solar?t=new-routes">https://progrss.com/p/437-saudi-overtook-uae-gulf-solar?t=new-routes</a></li><li>NASA POWER Daily API (per-site request URL on every daily row) (primary) — <a href="https://power.larc.nasa.gov/docs/services/api/">https://power.larc.nasa.gov/docs/services/api/</a></li></ul>
+<h3>Limitations</h3><ul><li>NASA POWER is gridded satellite/reanalysis, not ground pyranometer or plant SCADA data; site coordinates are point extracts.</li><li>Capacity rows are secondary transcriptions of GASTAT/IRENA (flagged press-only); IRENA 2025 may be provisional.</li><li>Soiling figures come from published studies at specific sites/periods (Sakaka 2020-2024; review ranges; 2016 Arabian Peninsula modelling) — they are not measurements at the four weather sites and must not be applied as site soiling rates.</li><li>Dry-spell/wind/heat counts are weather-risk proxies computed from real daily data, not dust-event or soiling measurements; no causal claim that wind caused soiling.</li><li>A cleaning schedule for a real plant needs measured soiling ratio, cleaning cost, water limits and tariff — none published here, so none invented.</li></ul></section>
+<footer>ORMITA Analytics Lab · Project 11 · NASA retrieved 2026-12-20, aggregates 2026-12-22 · No single optimal interval claimed · <a href="https://ormita.netlify.app">ormita.netlify.app</a></footer>
+</div></body></html>

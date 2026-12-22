@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui,sans-serif">
+<rect width="760" height="420" fill="#0b1c2c"/><text x="70" y="26" fill="#f1f5f9" font-size="17" font-weight="700">Published monthly TEU with OLS trend (descriptive)</text>
+<text x="70" y="42" fill="#a8bdd1" font-size="11">thousand TEU; trend over irregular published months — not a forecast</text>
+<line x1="70" y1="356.0" x2="740" y2="356.0" stroke="#274b6d"/><text x="64" y="360.0" fill="#a8bdd1" font-size="10" text-anchor="end">523</text>
+<line x1="70" y1="278.5" x2="740" y2="278.5" stroke="#274b6d"/><text x="64" y="282.5" fill="#a8bdd1" font-size="10" text-anchor="end">600</text>
+<line x1="70" y1="201.0" x2="740" y2="201.0" stroke="#274b6d"/><text x="64" y="205.0" fill="#a8bdd1" font-size="10" text-anchor="end">676</text>
+<line x1="70" y1="123.5" x2="740" y2="123.5" stroke="#274b6d"/><text x="64" y="127.5" fill="#a8bdd1" font-size="10" text-anchor="end">753</text>
+<line x1="70" y1="46.0" x2="740" y2="46.0" stroke="#274b6d"/><text x="64" y="50.0" fill="#a8bdd1" font-size="10" text-anchor="end">830</text>
+<text x="70.0" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2024-02</text>
+<text x="111.9" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2024-04</text>
+<text x="153.8" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2024-12</text>
+<text x="195.6" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-01</text>
+<text x="237.5" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-02</text>
+<text x="279.4" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-03</text>
+<text x="321.2" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-04</text>
+<text x="363.1" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-05</text>
+<text x="405.0" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-06</text>
+<text x="446.9" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-07</text>
+<text x="488.8" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-08</text>
+<text x="530.6" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-09</text>
+<text x="572.5" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-10</text>
+<text x="614.4" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-11</text>
+<text x="656.2" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2025-12</text>
+<text x="698.1" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2026-01</text>
+<text x="740.0" y="374" fill="#a8bdd1" font-size="10" text-anchor="middle">2026-02</text>
+<polyline points="70.0,316.9 111.9,320.8 153.8,165.8 195.6,153.3 237.5,326.0 279.4,176.2 321.2,252.4 363.1,156.2 405.0,180.2 446.9,154.3 488.8,125.9 530.6,222.6 572.5,167.6 614.4,228.3 656.2,76.0 698.1,138.6 740.0,209.5" fill="none" stroke="#2dd4bf" stroke-width="2.5"/>
+<circle cx="70.0" cy="316.9" r="3.5" fill="#2dd4bf"><title>Monthly total (000 TEU) 2024-02: 561.5</title></circle>
+<circle cx="111.9" cy="320.8" r="3.5" fill="#2dd4bf"><title>Monthly total (000 TEU) 2024-04: 557.7</title></circle>
+<circle cx="153.8" cy="165.8" r="3.5" fill="#2dd4bf"><title>Monthly total (000 TEU) 2024-12: 711.2</title></circle>
+<circle cx="195.6" cy="153.3" r="3.5" fill="#2dd4bf"><title>Monthly total (000 TEU) 2025-01: 723.6</title></circle>
+<circle cx="237.5" cy="326.0" r="3.5" fill="#2dd4bf"><title>Monthly total (000 TEU) 2025-02: 552.5</title></circle>
+<circle cx="279.4" cy="176.2" r="3.5" fill="#2dd4bf"><title>Monthly total (000 TEU) 2025-03: 700.9</title></circle>
+<circle cx="321.2" cy="252.4" r="3.5" fill="#2dd4bf"><title>Monthly total (000 TEU) 2025-04: 625.4</title></circle>
+<circle cx="363.1" cy="156.2" r="3.5" fill="#2dd4bf"><title>Monthly total (000 TEU) 2025-05: 720.7</title></circle>
+<circle cx="405.0" cy="180.2" r="3.5" fill="#2dd4bf"><title>Monthly total (000 TEU) 2025-06: 696.8</title></circle>
+<circle cx="446.9" cy="154.3" r="3.5" fill="#2dd4bf"><title>Monthly total (000 TEU) 2025-07: 722.5</title></circle>
+<circle cx="488.8" cy="125.9" r="3.5" fill="#2dd4bf"><title>Monthly total (000 TEU) 2025-08: 750.6</title></circle>
+<circle cx="530.6" cy="222.6" r="3.5" fill="#2dd4bf"><title>Monthly total (000 TEU) 2025-09: 654.9</title></circle>
+<circle cx="572.5" cy="167.6" r="3.5" fill="#2dd4bf"><title>Monthly total (000 TEU) 2025-10: 709.4</title></circle>
+<circle cx="614.4" cy="228.3" r="3.5" fill="#2dd4bf"><title>Monthly total (000 TEU) 2025-11: 649.3</title></circle>
+<circle cx="656.2" cy="76.0" r="3.5" fill="#2dd4bf"><title>Monthly total (000 TEU) 2025-12: 800.1</title></circle>
+<circle cx="698.1" cy="138.6" r="3.5" fill="#2dd4bf"><title>Monthly total (000 TEU) 2026-01: 738.1</title></circle>
+<circle cx="740.0" cy="209.5" r="3.5" fill="#2dd4bf"><title>Monthly total (000 TEU) 2026-02: 667.9</title></circle>
+<polyline points="70.0,298.3 111.9,285.0 153.8,232.1 195.6,225.5 237.5,218.9 279.4,212.3 321.2,205.7 363.1,199.0 405.0,192.4 446.9,185.8 488.8,179.2 530.6,172.6 572.5,166.0 614.4,159.3 656.2,152.7 698.1,146.1 740.0,139.5" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+<circle cx="70.0" cy="298.3" r="3.5" fill="#38bdf8"><title>OLS trend (000 TEU) 2024-02: 580</title></circle>
+<circle cx="111.9" cy="285.0" r="3.5" fill="#38bdf8"><title>OLS trend (000 TEU) 2024-04: 593.1</title></circle>
+<circle cx="153.8" cy="232.1" r="3.5" fill="#38bdf8"><title>OLS trend (000 TEU) 2024-12: 645.5</title></circle>
+<circle cx="195.6" cy="225.5" r="3.5" fill="#38bdf8"><title>OLS trend (000 TEU) 2025-01: 652</title></circle>
+<circle cx="237.5" cy="218.9" r="3.5" fill="#38bdf8"><title>OLS trend (000 TEU) 2025-02: 658.6</title></circle>
+<circle cx="279.4" cy="212.3" r="3.5" fill="#38bdf8"><title>OLS trend (000 TEU) 2025-03: 665.1</title></circle>
+<circle cx="321.2" cy="205.7" r="3.5" fill="#38bdf8"><title>OLS trend (000 TEU) 2025-04: 671.7</title></circle>
+<circle cx="363.1" cy="199.0" r="3.5" fill="#38bdf8"><title>OLS trend (000 TEU) 2025-05: 678.2</title></circle>
+<circle cx="405.0" cy="192.4" r="3.5" fill="#38bdf8"><title>OLS trend (000 TEU) 2025-06: 684.8</title></circle>
+<circle cx="446.9" cy="185.8" r="3.5" fill="#38bdf8"><title>OLS trend (000 TEU) 2025-07: 691.3</title></circle>
+<circle cx="488.8" cy="179.2" r="3.5" fill="#38bdf8"><title>OLS trend (000 TEU) 2025-08: 697.9</title></circle>
+<circle cx="530.6" cy="172.6" r="3.5" fill="#38bdf8"><title>OLS trend (000 TEU) 2025-09: 704.4</title></circle>
+<circle cx="572.5" cy="166.0" r="3.5" fill="#38bdf8"><title>OLS trend (000 TEU) 2025-10: 711</title></circle>
+<circle cx="614.4" cy="159.3" r="3.5" fill="#38bdf8"><title>OLS trend (000 TEU) 2025-11: 717.5</title></circle>
+<circle cx="656.2" cy="152.7" r="3.5" fill="#38bdf8"><title>OLS trend (000 TEU) 2025-12: 724.1</title></circle>
+<circle cx="698.1" cy="146.1" r="3.5" fill="#38bdf8"><title>OLS trend (000 TEU) 2026-01: 730.6</title></circle>
+<circle cx="740.0" cy="139.5" r="3.5" fill="#38bdf8"><title>OLS trend (000 TEU) 2026-02: 737.2</title></circle>
+<rect x="70" y="396" width="12" height="12" fill="#2dd4bf"/><text x="86" y="406" fill="#f1f5f9" font-size="11">Monthly total (000 TEU)</text>
+<rect x="269" y="396" width="12" height="12" fill="#38bdf8"/><text x="285" y="406" fill="#f1f5f9" font-size="11">OLS trend (000 TEU)</text>
+</svg>
