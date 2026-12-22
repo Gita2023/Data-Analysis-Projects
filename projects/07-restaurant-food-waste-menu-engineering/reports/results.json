@@ -2,6 +2,46 @@
   "project": "Saudi Food Loss & Waste and Restaurant Activity — Published Aggregates",
   "data_label": "fully real: published Saudi public aggregates only; no simulated layer",
   "headline": "Published national aggregates put combined food loss and waste at 27.9% in 2025, down from 33.1% in 2019 (GASTAT via SPA), while restaurants and cafes took 12.4% of weekly card POS value in the week ended 5 Dec 2026 — the waste problem is measured nationally, the restaurant opportunity weekly, and neither gives a single outlet's waste rate.",
+  "problem": "A Saudi restaurant operator knows food is wasted but not how much money is on the table, where it leaks (loss before the kitchen vs waste after it), or whether the national improvement is fast enough. National aggregates cannot rank menu items — but they can size the prize and set the baseline the outlet must beat.",
+  "decision": "Use the national rates to size the prize and set a measurement baseline, then measure inside the outlet: waste by reason and item, food cost per cover, and channel margin from the operator's own POS — public aggregates cannot rank menu items or branches.",
+  "kpis": [
+    {
+      "value": "27.9%",
+      "label": "Combined food loss + waste, 2025",
+      "note": "Down from 33.1% in 2019"
+    },
+    {
+      "value": "-5.2 pp",
+      "label": "Improvement 2019 → 2025",
+      "note": "Waste contributed ~60% of the fall, loss ~40%"
+    },
+    {
+      "value": "184 kg",
+      "label": "Per person per year (study estimate)",
+      "note": "Targeted commodities; cost ≈ SAR 40.4bn/year"
+    },
+    {
+      "value": "12.4%",
+      "label": "Restaurants & cafes share of weekly POS value",
+      "note": "Week ended 5 Dec 2026, card payments"
+    }
+  ],
+  "findings": [
+    "Combined loss+waste fell from 33.1% (2019) to 27.9% (2025): -5.2 pp, -15.7% relative, a two-point slope of -0.87 pp/year (CAGR -2.8%/year). With n=2 published points, no CI or p-value is estimable — the slope is arithmetic, not inference, and is labelled as such.",
+    "Decomposition: food waste (18.9% → 15.8%, -3.1 pp) delivered about 60% of the improvement; food loss (14.2% → 12.1%, -2.1 pp) about 40%. Waste is still the bigger component — 56.6% of the combined rate in 2025.",
+    "Waste exceeds loss in both published years (Mann-Whitney on the 2 vs 2 component rates: U=0, exact p=0.33, rank-biserial -1.0): the direction is consistent, the tiny n cannot prove it — exactly why outlet-level measurement matters.",
+    "Halving the 2025 rate by 2030 would need about -2.79 pp/year (CAGR -12.9%/year) — roughly 3.2× the observed 2019–2025 pace. That gap, not the headline improvement, is the planning number (scenario arithmetic; the programme target's baseline is stated separately in sources).",
+    "Per-capita figures converge on scale, not precision: 184 kg/person/year in the SAGO study (105 waste + 78 loss, rounding) and 105 kg household-only in UNEP — different definitions, never averaged here.",
+    "Demand context: restaurants and cafes took 12.4% of weekly card POS value (≈SAR 1.97bn) in the week ended 5 Dec 2026 vs 11.9% (≈SAR 1.99bn) in May 2026 — share up, value flat across two non-comparable weeks; no trend is claimed from n=2.",
+    "Bootstrap 95% CI for the mean component rate (loss and waste, 2019 and 2025, n=4, seed 42) is roughly 13.0% to 17.7% — a spread summary of four published aggregates, not a sampling interval for any outlet."
+  ],
+  "recommendations": [
+    "Size the prize with the national baseline (27.9% combined; waste the larger share), then set the outlet target as a rate to beat — and measure waste by reason and item weekly from POS + waste logs.",
+    "Attack waste first (plate/buffet/prep) since it is ~57% of the combined rate, but track loss (spoilage, storage, receiving) separately — they have different owners and fixes.",
+    "Plan on the required pace, not the historical pace: closing to half the 2025 rate by 2030 needs ~3.2× the 2019–2025 improvement rate.",
+    "Report food cost per cover alongside waste kg: a falling waste rate with rising covers can still mean rising absolute waste and cost.",
+    "Do not benchmark a single outlet against 184 kg/person or SAR 40.4bn directly — those are national study scopes; build the outlet baseline first, then compare direction."
+  ],
   "rows": 25,
   "primary_rows": 0,
   "secondary_rows": 25,
@@ -313,10 +353,292 @@
       "change_first_to_last": -0.02
     }
   ],
+  "statistics": {
+    "note": "Honest small-n statistics: several series have only n=2 published points, so guards replace p-values where inference is impossible. Observations are national aggregates (secondary/press-reported; details in the final section), not outlet microdata; no causal claim is made.",
+    "descriptive": [
+      {
+        "series": "Combined food loss + waste rate",
+        "unit": "percent",
+        "n": 2,
+        "mean": 30.5,
+        "median": 30.5,
+        "sd": 3.677,
+        "q1": 29.2,
+        "q3": 31.8,
+        "iqr": 2.6,
+        "cv": 0.1206,
+        "min": 27.9,
+        "max": 33.1,
+        "note": "n=2 published years (2019, 2025); spread is descriptive only."
+      },
+      {
+        "series": "Component rates (loss and waste, 2019 & 2025)",
+        "unit": "percent",
+        "n": 4,
+        "mean": 15.25,
+        "median": 15.0,
+        "sd": 2.8665,
+        "q1": 13.675,
+        "q3": 16.575,
+        "iqr": 2.9,
+        "cv": 0.188,
+        "min": 12.1,
+        "max": 18.9,
+        "note": "Four published aggregates; components of the combined rate, not independent outlets."
+      },
+      {
+        "series": "Restaurants & cafes POS share",
+        "unit": "percent_of_pos_value",
+        "n": 2,
+        "mean": 12.15,
+        "median": 12.15,
+        "sd": 0.3536,
+        "q1": 12.025,
+        "q3": 12.275,
+        "iqr": 0.25,
+        "cv": 0.0291,
+        "min": 11.9,
+        "max": 12.4,
+        "note": "Two non-comparable weeks; no trend claimed."
+      }
+    ],
+    "trend_ols": [
+      {
+        "series": "Combined loss + waste rate",
+        "n": 2,
+        "labels": [
+          "2019",
+          "2025"
+        ],
+        "x": [
+          2019.0,
+          2025.0
+        ],
+        "y": [
+          33.1,
+          27.9
+        ],
+        "slope": -0.8667,
+        "slope_unit": "pp per year",
+        "intercept": 1782.9,
+        "fitted": [
+          33.1,
+          27.9
+        ],
+        "slope_ci95": null,
+        "p_value": null,
+        "r_squared": null,
+        "mean_ci95_low": null,
+        "mean_ci95_high": null,
+        "guard": "n<3: slope is exact two-point arithmetic; CI, p and R2 are not estimable (0 residual df) and are reported as null."
+      },
+      {
+        "series": "Food loss rate",
+        "n": 2,
+        "labels": [
+          "2019",
+          "2025"
+        ],
+        "x": [
+          2019.0,
+          2025.0
+        ],
+        "y": [
+          14.2,
+          12.1
+        ],
+        "slope": -0.35,
+        "slope_unit": "pp per year",
+        "intercept": 720.85,
+        "fitted": [
+          14.2,
+          12.1
+        ],
+        "slope_ci95": null,
+        "p_value": null,
+        "r_squared": null,
+        "mean_ci95_low": null,
+        "mean_ci95_high": null,
+        "guard": "n<3: slope is exact two-point arithmetic; CI, p and R2 are not estimable (0 residual df) and are reported as null."
+      },
+      {
+        "series": "Food waste rate",
+        "n": 2,
+        "labels": [
+          "2019",
+          "2025"
+        ],
+        "x": [
+          2019.0,
+          2025.0
+        ],
+        "y": [
+          18.9,
+          15.8
+        ],
+        "slope": -0.5167,
+        "slope_unit": "pp per year",
+        "intercept": 1062.05,
+        "fitted": [
+          18.9,
+          15.8
+        ],
+        "slope_ci95": null,
+        "p_value": null,
+        "r_squared": null,
+        "mean_ci95_low": null,
+        "mean_ci95_high": null,
+        "guard": "n<3: slope is exact two-point arithmetic; CI, p and R2 are not estimable (0 residual df) and are reported as null."
+      }
+    ],
+    "trend_rank": [
+      {
+        "series": "Combined loss + waste rate",
+        "n": 2,
+        "spearman_rho": -1.0,
+        "spearman_p": null,
+        "mann_kendall_s": -1,
+        "mann_kendall_tau": -1.0,
+        "mann_kendall_p": null,
+        "guard": "n<4: rank trend is descriptive only; no p-value is claimed."
+      }
+    ],
+    "correlation": {
+      "pair": "Food loss vs food waste rate",
+      "x": "loss %",
+      "y": "waste %",
+      "n": 2,
+      "pearson_r": 1.0,
+      "pearson_p": null,
+      "pearson_fisher_ci95": null,
+      "spearman_rho": 1.0,
+      "spearman_p": null,
+      "guard": "n<4: correlation is trivial/unstable; Fisher CI not estimable."
+    },
+    "group_comparison": {
+      "comparison": "Food loss vs food waste component rates",
+      "group_a": "food loss",
+      "group_b": "food waste",
+      "n_a": 2,
+      "n_b": 2,
+      "median_a": 13.15,
+      "median_b": 17.35,
+      "u_statistic": 0.0,
+      "p_value": 0.3333,
+      "p_method": "exact permutation",
+      "rank_biserial_effect": -1.0,
+      "guard": "Groups are published aggregate observations, not sampled individuals; effect size is the headline, p is supporting."
+    },
+    "bootstrap": {
+      "quantity": "Mean component rate (loss & waste)",
+      "unit": "percent",
+      "n": 4,
+      "mean": 15.25,
+      "bootstrap_ci95": [
+        13.025,
+        17.725
+      ],
+      "reps": 10000,
+      "seed": 42,
+      "guard": "Percentile bootstrap over the published aggregate observations only; it measures spread of those observations, not sampling error of the underlying population."
+    },
+    "decomposition": {
+      "combined_change_pp": -5.2,
+      "combined_relative_change_pct": -15.71,
+      "combined_cagr_2019_2025": -0.0281,
+      "loss_contribution_share_pct": 40.38,
+      "waste_contribution_share_pct": 59.62,
+      "waste_share_of_combined_2019_pct": 57.1,
+      "waste_share_of_combined_2025_pct": 56.63,
+      "halving_2025_rate_by_2030_required_pp_per_year": -2.79,
+      "halving_required_cagr": -0.1294,
+      "required_pace_multiple_of_observed": 3.22,
+      "note": "Scenario arithmetic from published aggregates; the national programme 50% reduction target has its own baseline (see sources) and is not assumed to be the 2025 rate."
+    },
+    "tests_table": [
+      {
+        "test": "OLS trend — combined rate, 2019→2025 (n=2)",
+        "statistic": "slope -0.87 pp/year; CAGR -2.8%/year",
+        "p_value": "— (guarded)",
+        "effect": "-5.2 pp total",
+        "interpretation": "Two published points give exact slope arithmetic; CI, p and R² are not estimable (0 residual df) and are reported as null, not invented."
+      },
+      {
+        "test": "Spearman / Mann-Kendall direction — combined rate (n=2)",
+        "statistic": "rho=-1, tau=-1",
+        "p_value": "— (guarded)",
+        "effect": "direction: down",
+        "interpretation": "Direction only at n=2; no significance is claimed."
+      },
+      {
+        "test": "Correlation — loss vs waste rate (n=2 years)",
+        "statistic": "r=1 (trivial at n=2)",
+        "p_value": "— (guarded)",
+        "effect": "not estimable",
+        "interpretation": "Both components fell together, but two points always correlate perfectly; Fisher CI is not estimable."
+      },
+      {
+        "test": "Mann-Whitney — loss vs waste rates (n=2 vs 2)",
+        "statistic": "U=0, medians 13.2% vs 17.4%",
+        "p_value": "0.333",
+        "effect": "rank-biserial -1.0",
+        "interpretation": "Waste exceeds loss in both years (maximal effect), but n=2 per group cannot reach significance — measure at outlet level."
+      },
+      {
+        "test": "Bootstrap 95% CI — mean component rate (n=4, seed 42)",
+        "statistic": "mean 15.2%, CI [13.0, 17.7]",
+        "p_value": "—",
+        "effect": "mean 15.2%",
+        "interpretation": "Spread of the four published component aggregates; not a sampling interval for any single outlet."
+      },
+      {
+        "test": "Decomposition — who delivered the -5.2 pp?",
+        "statistic": "waste 60%, loss 40%; waste is 56.6% of the 2025 combined rate",
+        "p_value": "—",
+        "effect": "waste ≈ 60% of improvement",
+        "interpretation": "Waste-side fixes delivered most progress and remain the bigger target."
+      }
+    ]
+  },
+  "method_stages": [
+    {
+      "stage": "Problem",
+      "detail": "Size the waste prize and locate the leak (loss vs waste) for a restaurant operator, without pretending national aggregates can rank menu items."
+    },
+    {
+      "stage": "Data",
+      "detail": "25 published aggregates: GASTAT/GFSA/SAGO/UNEP food loss & waste rates and per-capita estimates, programme target, SAMA POS restaurant activity, structural business statistics. All secondary/press-reported — flagged per row, detailed at the end."
+    },
+    {
+      "stage": "Cleaning",
+      "detail": "Definitions kept apart (combined %, component %, per-capita kg, household-only kg never averaged); years aligned only where the same definition repeats (2019 vs 2025)."
+    },
+    {
+      "stage": "EDA",
+      "detail": "Component split of the combined rate, 2019→2025 change decomposition, per-capita cross-checks and POS demand context inspected before any statistic."
+    },
+    {
+      "stage": "Statistics",
+      "detail": "Descriptive spread, two-point OLS slope with explicit guard (CI/p/R² not estimable at n=2), Spearman/Mann-Kendall direction, correlation guard, Mann-Whitney loss-vs-waste, bootstrap CI (seed 42), CAGR and change decomposition."
+    },
+    {
+      "stage": "Modelling / evaluation",
+      "detail": "No forecast from two points: instead a required-pace scenario (halving by 2030) compared with the observed pace, labelled scenario arithmetic."
+    },
+    {
+      "stage": "Dashboard",
+      "detail": "Hero finding, KPI cards, rate/POS/commodity charts plus a grouped loss-vs-waste chart, statistics table that shows guards instead of hiding them."
+    },
+    {
+      "stage": "Recommendation",
+      "detail": "National baseline → outlet measurement system: waste by reason/item, food cost per cover, required-pace target."
+    }
+  ],
   "figures": [
     "reports/figures/figure_1_food_loss_waste_rate.svg",
     "reports/figures/figure_2_pos_spending_share.svg",
-    "reports/figures/figure_3_food_loss_waste_rate_study.svg"
+    "reports/figures/figure_3_food_loss_waste_rate_study.svg",
+    "reports/figures/figure_4_statistics.svg"
   ],
   "limitations": [
     "Definitions differ: GASTAT combined loss+waste %, SAGO per-capita kg over targeted commodities, and UNEP household-only kg are not interchangeable and are never averaged here.",
@@ -325,5 +647,5 @@
     "Cost figures (e.g. SAR 40.4bn) are study estimates with stated scope, not audited national accounts.",
     "No causal claim links restaurant activity to waste levels from these aggregates."
   ],
-  "method": "Descriptive statistics on published aggregates only. Derived values are labelled derived. No forecast headline; no causal claim."
+  "method": "Full analysis stages (Problem, Data, Cleaning, EDA, Statistics, Modelling/evaluation, Dashboard, Recommendation) on published aggregates only. Statistics: descriptive spread, OLS trend with 95% CI where df allows, Spearman/Mann-Kendall rank trends, Pearson/Spearman correlation with Fisher CI, group comparison with effect size, bootstrap CI (fixed seed 42), CAGR/decomposition where relevant; small-n guards return nulls. Derived values are labelled derived. No forecast headline; no causal claim."
 }

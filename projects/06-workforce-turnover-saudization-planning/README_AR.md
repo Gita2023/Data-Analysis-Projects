@@ -4,18 +4,67 @@
 
 **النتيجة الرئيسية:** بلغت العمالة المسجلة في القطاع الخاص 12,256,541 في الربع الثاني 2025، منهم 2,461,907 سعوديون — أي حصة سعودية مشتقة تقارب 20.1% — بينما أعلنت وزارة الموارد البشرية 2.5 مليون سعودي في القطاع الخاص خلال 2025؛ نمو العدد والحصة سؤالان مختلفان لأن عمالة غير السعوديين نمت أيضاً.
 
-**البيانات:** حقيقية بالكامل. مجمعات سعودية عامة منشورة فقط؛ لا توجد طبقة محاكاة
-(no simulated layer). عدد الصفوف الموثقة 41 صفاً في
-`data/published_aggregates.csv` (5 أولية primary، 36 ثانوية secondary،
-5 من الصحافة فقط press-only)، ولكل صف رابط مصدره، بتاريخ استرجاع 2026-12-22.
+المشكلة: يقرأ صاحب العمل «2.5 مليون سعودي في القطاع الخاص» فيظن أن السعودة أصبحت أسهل، بينما المقام ينمو أسرع: عمالة غير السعوديين المسجلة زادت بنحو 1.28 مليون خلال خمسة أرباع.
 
-**النطاق:** Workforce composition from GASTAT register-based (GOSI) aggregates by nationality and sex, Saudi employment by occupation, and HRSD Saudization programme aggregates. This differentiates it from Project 15 (labour-force survey unemployment/participation rates): here the unit is registered employment composition. No firm-level turnover, retention or Nitaqat band can be computed from public aggregates.
+القرار: خطط للسعودة بحساب التركيبة لا بعناوين الأعداد: تابع البسط والمقام معاً، وتحقق من نسبة منشأتك من سجلات GOSI ونطاقات — المجمعات العامة تعطي السياق لا الامتثال.
 
-**القرار:** Plan Saudization on composition arithmetic, not headcount headlines: track Saudi and non-Saudi denominators together, by sex and occupation where published, and verify any firm's own ratio from its GOSI/Nitaqat records — public aggregates set context, not compliance.
+| KPI | Value | Note |
+|---|---|---|
+| Registered private-sector workers, Q2 2025 | **12.26m** | Up from 10.83m in Q1 2024 |
+| Derived Saudi share, Q2 2025 | **20.1%** | Down from 21.4% in Q1 2024 despite Saudi growth |
+| Of net job growth was Saudi | **9.8%** | +139k Saudi vs +1,284k non-Saudi over 5 quarters |
+| Female share: Saudi vs non-Saudi workers | **41.4% vs 4.6%** | Q2 2025 — two very different labour pools |
 
 **لوحة المتابعة:** [https://gita2023.github.io/Data-Analysis-Projects/projects/06-workforce-turnover-saudization-planning/dashboard/](https://gita2023.github.io/Data-Analysis-Projects/projects/06-workforce-turnover-saudization-planning/dashboard/) · **مذكرة القرار:** [DECISION_MEMO.md](DECISION_MEMO.md)
 
 ![الشكل الرئيسي](reports/figures/figure_1_private_sector_employed_register_based.svg)
+
+## ما وجده التحليل
+
+- العمالة السعودية المسجلة نمت بنحو +30,343 كل ربع (p=0.001، n=6)، أي نحو +4.8% سنوياً، بينما نمت عمالة غير السعوديين +274,889 كل ربع (نحو +11.9% سنوياً).
+- لذلك انخفضت الحصة السعودية المشتقة بنحو -0.28 نقطة مئوية كل ربع (p=0.005) من 21.4% إلى 20.1%، وكانت 9.8% فقط من صافي نمو الوظائف سعودية.
+- تركيبة الجنس مختلفة تماماً: 41.4% من العمال السعوديين إناث مقابل 4.6% من غير السعوديين (Cramer's V=0.45).
+
+## كيف تم التحليل
+
+1. **المشكلة** — نمو العدد أم الحصة؟ صياغة التحليل حول حساب التركيبة: البسط والمقام والحصة معاً.
+2. **البيانات** — 41 مجمعاً منشوراً: عمالة القطاع الخاص المسجلة حسب الجنسية والجنس، والسعوديون حسب المهنة، ومجمعات برامج السعودة.
+3. **التنظيف** — فصل العوالم الإحصائية، واشتقاق الحصة السعودية فقط حيث يُنشر البسط والمقام للربع نفسه.
+4. **التحليل الاستكشافي** — مسارات ستة أرباع حسب الجنسية، ومسار الحصة، والزيادات الربعية، وتركيبة الجنس والمهنة.
+5. **الإحصاء** — انتشار وصفي، وانحدارات OLS بفترات ثقة، واتجاهات رتب، وارتباط Fisher، وMann-Whitney للزيادات، وChi-square مع Cramer's V، وBootstrap، وCAGR وتفكيك مساهمة النمو.
+6. **النمذجة والتقييم** — فحص نماذج الاتجاه بـR² وفترات الثقة؛ الارتباط بين سلسلتين صاعدتين ليس آلية سببية.
+7. **لوحة المتابعة** — نتيجة رئيسية وبطاقات مؤشرات ورسوم جنسية وجنس ومهنة ومخطط انتشار.
+8. **التوصية** — أهداف كنسبة مع توقع للمقام، وتتبع نسبة المنشأة، وتوظيف واعٍ بالمهنة والجنس.
+
+## الإحصاء في لغة بسيطة
+
+الجدول التالي بالأرقام نفسها في `reports/results.json` تحت `statistics`،
+وأسماء الاختبارات بالإنجليزية كما هي مصطلحات تقنية.
+
+| Test | Statistic | p-value | Effect size | Plain interpretation |
+|---|---|---|---|---|
+| OLS trend — Saudi employment (n=6 quarters) | slope +30,343 persons/quarter, 95% CI [20,873, 39,812], R²=0.95 | <0.001 | R²=0.95 | Steady Saudi headcount growth — the numerator is genuinely rising. |
+| OLS trend — non-Saudi employment (n=6) | slope +274,889 persons/quarter, 95% CI [211,724, 338,055], R²=0.97 | <0.001 | R²=0.97 | The denominator grows about nine times faster in absolute terms — this is why the share falls. |
+| OLS trend — derived Saudi share (n=6) | slope -0.28 pp/quarter, 95% CI [-0.42, -0.14], R²=0.88 | 0.005 | R²=0.88 | Share erosion of roughly a quarter-point per quarter is the planning problem, not headcount. |
+| Mann-Kendall + Spearman — Saudi share (n=6) | tau=-0.87, rho=-0.94 | MK 0.024; Spearman 0.017 | tau=-0.87 | Rank tests agree: the share decline is near-monotone, with one uptick in the last quarter. |
+| Pearson + Spearman — Saudi vs non-Saudi headcount (n=6) | r=0.96, Fisher 95% CI [0.66, 1.00]; rho=0.94 | 0.003 | r=0.96 (large) | Both series trend up together; correlation here is not a mechanism — judge the share instead. |
+| Mann-Whitney — quarterly increments by nationality (n=5 vs 5) | U=3, median increments 38,627 vs 310,483 persons | 0.056 | rank-biserial -0.76 (large) | The typical non-Saudi quarterly gain dwarfs the Saudi gain; small n keeps p just above 0.05 despite the huge effect. |
+| Chi-square — nationality x sex, Q2 2025 (register counts) | chi2=2,523,729, df=1; female share 41.4% Saudi vs 4.6% non-Saudi | <0.001 | Cramer's V=0.45 (large) | Two different labour pools: Saudi hiring is gender-balanced, non-Saudi employment is overwhelmingly male. |
+| Bootstrap 95% CI — mean Saudi share (seed 42) | mean 20.54%, CI [20.15, 20.97] | — | mean 20.54% | Level summary across six quarters; the negative trend is the number planning must beat. |
+
+### الإحصاء الوصفي
+
+| Series | n | Mean | Median | SD | IQR | CV | Range | Unit |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| Saudi registered employment | 6 | 2,382,273.33 | 2,384,121.50 | 58,182.61 | 87,667.25 | 0.02 | 2,317,794.00 to 2,461,907.00 | persons |
+| Non-Saudi registered employment | 6 | 9,231,278.50 | 9,246,915.50 | 521,268.39 | 800,529.75 | 0.06 | 8,510,832.00 to 9,794,634.00 | persons |
+| Derived Saudi share of private sector | 6 | 20.54 | 20.50 | 0.56 | 0.62 | 0.03 | 19.88 to 21.44 | percent |
+
+## التوصيات
+
+1. ضع أهداف السعودة كنسبة مع توقع صريح للمقام، لا كعدد فقط.
+2. تابع نسبة منشأتك شهرياً حسب الجنس والمهنة من سجلاتك الخاصة.
+3. استهدف المهن ذات العرض السعودي العميق مثل المهنيين، وصمم قنوات توظيف تناسب قاعدة متوازنة جنسياً.
 
 ## التشغيل
 
@@ -25,16 +74,19 @@ python notebooks/analysis.py
 python sql/run_sql.py
 ```
 
+## اعمل مع ORMITA
+
+تحتاج هذا التحليل على أرقامك الخاصة؟ ORMITA Analytics Solutions تبني لوحات
+قرار مثل هذه — المشكلة أولاً وإحصاء يمكن الدفاع عنه وتوصيات قابلة للتنفيذ:
+[ormita.netlify.app](https://ormita.netlify.app)
+
 ## حدود الاستنتاج
 
-هذه حدود الاستنتاج من البيانات العامة المنشورة: لا توجد بيانات دقيقة على مستوى الشركة أو المشروع أو الفرد في هذا التحليل، ولا يُقدَّم توقع واحد كعنوان، ولا ادعاء سببي، والأرقام المنشورة في الصحافة موسومة بذلك، ويجب التحقق من المصدر الأساسي قبل أي استخدام تشغيلي. التفاصيل الدقيقة لكل حد مذكورة أدناه وفي النسخة الإنجليزية.
-
-
+هذه حدود الاستنتاج من البيانات العامة المنشورة: لا توجد بيانات دقيقة على مستوى الشركة أو المشروع أو الفرد في هذا التحليل، ولا يُقدَّم توقع واحد كعنوان، ولا ادعاء سببي، والأرقام المنشورة في الصحافة أو عبر مصادر ثانوية موسومة بذلك لكل صف، ويجب التحقق من المصدر الأساسي قبل أي استخدام تشغيلي. وحيث يكون عدد النقاط المنشورة صغيراً تُذكر الحراس صراحة بدل اختراع دلالة إحصائية. التفاصيل الدقيقة لكل حد مذكورة في النسخة الإنجليزية وفي ملف النتائج.
 
 ## المصادر
 
-لكل صف رابط مصدره وعلم primary/secondary وعلم press_only في ملف CSV. الصفوف
-المنقولة صحفياً فقط يجب التحقق منها من الإصدار الأولي قبل أي استخدام تشغيلي.
+البيانات حقيقية بالكامل (fully real): مجمعات سعودية عامة منشورة فقط، ولا توجد طبقة محاكاة (no simulated layer). عدد الصفوف الموثقة 41 صفاً (5 أولية، 36 ثانوية، 5 من الصحافة فقط)، ولكل صف رابط مصدره في `data/published_aggregates.csv`.
 
 - [GASTAT Register-based Labour Market Statistics (GOSI records), tabulated by GLMM](https://gulfmigration.grc.net/saudi-arabia-population-employed-in-the-private-sector-by-nationality-saudi-non-saudi-and-sex-q1-2021-q1-2025/?print=print)
 - [GASTAT Register-based Labour Market Statistics (GOSI records), tabulated by GLMM](https://gulfmigration.grc.net/saudi-arabia-population-employed-in-the-private-sector-by-nationality-saudi-non-saudi-q2-2018-q2-2025/?print=print)

@@ -2,77 +2,160 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saudi Food Loss &amp; Waste and Restaurant Activity — Published Aggregates</title>
-<style>body{font-family:system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;color:#0f2a43;line-height:1.55}
-table{border-collapse:collapse;width:100%;font-size:.82rem}td,th{border:1px solid #cbd5e1;padding:.35rem;text-align:left;vertical-align:top}
-figure{margin:1.5rem 0}svg{max-width:100%;height:auto} .badge{background:#0d9488;color:#fff;padding:.15rem .5rem;border-radius:.4rem}</style>
-</head><body>
+<style>
+*{box-sizing:border-box} body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;color:#0f2a43;background:#f4f7fa;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1rem 3rem}
+.hero{background:linear-gradient(135deg,#0a1f33 0%,#0f2a43 55%,#0d9488 130%);color:#fff;padding:3.2rem 0 2.6rem;margin-bottom:1.6rem}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:#5eead4;font-weight:700}
+.hero h1{font-size:2.15rem;line-height:1.15;margin:.5rem 0 1rem;max-width:46rem}
+.hero-finding{font-size:1.18rem;line-height:1.5;max-width:52rem;color:#e0f2f1;border-left:4px solid #14b8a6;padding-left:1rem}
+h2{font-size:1.45rem;margin:2.2rem 0 .8rem;color:#0f2a43} h2 .rule{display:block;width:56px;height:4px;background:#0d9488;border-radius:2px;margin-top:.35rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.card{background:#fff;border:1px solid #dbe5ee;border-top:4px solid #0d9488;border-radius:12px;padding:1.1rem 1.2rem;box-shadow:0 2px 10px rgba(15,42,67,.06)}
+.card.decision{border-top-color:#0f2a43} .card h3{margin:.1rem 0 .5rem;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:#0d9488}
+.card.decision h3{color:#0f2a43}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem}
+.kpi{background:#0f2a43;color:#fff;border-radius:12px;padding:1.1rem 1.2rem}
+.kpi-value{font-size:2rem;font-weight:800;color:#5eead4;line-height:1.1}
+.kpi-label{font-weight:700;margin-top:.3rem} .kpi-note{color:#cbd5e1;font-size:.88rem}
+figure{background:#fff;border:1px solid #dbe5ee;border-radius:12px;padding:1rem;margin:1.2rem 0;box-shadow:0 2px 10px rgba(15,42,67,.06)}
+svg{max-width:100%;height:auto} figcaption{color:#334155;margin-top:.5rem}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.stage{background:#fff;border:1px solid #dbe5ee;border-radius:12px;padding:1rem}
+.stage-num{width:30px;height:30px;border-radius:50%;background:#0d9488;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.stage h3{margin:.6rem 0 .3rem;font-size:1rem} .stage p{margin:0;color:#334155;font-size:.93rem}
+table{border-collapse:collapse;width:100%;font-size:.86rem;background:#fff}
+th{background:#0f2a43;color:#fff;text-align:left} td,th{border:1px solid #dbe5ee;padding:.45rem .55rem;vertical-align:top}
+tr:nth-child(even) td{background:#f0f7f7} .scroll{overflow-x:auto;border-radius:12px}
+.cta{background:linear-gradient(135deg,#0f2a43,#0d9488);color:#fff;border-radius:16px;padding:2rem;margin:2.4rem 0 0;text-align:center}
+.cta h2{color:#fff;margin-top:0} .cta a.btn{display:inline-block;background:#fff;color:#0f2a43;font-weight:800;padding:.8rem 1.6rem;border-radius:999px;text-decoration:none;margin-top:.6rem}
+.small{color:#475569;font-size:.9rem} ul{padding-left:1.2rem} li{margin:.35rem 0}
+</style></head><body>
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Saudi market decision brief · ORMITA Analytics</div>
 <h1>Saudi Food Loss &amp; Waste and Restaurant Activity — Published Aggregates</h1>
-<p><span class="badge">Fully real data</span> Published Saudi public aggregates only; no simulated layer.
-25 sourced rows (0 primary, 25 secondary,
-15 press-only). One source URL per row.</p>
-<h2>Headline</h2><p>Published national aggregates put combined food loss and waste at 27.9% in 2025, down from 33.1% in 2019 (GASTAT via SPA), while restaurants and cafes took 12.4% of weekly card POS value in the week ended 5 Dec 2026 — the waste problem is measured nationally, the restaurant opportunity weekly, and neither gives a single outlet&#x27;s waste rate.</p>
-<figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif">
+<p class="hero-finding">Published national aggregates put combined food loss and waste at 27.9% in 2025, down from 33.1% in 2019 (GASTAT via SPA), while restaurants and cafes took 12.4% of weekly card POS value in the week ended 5 Dec 2026 — the waste problem is measured nationally, the restaurant opportunity weekly, and neither gives a single outlet&#x27;s waste rate.</p>
+</div></header>
+<main class="wrap">
+<section class="cards">
+<div class="card"><h3>The problem</h3><p>A Saudi restaurant operator knows food is wasted but not how much money is on the table, where it leaks (loss before the kitchen vs waste after it), or whether the national improvement is fast enough. National aggregates cannot rank menu items — but they can size the prize and set the baseline the outlet must beat.</p></div>
+<div class="card decision"><h3>The decision this supports</h3><p>Use the national rates to size the prize and set a measurement baseline, then measure inside the outlet: waste by reason and item, food cost per cover, and channel margin from the operator&#x27;s own POS — public aggregates cannot rank menu items or branches.</p></div>
+</section>
+<section><h2>Key numbers<span class="rule"></span></h2><div class="kpis"><div class="kpi"><div class="kpi-value">27.9%</div><div class="kpi-label">Combined food loss + waste, 2025</div><div class="kpi-note">Down from 33.1% in 2019</div></div><div class="kpi"><div class="kpi-value">-5.2 pp</div><div class="kpi-label">Improvement 2019 → 2025</div><div class="kpi-note">Waste contributed ~60% of the fall, loss ~40%</div></div><div class="kpi"><div class="kpi-value">184 kg</div><div class="kpi-label">Per person per year (study estimate)</div><div class="kpi-note">Targeted commodities; cost ≈ SAR 40.4bn/year</div></div><div class="kpi"><div class="kpi-value">12.4%</div><div class="kpi-label">Restaurants &amp; cafes share of weekly POS value</div><div class="kpi-note">Week ended 5 Dec 2026, card payments</div></div></div></section>
+<section><h2>What the analysis found<span class="rule"></span></h2><ul><li>Combined loss+waste fell from 33.1% (2019) to 27.9% (2025): -5.2 pp, -15.7% relative, a two-point slope of -0.87 pp/year (CAGR -2.8%/year). With n=2 published points, no CI or p-value is estimable — the slope is arithmetic, not inference, and is labelled as such.</li><li>Decomposition: food waste (18.9% → 15.8%, -3.1 pp) delivered about 60% of the improvement; food loss (14.2% → 12.1%, -2.1 pp) about 40%. Waste is still the bigger component — 56.6% of the combined rate in 2025.</li><li>Waste exceeds loss in both published years (Mann-Whitney on the 2 vs 2 component rates: U=0, exact p=0.33, rank-biserial -1.0): the direction is consistent, the tiny n cannot prove it — exactly why outlet-level measurement matters.</li><li>Halving the 2025 rate by 2030 would need about -2.79 pp/year (CAGR -12.9%/year) — roughly 3.2× the observed 2019–2025 pace. That gap, not the headline improvement, is the planning number (scenario arithmetic; the programme target&#x27;s baseline is stated separately in sources).</li><li>Per-capita figures converge on scale, not precision: 184 kg/person/year in the SAGO study (105 waste + 78 loss, rounding) and 105 kg household-only in UNEP — different definitions, never averaged here.</li><li>Demand context: restaurants and cafes took 12.4% of weekly card POS value (≈SAR 1.97bn) in the week ended 5 Dec 2026 vs 11.9% (≈SAR 1.99bn) in May 2026 — share up, value flat across two non-comparable weeks; no trend is claimed from n=2.</li><li>Bootstrap 95% CI for the mean component rate (loss and waste, 2019 and 2025, n=4, seed 42) is roughly 13.0% to 17.7% — a spread summary of four published aggregates, not a sampling interval for any outlet.</li></ul></section>
+<section><h2>Evidence in charts<span class="rule"></span></h2><figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif" role="img">
 <rect width="920" height="460" fill="white"/>
 <text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">Food loss and waste rate, 2019 vs 2025 (%)</text>
-<text x="70" y="58" font-size="12" fill="#475569">Published aggregates only; unit: percent. See data/published_aggregates.csv for the source of every bar.</text>
+<text x="70" y="58" font-size="12.5" fill="#475569">Both components fell; waste remains the larger half of the problem.</text>
+<line x1="70" y1="235.0" x2="850" y2="235.0" stroke="#e2e8f0"/>
+<text x="64" y="239.0" font-size="10.5" text-anchor="end" fill="#64748b">16.55</text>
+<line x1="70" y1="90.0" x2="850" y2="90.0" stroke="#e2e8f0"/>
+<text x="64" y="94.0" font-size="10.5" text-anchor="end" fill="#64748b">33.1</text>
 <line x1="70" y1="380" x2="850" y2="380" stroke="#94a3b8"/>
-<rect x="76.0" y="90.0" width="118.0" height="290.0" fill="#0f2a43"/>
-<text x="135.0" y="84.0" font-size="12" text-anchor="middle" fill="#0f2a43">33.1</text>
+<rect x="76.0" y="90.0" width="118.0" height="290.0" rx="4" fill="#0f2a43"/>
+<text x="135.0" y="84.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">33.1</text>
 <text x="135.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">combined_loss_and_</text>
 <text x="135.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">waste 2019</text>
-<rect x="206.0" y="135.6" width="118.0" height="244.4" fill="#0d9488"/>
-<text x="265.0" y="129.6" font-size="12" text-anchor="middle" fill="#0f2a43">27.9</text>
+<rect x="206.0" y="135.6" width="118.0" height="244.4" rx="4" fill="#0d9488"/>
+<text x="265.0" y="129.6" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">27.9</text>
 <text x="265.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">combined_loss_and_</text>
 <text x="265.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">waste 2025</text>
-<rect x="336.0" y="255.6" width="118.0" height="124.4" fill="#d97706"/>
-<text x="395.0" y="249.6" font-size="12" text-anchor="middle" fill="#0f2a43">14.2</text>
+<rect x="336.0" y="255.6" width="118.0" height="124.4" rx="4" fill="#d97706"/>
+<text x="395.0" y="249.6" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">14.2</text>
 <text x="395.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">food_loss 2019</text>
-<rect x="466.0" y="274.0" width="118.0" height="106.0" fill="#dc2626"/>
-<text x="525.0" y="268.0" font-size="12" text-anchor="middle" fill="#0f2a43">12.1</text>
+<rect x="466.0" y="274.0" width="118.0" height="106.0" rx="4" fill="#dc2626"/>
+<text x="525.0" y="268.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">12.1</text>
 <text x="525.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">food_loss 2025</text>
-<rect x="596.0" y="214.4" width="118.0" height="165.6" fill="#0284c7"/>
-<text x="655.0" y="208.4" font-size="12" text-anchor="middle" fill="#0f2a43">18.9</text>
+<rect x="596.0" y="214.4" width="118.0" height="165.6" rx="4" fill="#0284c7"/>
+<text x="655.0" y="208.4" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">18.9</text>
 <text x="655.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">food_waste 2019</text>
-<rect x="726.0" y="241.6" width="118.0" height="138.4" fill="#0f2a43"/>
-<text x="785.0" y="235.6" font-size="12" text-anchor="middle" fill="#0f2a43">15.8</text>
+<rect x="726.0" y="241.6" width="118.0" height="138.4" rx="4" fill="#0f2a43"/>
+<text x="785.0" y="235.6" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">15.8</text>
 <text x="785.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">food_waste 2025</text>
-</svg><figcaption>Food loss and waste rate, 2019 vs 2025 (%)</figcaption></figure>
-<figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif">
+<text x="70" y="452" font-size="11" fill="#64748b">Unit: percent</text></svg><figcaption><strong>Takeaway:</strong> Both components fell; waste remains the larger half of the problem.</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif" role="img">
 <rect width="920" height="460" fill="white"/>
 <text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">Share of weekly POS value (%)</text>
-<text x="70" y="58" font-size="12" fill="#475569">Published aggregates only; unit: percent_of_pos_value. See data/published_aggregates.csv for the source of every bar.</text>
+<text x="70" y="58" font-size="12.5" fill="#475569">Restaurants and cafes are about an eighth of weekly card spending — demand is there; margin leaks in waste.</text>
+<line x1="70" y1="235.0" x2="850" y2="235.0" stroke="#e2e8f0"/>
+<text x="64" y="239.0" font-size="10.5" text-anchor="end" fill="#64748b">8.85</text>
+<line x1="70" y1="90.0" x2="850" y2="90.0" stroke="#e2e8f0"/>
+<text x="64" y="94.0" font-size="10.5" text-anchor="end" fill="#64748b">17.7</text>
 <line x1="70" y1="380" x2="850" y2="380" stroke="#94a3b8"/>
-<rect x="76.0" y="185.0" width="248.0" height="195.0" fill="#0f2a43"/>
-<text x="200.0" y="179.0" font-size="12" text-anchor="middle" fill="#0f2a43">11.9</text>
+<rect x="76.0" y="185.0" width="248.0" height="195.0" rx="4" fill="#0f2a43"/>
+<text x="200.0" y="179.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">11.9</text>
 <text x="200.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">restaurants_and_ca</text>
 <text x="200.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">fes week_ended_202</text>
 <text x="200.0" y="430" font-size="10.5" text-anchor="middle" fill="#334155">6-05-02</text>
-<rect x="336.0" y="176.8" width="248.0" height="203.2" fill="#0d9488"/>
-<text x="460.0" y="170.8" font-size="12" text-anchor="middle" fill="#0f2a43">12.4</text>
+<rect x="336.0" y="176.8" width="248.0" height="203.2" rx="4" fill="#0d9488"/>
+<text x="460.0" y="170.8" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">12.4</text>
 <text x="460.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">restaurants_and_ca</text>
 <text x="460.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">fes week_ended_202</text>
 <text x="460.0" y="430" font-size="10.5" text-anchor="middle" fill="#334155">6-12-05</text>
-<rect x="596.0" y="90.0" width="248.0" height="290.0" fill="#d97706"/>
-<text x="720.0" y="84.0" font-size="12" text-anchor="middle" fill="#0f2a43">17.7</text>
+<rect x="596.0" y="90.0" width="248.0" height="290.0" rx="4" fill="#d97706"/>
+<text x="720.0" y="84.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">17.7</text>
 <text x="720.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">food_and_beverages</text>
 <text x="720.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155"> week_ended_2026-1</text>
 <text x="720.0" y="430" font-size="10.5" text-anchor="middle" fill="#334155">2-05</text>
-</svg><figcaption>Share of weekly POS value (%)</figcaption></figure>
-<figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif">
+<text x="70" y="452" font-size="11" fill="#64748b">Unit: percent_of_pos_value</text></svg><figcaption><strong>Takeaway:</strong> Restaurants and cafes are about an eighth of weekly card spending — demand is there; margin leaks in waste.</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif" role="img">
 <rect width="920" height="460" fill="white"/>
 <text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">Study food loss+waste rate by commodity, 2016 (%)</text>
-<text x="70" y="58" font-size="12" fill="#475569">Published aggregates only; unit: percent. See data/published_aggregates.csv for the source of every bar.</text>
+<text x="70" y="58" font-size="12.5" fill="#475569">Fruits and vegetables show the highest study loss+waste rates (~39.5%) — fresh categories need the tightest control.</text>
+<line x1="70" y1="235.0" x2="850" y2="235.0" stroke="#e2e8f0"/>
+<text x="64" y="239.0" font-size="10.5" text-anchor="end" fill="#64748b">19.8</text>
+<line x1="70" y1="90.0" x2="850" y2="90.0" stroke="#e2e8f0"/>
+<text x="64" y="94.0" font-size="10.5" text-anchor="end" fill="#64748b">39.6</text>
 <line x1="70" y1="380" x2="850" y2="380" stroke="#94a3b8"/>
-<rect x="76.0" y="90.7" width="378.0" height="289.3" fill="#0f2a43"/>
-<text x="265.0" y="84.7" font-size="12" text-anchor="middle" fill="#0f2a43">39.5</text>
+<rect x="76.0" y="90.7" width="378.0" height="289.3" rx="4" fill="#0f2a43"/>
+<text x="265.0" y="84.7" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">39.5</text>
 <text x="265.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">vegetables 2016</text>
-<rect x="466.0" y="90.0" width="378.0" height="290.0" fill="#0d9488"/>
-<text x="655.0" y="84.0" font-size="12" text-anchor="middle" fill="#0f2a43">39.6</text>
+<rect x="466.0" y="90.0" width="378.0" height="290.0" rx="4" fill="#0d9488"/>
+<text x="655.0" y="84.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">39.6</text>
 <text x="655.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">fruits 2016</text>
-</svg><figcaption>Study food loss+waste rate by commodity, 2016 (%)</figcaption></figure>
-<h2>Limitations</h2><ul><li>Definitions differ: GASTAT combined loss+waste %, SAGO per-capita kg over targeted commodities, and UNEP household-only kg are not interchangeable and are never averaged here.</li><li>Several headline figures are press-reported (press_only=true); verify against the primary GASTAT/GFSA release before operational use.</li><li>POS shares cover card payments in the stated week only — not cash, not delivery-platform orders, and not a full year.</li><li>Cost figures (e.g. SAR 40.4bn) are study estimates with stated scope, not audited national accounts.</li><li>No causal claim links restaurant activity to waste levels from these aggregates.</li></ul>
-<h2>Data and sources</h2>
-<table><thead><tr><th>Period</th><th>Metric</th><th>Segment</th><th>Value</th><th>Unit</th>
+<text x="70" y="452" font-size="11" fill="#64748b">Unit: percent</text></svg><figcaption><strong>Takeaway:</strong> Fruits and vegetables show the highest study loss+waste rates (~39.5%) — fresh categories need the tightest control.</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif" role="img">
+<rect width="920" height="460" fill="white"/>
+<text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">Food loss vs food waste, 2019 vs 2025</text>
+<text x="70" y="58" font-size="12.5" fill="#475569">Waste is the larger component in both years and delivered ~60% of the improvement.</text>
+<rect x="80" y="66" width="14" height="14" fill="#0f2a43"/><text x="100" y="78" font-size="12" fill="#0f2a43">2019</text>
+<rect x="122.2" y="259.9" width="76.4" height="120.1" rx="4" fill="#0f2a43"/>
+<text x="160.4" y="253.9" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">14.2</text>
+<rect x="375.6" y="220.1" width="76.4" height="159.9" rx="4" fill="#0f2a43"/>
+<text x="413.8" y="214.1" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">18.9</text>
+<rect x="628.9" y="100.0" width="76.4" height="280.0" rx="4" fill="#0f2a43"/>
+<text x="667.1" y="94.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">33.1</text>
+<rect x="310" y="66" width="14" height="14" fill="#0d9488"/><text x="330" y="78" font-size="12" fill="#0f2a43">2025</text>
+<rect x="206.7" y="277.6" width="76.4" height="102.4" rx="4" fill="#0d9488"/>
+<text x="244.9" y="271.6" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">12.1</text>
+<rect x="460.0" y="246.3" width="76.4" height="133.7" rx="4" fill="#0d9488"/>
+<text x="498.2" y="240.3" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">15.8</text>
+<rect x="713.3" y="144.0" width="76.4" height="236.0" rx="4" fill="#0d9488"/>
+<text x="751.6" y="138.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">27.9</text>
+<text x="206.7" y="404" font-size="12" text-anchor="middle" fill="#334155">Food loss</text>
+<text x="460.0" y="404" font-size="12" text-anchor="middle" fill="#334155">Food waste</text>
+<text x="713.3" y="404" font-size="12" text-anchor="middle" fill="#334155">Combined</text>
+<line x1="80" y1="380" x2="840" y2="380" stroke="#94a3b8"/>
+<text x="80" y="452" font-size="11" fill="#64748b">Unit: percent</text></svg><figcaption><strong>Takeaway:</strong> Waste is the larger component in both years and delivered ~60% of the improvement.</figcaption></figure></section>
+<section><h2>How the analysis was done<span class="rule"></span></h2>
+<p class="small">Every stage below was applied to this project's own published aggregates. Statistics are computed in <code>notebooks/analysis.py</code> (pure standard library, fixed bootstrap seed) and stored in <code>reports/results.json</code>.</p>
+<div class="stages"><div class="stage"><div class="stage-num">1</div><h3>Problem</h3><p>Size the waste prize and locate the leak (loss vs waste) for a restaurant operator, without pretending national aggregates can rank menu items.</p></div><div class="stage"><div class="stage-num">2</div><h3>Data</h3><p>25 published aggregates: GASTAT/GFSA/SAGO/UNEP food loss &amp; waste rates and per-capita estimates, programme target, SAMA POS restaurant activity, structural business statistics. All secondary/press-reported — flagged per row, detailed at the end.</p></div><div class="stage"><div class="stage-num">3</div><h3>Cleaning</h3><p>Definitions kept apart (combined %, component %, per-capita kg, household-only kg never averaged); years aligned only where the same definition repeats (2019 vs 2025).</p></div><div class="stage"><div class="stage-num">4</div><h3>EDA</h3><p>Component split of the combined rate, 2019→2025 change decomposition, per-capita cross-checks and POS demand context inspected before any statistic.</p></div><div class="stage"><div class="stage-num">5</div><h3>Statistics</h3><p>Descriptive spread, two-point OLS slope with explicit guard (CI/p/R² not estimable at n=2), Spearman/Mann-Kendall direction, correlation guard, Mann-Whitney loss-vs-waste, bootstrap CI (seed 42), CAGR and change decomposition.</p></div><div class="stage"><div class="stage-num">6</div><h3>Modelling / evaluation</h3><p>No forecast from two points: instead a required-pace scenario (halving by 2030) compared with the observed pace, labelled scenario arithmetic.</p></div><div class="stage"><div class="stage-num">7</div><h3>Dashboard</h3><p>Hero finding, KPI cards, rate/POS/commodity charts plus a grouped loss-vs-waste chart, statistics table that shows guards instead of hiding them.</p></div><div class="stage"><div class="stage-num">8</div><h3>Recommendation</h3><p>National baseline → outlet measurement system: waste by reason/item, food cost per cover, required-pace target.</p></div></div></section>
+<section><h2>Statistics, in plain language<span class="rule"></span></h2>
+<p class="small">Honest small-n statistics: several series have only n=2 published points, so guards replace p-values where inference is impossible. Observations are national aggregates (secondary/press-reported; details in the final section), not outlet microdata; no causal claim is made.</p>
+<div class="scroll"><table><thead><tr><th>Test</th><th>Statistic</th><th>p-value</th><th>Effect size</th><th>Plain interpretation</th></tr></thead>
+<tbody><tr><td>OLS trend — combined rate, 2019→2025 (n=2)</td><td>slope -0.87 pp/year; CAGR -2.8%/year</td><td>— (guarded)</td><td>-5.2 pp total</td><td>Two published points give exact slope arithmetic; CI, p and R² are not estimable (0 residual df) and are reported as null, not invented.</td></tr><tr><td>Spearman / Mann-Kendall direction — combined rate (n=2)</td><td>rho=-1, tau=-1</td><td>— (guarded)</td><td>direction: down</td><td>Direction only at n=2; no significance is claimed.</td></tr><tr><td>Correlation — loss vs waste rate (n=2 years)</td><td>r=1 (trivial at n=2)</td><td>— (guarded)</td><td>not estimable</td><td>Both components fell together, but two points always correlate perfectly; Fisher CI is not estimable.</td></tr><tr><td>Mann-Whitney — loss vs waste rates (n=2 vs 2)</td><td>U=0, medians 13.2% vs 17.4%</td><td>0.333</td><td>rank-biserial -1.0</td><td>Waste exceeds loss in both years (maximal effect), but n=2 per group cannot reach significance — measure at outlet level.</td></tr><tr><td>Bootstrap 95% CI — mean component rate (n=4, seed 42)</td><td>mean 15.2%, CI [13.0, 17.7]</td><td>—</td><td>mean 15.2%</td><td>Spread of the four published component aggregates; not a sampling interval for any single outlet.</td></tr><tr><td>Decomposition — who delivered the -5.2 pp?</td><td>waste 60%, loss 40%; waste is 56.6% of the 2025 combined rate</td><td>—</td><td>waste ≈ 60% of improvement</td><td>Waste-side fixes delivered most progress and remain the bigger target.</td></tr></tbody></table></div>
+<h3>Descriptive statistics</h3>
+<div class="scroll"><table><thead><tr><th>Series</th><th>n</th><th>Mean</th><th>Median</th><th>SD</th><th>IQR</th><th>CV</th><th>Range</th><th>Unit</th></tr></thead>
+<tbody><tr><td>Combined food loss + waste rate</td><td>2</td><td>30.50</td><td>30.50</td><td>3.68</td><td>2.60</td><td>0.12</td><td>27.90 to 33.10</td><td>percent</td></tr><tr><td>Component rates (loss and waste, 2019 &amp; 2025)</td><td>4</td><td>15.25</td><td>15.00</td><td>2.87</td><td>2.90</td><td>0.19</td><td>12.10 to 18.90</td><td>percent</td></tr><tr><td>Restaurants &amp; cafes POS share</td><td>2</td><td>12.15</td><td>12.15</td><td>0.35</td><td>0.25</td><td>0.03</td><td>11.90 to 12.40</td><td>percent_of_pos_value</td></tr></tbody></table></div></section>
+<section><h2>Recommendations<span class="rule"></span></h2><ol><li>Size the prize with the national baseline (27.9% combined; waste the larger share), then set the outlet target as a rate to beat — and measure waste by reason and item weekly from POS + waste logs.</li><li>Attack waste first (plate/buffet/prep) since it is ~57% of the combined rate, but track loss (spoilage, storage, receiving) separately — they have different owners and fixes.</li><li>Plan on the required pace, not the historical pace: closing to half the 2025 rate by 2030 needs ~3.2× the 2019–2025 improvement rate.</li><li>Report food cost per cover alongside waste kg: a falling waste rate with rising covers can still mean rising absolute waste and cost.</li><li>Do not benchmark a single outlet against 184 kg/person or SAR 40.4bn directly — those are national study scopes; build the outlet baseline first, then compare direction.</li></ol></section>
+<section class="cta"><h2>Need this analysis on your own numbers?</h2>
+<p>ORMITA Analytics Solutions builds decision dashboards like this one — problem first, statistics you can defend, recommendations you can act on.</p>
+<a class="btn" href="https://ormita.netlify.app">Work with ORMITA → ormita.netlify.app</a></section>
+<section><h2>Sources &amp; limitations<span class="rule"></span></h2>
+<p>Fully real data: published Saudi public aggregates only; no simulated layer.
+25 sourced rows (0 primary, 25 secondary,
+15 press-only), one source URL per row in
+<code>data/published_aggregates.csv</code>. Press-only rows must be verified against the
+primary release before operational use.</p>
+<ul><li>Definitions differ: GASTAT combined loss+waste %, SAGO per-capita kg over targeted commodities, and UNEP household-only kg are not interchangeable and are never averaged here.</li><li>Several headline figures are press-reported (press_only=true); verify against the primary GASTAT/GFSA release before operational use.</li><li>POS shares cover card payments in the stated week only — not cash, not delivery-platform orders, and not a full year.</li><li>Cost figures (e.g. SAR 40.4bn) are study estimates with stated scope, not audited national accounts.</li><li>No causal claim links restaurant activity to waste levels from these aggregates.</li></ul>
+<div class="scroll"><table><thead><tr><th>Period</th><th>Metric</th><th>Segment</th><th>Value</th><th>Unit</th>
 <th>Source type</th><th>Press only</th><th>Source</th></tr></thead><tbody><tr><td>2019</td><td>food_loss_waste_rate</td><td>combined_loss_and_waste</td><td>33.1</td><td>percent</td><td>secondary</td><td>true</td><td><a href="https://www.spa.gov.sa/en/N2751913">GASTAT Food Security Statistics 2025, via SPA release</a></td></tr>
 <tr><td>2019</td><td>food_loss_waste_rate</td><td>food_loss</td><td>14.2</td><td>percent</td><td>secondary</td><td>true</td><td><a href="https://www.spa.gov.sa/en/N2751913">GASTAT Food Security Statistics 2025, via SPA release</a></td></tr>
 <tr><td>2019</td><td>food_loss_waste_rate</td><td>food_waste</td><td>18.9</td><td>percent</td><td>secondary</td><td>true</td><td><a href="https://www.spa.gov.sa/en/N2751913">GASTAT Food Security Statistics 2025, via SPA release</a></td></tr>
@@ -97,7 +180,6 @@ figure{margin:1.5rem 0}svg{max-width:100%;height:auto} .badge{background:#0d9488
 <tr><td>week_ended_2026-05-02</td><td>pos_spending_value</td><td>restaurants_and_cafes</td><td>1.99</td><td>billion_SAR_per_week</td><td>secondary</td><td>true</td><td><a href="https://www.argaam.com/en/article/articledetail/id/1903249">SAMA weekly POS data as reported in press (card payments only)</a></td></tr>
 <tr><td>2025</td><td>business_sector_worker_share</td><td>accommodation_and_food_services</td><td>6.9</td><td>percent</td><td>secondary</td><td>false</td><td><a href="https://www.qoyod.com/en/reports/saudi-structural-business-statistics/">GASTAT Structural Business Statistics 2025, via secondary summary</a></td></tr>
 <tr><td>2025</td><td>msme_share_of_activity_revenue</td><td>accommodation_and_food_services</td><td>67.6</td><td>percent</td><td>secondary</td><td>false</td><td><a href="https://www.qoyod.com/en/reports/saudi-structural-business-statistics/">GASTAT Structural Business Statistics 2025, via secondary summary</a></td></tr>
-<tr><td>2025</td><td>msme_activity_revenue</td><td>accommodation_and_food_services</td><td>121.2</td><td>billion_SAR</td><td>secondary</td><td>false</td><td><a href="https://www.qoyod.com/en/reports/saudi-structural-business-statistics/">GASTAT Structural Business Statistics 2025, via secondary summary</a></td></tr></tbody></table>
-<p>Method: descriptive statistics only. No forecast headline; no causal claim.
-Derived values are labelled derived in reports/results.json.</p>
-</body></html>
+<tr><td>2025</td><td>msme_activity_revenue</td><td>accommodation_and_food_services</td><td>121.2</td><td>billion_SAR</td><td>secondary</td><td>false</td><td><a href="https://www.qoyod.com/en/reports/saudi-structural-business-statistics/">GASTAT Structural Business Statistics 2025, via secondary summary</a></td></tr></tbody></table></div>
+</section>
+</main></body></html>

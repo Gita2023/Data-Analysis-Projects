@@ -2,125 +2,218 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saudi Real Estate Prices &amp; Rents — Published Aggregates Monitor</title>
-<style>body{font-family:system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;color:#0f2a43;line-height:1.55}
-table{border-collapse:collapse;width:100%;font-size:.82rem}td,th{border:1px solid #cbd5e1;padding:.35rem;text-align:left;vertical-align:top}
-figure{margin:1.5rem 0}svg{max-width:100%;height:auto} .badge{background:#0d9488;color:#fff;padding:.15rem .5rem;border-radius:.4rem}</style>
-</head><body>
+<style>
+*{box-sizing:border-box} body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;color:#0f2a43;background:#f4f7fa;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1rem 3rem}
+.hero{background:linear-gradient(135deg,#0a1f33 0%,#0f2a43 55%,#0d9488 130%);color:#fff;padding:3.2rem 0 2.6rem;margin-bottom:1.6rem}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:#5eead4;font-weight:700}
+.hero h1{font-size:2.15rem;line-height:1.15;margin:.5rem 0 1rem;max-width:46rem}
+.hero-finding{font-size:1.18rem;line-height:1.5;max-width:52rem;color:#e0f2f1;border-left:4px solid #14b8a6;padding-left:1rem}
+h2{font-size:1.45rem;margin:2.2rem 0 .8rem;color:#0f2a43} h2 .rule{display:block;width:56px;height:4px;background:#0d9488;border-radius:2px;margin-top:.35rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.card{background:#fff;border:1px solid #dbe5ee;border-top:4px solid #0d9488;border-radius:12px;padding:1.1rem 1.2rem;box-shadow:0 2px 10px rgba(15,42,67,.06)}
+.card.decision{border-top-color:#0f2a43} .card h3{margin:.1rem 0 .5rem;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:#0d9488}
+.card.decision h3{color:#0f2a43}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem}
+.kpi{background:#0f2a43;color:#fff;border-radius:12px;padding:1.1rem 1.2rem}
+.kpi-value{font-size:2rem;font-weight:800;color:#5eead4;line-height:1.1}
+.kpi-label{font-weight:700;margin-top:.3rem} .kpi-note{color:#cbd5e1;font-size:.88rem}
+figure{background:#fff;border:1px solid #dbe5ee;border-radius:12px;padding:1rem;margin:1.2rem 0;box-shadow:0 2px 10px rgba(15,42,67,.06)}
+svg{max-width:100%;height:auto} figcaption{color:#334155;margin-top:.5rem}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.stage{background:#fff;border:1px solid #dbe5ee;border-radius:12px;padding:1rem}
+.stage-num{width:30px;height:30px;border-radius:50%;background:#0d9488;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.stage h3{margin:.6rem 0 .3rem;font-size:1rem} .stage p{margin:0;color:#334155;font-size:.93rem}
+table{border-collapse:collapse;width:100%;font-size:.86rem;background:#fff}
+th{background:#0f2a43;color:#fff;text-align:left} td,th{border:1px solid #dbe5ee;padding:.45rem .55rem;vertical-align:top}
+tr:nth-child(even) td{background:#f0f7f7} .scroll{overflow-x:auto;border-radius:12px}
+.cta{background:linear-gradient(135deg,#0f2a43,#0d9488);color:#fff;border-radius:16px;padding:2rem;margin:2.4rem 0 0;text-align:center}
+.cta h2{color:#fff;margin-top:0} .cta a.btn{display:inline-block;background:#fff;color:#0f2a43;font-weight:800;padding:.8rem 1.6rem;border-radius:999px;text-decoration:none;margin-top:.6rem}
+.small{color:#475569;font-size:.9rem} ul{padding-left:1.2rem} li{margin:.35rem 0}
+</style></head><body>
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Saudi market decision brief · ORMITA Analytics</div>
 <h1>Saudi Real Estate Prices &amp; Rents — Published Aggregates Monitor</h1>
-<p><span class="badge">Fully real data</span> Published Saudi public aggregates only; no simulated layer.
-42 sourced rows (29 primary, 13 secondary,
-11 press-only). One source URL per row.</p>
-<h2>Headline</h2><p>GASTAT&#x27;s Real Estate Price Index swung from +4.3% year-on-year in Q1 2025 to -0.7% in Q4 2025 and +1.2% in Q3 2026, while actual housing rents in the CPI were still rising 3.3% year-on-year in November 2026 — sale prices and rents are different statistical worlds and must not be read as one number.</p>
-<figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif">
+<p class="hero-finding">GASTAT&#x27;s Real Estate Price Index swung from +4.3% year-on-year in Q1 2025 to -0.7% in Q4 2025 and +1.2% in Q3 2026, while actual housing rents in the CPI were still rising 3.3% year-on-year in November 2026 — sale prices and rents are different statistical worlds and must not be read as one number.</p>
+</div></header>
+<main class="wrap">
+<section class="cards">
+<div class="card"><h3>The problem</h3><p>A landlord, tenant or valuer in Saudi Arabia hears one number — &quot;real estate is up/down X%&quot; — and prices a contract on it. But sale prices, rents actually paid, and registered contract mix move differently, and Riyadh now has a 5-year freeze on rent increases. Pricing on the wrong index is how money is left on the table or a deal dies.</p></div>
+<div class="card decision"><h3>The decision this supports</h3><p>Before pricing, renting or valuing: check whether the property sits inside Riyadh&#x27;s urban boundary (5-year freeze on rent increases from 25 Sep 2025), whether a prior Ejar contract sets a reference rent, and read the price index as national/sector direction — then anchor on documented local comparables, not a single asking price or a single headline index.</p></div>
+</section>
+<section><h2>Key numbers<span class="rule"></span></h2><div class="kpis"><div class="kpi"><div class="kpi-value">+1.2%</div><div class="kpi-label">REPI general, Q3 2026 (YoY)</div><div class="kpi-note">Back above zero after -1.6% in Q1 2026</div></div><div class="kpi"><div class="kpi-value">5.9 pp</div><div class="kpi-label">Peak-to-trough swing</div><div class="kpi-note">+4.3% (Q1 2025) to -1.6% (Q1 2026)</div></div><div class="kpi"><div class="kpi-value">+3.3%</div><div class="kpi-label">CPI actual housing rents, Nov 2026</div><div class="kpi-note">Rents paid still rising while sale prices swung</div></div><div class="kpi"><div class="kpi-value">82.3%</div><div class="kpi-label">Ejar contracts that are residential</div><div class="kpi-note">Sep 2024; commercial is 17.6%</div></div></div></section>
+<section><h2>What the analysis found<span class="rule"></span></h2><ul><li>The general REPI trend over 8 quarters slopes down about -0.57 pp per quarter (95% CI -1.19 to +0.04, p=0.062, R²=0.47): a cooling market, but the interval just touches zero — direction, not certainty, and the last two quarters turned back up.</li><li>Rank tests agree on direction: Spearman rho=-0.75 (exact p=0.036) and Mann-Kendall tau=-0.61 (p=0.046) for the general index — the fall was fairly monotone until the 2026 rebound.</li><li>Residential prices track the general index closely (Pearson r=0.85, Fisher 95% CI 0.35 to 0.97, n=8; Spearman rho=0.85), while commercial prices do not (r≈0.0, n=7) — commercial is the volatile segment (SD 5.5 pp vs 2.1 pp general) and must be priced separately.</li><li>Residential vs commercial quarterly changes are not distinguishable by Mann-Whitney (U=21, p=0.46, rank-biserial -0.25): the segments differ in volatility and timing, not in average level over this window.</li><li>Bootstrap 95% CI for the mean general REPI change is roughly +0.2% to +2.9% (seed 42): the average quarter in this window was still positive even though the trend fell — level and trend answer different questions.</li><li>Rents are a different world: CPI actual rentals rose 3.3% YoY in Nov 2026, 1.6 pp above all-items inflation (1.7%), at a time when sale-price growth was near zero.</li></ul></section>
+<section><h2>Evidence in charts<span class="rule"></span></h2><figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif" role="img">
 <rect width="920" height="460" fill="white"/>
 <text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">REPI year-on-year change by sector (%)</text>
-<text x="70" y="58" font-size="12" fill="#475569">Published aggregates only; unit: percent. See data/published_aggregates.csv for the source of every bar.</text>
+<text x="70" y="58" font-size="12.5" fill="#475569">Residential drives the general index; commercial swings on its own cycle (note the +11.7% spike).</text>
+<line x1="70" y1="170.0" x2="850" y2="170.0" stroke="#e2e8f0"/>
+<text x="64" y="174.0" font-size="10.5" text-anchor="end" fill="#64748b">5.85</text>
+<line x1="70" y1="100.0" x2="850" y2="100.0" stroke="#e2e8f0"/>
+<text x="64" y="104.0" font-size="10.5" text-anchor="end" fill="#64748b">11.7</text>
 <line x1="70" y1="240" x2="850" y2="240" stroke="#94a3b8"/>
-<rect x="76.0" y="196.9" width="21.9" height="43.1" fill="#0f2a43"/>
-<text x="87.0" y="190.9" font-size="12" text-anchor="middle" fill="#0f2a43">3.6</text>
+<rect x="76.0" y="196.9" width="21.9" height="43.1" rx="4" fill="#0f2a43"/>
+<text x="87.0" y="190.9" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">3.6</text>
 <text x="87.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">general 2024Q4</text>
-<rect x="109.9" y="188.5" width="21.9" height="51.5" fill="#0d9488"/>
-<text x="120.9" y="182.5" font-size="12" text-anchor="middle" fill="#0f2a43">4.3</text>
+<rect x="109.9" y="188.5" width="21.9" height="51.5" rx="4" fill="#0d9488"/>
+<text x="120.9" y="182.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">4.3</text>
 <text x="120.9" y="402" font-size="10.5" text-anchor="middle" fill="#334155">general 2025Q1</text>
-<rect x="143.8" y="201.7" width="21.9" height="38.3" fill="#d97706"/>
-<text x="154.8" y="195.7" font-size="12" text-anchor="middle" fill="#0f2a43">3.2</text>
+<rect x="143.8" y="201.7" width="21.9" height="38.3" rx="4" fill="#d97706"/>
+<text x="154.8" y="195.7" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">3.2</text>
 <text x="154.8" y="402" font-size="10.5" text-anchor="middle" fill="#334155">general 2025Q2</text>
-<rect x="177.7" y="224.4" width="21.9" height="15.6" fill="#dc2626"/>
-<text x="188.7" y="218.4" font-size="12" text-anchor="middle" fill="#0f2a43">1.3</text>
+<rect x="177.7" y="224.4" width="21.9" height="15.6" rx="4" fill="#dc2626"/>
+<text x="188.7" y="218.4" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">1.3</text>
 <text x="188.7" y="402" font-size="10.5" text-anchor="middle" fill="#334155">general 2025Q3</text>
-<rect x="211.7" y="240.0" width="21.9" height="8.4" fill="#0284c7"/>
-<text x="222.6" y="264.4" font-size="12" text-anchor="middle" fill="#0f2a43">-0.7</text>
+<rect x="211.7" y="240.0" width="21.9" height="8.4" rx="4" fill="#0284c7"/>
+<text x="222.6" y="264.4" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">-0.7</text>
 <text x="222.6" y="402" font-size="10.5" text-anchor="middle" fill="#334155">general 2025Q4</text>
-<rect x="245.6" y="240.0" width="21.9" height="19.1" fill="#0f2a43"/>
-<text x="256.5" y="275.1" font-size="12" text-anchor="middle" fill="#0f2a43">-1.6</text>
+<rect x="245.6" y="240.0" width="21.9" height="19.1" rx="4" fill="#0f2a43"/>
+<text x="256.5" y="275.1" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">-1.6</text>
 <text x="256.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">general 2026Q1</text>
-<rect x="279.5" y="224.4" width="21.9" height="15.6" fill="#0d9488"/>
-<text x="290.4" y="218.4" font-size="12" text-anchor="middle" fill="#0f2a43">1.3</text>
+<rect x="279.5" y="224.4" width="21.9" height="15.6" rx="4" fill="#0d9488"/>
+<text x="290.4" y="218.4" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">1.3</text>
 <text x="290.4" y="402" font-size="10.5" text-anchor="middle" fill="#334155">general 2026Q2</text>
-<rect x="313.4" y="225.6" width="21.9" height="14.4" fill="#d97706"/>
-<text x="324.3" y="219.6" font-size="12" text-anchor="middle" fill="#0f2a43">1.2</text>
+<rect x="313.4" y="225.6" width="21.9" height="14.4" rx="4" fill="#d97706"/>
+<text x="324.3" y="219.6" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">1.2</text>
 <text x="324.3" y="402" font-size="10.5" text-anchor="middle" fill="#334155">general 2026Q3</text>
-<rect x="347.3" y="202.9" width="21.9" height="37.1" fill="#dc2626"/>
-<text x="358.3" y="196.9" font-size="12" text-anchor="middle" fill="#0f2a43">3.1</text>
+<rect x="347.3" y="202.9" width="21.9" height="37.1" rx="4" fill="#dc2626"/>
+<text x="358.3" y="196.9" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">3.1</text>
 <text x="358.3" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2024Q4</text>
-<rect x="381.2" y="179.0" width="21.9" height="61.0" fill="#0284c7"/>
-<text x="392.2" y="173.0" font-size="12" text-anchor="middle" fill="#0f2a43">5.1</text>
+<rect x="381.2" y="179.0" width="21.9" height="61.0" rx="4" fill="#0284c7"/>
+<text x="392.2" y="173.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">5.1</text>
 <text x="392.2" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2025Q1</text>
-<rect x="415.1" y="235.2" width="21.9" height="4.8" fill="#0f2a43"/>
-<text x="426.1" y="229.2" font-size="12" text-anchor="middle" fill="#0f2a43">0.4</text>
+<rect x="415.1" y="235.2" width="21.9" height="4.8" rx="4" fill="#0f2a43"/>
+<text x="426.1" y="229.2" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">0.4</text>
 <text x="426.1" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2025Q2</text>
-<rect x="449.0" y="240.0" width="21.9" height="10.8" fill="#0d9488"/>
-<text x="460.0" y="266.8" font-size="12" text-anchor="middle" fill="#0f2a43">-0.9</text>
+<rect x="449.0" y="240.0" width="21.9" height="10.8" rx="4" fill="#0d9488"/>
+<text x="460.0" y="266.8" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">-0.9</text>
 <text x="460.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2025Q3</text>
-<rect x="483.0" y="240.0" width="21.9" height="26.3" fill="#d97706"/>
-<text x="493.9" y="282.3" font-size="12" text-anchor="middle" fill="#0f2a43">-2.2</text>
+<rect x="483.0" y="240.0" width="21.9" height="26.3" rx="4" fill="#d97706"/>
+<text x="493.9" y="282.3" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">-2.2</text>
 <text x="493.9" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2025Q4</text>
-<rect x="516.9" y="240.0" width="21.9" height="43.1" fill="#dc2626"/>
-<text x="527.8" y="299.1" font-size="12" text-anchor="middle" fill="#0f2a43">-3.6</text>
+<rect x="516.9" y="240.0" width="21.9" height="43.1" rx="4" fill="#dc2626"/>
+<text x="527.8" y="299.1" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">-3.6</text>
 <text x="527.8" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2026Q1</text>
-<rect x="550.8" y="208.9" width="21.9" height="31.1" fill="#0284c7"/>
-<text x="561.7" y="202.9" font-size="12" text-anchor="middle" fill="#0f2a43">2.6</text>
+<rect x="550.8" y="208.9" width="21.9" height="31.1" rx="4" fill="#0284c7"/>
+<text x="561.7" y="202.9" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">2.6</text>
 <text x="561.7" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2026Q2</text>
-<rect x="584.7" y="212.5" width="21.9" height="27.5" fill="#0f2a43"/>
-<text x="595.7" y="206.5" font-size="12" text-anchor="middle" fill="#0f2a43">2.3</text>
+<rect x="584.7" y="212.5" width="21.9" height="27.5" rx="4" fill="#0f2a43"/>
+<text x="595.7" y="206.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">2.3</text>
 <text x="595.7" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2026Q3</text>
-<rect x="618.6" y="240.0" width="21.9" height="25.1" fill="#0d9488"/>
-<text x="629.6" y="281.1" font-size="12" text-anchor="middle" fill="#0f2a43">-2.1</text>
+<rect x="618.6" y="240.0" width="21.9" height="25.1" rx="4" fill="#0d9488"/>
+<text x="629.6" y="281.1" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">-2.1</text>
 <text x="629.6" y="402" font-size="10.5" text-anchor="middle" fill="#334155">commercial 2025Q1</text>
-<rect x="652.5" y="100.0" width="21.9" height="140.0" fill="#d97706"/>
-<text x="663.5" y="94.0" font-size="12" text-anchor="middle" fill="#0f2a43">11.7</text>
+<rect x="652.5" y="100.0" width="21.9" height="140.0" rx="4" fill="#d97706"/>
+<text x="663.5" y="94.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">11.7</text>
 <text x="663.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">commercial 2025Q2</text>
-<rect x="686.4" y="158.6" width="21.9" height="81.4" fill="#dc2626"/>
-<text x="697.4" y="152.6" font-size="12" text-anchor="middle" fill="#0f2a43">6.8</text>
+<rect x="686.4" y="158.6" width="21.9" height="81.4" rx="4" fill="#dc2626"/>
+<text x="697.4" y="152.6" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">6.8</text>
 <text x="697.4" y="402" font-size="10.5" text-anchor="middle" fill="#334155">commercial 2025Q3</text>
-<rect x="720.3" y="196.9" width="21.9" height="43.1" fill="#0284c7"/>
-<text x="731.3" y="190.9" font-size="12" text-anchor="middle" fill="#0f2a43">3.6</text>
+<rect x="720.3" y="196.9" width="21.9" height="43.1" rx="4" fill="#0284c7"/>
+<text x="731.3" y="190.9" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">3.6</text>
 <text x="731.3" y="402" font-size="10.5" text-anchor="middle" fill="#334155">commercial 2025Q4</text>
-<rect x="754.3" y="199.3" width="21.9" height="40.7" fill="#0f2a43"/>
-<text x="765.2" y="193.3" font-size="12" text-anchor="middle" fill="#0f2a43">3.4</text>
+<rect x="754.3" y="199.3" width="21.9" height="40.7" rx="4" fill="#0f2a43"/>
+<text x="765.2" y="193.3" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">3.4</text>
 <text x="765.2" y="402" font-size="10.5" text-anchor="middle" fill="#334155">commercial 2026Q1</text>
-<rect x="788.2" y="240.0" width="21.9" height="38.3" fill="#0d9488"/>
-<text x="799.1" y="294.3" font-size="12" text-anchor="middle" fill="#0f2a43">-3.2</text>
+<rect x="788.2" y="240.0" width="21.9" height="38.3" rx="4" fill="#0d9488"/>
+<text x="799.1" y="294.3" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">-3.2</text>
 <text x="799.1" y="402" font-size="10.5" text-anchor="middle" fill="#334155">commercial 2026Q2</text>
-<rect x="822.1" y="240.0" width="21.9" height="23.9" fill="#d97706"/>
-<text x="833.0" y="279.9" font-size="12" text-anchor="middle" fill="#0f2a43">-2</text>
+<rect x="822.1" y="240.0" width="21.9" height="23.9" rx="4" fill="#d97706"/>
+<text x="833.0" y="279.9" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">-2</text>
 <text x="833.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">commercial 2026Q3</text>
-</svg><figcaption>REPI year-on-year change by sector (%)</figcaption></figure>
-<figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif">
+<text x="70" y="452" font-size="11" fill="#64748b">Unit: percent</text></svg><figcaption><strong>Takeaway:</strong> Residential drives the general index; commercial swings on its own cycle (note the +11.7% spike).</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif" role="img">
 <rect width="920" height="460" fill="white"/>
 <text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">CPI November 2026 year-on-year (%)</text>
-<text x="70" y="58" font-size="12" fill="#475569">Published aggregates only; unit: percent. See data/published_aggregates.csv for the source of every bar.</text>
+<text x="70" y="58" font-size="12.5" fill="#475569">Rents paid (+3.3%) outpace overall inflation (+1.7%) even as sale-price growth cooled.</text>
+<line x1="70" y1="235.0" x2="850" y2="235.0" stroke="#e2e8f0"/>
+<text x="64" y="239.0" font-size="10.5" text-anchor="end" fill="#64748b">1.7</text>
+<line x1="70" y1="90.0" x2="850" y2="90.0" stroke="#e2e8f0"/>
+<text x="64" y="94.0" font-size="10.5" text-anchor="end" fill="#64748b">3.4</text>
 <line x1="70" y1="380" x2="850" y2="380" stroke="#94a3b8"/>
-<rect x="76.0" y="235.0" width="248.0" height="145.0" fill="#0f2a43"/>
-<text x="200.0" y="229.0" font-size="12" text-anchor="middle" fill="#0f2a43">1.7</text>
+<rect x="76.0" y="235.0" width="248.0" height="145.0" rx="4" fill="#0f2a43"/>
+<text x="200.0" y="229.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">1.7</text>
 <text x="200.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">all_items 2026-11</text>
-<rect x="336.0" y="90.0" width="248.0" height="290.0" fill="#0d9488"/>
-<text x="460.0" y="84.0" font-size="12" text-anchor="middle" fill="#0f2a43">3.4</text>
+<rect x="336.0" y="90.0" width="248.0" height="290.0" rx="4" fill="#0d9488"/>
+<text x="460.0" y="84.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">3.4</text>
 <text x="460.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">housing_water_elec</text>
 <text x="460.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">tricity_gas_fuels </text>
 <text x="460.0" y="430" font-size="10.5" text-anchor="middle" fill="#334155">2026-11</text>
-<rect x="596.0" y="98.5" width="248.0" height="281.5" fill="#d97706"/>
-<text x="720.0" y="92.5" font-size="12" text-anchor="middle" fill="#0f2a43">3.3</text>
+<rect x="596.0" y="98.5" width="248.0" height="281.5" rx="4" fill="#d97706"/>
+<text x="720.0" y="92.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">3.3</text>
 <text x="720.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">actual_rentals_for</text>
 <text x="720.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">_housing 2026-11</text>
-</svg><figcaption>CPI November 2026 year-on-year (%)</figcaption></figure>
-<figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif">
+<text x="70" y="452" font-size="11" fill="#64748b">Unit: percent</text></svg><figcaption><strong>Takeaway:</strong> Rents paid (+3.3%) outpace overall inflation (+1.7%) even as sale-price growth cooled.</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif" role="img">
 <rect width="920" height="460" fill="white"/>
 <text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">Ejar contracts by type, Sep 2024 (%)</text>
-<text x="70" y="58" font-size="12" fill="#475569">Published aggregates only; unit: percent. See data/published_aggregates.csv for the source of every bar.</text>
+<text x="70" y="58" font-size="12.5" fill="#475569">The registered rental market is overwhelmingly residential — Ejar reference rents matter most there.</text>
+<line x1="70" y1="235.0" x2="850" y2="235.0" stroke="#e2e8f0"/>
+<text x="64" y="239.0" font-size="10.5" text-anchor="end" fill="#64748b">41.15</text>
+<line x1="70" y1="90.0" x2="850" y2="90.0" stroke="#e2e8f0"/>
+<text x="64" y="94.0" font-size="10.5" text-anchor="end" fill="#64748b">82.3</text>
 <line x1="70" y1="380" x2="850" y2="380" stroke="#94a3b8"/>
-<rect x="76.0" y="90.0" width="378.0" height="290.0" fill="#0f2a43"/>
-<text x="265.0" y="84.0" font-size="12" text-anchor="middle" fill="#0f2a43">82.3</text>
+<rect x="76.0" y="90.0" width="378.0" height="290.0" rx="4" fill="#0f2a43"/>
+<text x="265.0" y="84.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">82.3</text>
 <text x="265.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">residential 2024-0</text>
 <text x="265.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">9-29</text>
-<rect x="466.0" y="318.0" width="378.0" height="62.0" fill="#0d9488"/>
-<text x="655.0" y="312.0" font-size="12" text-anchor="middle" fill="#0f2a43">17.6</text>
+<rect x="466.0" y="318.0" width="378.0" height="62.0" rx="4" fill="#0d9488"/>
+<text x="655.0" y="312.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">17.6</text>
 <text x="655.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">commercial 2024-09</text>
 <text x="655.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">-29</text>
-</svg><figcaption>Ejar contracts by type, Sep 2024 (%)</figcaption></figure>
-<h2>Limitations</h2><ul><li>REPI measures price change from registered transactions (base 2023), not price levels; it cannot value a specific unit.</li><li>CPI actual rentals measure rents paid by sampled households nationally, not new-contract rents in a city or district.</li><li>Q1-Q2 2026 REPI rows are press-reported (press_only=true) pending the primary bulletin; Q1 2025 commercial was revised in later bulletins — the own-quarter figure is kept and flagged in the source name.</li><li>Ejar contract counts are cumulative registrations, not active leases; shares need not sum to 100% due to rounding/other categories.</li><li>No causal claim is made about the Riyadh freeze and later index moves; timing alone does not prove effect.</li></ul>
-<h2>Data and sources</h2>
-<table><thead><tr><th>Period</th><th>Metric</th><th>Segment</th><th>Value</th><th>Unit</th>
+<text x="70" y="452" font-size="11" fill="#64748b">Unit: percent</text></svg><figcaption><strong>Takeaway:</strong> The registered rental market is overwhelmingly residential — Ejar reference rents matter most there.</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif" role="img">
+<rect width="920" height="460" fill="white"/>
+<text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">General REPI trend with 95% confidence band</text>
+<text x="70" y="58" font-size="12.5" fill="#475569">OLS slope -0.57 pp/quarter (p=0.062): cooling, with the 2026 rebound visible above the trend.</text>
+<polygon points="80.0,110.0 188.6,139.0 297.1,165.6 405.7,187.8 514.3,203.5 622.9,212.6 731.4,217.3 840.0,219.7 840.0,360.0 731.4,331.0 622.9,304.4 514.3,282.2 405.7,266.5 297.1,257.4 188.6,252.7 80.0,250.3" fill="#0d9488" opacity="0.16"/>
+<line x1="80" y1="278.0" x2="840" y2="278.0" stroke="#94a3b8" stroke-dasharray="5 4"/>
+<polyline fill="none" stroke="#0d9488" stroke-width="3" points="80.0,180.2 188.6,195.8 297.1,211.5 405.7,227.2 514.3,242.8 622.9,258.5 731.4,274.2 840.0,289.8"/>
+<polyline fill="none" stroke="#0f2a43" stroke-width="2" points="80.0,179.7 188.6,160.6 297.1,190.6 405.7,242.5 514.3,297.1 622.9,321.7 731.4,242.5 840.0,245.2"/>
+<circle cx="80.0" cy="179.7" r="5" fill="#0f2a43"/>
+<text x="80.0" y="169.7" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f2a43">3.6</text>
+<text x="80.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">2024Q4</text>
+<circle cx="188.6" cy="160.6" r="5" fill="#0f2a43"/>
+<text x="188.6" y="150.6" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f2a43">4.3</text>
+<text x="188.6" y="402" font-size="10.5" text-anchor="middle" fill="#334155">2025Q1</text>
+<circle cx="297.1" cy="190.6" r="5" fill="#0f2a43"/>
+<text x="297.1" y="180.6" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f2a43">3.2</text>
+<text x="297.1" y="402" font-size="10.5" text-anchor="middle" fill="#334155">2025Q2</text>
+<circle cx="405.7" cy="242.5" r="5" fill="#0f2a43"/>
+<text x="405.7" y="232.5" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f2a43">1.3</text>
+<text x="405.7" y="402" font-size="10.5" text-anchor="middle" fill="#334155">2025Q3</text>
+<circle cx="514.3" cy="297.1" r="5" fill="#0f2a43"/>
+<text x="514.3" y="287.1" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f2a43">-0.7</text>
+<text x="514.3" y="402" font-size="10.5" text-anchor="middle" fill="#334155">2025Q4</text>
+<circle cx="622.9" cy="321.7" r="5" fill="#0f2a43"/>
+<text x="622.9" y="311.7" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f2a43">-1.6</text>
+<text x="622.9" y="402" font-size="10.5" text-anchor="middle" fill="#334155">2026Q1</text>
+<circle cx="731.4" cy="242.5" r="5" fill="#0f2a43"/>
+<text x="731.4" y="232.5" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f2a43">1.3</text>
+<text x="731.4" y="402" font-size="10.5" text-anchor="middle" fill="#334155">2026Q2</text>
+<circle cx="840.0" cy="245.2" r="5" fill="#0f2a43"/>
+<text x="840.0" y="235.2" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f2a43">1.2</text>
+<text x="840.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">2026Q3</text>
+<text x="80" y="450" font-size="11" fill="#64748b">Navy: published values · teal: OLS trend · shaded: 95% CI for the trend mean · REPI YoY change (%)</text></svg><figcaption><strong>Takeaway:</strong> OLS slope -0.57 pp/quarter (p=0.062): cooling, with the 2026 rebound visible above the trend.</figcaption></figure></section>
+<section><h2>How the analysis was done<span class="rule"></span></h2>
+<p class="small">Every stage below was applied to this project's own published aggregates. Statistics are computed in <code>notebooks/analysis.py</code> (pure standard library, fixed bootstrap seed) and stored in <code>reports/results.json</code>.</p>
+<div class="stages"><div class="stage"><div class="stage-num">1</div><h3>Problem</h3><p>Separate three questions clients conflate: Are sale prices rising? Are rents paid rising? What does the Riyadh freeze allow? Each gets its own series, never one blended number.</p></div><div class="stage"><div class="stage-num">2</div><h3>Data</h3><p>42 published aggregates: quarterly GASTAT REPI by sector/region, GASTAT CPI rent components, REGA/Ejar contract aggregates and the freeze rule — one source URL per row.</p></div><div class="stage"><div class="stage-num">3</div><h3>Cleaning</h3><p>Aligned quarters (2024Q4–2026Q3), kept own-quarter bulletin values where later bulletins revise, flagged press-only quarters instead of silently mixing vintages.</p></div><div class="stage"><div class="stage-num">4</div><h3>EDA</h3><p>Sector paths plotted quarter by quarter; peak (+4.3%) to trough (-1.6%) swing and the residential/commercial divergence identified before any test.</p></div><div class="stage"><div class="stage-num">5</div><h3>Statistics</h3><p>Descriptive spread per sector, OLS trend with 95% CI, Spearman + Mann-Kendall rank trends, Pearson/Spearman correlation with Fisher CI, Mann-Whitney segment comparison, bootstrap CI for the mean (seed 42).</p></div><div class="stage"><div class="stage-num">6</div><h3>Modelling / evaluation</h3><p>Trend model evaluated by R², residual df and whether the slope CI excludes zero; no forecast is issued from 8 quarters — the model summarises direction only.</p></div><div class="stage"><div class="stage-num">7</div><h3>Dashboard</h3><p>Hero finding, KPI cards, sector charts plus an OLS trend chart with its 95% confidence band, statistics table in plain language.</p></div><div class="stage"><div class="stage-num">8</div><h3>Recommendation</h3><p>Two-number pricing discipline, freeze/Ejar checks for Riyadh, separate commercial pricing, quarterly re-run.</p></div></div></section>
+<section><h2>Statistics, in plain language<span class="rule"></span></h2>
+<p class="small">n is stated for every test. Observations are published quarterly aggregates, not property-level microdata; no causal claim (including about the Riyadh freeze) is made.</p>
+<div class="scroll"><table><thead><tr><th>Test</th><th>Statistic</th><th>p-value</th><th>Effect size</th><th>Plain interpretation</th></tr></thead>
+<tbody><tr><td>OLS trend — general REPI (n=8 quarters)</td><td>slope -0.57 pp/quarter, 95% CI [-1.19, 0.04], R²=0.47</td><td>0.062</td><td>R²=0.47</td><td>Cooling trend of about half a point per quarter; the CI just touches zero, so read it as direction with uncertainty, not a forecast.</td></tr><tr><td>Mann-Kendall + Spearman trend — general REPI (n=8)</td><td>tau=-0.61, rho=-0.75</td><td>MK 0.046; Spearman 0.036</td><td>tau=-0.61</td><td>Rank tests confirm a fairly monotone fall before the 2026 rebound, without assuming a straight line.</td></tr><tr><td>Pearson + Spearman correlation — general vs residential (n=8)</td><td>r=0.85, Fisher 95% CI [0.35, 0.97]; rho=0.85</td><td>0.008</td><td>r=0.85 (large)</td><td>Residential prices move with the headline index; the headline is mostly a residential story.</td></tr><tr><td>Correlation — general vs commercial (n=7 paired quarters)</td><td>r=-0.01; rho=-0.05</td><td>0.983</td><td>r≈0 (none)</td><td>Commercial prices follow their own cycle — do not price commercial assets off the general index.</td></tr><tr><td>Mann-Whitney — residential vs commercial changes</td><td>U=21 (n=8 vs 7), medians 1.35% vs 3.40%</td><td>0.463</td><td>rank-biserial -0.25</td><td>No level difference between segments over this window; they differ in volatility (SD 2.9 vs 5.5 pp), not average.</td></tr><tr><td>Bootstrap 95% CI — mean general REPI change (seed 42)</td><td>mean 1.57%, CI [0.24, 2.86]</td><td>—</td><td>mean 1.57%</td><td>The average quarter was still positive even as the trend fell — level and trend are different answers.</td></tr></tbody></table></div>
+<h3>Descriptive statistics</h3>
+<div class="scroll"><table><thead><tr><th>Series</th><th>n</th><th>Mean</th><th>Median</th><th>SD</th><th>IQR</th><th>CV</th><th>Range</th><th>Unit</th></tr></thead>
+<tbody><tr><td>REPI general YoY change</td><td>8</td><td>1.57</td><td>1.30</td><td>2.06</td><td>2.58</td><td>1.31</td><td>-1.60 to 4.30</td><td>percent</td></tr><tr><td>REPI residential YoY change</td><td>8</td><td>0.85</td><td>1.35</td><td>2.94</td><td>3.95</td><td>3.46</td><td>-3.60 to 5.10</td><td>percent</td></tr><tr><td>REPI commercial YoY change</td><td>7</td><td>2.60</td><td>3.40</td><td>5.46</td><td>7.25</td><td>2.10</td><td>-3.20 to 11.70</td><td>percent</td></tr></tbody></table></div></section>
+<section><h2>Recommendations<span class="rule"></span></h2><ol><li>Quote two numbers in every pricing discussion — REPI direction for sale prices and CPI actual rentals for rents paid — and never substitute one for the other.</li><li>For Riyadh units, verify freeze eligibility and the prior Ejar reference rent before negotiating; the 5-year freeze changes who has pricing power.</li><li>Price commercial assets on their own comparables: commercial REPI volatility (SD 5.5 pp) makes the general index a poor proxy (r≈0).</li><li>Re-run this monitor each quarter as new REPI bulletins land; treat the -0.57 pp/quarter slope as a watch indicator, and retire it if the 2026 rebound persists two more quarters.</li><li>For a specific unit, commission local comparable evidence (documented Ejar contracts in the district) — national aggregates set context, they cannot value a unit.</li></ol></section>
+<section class="cta"><h2>Need this analysis on your own numbers?</h2>
+<p>ORMITA Analytics Solutions builds decision dashboards like this one — problem first, statistics you can defend, recommendations you can act on.</p>
+<a class="btn" href="https://ormita.netlify.app">Work with ORMITA → ormita.netlify.app</a></section>
+<section><h2>Sources &amp; limitations<span class="rule"></span></h2>
+<p>Fully real data: published Saudi public aggregates only; no simulated layer.
+42 sourced rows (29 primary, 13 secondary,
+11 press-only), one source URL per row in
+<code>data/published_aggregates.csv</code>. Press-only rows must be verified against the
+primary release before operational use.</p>
+<ul><li>REPI measures price change from registered transactions (base 2023), not price levels; it cannot value a specific unit.</li><li>CPI actual rentals measure rents paid by sampled households nationally, not new-contract rents in a city or district.</li><li>Q1-Q2 2026 REPI rows are press-reported (press_only=true) pending the primary bulletin; Q1 2025 commercial was revised in later bulletins — the own-quarter figure is kept and flagged in the source name.</li><li>Ejar contract counts are cumulative registrations, not active leases; shares need not sum to 100% due to rounding/other categories.</li><li>No causal claim is made about the Riyadh freeze and later index moves; timing alone does not prove effect.</li></ul>
+<div class="scroll"><table><thead><tr><th>Period</th><th>Metric</th><th>Segment</th><th>Value</th><th>Unit</th>
 <th>Source type</th><th>Press only</th><th>Source</th></tr></thead><tbody><tr><td>2024Q4</td><td>repi_yoy_change</td><td>general</td><td>3.6</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/documents/20117/2435267/RPI_Q4_2024_EN.pdf_fixed_2507357/42b2b3dd-309c-91de-0117-89060f413782?version=1.0&amp;t=1737031308603&amp;download=true">GASTAT Real Estate Price Index Q4 2024</a></td></tr>
 <tr><td>2024Q4</td><td>repi_yoy_change</td><td>residential</td><td>3.1</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://stats.gov.sa/documents/20117/2435267/RPI_Q4_2024_EN.pdf_fixed_2507357/42b2b3dd-309c-91de-0117-89060f413782?version=1.0&amp;t=1737031308603&amp;download=true">GASTAT Real Estate Price Index Q4 2024</a></td></tr>
 <tr><td>2025Q1</td><td>repi_yoy_change</td><td>general</td><td>4.3</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://www.stats.gov.sa/documents/20117/2435267/RPI+Q1+2025+EN.pdf/6385a45f-e30d-5744-0b2d-661512e15bec?t=1744621968371">GASTAT Real Estate Price Index Q1 2025</a></td></tr>
@@ -162,7 +255,6 @@ figure{margin:1.5rem 0}svg{max-width:100%;height:auto} .badge{background:#0d9488
 <tr><td>2024-09-29</td><td>ejar_contract_share</td><td>commercial</td><td>17.6</td><td>percent</td><td>primary</td><td>false</td><td><a href="https://rega.gov.sa/en/media-center/news-announcements/ejar-registers-over-10-million-rental-contracts-since-launch/">REGA: Ejar registers over 10 million rental contracts since launch</a></td></tr>
 <tr><td>2024-09-29</td><td>ejar_daily_average_contracts</td><td>all</td><td>19000.0</td><td>contracts_per_day</td><td>primary</td><td>false</td><td><a href="https://rega.gov.sa/en/media-center/news-announcements/ejar-registers-over-10-million-rental-contracts-since-launch/">REGA: Ejar registers over 10 million rental contracts since launch</a></td></tr>
 <tr><td>2024YTD_to_2024-09-29</td><td>ejar_contracts_documented_at_least</td><td>all</td><td>1.5</td><td>million_contracts</td><td>primary</td><td>false</td><td><a href="https://rega.gov.sa/en/media-center/news-announcements/ejar-registers-over-10-million-rental-contracts-since-launch/">REGA: Ejar registers over 10 million rental contracts since launch</a></td></tr>
-<tr><td>2025-09-25</td><td>riyadh_rent_increase_freeze_duration</td><td>residential_and_commercial_riyadh_urban_boundary</td><td>5.0</td><td>years</td><td>primary</td><td>false</td><td><a href="https://rega.gov.sa/en/media-center/news-announcements/in-line-with-hrh-crown-prince-s-directive-to-take-several-measures-to-achieve-balance-in-the-real-estate-sector-in-riyadh-approval-has-been-issued-for-regulatory-provisions-aimed-at-regulating-the-relationship-between-landlords-and-tenants">REGA regulatory provisions for landlord-tenant relationship in Riyadh</a></td></tr></tbody></table>
-<p>Method: descriptive statistics only. No forecast headline; no causal claim.
-Derived values are labelled derived in reports/results.json.</p>
-</body></html>
+<tr><td>2025-09-25</td><td>riyadh_rent_increase_freeze_duration</td><td>residential_and_commercial_riyadh_urban_boundary</td><td>5.0</td><td>years</td><td>primary</td><td>false</td><td><a href="https://rega.gov.sa/en/media-center/news-announcements/in-line-with-hrh-crown-prince-s-directive-to-take-several-measures-to-achieve-balance-in-the-real-estate-sector-in-riyadh-approval-has-been-issued-for-regulatory-provisions-aimed-at-regulating-the-relationship-between-landlords-and-tenants">REGA regulatory provisions for landlord-tenant relationship in Riyadh</a></td></tr></tbody></table></div>
+</section>
+</main></body></html>

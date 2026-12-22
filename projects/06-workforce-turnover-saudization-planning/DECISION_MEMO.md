@@ -1,20 +1,56 @@
-# Decision memo — Project 6: Saudi Private-Sector Workforce Composition & Saudization — Published Aggregates
-
-**Data:** Fully real published Saudi public aggregates (41 rows:
-5 primary, 36 secondary, 5 press-only; one source URL per row).
-No simulated layer.
+# Decision memo — Project 6 — Saudi Private-Sector Workforce Composition & Saudization — Published Aggregates
 
 ## Finding
 
 Register-based (GOSI) private-sector employment reached 12,256,541 in Q2 2025, of which Saudis were 2,461,907 — a derived Saudi share of about 20.1% — even as HRSD reported 2.5 million Saudis in the private sector during 2025; headcount growth and share are different questions because non-Saudi employment grew too.
 
-## Scope — what public aggregates can and cannot answer
+## The problem
 
-Workforce composition from GASTAT register-based (GOSI) aggregates by nationality and sex, Saudi employment by occupation, and HRSD Saudization programme aggregates. This differentiates it from Project 15 (labour-force survey unemployment/participation rates): here the unit is registered employment composition. No firm-level turnover, retention or Nitaqat band can be computed from public aggregates.
+A Saudi employer reads "2.5 million Saudis in the private sector" and assumes Saudization is getting easier. But the denominator is growing faster: non-Saudi registered employment added about 1.28 million in five quarters. Hiring plans built on headcount headlines miss the share arithmetic that Nitaqat-style ratios actually judge.
+
+## The decision
+
+Plan Saudization on composition arithmetic, not headcount headlines: track Saudi and non-Saudi denominators together, by sex and occupation where published, and verify the firm's own ratio from its GOSI/Nitaqat records — public aggregates set context, not compliance.
+
+| KPI | Value | Note |
+|---|---|---|
+| Registered private-sector workers, Q2 2025 | **12.26m** | Up from 10.83m in Q1 2024 |
+| Derived Saudi share, Q2 2025 | **20.1%** | Down from 21.4% in Q1 2024 despite Saudi growth |
+| Of net job growth was Saudi | **9.8%** | +139k Saudi vs +1,284k non-Saudi over 5 quarters |
+| Female share: Saudi vs non-Saudi workers | **41.4% vs 4.6%** | Q2 2025 — two very different labour pools |
+
+## Evidence
+
+- Saudi registered employment grew about +30,343 per quarter (OLS, 95% CI +20,873 to +39,812, p=0.001, R²=0.95, n=6) — real, steady growth, annualising to roughly +4.8% CAGR over the five quarters.
+- Non-Saudi employment grew about nine times faster in absolute terms: +274,889 per quarter (p<0.001, R²=0.97), roughly +11.9% annualised — so the Saudi share fell about -0.28 pp per quarter (95% CI -0.42 to -0.14, p=0.005).
+- Mann-Kendall confirms the share decline is monotone in rank terms (tau=-0.87, p=0.024; Spearman rho=-0.94), with only the last quarter ticking up (19.9% to 20.1%).
+- Saudi and non-Saudi headcounts correlate strongly (Pearson r=0.96, Fisher 95% CI 0.66 to 1.00, n=6) — but both simply trend up together; the share, not the correlation, is the decision variable.
+- Quarterly increments differ starkly by nationality (Mann-Whitney on 5 increments each: U=3, exact p=0.056, rank-biserial -0.76): the typical non-Saudi quarterly gain dwarfs the Saudi gain.
+- Composition by sex is a different labour market: 41.4% of Saudi registered workers are female vs 4.6% of non-Saudi (chi-square Cramer's V=0.45, a large association) — Saudization hiring draws on a far more gender-balanced pool.
+- Bootstrap 95% CI for the mean Saudi share across the six quarters is roughly 20.1% to 21.0% (seed 42) — a level summary; the trend (-0.28 pp/quarter) is what planning must beat.
+
+### Statistics, in plain language
+
+n is stated for every test. Observations are published quarterly register aggregates, not employee-level microdata; no turnover or causal Saudization effect is claimed. The Saudi share is derived from published numerator and denominator.
+
+| Test | Statistic | p-value | Effect size | Plain interpretation |
+|---|---|---|---|---|
+| OLS trend — Saudi employment (n=6 quarters) | slope +30,343 persons/quarter, 95% CI [20,873, 39,812], R²=0.95 | <0.001 | R²=0.95 | Steady Saudi headcount growth — the numerator is genuinely rising. |
+| OLS trend — non-Saudi employment (n=6) | slope +274,889 persons/quarter, 95% CI [211,724, 338,055], R²=0.97 | <0.001 | R²=0.97 | The denominator grows about nine times faster in absolute terms — this is why the share falls. |
+| OLS trend — derived Saudi share (n=6) | slope -0.28 pp/quarter, 95% CI [-0.42, -0.14], R²=0.88 | 0.005 | R²=0.88 | Share erosion of roughly a quarter-point per quarter is the planning problem, not headcount. |
+| Mann-Kendall + Spearman — Saudi share (n=6) | tau=-0.87, rho=-0.94 | MK 0.024; Spearman 0.017 | tau=-0.87 | Rank tests agree: the share decline is near-monotone, with one uptick in the last quarter. |
+| Pearson + Spearman — Saudi vs non-Saudi headcount (n=6) | r=0.96, Fisher 95% CI [0.66, 1.00]; rho=0.94 | 0.003 | r=0.96 (large) | Both series trend up together; correlation here is not a mechanism — judge the share instead. |
+| Mann-Whitney — quarterly increments by nationality (n=5 vs 5) | U=3, median increments 38,627 vs 310,483 persons | 0.056 | rank-biserial -0.76 (large) | The typical non-Saudi quarterly gain dwarfs the Saudi gain; small n keeps p just above 0.05 despite the huge effect. |
+| Chi-square — nationality x sex, Q2 2025 (register counts) | chi2=2,523,729, df=1; female share 41.4% Saudi vs 4.6% non-Saudi | <0.001 | Cramer's V=0.45 (large) | Two different labour pools: Saudi hiring is gender-balanced, non-Saudi employment is overwhelmingly male. |
+| Bootstrap 95% CI — mean Saudi share (seed 42) | mean 20.54%, CI [20.15, 20.97] | — | mean 20.54% | Level summary across six quarters; the negative trend is the number planning must beat. |
 
 ## Recommendation
 
-Plan Saudization on composition arithmetic, not headcount headlines: track Saudi and non-Saudi denominators together, by sex and occupation where published, and verify any firm's own ratio from its GOSI/Nitaqat records — public aggregates set context, not compliance.
+1. Set Saudization targets as a share with an explicit denominator forecast: at recent trends, standing still on share requires Saudi hiring to grow roughly with total headcount (~+10% annualised), not at the recent +4.8%.
+2. Track the firm's own GOSI/Nitaqat ratio monthly by sex and occupation; public aggregates cannot certify compliance or a Nitaqat band.
+3. Use the occupation mix (professionals are the largest Saudi group, about 985k) to target roles where Saudi supply is demonstrably deep, and treat scarce occupations as longer-lead hiring.
+4. Design Saudi hiring channels for a gender-balanced pool (41.4% female) — different sourcing, facilities and retention levers than the expatriate workforce.
+5. Re-run each quarter when register-based statistics update; if the share slope stays negative, escalate hiring pace before the ratio, not the headcount, becomes the constraint.
 
 ## What to measure next (inside the organisation)
 
@@ -23,15 +59,20 @@ needs the organisation's own records at the unit the public data cannot see
 (contract, employee, outlet/item, or district-metered area), measured with
 the same definitions as the published series where possible.
 
-## Limitations
+## Work with ORMITA
+
+Need this analysis on your own numbers? ORMITA Analytics Solutions builds decision dashboards like this one — problem first, statistics you can defend, recommendations you can act on: [ormita.netlify.app](https://ormita.netlify.app)
+
+## Sources & limitations
+
+Fully real data: published Saudi public aggregates only; no simulated layer.
+41 sourced rows (5 primary, 36 secondary, 5 press-only), one source URL per row in [`data/published_aggregates.csv`](data/published_aggregates.csv), retrieved 2026-12-22. Press-only rows must be verified against the primary release before operational use.
 
 - Register-based counts cover GOSI-registered private-sector workers; they exclude military/security, unregistered self-employment and domestic workers per GASTAT notes.
 - Occupation rows use the all-employment universe (total 3,004,118 in Q3 2025), not private sector only — do not divide them by private-sector totals.
 - GLMM tabulations are secondary reproductions of GASTAT register statistics; verify against the primary GASTAT bulletin before operational use.
 - Profession growth figures (accounting, engineering) are press-reported ministerial statements with an approximate base year.
 - No turnover, early-exit or causal Saudization effect can be inferred from these aggregates.
-
-## Sources
 
 - [GASTAT Register-based Labour Market Statistics (GOSI records), tabulated by GLMM](https://gulfmigration.grc.net/saudi-arabia-population-employed-in-the-private-sector-by-nationality-saudi-non-saudi-and-sex-q1-2021-q1-2025/?print=print)
 - [GASTAT Register-based Labour Market Statistics (GOSI records), tabulated by GLMM](https://gulfmigration.grc.net/saudi-arabia-population-employed-in-the-private-sector-by-nationality-saudi-non-saudi-q2-2018-q2-2025/?print=print)

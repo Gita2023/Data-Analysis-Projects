@@ -2,6 +2,45 @@
   "project": "Saudi Real Estate Prices & Rents — Published Aggregates Monitor",
   "data_label": "fully real: published Saudi public aggregates only; no simulated layer",
   "headline": "GASTAT's Real Estate Price Index swung from +4.3% year-on-year in Q1 2025 to -0.7% in Q4 2025 and +1.2% in Q3 2026, while actual housing rents in the CPI were still rising 3.3% year-on-year in November 2026 — sale prices and rents are different statistical worlds and must not be read as one number.",
+  "problem": "A landlord, tenant or valuer in Saudi Arabia hears one number — \"real estate is up/down X%\" — and prices a contract on it. But sale prices, rents actually paid, and registered contract mix move differently, and Riyadh now has a 5-year freeze on rent increases. Pricing on the wrong index is how money is left on the table or a deal dies.",
+  "decision": "Before pricing, renting or valuing: check whether the property sits inside Riyadh's urban boundary (5-year freeze on rent increases from 25 Sep 2025), whether a prior Ejar contract sets a reference rent, and read the price index as national/sector direction — then anchor on documented local comparables, not a single asking price or a single headline index.",
+  "kpis": [
+    {
+      "value": "+1.2%",
+      "label": "REPI general, Q3 2026 (YoY)",
+      "note": "Back above zero after -1.6% in Q1 2026"
+    },
+    {
+      "value": "5.9 pp",
+      "label": "Peak-to-trough swing",
+      "note": "+4.3% (Q1 2025) to -1.6% (Q1 2026)"
+    },
+    {
+      "value": "+3.3%",
+      "label": "CPI actual housing rents, Nov 2026",
+      "note": "Rents paid still rising while sale prices swung"
+    },
+    {
+      "value": "82.3%",
+      "label": "Ejar contracts that are residential",
+      "note": "Sep 2024; commercial is 17.6%"
+    }
+  ],
+  "findings": [
+    "The general REPI trend over 8 quarters slopes down about -0.57 pp per quarter (95% CI -1.19 to +0.04, p=0.062, R²=0.47): a cooling market, but the interval just touches zero — direction, not certainty, and the last two quarters turned back up.",
+    "Rank tests agree on direction: Spearman rho=-0.75 (exact p=0.036) and Mann-Kendall tau=-0.61 (p=0.046) for the general index — the fall was fairly monotone until the 2026 rebound.",
+    "Residential prices track the general index closely (Pearson r=0.85, Fisher 95% CI 0.35 to 0.97, n=8; Spearman rho=0.85), while commercial prices do not (r≈0.0, n=7) — commercial is the volatile segment (SD 5.5 pp vs 2.1 pp general) and must be priced separately.",
+    "Residential vs commercial quarterly changes are not distinguishable by Mann-Whitney (U=21, p=0.46, rank-biserial -0.25): the segments differ in volatility and timing, not in average level over this window.",
+    "Bootstrap 95% CI for the mean general REPI change is roughly +0.2% to +2.9% (seed 42): the average quarter in this window was still positive even though the trend fell — level and trend answer different questions.",
+    "Rents are a different world: CPI actual rentals rose 3.3% YoY in Nov 2026, 1.6 pp above all-items inflation (1.7%), at a time when sale-price growth was near zero."
+  ],
+  "recommendations": [
+    "Quote two numbers in every pricing discussion — REPI direction for sale prices and CPI actual rentals for rents paid — and never substitute one for the other.",
+    "For Riyadh units, verify freeze eligibility and the prior Ejar reference rent before negotiating; the 5-year freeze changes who has pricing power.",
+    "Price commercial assets on their own comparables: commercial REPI volatility (SD 5.5 pp) makes the general index a poor proxy (r≈0).",
+    "Re-run this monitor each quarter as new REPI bulletins land; treat the -0.57 pp/quarter slope as a watch indicator, and retire it if the 2026 rebound persists two more quarters.",
+    "For a specific unit, commission local comparable evidence (documented Ejar contracts in the district) — national aggregates set context, they cannot value a unit."
+  ],
   "rows": 42,
   "primary_rows": 29,
   "secondary_rows": 13,
@@ -299,10 +338,455 @@
       "mean": 5.0
     }
   ],
+  "statistics": {
+    "note": "n is stated for every test. Observations are published quarterly aggregates, not property-level microdata; no causal claim (including about the Riyadh freeze) is made.",
+    "descriptive": [
+      {
+        "series": "REPI general YoY change",
+        "unit": "percent",
+        "n": 8,
+        "mean": 1.575,
+        "median": 1.3,
+        "sd": 2.0603,
+        "q1": 0.725,
+        "q3": 3.3,
+        "iqr": 2.575,
+        "cv": 1.3082,
+        "min": -1.6,
+        "max": 4.3,
+        "note": ""
+      },
+      {
+        "series": "REPI residential YoY change",
+        "unit": "percent",
+        "n": 8,
+        "mean": 0.85,
+        "median": 1.35,
+        "sd": 2.9438,
+        "q1": -1.225,
+        "q3": 2.725,
+        "iqr": 3.95,
+        "cv": 3.4632,
+        "min": -3.6,
+        "max": 5.1,
+        "note": ""
+      },
+      {
+        "series": "REPI commercial YoY change",
+        "unit": "percent",
+        "n": 7,
+        "mean": 2.6,
+        "median": 3.4,
+        "sd": 5.4617,
+        "q1": -2.05,
+        "q3": 5.2,
+        "iqr": 7.25,
+        "cv": 2.1006,
+        "min": -3.2,
+        "max": 11.7,
+        "note": ""
+      }
+    ],
+    "trend_ols": [
+      {
+        "series": "REPI general",
+        "n": 8,
+        "labels": [
+          "2024Q4",
+          "2025Q1",
+          "2025Q2",
+          "2025Q3",
+          "2025Q4",
+          "2026Q1",
+          "2026Q2",
+          "2026Q3"
+        ],
+        "x": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0
+        ],
+        "y": [
+          3.6,
+          4.3,
+          3.2,
+          1.3,
+          -0.7,
+          -1.6,
+          1.3,
+          1.2
+        ],
+        "slope": -0.5738,
+        "slope_unit": "pp per quarter",
+        "intercept": 3.5833,
+        "fitted": [
+          3.5833,
+          3.0095,
+          2.4357,
+          1.8619,
+          1.2881,
+          0.7143,
+          0.1405,
+          -0.4333
+        ],
+        "slope_se": 0.2511,
+        "slope_ci95": [
+          -1.1882,
+          0.0406
+        ],
+        "t_statistic": -2.2854,
+        "p_value": 0.0623,
+        "r_squared": 0.4654,
+        "mean_ci95_low": [
+          1.0133,
+          0.9261,
+          0.7532,
+          0.4211,
+          -0.1527,
+          -0.9682,
+          -1.9429,
+          -3.0034
+        ],
+        "mean_ci95_high": [
+          6.1534,
+          5.0929,
+          4.1182,
+          3.3027,
+          2.7289,
+          2.3968,
+          2.2239,
+          2.1367
+        ],
+        "guard": "Short aggregate series: treat the slope as a summary of direction, not a forecast."
+      },
+      {
+        "series": "REPI residential",
+        "n": 8,
+        "labels": [
+          "2024Q4",
+          "2025Q1",
+          "2025Q2",
+          "2025Q3",
+          "2025Q4",
+          "2026Q1",
+          "2026Q2",
+          "2026Q3"
+        ],
+        "x": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0
+        ],
+        "y": [
+          3.1,
+          5.1,
+          0.4,
+          -0.9,
+          -2.2,
+          -3.6,
+          2.6,
+          2.3
+        ],
+        "slope": -0.3738,
+        "slope_unit": "pp per quarter",
+        "intercept": 2.1583,
+        "fitted": [
+          2.1583,
+          1.7845,
+          1.4107,
+          1.0369,
+          0.6631,
+          0.2893,
+          -0.0845,
+          -0.4583
+        ],
+        "slope_se": 0.4663,
+        "slope_ci95": [
+          -1.5148,
+          0.7672
+        ],
+        "t_statistic": -0.8017,
+        "p_value": 0.4533,
+        "r_squared": 0.0967,
+        "mean_ci95_low": [
+          -2.6147,
+          -2.0847,
+          -1.714,
+          -1.6389,
+          -2.0127,
+          -2.8354,
+          -3.9537,
+          -5.2313
+        ],
+        "mean_ci95_high": [
+          6.9313,
+          5.6537,
+          4.5354,
+          3.7127,
+          3.3389,
+          3.414,
+          3.7847,
+          4.3147
+        ],
+        "guard": "Short aggregate series: treat the slope as a summary of direction, not a forecast."
+      },
+      {
+        "series": "REPI commercial",
+        "n": 7,
+        "labels": [
+          "2025Q1",
+          "2025Q2",
+          "2025Q3",
+          "2025Q4",
+          "2026Q1",
+          "2026Q2",
+          "2026Q3"
+        ],
+        "x": [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0
+        ],
+        "y": [
+          -2.1,
+          11.7,
+          6.8,
+          3.6,
+          3.4,
+          -3.2,
+          -2.0
+        ],
+        "slope": -1.175,
+        "slope_unit": "pp per quarter",
+        "intercept": 7.3,
+        "fitted": [
+          6.125,
+          4.95,
+          3.775,
+          2.6,
+          1.425,
+          0.25,
+          -0.925
+        ],
+        "slope_se": 1.0012,
+        "slope_ci95": [
+          -3.7485,
+          1.3985
+        ],
+        "t_statistic": -1.1736,
+        "p_value": 0.2934,
+        "r_squared": 0.216,
+        "mean_ci95_low": [
+          -3.154,
+          -2.3291,
+          -1.9796,
+          -2.5471,
+          -4.3296,
+          -7.0291,
+          -10.204
+        ],
+        "mean_ci95_high": [
+          15.404,
+          12.2291,
+          9.5296,
+          7.7471,
+          7.1796,
+          7.5291,
+          8.354
+        ],
+        "guard": "Short aggregate series: treat the slope as a summary of direction, not a forecast."
+      }
+    ],
+    "trend_rank": [
+      {
+        "series": "REPI general",
+        "n": 8,
+        "spearman_rho": -0.7545,
+        "spearman_p": 0.0361,
+        "mann_kendall_s": -17,
+        "mann_kendall_tau": -0.6071,
+        "mann_kendall_z": -1.9948,
+        "mann_kendall_p": 0.0461,
+        "guard": "Rank tests check monotone direction without assuming linearity; short series, low power."
+      },
+      {
+        "series": "REPI residential",
+        "n": 8,
+        "spearman_rho": -0.4048,
+        "spearman_p": 0.3268,
+        "mann_kendall_s": -10,
+        "mann_kendall_tau": -0.3571,
+        "mann_kendall_z": -1.1135,
+        "mann_kendall_p": 0.2655,
+        "guard": "Rank tests check monotone direction without assuming linearity; short series, low power."
+      }
+    ],
+    "correlation": {
+      "pair": "General vs residential REPI",
+      "x": "general YoY %",
+      "y": "residential YoY %",
+      "n": 8,
+      "pearson_r": 0.8463,
+      "pearson_p": 0.0081,
+      "pearson_fisher_ci95": [
+        0.3508,
+        0.9716
+      ],
+      "spearman_rho": 0.8503,
+      "spearman_p": 0.0107,
+      "guard": "Association across published aggregate periods only; not causal."
+    },
+    "correlation_secondary": {
+      "pair": "General vs commercial REPI (paired quarters)",
+      "x": "general YoY %",
+      "y": "commercial YoY %",
+      "n": 7,
+      "pearson_r": -0.01,
+      "pearson_p": 0.983,
+      "pearson_fisher_ci95": [
+        -0.7574,
+        0.7487
+      ],
+      "spearman_rho": -0.0541,
+      "spearman_p": 0.919,
+      "guard": "Association across published aggregate periods only; not causal."
+    },
+    "group_comparison": {
+      "comparison": "Residential vs commercial quarterly YoY change",
+      "group_a": "residential",
+      "group_b": "commercial",
+      "n_a": 8,
+      "n_b": 7,
+      "median_a": 1.35,
+      "median_b": 3.4,
+      "u_statistic": 21.0,
+      "p_value": 0.4634,
+      "p_method": "exact permutation",
+      "rank_biserial_effect": -0.25,
+      "guard": "Groups are published aggregate observations, not sampled individuals; effect size is the headline, p is supporting."
+    },
+    "bootstrap": {
+      "quantity": "Mean general REPI YoY change",
+      "unit": "percent",
+      "n": 8,
+      "mean": 1.575,
+      "bootstrap_ci95": [
+        0.2372,
+        2.8625
+      ],
+      "reps": 10000,
+      "seed": 42,
+      "guard": "Percentile bootstrap over the published aggregate observations only; it measures spread of those observations, not sampling error of the underlying population."
+    },
+    "decomposition": {
+      "peak_to_trough_pp": 5.9,
+      "peak_period": "2025Q1",
+      "trough_period": "2026Q1",
+      "latest_general_pct": 1.2,
+      "latest_residential_pct": 2.3,
+      "latest_commercial_pct": -2.0,
+      "cpi_rent_minus_all_items_pp": 1.6,
+      "ejar_residential_to_commercial_ratio": 4.6761,
+      "note": "Decomposition of published aggregates; pp = percentage points."
+    },
+    "tests_table": [
+      {
+        "test": "OLS trend — general REPI (n=8 quarters)",
+        "statistic": "slope -0.57 pp/quarter, 95% CI [-1.19, 0.04], R²=0.47",
+        "p_value": "0.062",
+        "effect": "R²=0.47",
+        "interpretation": "Cooling trend of about half a point per quarter; the CI just touches zero, so read it as direction with uncertainty, not a forecast."
+      },
+      {
+        "test": "Mann-Kendall + Spearman trend — general REPI (n=8)",
+        "statistic": "tau=-0.61, rho=-0.75",
+        "p_value": "MK 0.046; Spearman 0.036",
+        "effect": "tau=-0.61",
+        "interpretation": "Rank tests confirm a fairly monotone fall before the 2026 rebound, without assuming a straight line."
+      },
+      {
+        "test": "Pearson + Spearman correlation — general vs residential (n=8)",
+        "statistic": "r=0.85, Fisher 95% CI [0.35, 0.97]; rho=0.85",
+        "p_value": "0.008",
+        "effect": "r=0.85 (large)",
+        "interpretation": "Residential prices move with the headline index; the headline is mostly a residential story."
+      },
+      {
+        "test": "Correlation — general vs commercial (n=7 paired quarters)",
+        "statistic": "r=-0.01; rho=-0.05",
+        "p_value": "0.983",
+        "effect": "r≈0 (none)",
+        "interpretation": "Commercial prices follow their own cycle — do not price commercial assets off the general index."
+      },
+      {
+        "test": "Mann-Whitney — residential vs commercial changes",
+        "statistic": "U=21 (n=8 vs 7), medians 1.35% vs 3.40%",
+        "p_value": "0.463",
+        "effect": "rank-biserial -0.25",
+        "interpretation": "No level difference between segments over this window; they differ in volatility (SD 2.9 vs 5.5 pp), not average."
+      },
+      {
+        "test": "Bootstrap 95% CI — mean general REPI change (seed 42)",
+        "statistic": "mean 1.57%, CI [0.24, 2.86]",
+        "p_value": "—",
+        "effect": "mean 1.57%",
+        "interpretation": "The average quarter was still positive even as the trend fell — level and trend are different answers."
+      }
+    ]
+  },
+  "method_stages": [
+    {
+      "stage": "Problem",
+      "detail": "Separate three questions clients conflate: Are sale prices rising? Are rents paid rising? What does the Riyadh freeze allow? Each gets its own series, never one blended number."
+    },
+    {
+      "stage": "Data",
+      "detail": "42 published aggregates: quarterly GASTAT REPI by sector/region, GASTAT CPI rent components, REGA/Ejar contract aggregates and the freeze rule — one source URL per row."
+    },
+    {
+      "stage": "Cleaning",
+      "detail": "Aligned quarters (2024Q4–2026Q3), kept own-quarter bulletin values where later bulletins revise, flagged press-only quarters instead of silently mixing vintages."
+    },
+    {
+      "stage": "EDA",
+      "detail": "Sector paths plotted quarter by quarter; peak (+4.3%) to trough (-1.6%) swing and the residential/commercial divergence identified before any test."
+    },
+    {
+      "stage": "Statistics",
+      "detail": "Descriptive spread per sector, OLS trend with 95% CI, Spearman + Mann-Kendall rank trends, Pearson/Spearman correlation with Fisher CI, Mann-Whitney segment comparison, bootstrap CI for the mean (seed 42)."
+    },
+    {
+      "stage": "Modelling / evaluation",
+      "detail": "Trend model evaluated by R², residual df and whether the slope CI excludes zero; no forecast is issued from 8 quarters — the model summarises direction only."
+    },
+    {
+      "stage": "Dashboard",
+      "detail": "Hero finding, KPI cards, sector charts plus an OLS trend chart with its 95% confidence band, statistics table in plain language."
+    },
+    {
+      "stage": "Recommendation",
+      "detail": "Two-number pricing discipline, freeze/Ejar checks for Riyadh, separate commercial pricing, quarterly re-run."
+    }
+  ],
   "figures": [
     "reports/figures/figure_1_repi_yoy_change.svg",
     "reports/figures/figure_2_cpi_yoy_change.svg",
-    "reports/figures/figure_3_ejar_contract_share.svg"
+    "reports/figures/figure_3_ejar_contract_share.svg",
+    "reports/figures/figure_4_statistics.svg"
   ],
   "limitations": [
     "REPI measures price change from registered transactions (base 2023), not price levels; it cannot value a specific unit.",
@@ -311,5 +795,5 @@
     "Ejar contract counts are cumulative registrations, not active leases; shares need not sum to 100% due to rounding/other categories.",
     "No causal claim is made about the Riyadh freeze and later index moves; timing alone does not prove effect."
   ],
-  "method": "Descriptive statistics on published aggregates only. Derived values are labelled derived. No forecast headline; no causal claim."
+  "method": "Full analysis stages (Problem, Data, Cleaning, EDA, Statistics, Modelling/evaluation, Dashboard, Recommendation) on published aggregates only. Statistics: descriptive spread, OLS trend with 95% CI where df allows, Spearman/Mann-Kendall rank trends, Pearson/Spearman correlation with Fisher CI, group comparison with effect size, bootstrap CI (fixed seed 42), CAGR/decomposition where relevant; small-n guards return nulls. Derived values are labelled derived. No forecast headline; no causal claim."
 }

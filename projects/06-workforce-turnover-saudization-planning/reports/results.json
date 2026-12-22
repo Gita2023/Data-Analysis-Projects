@@ -2,6 +2,46 @@
   "project": "Saudi Private-Sector Workforce Composition & Saudization — Published Aggregates",
   "data_label": "fully real: published Saudi public aggregates only; no simulated layer",
   "headline": "Register-based (GOSI) private-sector employment reached 12,256,541 in Q2 2025, of which Saudis were 2,461,907 — a derived Saudi share of about 20.1% — even as HRSD reported 2.5 million Saudis in the private sector during 2025; headcount growth and share are different questions because non-Saudi employment grew too.",
+  "problem": "A Saudi employer reads \"2.5 million Saudis in the private sector\" and assumes Saudization is getting easier. But the denominator is growing faster: non-Saudi registered employment added about 1.28 million in five quarters. Hiring plans built on headcount headlines miss the share arithmetic that Nitaqat-style ratios actually judge.",
+  "decision": "Plan Saudization on composition arithmetic, not headcount headlines: track Saudi and non-Saudi denominators together, by sex and occupation where published, and verify the firm's own ratio from its GOSI/Nitaqat records — public aggregates set context, not compliance.",
+  "kpis": [
+    {
+      "value": "12.26m",
+      "label": "Registered private-sector workers, Q2 2025",
+      "note": "Up from 10.83m in Q1 2024"
+    },
+    {
+      "value": "20.1%",
+      "label": "Derived Saudi share, Q2 2025",
+      "note": "Down from 21.4% in Q1 2024 despite Saudi growth"
+    },
+    {
+      "value": "9.8%",
+      "label": "Of net job growth was Saudi",
+      "note": "+139k Saudi vs +1,284k non-Saudi over 5 quarters"
+    },
+    {
+      "value": "41.4% vs 4.6%",
+      "label": "Female share: Saudi vs non-Saudi workers",
+      "note": "Q2 2025 — two very different labour pools"
+    }
+  ],
+  "findings": [
+    "Saudi registered employment grew about +30,343 per quarter (OLS, 95% CI +20,873 to +39,812, p=0.001, R²=0.95, n=6) — real, steady growth, annualising to roughly +4.8% CAGR over the five quarters.",
+    "Non-Saudi employment grew about nine times faster in absolute terms: +274,889 per quarter (p<0.001, R²=0.97), roughly +11.9% annualised — so the Saudi share fell about -0.28 pp per quarter (95% CI -0.42 to -0.14, p=0.005).",
+    "Mann-Kendall confirms the share decline is monotone in rank terms (tau=-0.87, p=0.024; Spearman rho=-0.94), with only the last quarter ticking up (19.9% to 20.1%).",
+    "Saudi and non-Saudi headcounts correlate strongly (Pearson r=0.96, Fisher 95% CI 0.66 to 1.00, n=6) — but both simply trend up together; the share, not the correlation, is the decision variable.",
+    "Quarterly increments differ starkly by nationality (Mann-Whitney on 5 increments each: U=3, exact p=0.056, rank-biserial -0.76): the typical non-Saudi quarterly gain dwarfs the Saudi gain.",
+    "Composition by sex is a different labour market: 41.4% of Saudi registered workers are female vs 4.6% of non-Saudi (chi-square Cramer's V=0.45, a large association) — Saudization hiring draws on a far more gender-balanced pool.",
+    "Bootstrap 95% CI for the mean Saudi share across the six quarters is roughly 20.1% to 21.0% (seed 42) — a level summary; the trend (-0.28 pp/quarter) is what planning must beat."
+  ],
+  "recommendations": [
+    "Set Saudization targets as a share with an explicit denominator forecast: at recent trends, standing still on share requires Saudi hiring to grow roughly with total headcount (~+10% annualised), not at the recent +4.8%.",
+    "Track the firm's own GOSI/Nitaqat ratio monthly by sex and occupation; public aggregates cannot certify compliance or a Nitaqat band.",
+    "Use the occupation mix (professionals are the largest Saudi group, about 985k) to target roles where Saudi supply is demonstrably deep, and treat scarce occupations as longer-lead hiring.",
+    "Design Saudi hiring channels for a gender-balanced pool (41.4% female) — different sourcing, facilities and retention levers than the expatriate workforce.",
+    "Re-run each quarter when register-based statistics update; if the share slope stays negative, escalate hiring pace before the ratio, not the headcount, becomes the constraint."
+  ],
   "rows": 41,
   "primary_rows": 5,
   "secondary_rows": 36,
@@ -363,10 +403,459 @@
       "mean": 94.0
     }
   ],
+  "statistics": {
+    "note": "n is stated for every test. Observations are published quarterly register aggregates, not employee-level microdata; no turnover or causal Saudization effect is claimed. The Saudi share is derived from published numerator and denominator.",
+    "descriptive": [
+      {
+        "series": "Saudi registered employment",
+        "unit": "persons",
+        "n": 6,
+        "mean": 2382273.3333,
+        "median": 2384121.5,
+        "sd": 58182.6138,
+        "q1": 2331832.75,
+        "q3": 2419500.0,
+        "iqr": 87667.25,
+        "cv": 0.0244,
+        "min": 2317794.0,
+        "max": 2461907.0,
+        "note": ""
+      },
+      {
+        "series": "Non-Saudi registered employment",
+        "unit": "persons",
+        "n": 6,
+        "mean": 9231278.5,
+        "median": 9246915.5,
+        "sd": 521268.3929,
+        "q1": 8882104.25,
+        "q3": 9682634.0,
+        "iqr": 800529.75,
+        "cv": 0.0565,
+        "min": 8510832.0,
+        "max": 9794634.0,
+        "note": ""
+      },
+      {
+        "series": "Derived Saudi share of private sector",
+        "unit": "percent",
+        "n": 6,
+        "mean": 20.5354,
+        "median": 20.5007,
+        "sd": 0.5609,
+        "q1": 20.1507,
+        "q3": 20.7703,
+        "iqr": 0.6196,
+        "cv": 0.0273,
+        "min": 19.8787,
+        "max": 21.4379,
+        "note": "Derived: Saudi / total for the same quarter."
+      }
+    ],
+    "trend_ols": [
+      {
+        "series": "Saudi employment",
+        "n": 6,
+        "labels": [
+          "2024Q1",
+          "2024Q2",
+          "2024Q3",
+          "2024Q4",
+          "2025Q1",
+          "2025Q2"
+        ],
+        "x": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        "y": [
+          2322416.0,
+          2317794.0,
+          2360083.0,
+          2408160.0,
+          2423280.0,
+          2461907.0
+        ],
+        "slope": 30342.5714,
+        "slope_unit": "persons per quarter",
+        "intercept": 2306416.9048,
+        "fitted": [
+          2306416.9048,
+          2336759.4762,
+          2367102.0476,
+          2397444.619,
+          2427787.1905,
+          2458129.7619
+        ],
+        "slope_se": 3410.7583,
+        "slope_ci95": [
+          20872.7883,
+          39812.3546
+        ],
+        "t_statistic": 8.8961,
+        "p_value": 0.0009,
+        "r_squared": 0.9519,
+        "mean_ci95_low": [
+          2277745.7124,
+          2315234.3723,
+          2350250.445,
+          2380593.0164,
+          2406262.0866,
+          2429458.5696
+        ],
+        "mean_ci95_high": [
+          2335088.0971,
+          2358284.5801,
+          2383953.6503,
+          2414296.2217,
+          2449312.2944,
+          2486800.9542
+        ],
+        "guard": "Short aggregate series: treat the slope as a summary of direction, not a forecast."
+      },
+      {
+        "series": "Non-Saudi employment",
+        "n": 6,
+        "labels": [
+          "2024Q1",
+          "2024Q2",
+          "2024Q3",
+          "2024Q4",
+          "2025Q1",
+          "2025Q2"
+        ],
+        "x": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        "y": [
+          8510832.0,
+          8821315.0,
+          9064472.0,
+          9429359.0,
+          9767059.0,
+          9794634.0
+        ],
+        "slope": 274889.4,
+        "slope_unit": "persons per quarter",
+        "intercept": 8544055.0,
+        "fitted": [
+          8544055.0,
+          8818944.4,
+          9093833.8,
+          9368723.2,
+          9643612.6,
+          9918502.0
+        ],
+        "slope_se": 22750.3526,
+        "slope_ci95": [
+          211724.2948,
+          338054.5052
+        ],
+        "t_statistic": 12.0829,
+        "p_value": 0.0003,
+        "r_squared": 0.9733,
+        "mean_ci95_low": [
+          8352813.1469,
+          8675368.2031,
+          8981430.6715,
+          9256320.0715,
+          9500036.4031,
+          9727260.1469
+        ],
+        "mean_ci95_high": [
+          8735296.8531,
+          8962520.5969,
+          9206236.9285,
+          9481126.3285,
+          9787188.7969,
+          10109743.8531
+        ],
+        "guard": "Short aggregate series: treat the slope as a summary of direction, not a forecast."
+      },
+      {
+        "series": "Derived Saudi share",
+        "n": 6,
+        "labels": [
+          "2024Q1",
+          "2024Q2",
+          "2024Q3",
+          "2024Q4",
+          "2025Q1",
+          "2025Q2"
+        ],
+        "x": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        "y": [
+          21.4379,
+          20.8077,
+          20.658,
+          20.3435,
+          19.8787,
+          20.0865
+        ],
+        "slope": -0.2817,
+        "slope_unit": "pp per quarter",
+        "intercept": 21.2395,
+        "fitted": [
+          21.2395,
+          20.9579,
+          20.6762,
+          20.3945,
+          20.1129,
+          19.8312
+        ],
+        "slope_se": 0.0514,
+        "slope_ci95": [
+          -0.4243,
+          -0.139
+        ],
+        "t_statistic": -5.4817,
+        "p_value": 0.0054,
+        "r_squared": 0.8825,
+        "mean_ci95_low": [
+          20.8076,
+          20.6336,
+          20.4223,
+          20.1407,
+          19.7886,
+          19.3992
+        ],
+        "mean_ci95_high": [
+          21.6715,
+          21.2822,
+          20.9301,
+          20.6484,
+          20.4371,
+          20.2631
+        ],
+        "guard": "Short aggregate series: treat the slope as a summary of direction, not a forecast."
+      }
+    ],
+    "trend_rank": [
+      {
+        "series": "Derived Saudi share",
+        "n": 6,
+        "spearman_rho": -0.9429,
+        "spearman_p": 0.0167,
+        "mann_kendall_s": -13,
+        "mann_kendall_tau": -0.8667,
+        "mann_kendall_z": -2.2544,
+        "mann_kendall_p": 0.0242,
+        "guard": "Rank tests check monotone direction without assuming linearity; short series, low power."
+      },
+      {
+        "series": "Saudi employment",
+        "n": 6,
+        "spearman_rho": 0.9429,
+        "spearman_p": 0.0167,
+        "mann_kendall_s": 13,
+        "mann_kendall_tau": 0.8667,
+        "mann_kendall_z": 2.2544,
+        "mann_kendall_p": 0.0242,
+        "guard": "Rank tests check monotone direction without assuming linearity; short series, low power."
+      }
+    ],
+    "correlation": {
+      "pair": "Saudi vs non-Saudi employment",
+      "x": "Saudi persons",
+      "y": "non-Saudi persons",
+      "n": 6,
+      "pearson_r": 0.9576,
+      "pearson_p": 0.0027,
+      "pearson_fisher_ci95": [
+        0.6556,
+        0.9955
+      ],
+      "spearman_rho": 0.9429,
+      "spearman_p": 0.0167,
+      "guard": "Association across published aggregate periods only; not causal."
+    },
+    "group_comparison": {
+      "comparison": "Quarterly increments: Saudi vs non-Saudi",
+      "group_a": "Saudi increments",
+      "group_b": "non-Saudi increments",
+      "n_a": 5,
+      "n_b": 5,
+      "median_a": 38627.0,
+      "median_b": 310483.0,
+      "u_statistic": 3.0,
+      "p_value": 0.0556,
+      "p_method": "exact permutation",
+      "rank_biserial_effect": -0.76,
+      "guard": "Groups are published aggregate observations, not sampled individuals; effect size is the headline, p is supporting."
+    },
+    "chi_square": {
+      "comparison": "Nationality x sex, Q2 2025",
+      "table": [
+        [
+          1443372,
+          1018535
+        ],
+        [
+          9344790,
+          449844
+        ]
+      ],
+      "row_labels": [
+        "Saudi",
+        "non-Saudi"
+      ],
+      "col_labels": [
+        "male",
+        "female"
+      ],
+      "n": 12256541,
+      "chi2": 2523728.95,
+      "df": 1,
+      "p_value": 0.0,
+      "cramers_v": 0.4538,
+      "guard": "Register counts are a population, not a sample: with millions of records p is ~0 by construction, so Cramer's V and the share gap carry the meaning."
+    },
+    "bootstrap": {
+      "quantity": "Mean derived Saudi share",
+      "unit": "percent",
+      "n": 6,
+      "mean": 20.5354,
+      "bootstrap_ci95": [
+        20.1457,
+        20.9679
+      ],
+      "reps": 10000,
+      "seed": 42,
+      "guard": "Percentile bootstrap over the published aggregate observations only; it measures spread of those observations, not sampling error of the underlying population."
+    },
+    "decomposition": {
+      "saudi_change_persons": 139491.0,
+      "non_saudi_change_persons": 1283802.0,
+      "saudi_share_of_net_growth_pct": 9.8,
+      "cagr_saudi_annualised": 0.0478,
+      "cagr_non_saudi_annualised": 0.119,
+      "cagr_total_annualised": 0.1038,
+      "cagr_window_years": 1.25,
+      "female_share_saudi_pct": 41.37,
+      "female_share_non_saudi_pct": 4.59,
+      "occupation_share_of_all_employment_pct": {
+        "professionals": 32.79,
+        "clerical_support_workers": 19.13,
+        "technicians_and_associate_professionals": 18.48,
+        "service_and_sales_workers": 11.49,
+        "managers": 8.73
+      },
+      "note": "CAGR annualised over five quarters (1.25 years); occupation shares use the all-employment universe, not private sector only."
+    },
+    "tests_table": [
+      {
+        "test": "OLS trend — Saudi employment (n=6 quarters)",
+        "statistic": "slope +30,343 persons/quarter, 95% CI [20,873, 39,812], R²=0.95",
+        "p_value": "<0.001",
+        "effect": "R²=0.95",
+        "interpretation": "Steady Saudi headcount growth — the numerator is genuinely rising."
+      },
+      {
+        "test": "OLS trend — non-Saudi employment (n=6)",
+        "statistic": "slope +274,889 persons/quarter, 95% CI [211,724, 338,055], R²=0.97",
+        "p_value": "<0.001",
+        "effect": "R²=0.97",
+        "interpretation": "The denominator grows about nine times faster in absolute terms — this is why the share falls."
+      },
+      {
+        "test": "OLS trend — derived Saudi share (n=6)",
+        "statistic": "slope -0.28 pp/quarter, 95% CI [-0.42, -0.14], R²=0.88",
+        "p_value": "0.005",
+        "effect": "R²=0.88",
+        "interpretation": "Share erosion of roughly a quarter-point per quarter is the planning problem, not headcount."
+      },
+      {
+        "test": "Mann-Kendall + Spearman — Saudi share (n=6)",
+        "statistic": "tau=-0.87, rho=-0.94",
+        "p_value": "MK 0.024; Spearman 0.017",
+        "effect": "tau=-0.87",
+        "interpretation": "Rank tests agree: the share decline is near-monotone, with one uptick in the last quarter."
+      },
+      {
+        "test": "Pearson + Spearman — Saudi vs non-Saudi headcount (n=6)",
+        "statistic": "r=0.96, Fisher 95% CI [0.66, 1.00]; rho=0.94",
+        "p_value": "0.003",
+        "effect": "r=0.96 (large)",
+        "interpretation": "Both series trend up together; correlation here is not a mechanism — judge the share instead."
+      },
+      {
+        "test": "Mann-Whitney — quarterly increments by nationality (n=5 vs 5)",
+        "statistic": "U=3, median increments 38,627 vs 310,483 persons",
+        "p_value": "0.056",
+        "effect": "rank-biserial -0.76 (large)",
+        "interpretation": "The typical non-Saudi quarterly gain dwarfs the Saudi gain; small n keeps p just above 0.05 despite the huge effect."
+      },
+      {
+        "test": "Chi-square — nationality x sex, Q2 2025 (register counts)",
+        "statistic": "chi2=2,523,729, df=1; female share 41.4% Saudi vs 4.6% non-Saudi",
+        "p_value": "<0.001",
+        "effect": "Cramer's V=0.45 (large)",
+        "interpretation": "Two different labour pools: Saudi hiring is gender-balanced, non-Saudi employment is overwhelmingly male."
+      },
+      {
+        "test": "Bootstrap 95% CI — mean Saudi share (seed 42)",
+        "statistic": "mean 20.54%, CI [20.15, 20.97]",
+        "p_value": "—",
+        "effect": "mean 20.54%",
+        "interpretation": "Level summary across six quarters; the negative trend is the number planning must beat."
+      }
+    ]
+  },
+  "method_stages": [
+    {
+      "stage": "Problem",
+      "detail": "Headcount growth vs share: which one judges a Saudization plan? Framed the analysis around composition arithmetic — numerator, denominator and share together."
+    },
+    {
+      "stage": "Data",
+      "detail": "41 published aggregates: GASTAT register-based (GOSI) private-sector employment by nationality and sex, Saudi employment by occupation, HRSD programme aggregates."
+    },
+    {
+      "stage": "Cleaning",
+      "detail": "Kept universes separate (private-sector register vs all-employment occupation total), derived the Saudi share only where numerator and denominator are published for the same quarter, labelled it derived."
+    },
+    {
+      "stage": "EDA",
+      "detail": "Six-quarter paths by nationality, share trajectory 21.4% to 20.1%, quarterly increments and sex/occupation composition inspected before testing."
+    },
+    {
+      "stage": "Statistics",
+      "detail": "Descriptive spread, OLS trends with 95% CI for Saudi/non-Saudi/share, Mann-Kendall + Spearman rank trends, Pearson/Spearman correlation with Fisher CI, Mann-Whitney on increments, chi-square with Cramer's V for nationality×sex, bootstrap CI (seed 42), CAGR and growth-contribution decomposition."
+    },
+    {
+      "stage": "Modelling / evaluation",
+      "detail": "Trend models checked by R² and slope CIs; correlation flagged as two trending series, not evidence of a mechanism; no turnover or causal Saudization effect claimed."
+    },
+    {
+      "stage": "Dashboard",
+      "detail": "Hero finding, KPI cards, nationality/sex/occupation charts plus a Saudi-vs-non-Saudi scatter, plain-language statistics table."
+    },
+    {
+      "stage": "Recommendation",
+      "detail": "Share-based targets with denominator forecasts, firm-level ratio tracking, occupation- and sex-aware hiring design."
+    }
+  ],
   "figures": [
     "reports/figures/figure_1_private_sector_employed_register_based.svg",
     "reports/figures/figure_2_private_sector_employed_register_based_by_sex.svg",
-    "reports/figures/figure_3_saudi_employed_by_occupation_register_based.svg"
+    "reports/figures/figure_3_saudi_employed_by_occupation_register_based.svg",
+    "reports/figures/figure_4_statistics.svg"
   ],
   "limitations": [
     "Register-based counts cover GOSI-registered private-sector workers; they exclude military/security, unregistered self-employment and domestic workers per GASTAT notes.",
@@ -375,7 +864,7 @@
     "Profession growth figures (accounting, engineering) are press-reported ministerial statements with an approximate base year.",
     "No turnover, early-exit or causal Saudization effect can be inferred from these aggregates."
   ],
-  "method": "Descriptive statistics on published aggregates only. Derived values are labelled derived. No forecast headline; no causal claim.",
+  "method": "Full analysis stages (Problem, Data, Cleaning, EDA, Statistics, Modelling/evaluation, Dashboard, Recommendation) on published aggregates only. Statistics: descriptive spread, OLS trend with 95% CI where df allows, Spearman/Mann-Kendall rank trends, Pearson/Spearman correlation with Fisher CI, group comparison with effect size, bootstrap CI (fixed seed 42), CAGR/decomposition where relevant; small-n guards return nulls. Derived values are labelled derived. No forecast headline; no causal claim.",
   "derived_saudi_share_of_private_sector_pct": {
     "2024Q1": 21.44,
     "2024Q2": 20.81,

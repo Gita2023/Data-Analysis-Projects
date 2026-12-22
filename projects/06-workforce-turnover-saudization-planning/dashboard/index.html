@@ -2,107 +2,187 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saudi Private-Sector Workforce Composition &amp; Saudization — Published Aggregates</title>
-<style>body{font-family:system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;color:#0f2a43;line-height:1.55}
-table{border-collapse:collapse;width:100%;font-size:.82rem}td,th{border:1px solid #cbd5e1;padding:.35rem;text-align:left;vertical-align:top}
-figure{margin:1.5rem 0}svg{max-width:100%;height:auto} .badge{background:#0d9488;color:#fff;padding:.15rem .5rem;border-radius:.4rem}</style>
-</head><body>
+<style>
+*{box-sizing:border-box} body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;color:#0f2a43;background:#f4f7fa;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1rem 3rem}
+.hero{background:linear-gradient(135deg,#0a1f33 0%,#0f2a43 55%,#0d9488 130%);color:#fff;padding:3.2rem 0 2.6rem;margin-bottom:1.6rem}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:#5eead4;font-weight:700}
+.hero h1{font-size:2.15rem;line-height:1.15;margin:.5rem 0 1rem;max-width:46rem}
+.hero-finding{font-size:1.18rem;line-height:1.5;max-width:52rem;color:#e0f2f1;border-left:4px solid #14b8a6;padding-left:1rem}
+h2{font-size:1.45rem;margin:2.2rem 0 .8rem;color:#0f2a43} h2 .rule{display:block;width:56px;height:4px;background:#0d9488;border-radius:2px;margin-top:.35rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.card{background:#fff;border:1px solid #dbe5ee;border-top:4px solid #0d9488;border-radius:12px;padding:1.1rem 1.2rem;box-shadow:0 2px 10px rgba(15,42,67,.06)}
+.card.decision{border-top-color:#0f2a43} .card h3{margin:.1rem 0 .5rem;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:#0d9488}
+.card.decision h3{color:#0f2a43}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem}
+.kpi{background:#0f2a43;color:#fff;border-radius:12px;padding:1.1rem 1.2rem}
+.kpi-value{font-size:2rem;font-weight:800;color:#5eead4;line-height:1.1}
+.kpi-label{font-weight:700;margin-top:.3rem} .kpi-note{color:#cbd5e1;font-size:.88rem}
+figure{background:#fff;border:1px solid #dbe5ee;border-radius:12px;padding:1rem;margin:1.2rem 0;box-shadow:0 2px 10px rgba(15,42,67,.06)}
+svg{max-width:100%;height:auto} figcaption{color:#334155;margin-top:.5rem}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.stage{background:#fff;border:1px solid #dbe5ee;border-radius:12px;padding:1rem}
+.stage-num{width:30px;height:30px;border-radius:50%;background:#0d9488;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.stage h3{margin:.6rem 0 .3rem;font-size:1rem} .stage p{margin:0;color:#334155;font-size:.93rem}
+table{border-collapse:collapse;width:100%;font-size:.86rem;background:#fff}
+th{background:#0f2a43;color:#fff;text-align:left} td,th{border:1px solid #dbe5ee;padding:.45rem .55rem;vertical-align:top}
+tr:nth-child(even) td{background:#f0f7f7} .scroll{overflow-x:auto;border-radius:12px}
+.cta{background:linear-gradient(135deg,#0f2a43,#0d9488);color:#fff;border-radius:16px;padding:2rem;margin:2.4rem 0 0;text-align:center}
+.cta h2{color:#fff;margin-top:0} .cta a.btn{display:inline-block;background:#fff;color:#0f2a43;font-weight:800;padding:.8rem 1.6rem;border-radius:999px;text-decoration:none;margin-top:.6rem}
+.small{color:#475569;font-size:.9rem} ul{padding-left:1.2rem} li{margin:.35rem 0}
+</style></head><body>
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Saudi market decision brief · ORMITA Analytics</div>
 <h1>Saudi Private-Sector Workforce Composition &amp; Saudization — Published Aggregates</h1>
-<p><span class="badge">Fully real data</span> Published Saudi public aggregates only; no simulated layer.
-41 sourced rows (5 primary, 36 secondary,
-5 press-only). One source URL per row.</p>
-<h2>Headline</h2><p>Register-based (GOSI) private-sector employment reached 12,256,541 in Q2 2025, of which Saudis were 2,461,907 — a derived Saudi share of about 20.1% — even as HRSD reported 2.5 million Saudis in the private sector during 2025; headcount growth and share are different questions because non-Saudi employment grew too.</p>
-<figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif">
+<p class="hero-finding">Register-based (GOSI) private-sector employment reached 12,256,541 in Q2 2025, of which Saudis were 2,461,907 — a derived Saudi share of about 20.1% — even as HRSD reported 2.5 million Saudis in the private sector during 2025; headcount growth and share are different questions because non-Saudi employment grew too.</p>
+</div></header>
+<main class="wrap">
+<section class="cards">
+<div class="card"><h3>The problem</h3><p>A Saudi employer reads &quot;2.5 million Saudis in the private sector&quot; and assumes Saudization is getting easier. But the denominator is growing faster: non-Saudi registered employment added about 1.28 million in five quarters. Hiring plans built on headcount headlines miss the share arithmetic that Nitaqat-style ratios actually judge.</p></div>
+<div class="card decision"><h3>The decision this supports</h3><p>Plan Saudization on composition arithmetic, not headcount headlines: track Saudi and non-Saudi denominators together, by sex and occupation where published, and verify the firm&#x27;s own ratio from its GOSI/Nitaqat records — public aggregates set context, not compliance.</p></div>
+</section>
+<section><h2>Key numbers<span class="rule"></span></h2><div class="kpis"><div class="kpi"><div class="kpi-value">12.26m</div><div class="kpi-label">Registered private-sector workers, Q2 2025</div><div class="kpi-note">Up from 10.83m in Q1 2024</div></div><div class="kpi"><div class="kpi-value">20.1%</div><div class="kpi-label">Derived Saudi share, Q2 2025</div><div class="kpi-note">Down from 21.4% in Q1 2024 despite Saudi growth</div></div><div class="kpi"><div class="kpi-value">9.8%</div><div class="kpi-label">Of net job growth was Saudi</div><div class="kpi-note">+139k Saudi vs +1,284k non-Saudi over 5 quarters</div></div><div class="kpi"><div class="kpi-value">41.4% vs 4.6%</div><div class="kpi-label">Female share: Saudi vs non-Saudi workers</div><div class="kpi-note">Q2 2025 — two very different labour pools</div></div></div></section>
+<section><h2>What the analysis found<span class="rule"></span></h2><ul><li>Saudi registered employment grew about +30,343 per quarter (OLS, 95% CI +20,873 to +39,812, p=0.001, R²=0.95, n=6) — real, steady growth, annualising to roughly +4.8% CAGR over the five quarters.</li><li>Non-Saudi employment grew about nine times faster in absolute terms: +274,889 per quarter (p&lt;0.001, R²=0.97), roughly +11.9% annualised — so the Saudi share fell about -0.28 pp per quarter (95% CI -0.42 to -0.14, p=0.005).</li><li>Mann-Kendall confirms the share decline is monotone in rank terms (tau=-0.87, p=0.024; Spearman rho=-0.94), with only the last quarter ticking up (19.9% to 20.1%).</li><li>Saudi and non-Saudi headcounts correlate strongly (Pearson r=0.96, Fisher 95% CI 0.66 to 1.00, n=6) — but both simply trend up together; the share, not the correlation, is the decision variable.</li><li>Quarterly increments differ starkly by nationality (Mann-Whitney on 5 increments each: U=3, exact p=0.056, rank-biserial -0.76): the typical non-Saudi quarterly gain dwarfs the Saudi gain.</li><li>Composition by sex is a different labour market: 41.4% of Saudi registered workers are female vs 4.6% of non-Saudi (chi-square Cramer&#x27;s V=0.45, a large association) — Saudization hiring draws on a far more gender-balanced pool.</li><li>Bootstrap 95% CI for the mean Saudi share across the six quarters is roughly 20.1% to 21.0% (seed 42) — a level summary; the trend (-0.28 pp/quarter) is what planning must beat.</li></ul></section>
+<section><h2>Evidence in charts<span class="rule"></span></h2><figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif" role="img">
 <rect width="920" height="460" fill="white"/>
 <text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">Private-sector registered employment by nationality</text>
-<text x="70" y="58" font-size="12" fill="#475569">Published aggregates only; unit: persons. See data/published_aggregates.csv for the source of every bar.</text>
+<text x="70" y="58" font-size="12.5" fill="#475569">Both lines rise — but the non-Saudi line rises about nine times faster in absolute terms.</text>
+<line x1="70" y1="235.0" x2="850" y2="235.0" stroke="#e2e8f0"/>
+<text x="64" y="239.0" font-size="10.5" text-anchor="end" fill="#64748b">4.89732e+06</text>
+<line x1="70" y1="90.0" x2="850" y2="90.0" stroke="#e2e8f0"/>
+<text x="64" y="94.0" font-size="10.5" text-anchor="end" fill="#64748b">9.79463e+06</text>
 <line x1="70" y1="380" x2="850" y2="380" stroke="#94a3b8"/>
-<rect x="76.0" y="311.2" width="53.0" height="68.8" fill="#0f2a43"/>
-<text x="102.5" y="305.2" font-size="12" text-anchor="middle" fill="#0f2a43">2.32242e+06</text>
+<rect x="76.0" y="311.2" width="53.0" height="68.8" rx="4" fill="#0f2a43"/>
+<text x="102.5" y="305.2" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">2.32242e+06</text>
 <text x="102.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">saudi 2024Q1</text>
-<rect x="141.0" y="311.4" width="53.0" height="68.6" fill="#0d9488"/>
-<text x="167.5" y="305.4" font-size="12" text-anchor="middle" fill="#0f2a43">2.31779e+06</text>
+<rect x="141.0" y="311.4" width="53.0" height="68.6" rx="4" fill="#0d9488"/>
+<text x="167.5" y="305.4" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">2.31779e+06</text>
 <text x="167.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">saudi 2024Q2</text>
-<rect x="206.0" y="310.1" width="53.0" height="69.9" fill="#d97706"/>
-<text x="232.5" y="304.1" font-size="12" text-anchor="middle" fill="#0f2a43">2.36008e+06</text>
+<rect x="206.0" y="310.1" width="53.0" height="69.9" rx="4" fill="#d97706"/>
+<text x="232.5" y="304.1" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">2.36008e+06</text>
 <text x="232.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">saudi 2024Q3</text>
-<rect x="271.0" y="308.7" width="53.0" height="71.3" fill="#dc2626"/>
-<text x="297.5" y="302.7" font-size="12" text-anchor="middle" fill="#0f2a43">2.40816e+06</text>
+<rect x="271.0" y="308.7" width="53.0" height="71.3" rx="4" fill="#dc2626"/>
+<text x="297.5" y="302.7" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">2.40816e+06</text>
 <text x="297.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">saudi 2024Q4</text>
-<rect x="336.0" y="308.3" width="53.0" height="71.7" fill="#0284c7"/>
-<text x="362.5" y="302.3" font-size="12" text-anchor="middle" fill="#0f2a43">2.42328e+06</text>
+<rect x="336.0" y="308.3" width="53.0" height="71.7" rx="4" fill="#0284c7"/>
+<text x="362.5" y="302.3" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">2.42328e+06</text>
 <text x="362.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">saudi 2025Q1</text>
-<rect x="401.0" y="307.1" width="53.0" height="72.9" fill="#0f2a43"/>
-<text x="427.5" y="301.1" font-size="12" text-anchor="middle" fill="#0f2a43">2.46191e+06</text>
+<rect x="401.0" y="307.1" width="53.0" height="72.9" rx="4" fill="#0f2a43"/>
+<text x="427.5" y="301.1" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">2.46191e+06</text>
 <text x="427.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">saudi 2025Q2</text>
-<rect x="466.0" y="128.0" width="53.0" height="252.0" fill="#0d9488"/>
-<text x="492.5" y="122.0" font-size="12" text-anchor="middle" fill="#0f2a43">8.51083e+06</text>
+<rect x="466.0" y="128.0" width="53.0" height="252.0" rx="4" fill="#0d9488"/>
+<text x="492.5" y="122.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">8.51083e+06</text>
 <text x="492.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">non_saudi 2024Q1</text>
-<rect x="531.0" y="118.8" width="53.0" height="261.2" fill="#d97706"/>
-<text x="557.5" y="112.8" font-size="12" text-anchor="middle" fill="#0f2a43">8.82132e+06</text>
+<rect x="531.0" y="118.8" width="53.0" height="261.2" rx="4" fill="#d97706"/>
+<text x="557.5" y="112.8" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">8.82132e+06</text>
 <text x="557.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">non_saudi 2024Q2</text>
-<rect x="596.0" y="111.6" width="53.0" height="268.4" fill="#dc2626"/>
-<text x="622.5" y="105.6" font-size="12" text-anchor="middle" fill="#0f2a43">9.06447e+06</text>
+<rect x="596.0" y="111.6" width="53.0" height="268.4" rx="4" fill="#dc2626"/>
+<text x="622.5" y="105.6" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">9.06447e+06</text>
 <text x="622.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">non_saudi 2024Q3</text>
-<rect x="661.0" y="100.8" width="53.0" height="279.2" fill="#0284c7"/>
-<text x="687.5" y="94.8" font-size="12" text-anchor="middle" fill="#0f2a43">9.42936e+06</text>
+<rect x="661.0" y="100.8" width="53.0" height="279.2" rx="4" fill="#0284c7"/>
+<text x="687.5" y="94.8" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">9.42936e+06</text>
 <text x="687.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">non_saudi 2024Q4</text>
-<rect x="726.0" y="90.8" width="53.0" height="289.2" fill="#0f2a43"/>
-<text x="752.5" y="84.8" font-size="12" text-anchor="middle" fill="#0f2a43">9.76706e+06</text>
+<rect x="726.0" y="90.8" width="53.0" height="289.2" rx="4" fill="#0f2a43"/>
+<text x="752.5" y="84.8" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">9.76706e+06</text>
 <text x="752.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">non_saudi 2025Q1</text>
-<rect x="791.0" y="90.0" width="53.0" height="290.0" fill="#0d9488"/>
-<text x="817.5" y="84.0" font-size="12" text-anchor="middle" fill="#0f2a43">9.79463e+06</text>
+<rect x="791.0" y="90.0" width="53.0" height="290.0" rx="4" fill="#0d9488"/>
+<text x="817.5" y="84.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">9.79463e+06</text>
 <text x="817.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">non_saudi 2025Q2</text>
-</svg><figcaption>Private-sector registered employment by nationality</figcaption></figure>
-<figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif">
+<text x="70" y="452" font-size="11" fill="#64748b">Unit: persons</text></svg><figcaption><strong>Takeaway:</strong> Both lines rise — but the non-Saudi line rises about nine times faster in absolute terms.</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif" role="img">
 <rect width="920" height="460" fill="white"/>
 <text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">Private-sector employment by nationality and sex, Q2 2025</text>
-<text x="70" y="58" font-size="12" fill="#475569">Published aggregates only; unit: persons. See data/published_aggregates.csv for the source of every bar.</text>
+<text x="70" y="58" font-size="12.5" fill="#475569">Saudi hiring is gender-balanced (41.4% female); non-Saudi employment is not (4.6%).</text>
+<line x1="70" y1="235.0" x2="850" y2="235.0" stroke="#e2e8f0"/>
+<text x="64" y="239.0" font-size="10.5" text-anchor="end" fill="#64748b">4.6724e+06</text>
+<line x1="70" y1="90.0" x2="850" y2="90.0" stroke="#e2e8f0"/>
+<text x="64" y="94.0" font-size="10.5" text-anchor="end" fill="#64748b">9.34479e+06</text>
 <line x1="70" y1="380" x2="850" y2="380" stroke="#94a3b8"/>
-<rect x="76.0" y="335.2" width="183.0" height="44.8" fill="#0f2a43"/>
-<text x="167.5" y="329.2" font-size="12" text-anchor="middle" fill="#0f2a43">1.44337e+06</text>
+<rect x="76.0" y="335.2" width="183.0" height="44.8" rx="4" fill="#0f2a43"/>
+<text x="167.5" y="329.2" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">1.44337e+06</text>
 <text x="167.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">saudi_male 2025Q2</text>
-<rect x="271.0" y="348.4" width="183.0" height="31.6" fill="#0d9488"/>
-<text x="362.5" y="342.4" font-size="12" text-anchor="middle" fill="#0f2a43">1.01854e+06</text>
+<rect x="271.0" y="348.4" width="183.0" height="31.6" rx="4" fill="#0d9488"/>
+<text x="362.5" y="342.4" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">1.01854e+06</text>
 <text x="362.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">saudi_female 2025Q</text>
 <text x="362.5" y="416" font-size="10.5" text-anchor="middle" fill="#334155">2</text>
-<rect x="466.0" y="90.0" width="183.0" height="290.0" fill="#d97706"/>
-<text x="557.5" y="84.0" font-size="12" text-anchor="middle" fill="#0f2a43">9.34479e+06</text>
+<rect x="466.0" y="90.0" width="183.0" height="290.0" rx="4" fill="#d97706"/>
+<text x="557.5" y="84.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">9.34479e+06</text>
 <text x="557.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">non_saudi_male 202</text>
 <text x="557.5" y="416" font-size="10.5" text-anchor="middle" fill="#334155">5Q2</text>
-<rect x="661.0" y="366.0" width="183.0" height="14.0" fill="#dc2626"/>
-<text x="752.5" y="360.0" font-size="12" text-anchor="middle" fill="#0f2a43">449844</text>
+<rect x="661.0" y="366.0" width="183.0" height="14.0" rx="4" fill="#dc2626"/>
+<text x="752.5" y="360.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">449844</text>
 <text x="752.5" y="402" font-size="10.5" text-anchor="middle" fill="#334155">non_saudi_female 2</text>
 <text x="752.5" y="416" font-size="10.5" text-anchor="middle" fill="#334155">025Q2</text>
-</svg><figcaption>Private-sector employment by nationality and sex, Q2 2025</figcaption></figure>
-<figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif">
+<text x="70" y="452" font-size="11" fill="#64748b">Unit: persons</text></svg><figcaption><strong>Takeaway:</strong> Saudi hiring is gender-balanced (41.4% female); non-Saudi employment is not (4.6%).</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif" role="img">
 <rect width="920" height="460" fill="white"/>
 <text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">Saudi employed by occupation, Q3 2025 (all-employment universe)</text>
-<text x="70" y="58" font-size="12" fill="#475569">Published aggregates only; unit: persons. See data/published_aggregates.csv for the source of every bar.</text>
+<text x="70" y="58" font-size="12.5" fill="#475569">Professionals are the deepest Saudi occupation pool; managers the shallowest of those listed.</text>
+<line x1="70" y1="235.0" x2="850" y2="235.0" stroke="#e2e8f0"/>
+<text x="64" y="239.0" font-size="10.5" text-anchor="end" fill="#64748b">492534</text>
+<line x1="70" y1="90.0" x2="850" y2="90.0" stroke="#e2e8f0"/>
+<text x="64" y="94.0" font-size="10.5" text-anchor="end" fill="#64748b">985069</text>
 <line x1="70" y1="380" x2="850" y2="380" stroke="#94a3b8"/>
-<rect x="76.0" y="90.0" width="144.0" height="290.0" fill="#0f2a43"/>
-<text x="148.0" y="84.0" font-size="12" text-anchor="middle" fill="#0f2a43">985069</text>
+<rect x="76.0" y="90.0" width="144.0" height="290.0" rx="4" fill="#0f2a43"/>
+<text x="148.0" y="84.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">985069</text>
 <text x="148.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">professionals 2025</text>
 <text x="148.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">Q3</text>
-<rect x="232.0" y="210.8" width="144.0" height="169.2" fill="#0d9488"/>
-<text x="304.0" y="204.8" font-size="12" text-anchor="middle" fill="#0f2a43">574599</text>
+<rect x="232.0" y="210.8" width="144.0" height="169.2" rx="4" fill="#0d9488"/>
+<text x="304.0" y="204.8" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">574599</text>
 <text x="304.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">clerical_support_w</text>
 <text x="304.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">orkers 2025Q3</text>
-<rect x="388.0" y="216.6" width="144.0" height="163.4" fill="#d97706"/>
-<text x="460.0" y="210.6" font-size="12" text-anchor="middle" fill="#0f2a43">555146</text>
+<rect x="388.0" y="216.6" width="144.0" height="163.4" rx="4" fill="#d97706"/>
+<text x="460.0" y="210.6" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">555146</text>
 <text x="460.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">technicians_and_as</text>
 <text x="460.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">sociate_profession</text>
 <text x="460.0" y="430" font-size="10.5" text-anchor="middle" fill="#334155">als 2025Q3</text>
-<rect x="544.0" y="278.3" width="144.0" height="101.7" fill="#dc2626"/>
-<text x="616.0" y="272.3" font-size="12" text-anchor="middle" fill="#0f2a43">345285</text>
+<rect x="544.0" y="278.3" width="144.0" height="101.7" rx="4" fill="#dc2626"/>
+<text x="616.0" y="272.3" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">345285</text>
 <text x="616.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">service_and_sales_</text>
 <text x="616.0" y="416" font-size="10.5" text-anchor="middle" fill="#334155">workers 2025Q3</text>
-<rect x="700.0" y="302.8" width="144.0" height="77.2" fill="#0284c7"/>
-<text x="772.0" y="296.8" font-size="12" text-anchor="middle" fill="#0f2a43">262220</text>
+<rect x="700.0" y="302.8" width="144.0" height="77.2" rx="4" fill="#0284c7"/>
+<text x="772.0" y="296.8" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">262220</text>
 <text x="772.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">managers 2025Q3</text>
-</svg><figcaption>Saudi employed by occupation, Q3 2025 (all-employment universe)</figcaption></figure>
-<h2>Limitations</h2><ul><li>Register-based counts cover GOSI-registered private-sector workers; they exclude military/security, unregistered self-employment and domestic workers per GASTAT notes.</li><li>Occupation rows use the all-employment universe (total 3,004,118 in Q3 2025), not private sector only — do not divide them by private-sector totals.</li><li>GLMM tabulations are secondary reproductions of GASTAT register statistics; verify against the primary GASTAT bulletin before operational use.</li><li>Profession growth figures (accounting, engineering) are press-reported ministerial statements with an approximate base year.</li><li>No turnover, early-exit or causal Saudization effect can be inferred from these aggregates.</li></ul>
-<h2>Data and sources</h2>
-<table><thead><tr><th>Period</th><th>Metric</th><th>Segment</th><th>Value</th><th>Unit</th>
+<text x="70" y="452" font-size="11" fill="#64748b">Unit: persons</text></svg><figcaption><strong>Takeaway:</strong> Professionals are the deepest Saudi occupation pool; managers the shallowest of those listed.</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif" role="img">
+<rect width="920" height="460" fill="white"/>
+<text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">Saudi vs non-Saudi registered employment, by quarter</text>
+<text x="70" y="58" font-size="12.5" fill="#475569">Every quarter moves up and to the right — but mostly up: non-Saudi growth dominates.</text>
+<line x1="160.8" y1="314.3" x2="758.0" y2="96.3" stroke="#0d9488" stroke-width="3"/>
+<line x1="90" y1="380" x2="830" y2="380" stroke="#94a3b8"/><line x1="90" y1="90" x2="90" y2="380" stroke="#94a3b8"/>
+<circle cx="178.2" cy="351.9" r="6" fill="#0f2a43"/>
+<text x="187.2" y="343.9" font-size="11" fill="#0f2a43">2024Q1</text>
+<circle cx="161.6" cy="295.5" r="6" fill="#0f2a43"/>
+<text x="170.6" y="287.5" font-size="11" fill="#0f2a43">2024Q2</text>
+<circle cx="335.7" cy="251.2" r="6" fill="#0f2a43"/>
+<text x="344.7" y="243.2" font-size="11" fill="#0f2a43">2024Q3</text>
+<circle cx="534.6" cy="184.7" r="6" fill="#0f2a43"/>
+<text x="543.6" y="176.7" font-size="11" fill="#0f2a43">2024Q4</text>
+<circle cx="596.8" cy="123.2" r="6" fill="#0f2a43"/>
+<text x="605.8" y="115.2" font-size="11" fill="#0f2a43">2025Q1</text>
+<circle cx="758.4" cy="118.1" r="6" fill="#0f2a43"/>
+<text x="767.4" y="110.1" font-size="11" fill="#0f2a43">2025Q2</text>
+<text x="460" y="448" font-size="12" text-anchor="middle" fill="#334155">Saudi registered employment (millions)</text>
+<text x="24" y="230" font-size="12" text-anchor="middle" fill="#334155" transform="rotate(-90 24 230)">Non-Saudi registered employment (millions)</text></svg><figcaption><strong>Takeaway:</strong> Every quarter moves up and to the right — but mostly up: non-Saudi growth dominates.</figcaption></figure></section>
+<section><h2>How the analysis was done<span class="rule"></span></h2>
+<p class="small">Every stage below was applied to this project's own published aggregates. Statistics are computed in <code>notebooks/analysis.py</code> (pure standard library, fixed bootstrap seed) and stored in <code>reports/results.json</code>.</p>
+<div class="stages"><div class="stage"><div class="stage-num">1</div><h3>Problem</h3><p>Headcount growth vs share: which one judges a Saudization plan? Framed the analysis around composition arithmetic — numerator, denominator and share together.</p></div><div class="stage"><div class="stage-num">2</div><h3>Data</h3><p>41 published aggregates: GASTAT register-based (GOSI) private-sector employment by nationality and sex, Saudi employment by occupation, HRSD programme aggregates.</p></div><div class="stage"><div class="stage-num">3</div><h3>Cleaning</h3><p>Kept universes separate (private-sector register vs all-employment occupation total), derived the Saudi share only where numerator and denominator are published for the same quarter, labelled it derived.</p></div><div class="stage"><div class="stage-num">4</div><h3>EDA</h3><p>Six-quarter paths by nationality, share trajectory 21.4% to 20.1%, quarterly increments and sex/occupation composition inspected before testing.</p></div><div class="stage"><div class="stage-num">5</div><h3>Statistics</h3><p>Descriptive spread, OLS trends with 95% CI for Saudi/non-Saudi/share, Mann-Kendall + Spearman rank trends, Pearson/Spearman correlation with Fisher CI, Mann-Whitney on increments, chi-square with Cramer&#x27;s V for nationality×sex, bootstrap CI (seed 42), CAGR and growth-contribution decomposition.</p></div><div class="stage"><div class="stage-num">6</div><h3>Modelling / evaluation</h3><p>Trend models checked by R² and slope CIs; correlation flagged as two trending series, not evidence of a mechanism; no turnover or causal Saudization effect claimed.</p></div><div class="stage"><div class="stage-num">7</div><h3>Dashboard</h3><p>Hero finding, KPI cards, nationality/sex/occupation charts plus a Saudi-vs-non-Saudi scatter, plain-language statistics table.</p></div><div class="stage"><div class="stage-num">8</div><h3>Recommendation</h3><p>Share-based targets with denominator forecasts, firm-level ratio tracking, occupation- and sex-aware hiring design.</p></div></div></section>
+<section><h2>Statistics, in plain language<span class="rule"></span></h2>
+<p class="small">n is stated for every test. Observations are published quarterly register aggregates, not employee-level microdata; no turnover or causal Saudization effect is claimed. The Saudi share is derived from published numerator and denominator.</p>
+<div class="scroll"><table><thead><tr><th>Test</th><th>Statistic</th><th>p-value</th><th>Effect size</th><th>Plain interpretation</th></tr></thead>
+<tbody><tr><td>OLS trend — Saudi employment (n=6 quarters)</td><td>slope +30,343 persons/quarter, 95% CI [20,873, 39,812], R²=0.95</td><td>&lt;0.001</td><td>R²=0.95</td><td>Steady Saudi headcount growth — the numerator is genuinely rising.</td></tr><tr><td>OLS trend — non-Saudi employment (n=6)</td><td>slope +274,889 persons/quarter, 95% CI [211,724, 338,055], R²=0.97</td><td>&lt;0.001</td><td>R²=0.97</td><td>The denominator grows about nine times faster in absolute terms — this is why the share falls.</td></tr><tr><td>OLS trend — derived Saudi share (n=6)</td><td>slope -0.28 pp/quarter, 95% CI [-0.42, -0.14], R²=0.88</td><td>0.005</td><td>R²=0.88</td><td>Share erosion of roughly a quarter-point per quarter is the planning problem, not headcount.</td></tr><tr><td>Mann-Kendall + Spearman — Saudi share (n=6)</td><td>tau=-0.87, rho=-0.94</td><td>MK 0.024; Spearman 0.017</td><td>tau=-0.87</td><td>Rank tests agree: the share decline is near-monotone, with one uptick in the last quarter.</td></tr><tr><td>Pearson + Spearman — Saudi vs non-Saudi headcount (n=6)</td><td>r=0.96, Fisher 95% CI [0.66, 1.00]; rho=0.94</td><td>0.003</td><td>r=0.96 (large)</td><td>Both series trend up together; correlation here is not a mechanism — judge the share instead.</td></tr><tr><td>Mann-Whitney — quarterly increments by nationality (n=5 vs 5)</td><td>U=3, median increments 38,627 vs 310,483 persons</td><td>0.056</td><td>rank-biserial -0.76 (large)</td><td>The typical non-Saudi quarterly gain dwarfs the Saudi gain; small n keeps p just above 0.05 despite the huge effect.</td></tr><tr><td>Chi-square — nationality x sex, Q2 2025 (register counts)</td><td>chi2=2,523,729, df=1; female share 41.4% Saudi vs 4.6% non-Saudi</td><td>&lt;0.001</td><td>Cramer&#x27;s V=0.45 (large)</td><td>Two different labour pools: Saudi hiring is gender-balanced, non-Saudi employment is overwhelmingly male.</td></tr><tr><td>Bootstrap 95% CI — mean Saudi share (seed 42)</td><td>mean 20.54%, CI [20.15, 20.97]</td><td>—</td><td>mean 20.54%</td><td>Level summary across six quarters; the negative trend is the number planning must beat.</td></tr></tbody></table></div>
+<h3>Descriptive statistics</h3>
+<div class="scroll"><table><thead><tr><th>Series</th><th>n</th><th>Mean</th><th>Median</th><th>SD</th><th>IQR</th><th>CV</th><th>Range</th><th>Unit</th></tr></thead>
+<tbody><tr><td>Saudi registered employment</td><td>6</td><td>2,382,273.33</td><td>2,384,121.50</td><td>58,182.61</td><td>87,667.25</td><td>0.02</td><td>2,317,794.00 to 2,461,907.00</td><td>persons</td></tr><tr><td>Non-Saudi registered employment</td><td>6</td><td>9,231,278.50</td><td>9,246,915.50</td><td>521,268.39</td><td>800,529.75</td><td>0.06</td><td>8,510,832.00 to 9,794,634.00</td><td>persons</td></tr><tr><td>Derived Saudi share of private sector</td><td>6</td><td>20.54</td><td>20.50</td><td>0.56</td><td>0.62</td><td>0.03</td><td>19.88 to 21.44</td><td>percent</td></tr></tbody></table></div></section>
+<section><h2>Recommendations<span class="rule"></span></h2><ol><li>Set Saudization targets as a share with an explicit denominator forecast: at recent trends, standing still on share requires Saudi hiring to grow roughly with total headcount (~+10% annualised), not at the recent +4.8%.</li><li>Track the firm&#x27;s own GOSI/Nitaqat ratio monthly by sex and occupation; public aggregates cannot certify compliance or a Nitaqat band.</li><li>Use the occupation mix (professionals are the largest Saudi group, about 985k) to target roles where Saudi supply is demonstrably deep, and treat scarce occupations as longer-lead hiring.</li><li>Design Saudi hiring channels for a gender-balanced pool (41.4% female) — different sourcing, facilities and retention levers than the expatriate workforce.</li><li>Re-run each quarter when register-based statistics update; if the share slope stays negative, escalate hiring pace before the ratio, not the headcount, becomes the constraint.</li></ol></section>
+<section class="cta"><h2>Need this analysis on your own numbers?</h2>
+<p>ORMITA Analytics Solutions builds decision dashboards like this one — problem first, statistics you can defend, recommendations you can act on.</p>
+<a class="btn" href="https://ormita.netlify.app">Work with ORMITA → ormita.netlify.app</a></section>
+<section><h2>Sources &amp; limitations<span class="rule"></span></h2>
+<p>Fully real data: published Saudi public aggregates only; no simulated layer.
+41 sourced rows (5 primary, 36 secondary,
+5 press-only), one source URL per row in
+<code>data/published_aggregates.csv</code>. Press-only rows must be verified against the
+primary release before operational use.</p>
+<ul><li>Register-based counts cover GOSI-registered private-sector workers; they exclude military/security, unregistered self-employment and domestic workers per GASTAT notes.</li><li>Occupation rows use the all-employment universe (total 3,004,118 in Q3 2025), not private sector only — do not divide them by private-sector totals.</li><li>GLMM tabulations are secondary reproductions of GASTAT register statistics; verify against the primary GASTAT bulletin before operational use.</li><li>Profession growth figures (accounting, engineering) are press-reported ministerial statements with an approximate base year.</li><li>No turnover, early-exit or causal Saudization effect can be inferred from these aggregates.</li></ul>
+<div class="scroll"><table><thead><tr><th>Period</th><th>Metric</th><th>Segment</th><th>Value</th><th>Unit</th>
 <th>Source type</th><th>Press only</th><th>Source</th></tr></thead><tbody><tr><td>2024Q1</td><td>private_sector_employed_register_based</td><td>saudi</td><td>2322416.0</td><td>persons</td><td>secondary</td><td>false</td><td><a href="https://gulfmigration.grc.net/saudi-arabia-population-employed-in-the-private-sector-by-nationality-saudi-non-saudi-q2-2018-q2-2025/?print=print">GASTAT Register-based Labour Market Statistics (GOSI records), tabulated by GLMM</a></td></tr>
 <tr><td>2024Q1</td><td>private_sector_employed_register_based</td><td>non_saudi</td><td>8510832.0</td><td>persons</td><td>secondary</td><td>false</td><td><a href="https://gulfmigration.grc.net/saudi-arabia-population-employed-in-the-private-sector-by-nationality-saudi-non-saudi-q2-2018-q2-2025/?print=print">GASTAT Register-based Labour Market Statistics (GOSI records), tabulated by GLMM</a></td></tr>
 <tr><td>2024Q1</td><td>private_sector_employed_register_based</td><td>total</td><td>10833248.0</td><td>persons</td><td>secondary</td><td>false</td><td><a href="https://gulfmigration.grc.net/saudi-arabia-population-employed-in-the-private-sector-by-nationality-saudi-non-saudi-q2-2018-q2-2025/?print=print">GASTAT Register-based Labour Market Statistics (GOSI records), tabulated by GLMM</a></td></tr>
@@ -143,7 +223,6 @@ figure{margin:1.5rem 0}svg{max-width:100%;height:auto} .badge{background:#0d9488
 <tr><td>approx_2021</td><td>saudi_employed_profession_reported</td><td>accounting</td><td>47000.0</td><td>persons</td><td>secondary</td><td>true</td><td><a href="https://www.argaam.com/en/article/articledetail/id/1863413">HRSD Minister statement, as reported in press (four years before Dec 2025)</a></td></tr>
 <tr><td>2025-12</td><td>saudi_employed_profession_reported</td><td>accounting</td><td>119000.0</td><td>persons</td><td>secondary</td><td>true</td><td><a href="https://www.argaam.com/en/article/articledetail/id/1863413">HRSD Minister statement, as reported in press</a></td></tr>
 <tr><td>approx_2021</td><td>saudi_employed_profession_reported</td><td>engineering</td><td>52000.0</td><td>persons</td><td>secondary</td><td>true</td><td><a href="https://www.argaam.com/en/article/articledetail/id/1863413">HRSD Minister statement, as reported in press (four years before Dec 2025)</a></td></tr>
-<tr><td>2025-12</td><td>saudi_employed_profession_reported</td><td>engineering</td><td>218000.0</td><td>persons</td><td>secondary</td><td>true</td><td><a href="https://www.argaam.com/en/article/articledetail/id/1863413">HRSD Minister statement, as reported in press</a></td></tr></tbody></table>
-<p>Method: descriptive statistics only. No forecast headline; no causal claim.
-Derived values are labelled derived in reports/results.json.</p>
-</body></html>
+<tr><td>2025-12</td><td>saudi_employed_profession_reported</td><td>engineering</td><td>218000.0</td><td>persons</td><td>secondary</td><td>true</td><td><a href="https://www.argaam.com/en/article/articledetail/id/1863413">HRSD Minister statement, as reported in press</a></td></tr></tbody></table></div>
+</section>
+</main></body></html>

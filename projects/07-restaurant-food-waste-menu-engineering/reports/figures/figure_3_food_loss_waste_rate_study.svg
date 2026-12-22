@@ -1,12 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif" role="img">
 <rect width="920" height="460" fill="white"/>
 <text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">Study food loss+waste rate by commodity, 2016 (%)</text>
-<text x="70" y="58" font-size="12" fill="#475569">Published aggregates only; unit: percent. See data/published_aggregates.csv for the source of every bar.</text>
+<text x="70" y="58" font-size="12.5" fill="#475569">Fruits and vegetables show the highest study loss+waste rates (~39.5%) — fresh categories need the tightest control.</text>
+<line x1="70" y1="235.0" x2="850" y2="235.0" stroke="#e2e8f0"/>
+<text x="64" y="239.0" font-size="10.5" text-anchor="end" fill="#64748b">19.8</text>
+<line x1="70" y1="90.0" x2="850" y2="90.0" stroke="#e2e8f0"/>
+<text x="64" y="94.0" font-size="10.5" text-anchor="end" fill="#64748b">39.6</text>
 <line x1="70" y1="380" x2="850" y2="380" stroke="#94a3b8"/>
-<rect x="76.0" y="90.7" width="378.0" height="289.3" fill="#0f2a43"/>
-<text x="265.0" y="84.7" font-size="12" text-anchor="middle" fill="#0f2a43">39.5</text>
+<rect x="76.0" y="90.7" width="378.0" height="289.3" rx="4" fill="#0f2a43"/>
+<text x="265.0" y="84.7" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">39.5</text>
 <text x="265.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">vegetables 2016</text>
-<rect x="466.0" y="90.0" width="378.0" height="290.0" fill="#0d9488"/>
-<text x="655.0" y="84.0" font-size="12" text-anchor="middle" fill="#0f2a43">39.6</text>
+<rect x="466.0" y="90.0" width="378.0" height="290.0" rx="4" fill="#0d9488"/>
+<text x="655.0" y="84.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">39.6</text>
 <text x="655.0" y="402" font-size="10.5" text-anchor="middle" fill="#334155">fruits 2016</text>
-</svg>
+<text x="70" y="452" font-size="11" fill="#64748b">Unit: percent</text></svg>

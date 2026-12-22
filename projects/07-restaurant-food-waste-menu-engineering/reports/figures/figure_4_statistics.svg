@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="DejaVu Sans, sans-serif" role="img">
+<rect width="920" height="460" fill="white"/>
+<text x="70" y="36" font-size="19" font-weight="bold" fill="#0f2a43">Food loss vs food waste, 2019 vs 2025</text>
+<text x="70" y="58" font-size="12.5" fill="#475569">Waste is the larger component in both years and delivered ~60% of the improvement.</text>
+<rect x="80" y="66" width="14" height="14" fill="#0f2a43"/><text x="100" y="78" font-size="12" fill="#0f2a43">2019</text>
+<rect x="122.2" y="259.9" width="76.4" height="120.1" rx="4" fill="#0f2a43"/>
+<text x="160.4" y="253.9" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">14.2</text>
+<rect x="375.6" y="220.1" width="76.4" height="159.9" rx="4" fill="#0f2a43"/>
+<text x="413.8" y="214.1" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">18.9</text>
+<rect x="628.9" y="100.0" width="76.4" height="280.0" rx="4" fill="#0f2a43"/>
+<text x="667.1" y="94.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">33.1</text>
+<rect x="310" y="66" width="14" height="14" fill="#0d9488"/><text x="330" y="78" font-size="12" fill="#0f2a43">2025</text>
+<rect x="206.7" y="277.6" width="76.4" height="102.4" rx="4" fill="#0d9488"/>
+<text x="244.9" y="271.6" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">12.1</text>
+<rect x="460.0" y="246.3" width="76.4" height="133.7" rx="4" fill="#0d9488"/>
+<text x="498.2" y="240.3" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">15.8</text>
+<rect x="713.3" y="144.0" width="76.4" height="236.0" rx="4" fill="#0d9488"/>
+<text x="751.6" y="138.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f2a43">27.9</text>
+<text x="206.7" y="404" font-size="12" text-anchor="middle" fill="#334155">Food loss</text>
+<text x="460.0" y="404" font-size="12" text-anchor="middle" fill="#334155">Food waste</text>
+<text x="713.3" y="404" font-size="12" text-anchor="middle" fill="#334155">Combined</text>
+<line x1="80" y1="380" x2="840" y2="380" stroke="#94a3b8"/>
+<text x="80" y="452" font-size="11" fill="#64748b">Unit: percent</text></svg>
