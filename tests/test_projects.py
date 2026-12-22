@@ -48,10 +48,11 @@ class TestProjects(unittest.TestCase):
             with self.subTest(project=p.name):
                 self.assertFalse(list((p/"data").glob("*simulated*")))
                 for f in (p/"data").glob("published*.csv"):
-                    for row in csv.DictReader(f.open(encoding="utf-8")):
-                        self.assertTrue((row.get("source_url") or "").startswith("http"), (f,row))
-                        self.assertIn(row.get("source_type"), ("primary","secondary"), (f,row))
-                        self.assertIn(str(row.get("press_only")).lower(), ("true","false"), (f,row))
+                    with f.open(encoding="utf-8") as fh:
+                        for row in csv.DictReader(fh):
+                            self.assertTrue((row.get("source_url") or "").startswith("http"), (f,row))
+                            self.assertIn(row.get("source_type"), ("primary","secondary"), (f,row))
+                            self.assertIn(str(row.get("press_only")).lower(), ("true","false"), (f,row))
 
     def test_dashboards_have_no_external_scripts(self):
         for p in PROJECTS:
