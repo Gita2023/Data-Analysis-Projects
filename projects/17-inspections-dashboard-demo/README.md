@@ -2,6 +2,8 @@
 
 ## At a glance
 
+![Inspections Dashboard preview (demo data)](reports/figures/dashboard_preview.svg)
+
 ![KPI structure](reports/figures/kpi_structure.svg)
 
 **Demo data only — بيانات تجريبية للعرض.** This is an additional interactive demo listed after the sixteen real-data projects (01–16). It is **not** real published data and not a real project; it demonstrates dashboard structure, audience levels and fixed KPI definitions, to be replaced with client data in production. Unlike projects 01–16, it does not claim "fully real" data.
