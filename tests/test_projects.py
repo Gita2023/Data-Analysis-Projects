@@ -9,15 +9,20 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECTS = sorted(p for p in (ROOT / "projects").iterdir() if p.is_dir())
+ALL_PROJECTS = sorted(p for p in (ROOT / "projects").iterdir() if p.is_dir())
+# Projects 01-16: real published data only. Project 17 is a clearly
+# labelled interactive demo with illustrative data, checked separately.
+PROJECTS = [p for p in ALL_PROJECTS if not p.name.endswith("-demo")]
+DEMO_PROJECTS = [p for p in ALL_PROJECTS if p.name.endswith("-demo")]
 
 
 class TestProjects(unittest.TestCase):
     def test_sixteen_projects(self):
         self.assertEqual(len(PROJECTS), 16)
+        self.assertEqual(len(DEMO_PROJECTS), 1)
 
     def test_each_project_is_complete(self):
-        for p in PROJECTS:
+        for p in ALL_PROJECTS:
             with self.subTest(project=p.name):
                 for rel in ["README.md", "README_AR.md", "DECISION_MEMO.md",
                             "dashboard/index.html", "data/README.md",
@@ -27,7 +32,7 @@ class TestProjects(unittest.TestCase):
                 self.assertTrue(list((p / "reports/figures").glob("*.svg")))
 
     def test_results_json_is_valid(self):
-        for p in PROJECTS:
+        for p in ALL_PROJECTS:
             with self.subTest(project=p.name):
                 data = json.loads((p / "reports/results.json").read_text())
                 self.assertIsInstance(data, dict)
@@ -55,7 +60,7 @@ class TestProjects(unittest.TestCase):
                             self.assertIn(str(row.get("press_only")).lower(), ("true","false"), (f,row))
 
     def test_dashboards_have_no_external_scripts(self):
-        for p in PROJECTS:
+        for p in ALL_PROJECTS:
             with self.subTest(project=p.name):
                 html = (p / "dashboard/index.html").read_text()
                 self.assertNotRegex(html, r'<script[^>]+src=["\']https?://')
@@ -79,12 +84,21 @@ class TestProjects(unittest.TestCase):
             self.assertNotIn(unused, req.lower())
 
 
+    def test_demo_is_labelled_not_real(self):
+        for p in DEMO_PROJECTS:
+            readme=(p/"README.md").read_text().lower()
+            self.assertIn("demo data only", readme)
+            self.assertIn("not", readme)
+            html=(p/"dashboard/index.html").read_text(encoding="utf-8")
+            self.assertIn("تجريبية", html)
+
+
 if __name__ == "__main__":
     unittest.main()
 
 class TestClientFacingUpgrade(unittest.TestCase):
     def test_statistics_method_cta_sources_last(self):
-        for p in PROJECTS:
+        for p in ALL_PROJECTS:
             with self.subTest(project=p.name):
                 data = json.loads((p / "reports/results.json").read_text())
                 self.assertIn("statistics", data)

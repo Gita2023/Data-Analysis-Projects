@@ -634,3 +634,7 @@ Fully real data: published Saudi public aggregates only; no simulated layer.
 - GASTAT Wholesale and Retail Trade Statistics Q3 2026 — https://www.stats.gov.sa/documents/20117/2435267/WR+T+Q3+2026+EN.pdf/e7918ab3-982c-32e8-dfdf-51e2f6492005?t=1795943101323 (retrieved 2026-12-20)  
   _in published_retail_trade.csv_
 
+## 17 — Inspections Dashboard — Interactive Demo (Project 17, additional)
+
+No external sources: demo data only, illustrative and clearly labelled. Live demo: https://ormita.netlify.app/inspections-dashboard.html
+

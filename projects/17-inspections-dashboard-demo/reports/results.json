@@ -1,0 +1,26 @@
+{
+  "demo": true,
+  "data_basis": "illustrative demo data only, not real published data",
+  "audience_levels": [
+    "Quality Team",
+    "Quality Manager",
+    "Management"
+  ],
+  "kpis": [
+    "First-Pass Rate",
+    "NCR Ageing",
+    "Overdue",
+    "Avg. Closure Days"
+  ],
+  "statistics": {
+    "note": "KPI definitions fixed across audiences; figures illustrative"
+  },
+  "method_stages": [
+    "Problem",
+    "KPI definitions",
+    "Audience levels",
+    "Filters",
+    "Build Your Report",
+    "Export"
+  ]
+}

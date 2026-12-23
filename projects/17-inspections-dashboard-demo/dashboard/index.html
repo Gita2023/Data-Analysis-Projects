@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Inspections Dashboard — ORMITA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f5; --panel:#ffffff; --panel2:#f6f9fb; --ink:#10222e; --muted:#5d7180;
+  --line:#d9e3ea; --navy:#0c2d3e; --navy2:#123f55; --teal:#0e9a8b; --teal-d:#087f72;
+  --amber:#e8a13a; --red:#d9534a; --green:#2e9e62; --blue:#2f7fc4; --violet:#7a6fd0;
+  --shadow:0 8px 28px rgba(12,45,62,.09); --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0a141b;--panel:#12222e;--panel2:#0f1e29;--ink:#e8f1f6;--muted:#9db4c2;--line:#24404f;
+  --navy:#0c2d3e;--shadow:0 8px 28px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input{min-height:40px;font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1280px;margin:0 auto;padding:0 18px 56px}
+.num{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:embed}
+.en{direction:ltr;unicode-bidi:embed}
+
+/* ---------- header ---------- */
+.topbar{background:linear-gradient(120deg,var(--navy),var(--navy2) 60%,#0a5c54);color:#fff}
+.topbar-in{max-width:1280px;margin:0 auto;padding:26px 18px 22px;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
+.brand{font-size:.82rem;letter-spacing:.14em;font-weight:700;color:#8fd8cd}
+.brand span{color:#fff}
+h1{margin:4px 0 2px;font-size:clamp(1.55rem,4vw,2.35rem);line-height:1.2;font-weight:700}
+h1 .en{font-weight:600}
+.sub{margin:0;color:#c6d9e2;max-width:640px;font-size:.98rem}
+.asof{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 14px;font-size:.85rem;text-align:left}
+.asof b{display:block;font-size:1rem}
+.sample-note{background:#fff4e0;color:#7a5410;border-bottom:1px solid #f0dcb2;font-size:.86rem}
+@media (prefers-color-scheme:dark){.sample-note{background:#2e2410;color:#f0cf8f;border-color:#4d3d18}}
+.sample-note .wrap{padding-top:8px;padding-bottom:8px}
+
+/* ---------- audience tabs ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+.tab{flex:1 1 200px;text-align:right;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;
+  padding:13px 16px;color:var(--ink);transition:border-color .15s,transform .15s}
+.tab:hover{border-color:var(--teal)}
+.tab[aria-selected="true"]{border-color:var(--teal);background:var(--panel2);box-shadow:inset 0 0 0 1px var(--teal)}
+.tab b{display:block;font-size:1.02rem}
+.tab small{color:var(--muted);font-size:.83rem}
+.tab .lvl{display:inline-block;font-size:.72rem;font-weight:700;color:var(--teal-d);background:rgba(14,154,139,.13);
+  border-radius:999px;padding:1px 9px;margin-bottom:5px}
+
+/* ---------- filters ---------- */
+.filters{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:14px 16px;margin:14px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:4px;flex:1 1 150px}
+.field label{font-size:.8rem;font-weight:600;color:var(--muted)}
+.field select,.field input{border:1.5px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--ink);padding:7px 10px;width:100%}
+.field select:focus,.field input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.btn{border:0;border-radius:10px;padding:9px 18px;font-weight:700;background:var(--teal);color:#fff}
+.btn:hover{background:var(--teal-d)}
+.btn.ghost{background:transparent;color:var(--teal-d);border:1.5px solid var(--teal)}
+.btn.navy{background:var(--navy2)}
+.btn:disabled{opacity:.5;cursor:default}
+.result-count{font-size:.88rem;color:var(--muted);padding-bottom:9px}
+
+/* ---------- KPI cards ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin:6px 0 18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--accent,var(--teal))}
+.kpi .k-label{font-size:.82rem;color:var(--muted);font-weight:600}
+.kpi .k-label .en{font-weight:500}
+.kpi .k-val{font-size:1.85rem;font-weight:700;line-height:1.25}
+.kpi .k-sub{font-size:.8rem;color:var(--muted)}
+.kpi .k-sub .up{color:var(--green);font-weight:700}
+.kpi .k-sub .down{color:var(--red);font-weight:700}
+
+/* ---------- panels & charts ---------- */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.panel h2{margin:0 0 2px;font-size:1.08rem}
+.panel .hint{margin:0 0 14px;color:var(--muted);font-size:.85rem}
+.span7{grid-column:span 7}.span5{grid-column:span 5}.span6{grid-column:span 6}.span4{grid-column:span 4}.span8{grid-column:span 8}.span12{grid-column:span 12}
+@media(max-width:900px){.span7,.span5,.span6,.span4,.span8{grid-column:span 12}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+
+.bar-row{display:grid;grid-template-columns:118px 1fr 52px;gap:10px;align-items:center;margin:9px 0;font-size:.88rem}
+.bar-track{background:var(--panel2);border:1px solid var(--line);border-radius:8px;height:22px;display:flex;overflow:hidden;direction:ltr}
+.bar-seg{height:100%;min-width:0;transition:width .4s}
+.bar-row .v{text-align:left;font-weight:700}
+@media(max-width:520px){.bar-row{grid-template-columns:88px 1fr 44px;font-size:.8rem}}
+
+.donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.donut-legend{flex:1;min-width:170px}
+.donut-legend div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+.donut-legend div:last-child{border-bottom:0}
+
+.age-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.age-box{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;background:var(--panel2)}
+.age-box .n{font-size:1.6rem;font-weight:700}
+.age-box .t{font-size:.78rem;color:var(--muted)}
+.age-box.hot{border-color:var(--red);background:rgba(217,83,74,.08)}
+.age-box.hot .n{color:var(--red)}
+.age-box.warn{border-color:var(--amber);background:rgba(232,161,58,.1)}
+@media(max-width:520px){.age-grid{grid-template-columns:repeat(2,1fr)}}
+
+.risk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.risk:last-child{border-bottom:0}
+.dot{flex:0 0 auto;width:14px;height:14px;border-radius:50%;margin-top:6px}
+.dot.r{background:var(--red)}.dot.a{background:var(--amber)}.dot.g{background:var(--green)}
+.risk b{display:block}
+.risk p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+
+.action-list{list-style:none;margin:0;padding:0}
+.action-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.action-list li:last-child{border-bottom:0}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.76rem;font-weight:700;white-space:nowrap}
+.pill.red{background:rgba(217,83,74,.14);color:var(--red)}
+.pill.amber{background:rgba(232,161,58,.16);color:#a96f14}
+@media (prefers-color-scheme:dark){.pill.amber{color:#f0bd6b}}
+.pill.green{background:rgba(46,158,98,.15);color:var(--green)}
+.pill.blue{background:rgba(47,127,196,.14);color:var(--blue)}
+.pill.grey{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+
+/* ---------- table ---------- */
+.table-wrap{overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:right;color:var(--muted);font-size:.8rem;font-weight:700;padding:9px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel2)}
+@media(max-width:760px){.hide-m{display:none}td,th{padding:8px 5px;font-size:.84rem}}
+.table-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:.88rem;color:var(--muted)}
+.pager{display:flex;gap:8px}
+.pager button{border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:9px;padding:6px 16px;font-weight:600}
+.pager button:disabled{opacity:.45}
+
+/* ---------- build report ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{border:1.5px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:999px;padding:7px 16px;font-weight:600;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.report-preview{background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:16px;font-size:.93rem;white-space:pre-wrap;direction:rtl;max-height:340px;overflow:auto}
+.report-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline-start:50%;
+  transform:translateX(50%) translateY(80px);background:var(--navy);color:#fff;border-radius:12px;padding:11px 22px;
+  font-weight:600;box-shadow:var(--shadow);transition:transform .3s,opacity .3s;z-index:60;max-width:92vw;text-align:center;
+  opacity:0;visibility:hidden;pointer-events:none}
+.toast.show{transform:translateX(50%) translateY(0);opacity:1;visibility:visible}
+
+/* ---------- drawer ---------- */
+.overlay{position:fixed;inset:0;background:rgba(6,22,31,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,94vw);background:var(--panel);z-index:51;
+  transform:translateX(-110%);visibility:hidden;transition:transform .3s,visibility 0s .3s;overflow:auto;padding:22px;box-shadow:var(--shadow)}
+.drawer.open{transform:translateX(0);visibility:visible;transition:transform .3s}
+.drawer h3{margin:0 0 4px;font-size:1.2rem}
+.drawer .close{float:left;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:9px;width:40px;font-size:1.05rem}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.kv span{color:var(--muted)}
+.kv b{text-align:left}
+
+/* ---------- definitions / footer ---------- */
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.def{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--panel2);font-size:.88rem}
+.def b{display:block;margin-bottom:3px}
+.def p{margin:0;color:var(--muted)}
+footer{margin-top:30px;color:var(--muted);font-size:.86rem;text-align:center}
+footer a{color:var(--teal-d);font-weight:700}
+section{margin-top:18px}
+.view{display:none}
+.view.active{display:block}
+.empty{text-align:center;color:var(--muted);padding:34px 10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div>
+      <div class="brand">ORMITA <span>Analytics Solutions</span></div>
+      <h1><span class="en">Inspections Dashboard</span> — متابعة طلبات الفحص والجودة</h1>
+      <p class="sub">لوحة واحدة بثلاثة مستويات: فريق الجودة يرى التفاصيل اليومية، مدير الجودة يرى المؤشرات والاتجاهات، والإدارة ترى الملخص والمخاطر فقط.</p>
+    </div>
+    <div class="asof">
+      <span>البيانات حتى <span class="en">(Data as-of)</span></span>
+      <b class="num" id="asOf">—</b>
+      <span>تحديث أسبوعي من سجل الفحص</span>
+    </div>
+  </div>
+</header>
+<div class="sample-note"><div class="wrap">⚠ نسخة عرض توضيحية: البيانات المعروضة بيانات تجريبية لعرض بنية اللوحة وطريقة عملها، وليست بيانات مشروع حقيقي. تُستبدل ببيانات العميل عند التنفيذ.</div></div>
+
+<main class="wrap">
+
+  <!-- Audience levels -->
+  <div class="tabs" role="tablist" aria-label="مستوى العرض">
+    <button class="tab" role="tab" aria-selected="true" data-view="team">
+      <span class="lvl">المستوى ١</span><b><span class="en">Quality Team</span> — فريق الجودة</b>
+      <small>طلبات اليوم، المتأخرات، وتفاصيل كل طلب فحص و NCR</small>
+    </button>
+    <button class="tab" role="tab" aria-selected="false" data-view="manager">
+      <span class="lvl">المستوى ٢</span><b><span class="en">Quality Manager</span> — مدير الجودة</b>
+      <small>First-Pass Rate، NCR Ageing، أداء التخصصات والمقاولين</small>
+    </button>
+    <button class="tab" role="tab" aria-selected="false" data-view="exec">
+      <span class="lvl">المستوى ٣</span><b><span class="en">Management</span> — الإدارة</b>
+      <small>ملخص تنفيذي، مؤشرات المخاطر، وقرارات مطلوبة</small>
+    </button>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters" aria-label="عوامل التصفية">
+    <div class="field"><label for="fProject">المشروع</label><select id="fProject"></select></div>
+    <div class="field"><label for="fDiscipline">التخصص <span class="en">(Discipline)</span></label><select id="fDiscipline"></select></div>
+    <div class="field"><label for="fStatus">الحالة <span class="en">(Status)</span></label><select id="fStatus"></select></div>
+    <div class="field"><label for="fMonth">الشهر</label><select id="fMonth"></select></div>
+    <div class="field"><label for="fSearch">بحث برقم الطلب أو العنصر</label><input id="fSearch" type="search" placeholder="مثال: IR-1042 أو أعمدة"></div>
+    <button class="btn ghost" id="btnReset" type="button">إعادة تعيين</button>
+    <div class="result-count" id="resultCount"></div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpis" id="kpis"></div>
+
+  <!-- ======= TEAM VIEW ======= -->
+  <section class="view active" id="view-team">
+    <div class="grid">
+      <div class="panel span5">
+        <h2>أولويات اليوم <span class="en">(Action List)</span></h2>
+        <p class="hint">أقدم طلبات NCR المفتوحة والمتأخرة عن موعد الإغلاق — تُعالج أولاً.</p>
+        <ul class="action-list" id="actionList"></ul>
+      </div>
+      <div class="panel span7">
+        <h2>توزيع الحالات <span class="en">(Status Mix)</span></h2>
+        <p class="hint">نتيجة طلبات الفحص ضمن التصفية الحالية.</p>
+        <div class="donut-wrap">
+          <svg id="donut" width="168" height="168" viewBox="0 0 168 168" style="direction:ltr;flex:0 0 auto" role="img" aria-label="رسم دائري لتوزيع الحالات"></svg>
+          <div class="donut-legend" id="donutLegend"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= MANAGER VIEW ======= -->
+  <section class="view" id="view-manager">
+    <div class="grid">
+      <div class="panel span7">
+        <h2>الاتجاه الشهري <span class="en">(Monthly Trend)</span></h2>
+        <p class="hint">عدد طلبات الفحص شهرياً (أعمدة) ونسبة النجاح من أول مرة First-Pass Rate (خط).</p>
+        <div id="trendChart"></div>
+        <div class="legend">
+          <span><i style="background:var(--blue)"></i>طلبات الفحص</span>
+          <span><i style="background:var(--teal)"></i><span class="en">First-Pass Rate %</span></span>
+        </div>
+      </div>
+      <div class="panel span5">
+        <h2><span class="en">NCR Ageing</span> — عمر حالات عدم المطابقة المفتوحة</h2>
+        <p class="hint">كلما طال عمر الـ NCR زاد خطر تأثيره على البرنامج والتسليم.</p>
+        <div class="age-grid" id="ageGrid"></div>
+        <p class="hint" style="margin-top:12px" id="ageNote"></p>
+      </div>
+      <div class="panel span6">
+        <h2>الأداء حسب التخصص <span class="en">(By Discipline)</span></h2>
+        <p class="hint">مقبول / مقبول بملاحظات / مرفوض / قيد الانتظار — الرقم يساراً هو First-Pass Rate.</p>
+        <div id="discChart"></div>
+        <div class="legend">
+          <span><i style="background:var(--green)"></i>مقبول</span>
+          <span><i style="background:var(--amber)"></i>مقبول بملاحظات</span>
+          <span><i style="background:var(--red)"></i>مرفوض</span>
+          <span><i style="background:#b9c9d4"></i>قيد الانتظار</span>
+        </div>
+      </div>
+      <div class="panel span6">
+        <h2>أسباب الرفض <span class="en">(Rejection Pareto)</span></h2>
+        <p class="hint">السبب الأعلى هو أولوية التحسين — معالجته تخفض أغلب إعادة الفحص.</p>
+        <div id="paretoChart"></div>
+      </div>
+      <div class="panel span12">
+        <h2>أداء المقاولين <span class="en">(Contractor Performance)</span></h2>
+        <p class="hint">First-Pass Rate ومتوسط أيام إغلاق الـ NCR لكل مقاول ضمن التصفية الحالية.</p>
+        <div id="contractorChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= EXEC VIEW ======= -->
+  <section class="view" id="view-exec">
+    <div class="grid">
+      <div class="panel span7">
+        <h2>الملخص التنفيذي</h2>
+        <p class="hint">يُبنى تلقائياً من نفس البيانات والتصفية الحالية — نسخة واحدة من الحقيقة لكل المستويات.</p>
+        <div id="execSummary" style="font-size:1rem"></div>
+      </div>
+      <div class="panel span5">
+        <h2>مؤشرات المخاطر <span class="en">(Risk Signals)</span></h2>
+        <p class="hint">إشارات مرورية مبنية على حدود متفق عليها مسبقاً، لا على الانطباع.</p>
+        <div id="riskList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detail table (all levels, team emphasis) -->
+  <section class="panel" style="margin-top:14px">
+    <h2>سجل طلبات الفحص <span class="en">(Inspection Register)</span></h2>
+    <p class="hint">اضغط أي صف لعرض تفاصيل الطلب والـ NCR المرتبط به. الجدول يستجيب لعوامل التصفية أعلاه.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>رقم الطلب</th><th>التاريخ</th><th class="hide-m">المشروع</th><th>التخصص</th>
+          <th>العنصر</th><th class="hide-m">المقاول</th><th>الحالة</th><th class="hide-m">NCR</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty" id="emptyState" hidden>لا توجد طلبات مطابقة للتصفية الحالية. جرّب توسيع عوامل التصفية.</div>
+    </div>
+    <div class="table-foot">
+      <span id="pageInfo"></span>
+      <div class="pager">
+        <button id="btnPrev" type="button">السابق</button>
+        <button id="btnNext" type="button">التالي</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Build Your Report -->
+  <section class="panel">
+    <h2><span class="en">Build Your Report</span> — ابنِ تقريرك</h2>
+    <p class="hint">اختر الأقسام التي تريدها وطريقة التجميع، ثم صدّر التقرير أو انسخ الملخص. تعريفات المؤشرات ثابتة مهما اختلفت الأقسام المختارة.</p>
+    <div class="chips" id="reportChips"></div>
+    <div class="filters" style="box-shadow:none;margin:0 0 14px;padding:0;border:0">
+      <div class="field" style="max-width:260px">
+        <label for="reportGroup">التجميع حسب</label>
+        <select id="reportGroup">
+          <option value="discipline">التخصص (Discipline)</option>
+          <option value="project">المشروع (Project)</option>
+          <option value="contractor">المقاول (Contractor)</option>
+          <option value="month">الشهر (Month)</option>
+        </select>
+      </div>
+    </div>
+    <div class="report-preview" id="reportPreview" aria-live="polite"></div>
+    <div class="report-actions">
+      <button class="btn" id="btnDownloadReport" type="button">تنزيل التقرير (.txt)</button>
+      <button class="btn navy" id="btnDownloadCsv" type="button">تنزيل البيانات المصفاة (CSV)</button>
+      <button class="btn ghost" id="btnCopy" type="button">نسخ الملخص</button>
+    </div>
+  </section>
+
+  <!-- KPI definitions -->
+  <section class="panel">
+    <h2>تعريفات المؤشرات الثابتة <span class="en">(KPI Definitions)</span></h2>
+    <p class="hint">نفس التعريف لكل المستخدمين والمستويات — حتى لا يبني كل مستخدم نسخته الخاصة من الحقيقة.</p>
+    <div class="defs">
+      <div class="def"><b><span class="en">First-Pass Rate</span></b><p>نسبة طلبات الفحص المقبولة من أول تقديم (مقبول + مقبول بملاحظات) من إجمالي الطلبات المحسومة، دون إعادة تقديم.</p></div>
+      <div class="def"><b><span class="en">NCR Ageing</span></b><p>عدد الأيام منذ إصدار حالة عدم المطابقة حتى اليوم ما دامت مفتوحة. تُصنّف: ٠–٧، ٨–١٤، ١٥–٣٠، أكثر من ٣٠ يوماً.</p></div>
+      <div class="def"><b><span class="en">Overdue</span></b><p>طلب NCR مفتوح تجاوز موعد الإغلاق المتفق عليه (١٤ يوماً من الإصدار في هذا النموذج).</p></div>
+      <div class="def"><b><span class="en">Avg. Closure Days</span></b><p>متوسط الأيام من إصدار الـ NCR إلى إغلاقه، محسوباً على الحالات المغلقة فقط ضمن الفترة.</p></div>
+      <div class="def"><b><span class="en">Data As-Of</span></b><p>تاريخ آخر تحديث للبيانات يظهر أعلى اللوحة دائماً، حتى لا تُستخدم نسخة قديمة كأنها حية — خصوصاً في النسخ غير المتصلة.</p></div>
+      <div class="def"><b><span class="en">Access Levels</span></b><p>كل مستوى يرى ما يحتاجه فقط: التفاصيل للفريق، المؤشرات للمدير، الملخص للإدارة — من مصدر بيانات واحد.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    نموذج عرض من <a href="https://ormita.netlify.app" target="_blank" rel="noopener">ORMITA Analytics Solutions</a>
+    — لوحات Power BI لمتابعة الجودة والفحص في مشاريع الإنشاءات.
+  </footer>
+</main>
+
+<!-- Detail drawer -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="تفاصيل طلب الفحص" hidden>
+  <button class="close" id="drawerClose" type="button" aria-label="إغلاق">✕</button>
+  <h3 id="drawerTitle">—</h3>
+  <p class="hint" id="drawerSub" style="color:var(--muted);margin:0 0 12px"></p>
+  <div id="drawerBody"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ============ Sample dataset (illustrative, deterministic) ============ */
+var seed = 20261223;
+function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+function pick(arr){ return arr[Math.floor(rnd() * arr.length)]; }
+function weighted(pairs){ var r = rnd(), acc = 0; for (var i=0;i<pairs.length;i++){ acc += pairs[i][1]; if (r <= acc) return pairs[i][0]; } return pairs[pairs.length-1][0]; }
+
+var PROJECTS = ["مشروع A — برج سكني (الرياض)", "مشروع B — مجمع سكني (جدة)", "مشروع C — مبنى إداري (الخبر)"];
+var DISCIPLINES = {
+  "Civil":        ["قواعد وأساسات","أعمدة خرسانية","بلاطات وأسقف","جدران استنادية","أعمال حفر وردم"],
+  "Structural":   ["حديد تسليح","شدات وقوالب","خرسانة جاهزة — صب","وصلات إنشائية"],
+  "Architectural":["مباني وبلوك","لياسة وتشطيب","عزل مائي وحراري","أبواب ونوافذ","أرضيات وسيراميك"],
+  "MEP — Electrical":["تمديدات كهربائية","لوحات توزيع","أنظمة إنذار حريق","إضاءة ومخارج"],
+  "MEP — Mechanical":["تكييف وتهوية","سباكة وصرف","مضخات وخزانات","عزل مواسير"],
+  "Finishing":    ["دهانات","أسقف مستعارة","واجهات خارجية","أعمال نجارة"]
+};
+var CONTRACTORS = ["المقاول أ","المقاول ب","المقاول ج","المقاول د"];
+var REASONS = ["عدم مطابقة المخططات المعتمدة","أبعاد / مناسيب غير مطابقة","مواد غير معتمدة أو بدون شهادات","نقص التوثيق وطلبات الاعتماد","تنفيذ قبل اعتماد العينة","ملاحظات سلامة ووصول لموقع الفحص"];
+var STATUSES = ["Approved","Approved with Comments","Rejected","Pending"];
+var STATUS_AR = {"Approved":"مقبول","Approved with Comments":"مقبول بملاحظات","Rejected":"مرفوض","Pending":"قيد الانتظار"};
+var STATUS_COLOR = {"Approved":"#2e9e62","Approved with Comments":"#e8a13a","Rejected":"#d9534a","Pending":"#b9c9d4"};
+var MONTHS = ["2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"];
+var MONTH_AR = {"2026-07":"يوليو 2026","2026-08":"أغسطس 2026","2026-09":"سبتمبر 2026","2026-10":"أكتوبر 2026","2026-11":"نوفمبر 2026","2026-12":"ديسمبر 2026"};
+var AS_OF = new Date(2026, 11, 22); /* 22 Dec 2026 */
+
+var DATA = [];
+(function build(){
+  var id = 1000;
+  MONTHS.forEach(function(m, mi){
+    var count = 34 + mi * 4 + Math.floor(rnd() * 8); /* growing volume */
+    for (var i = 0; i < count; i++){
+      id++;
+      var disc = pick(Object.keys(DISCIPLINES));
+      var maxDay = (mi === MONTHS.length - 1) ? 22 : 27; /* never after Data As-Of */
+      var day = 1 + Math.floor(rnd() * maxDay);
+      var date = new Date(+m.slice(0,4), +m.slice(5,7) - 1, day);
+      /* first-pass improves slightly over time */
+      var rejP = 0.24 - mi * 0.018;
+      var status = (mi === MONTHS.length - 1 && rnd() < 0.22) ? "Pending"
+        : weighted([["Approved", 0.52 + mi * 0.015], ["Approved with Comments", 0.20], ["Rejected", rejP], ["Pending", 0.04]]);
+      var rec = {
+        id: "IR-" + id, date: date, month: m,
+        project: pick(PROJECTS), discipline: disc, element: pick(DISCIPLINES[disc]),
+        contractor: pick(CONTRACTORS), status: status,
+        reason: status === "Rejected" ? pick(REASONS) : "",
+        ncr: null
+      };
+      if (status === "Rejected" && rnd() < 0.72){
+        var age = Math.max(1, Math.round((AS_OF - date) / 86400000));
+        var closed = rnd() < (age > 45 ? 0.88 : age > 20 ? 0.62 : 0.3);
+        rec.ncr = {
+          id: "NCR-" + (400 + id - 1000),
+          open: !closed,
+          ageDays: closed ? 3 + Math.floor(rnd() * 26) : age,
+          overdue: !closed && age > 14
+        };
+      }
+      DATA.push(rec);
+    }
+  });
+  DATA.sort(function(a,b){ return b.date - a.date; });
+})();
+
+/* ============ State & helpers ============ */
+var state = { view:"team", page:1, perPage:10 };
+var $ = function(id){ return document.getElementById(id); };
+function fmt(n){ return n.toLocaleString("en-US"); }
+function pct(n){ return (Math.round(n * 10) / 10).toFixed(1) + "%"; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function fmtDate(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+
+function filtered(){
+  var p = $("fProject").value, d = $("fDiscipline").value, s = $("fStatus").value,
+      m = $("fMonth").value, q = $("fSearch").value.trim().toLowerCase();
+  return DATA.filter(function(r){
+    return (!p || r.project === p) && (!d || r.discipline === d) &&
+           (!s || r.status === s) && (!m || r.month === m) &&
+           (!q || r.id.toLowerCase().indexOf(q) > -1 || r.element.indexOf(q) > -1 ||
+                  (r.ncr && r.ncr.id.toLowerCase().indexOf(q) > -1));
+  });
+}
+function stats(rows){
+  var decided = rows.filter(function(r){ return r.status !== "Pending"; });
+  var firstPass = rows.filter(function(r){ return r.status === "Approved" || r.status === "Approved with Comments"; }).length;
+  var ncrs = rows.filter(function(r){ return r.ncr; }).map(function(r){ return r.ncr; });
+  var open = ncrs.filter(function(n){ return n.open; });
+  var closed = ncrs.filter(function(n){ return !n.open; });
+  return {
+    total: rows.length, decided: decided.length, firstPass: firstPass,
+    fpr: decided.length ? firstPass / decided.length * 100 : 0,
+    approved: rows.filter(function(r){ return r.status === "Approved"; }).length,
+    rejected: rows.filter(function(r){ return r.status === "Rejected"; }).length,
+    pending: rows.filter(function(r){ return r.status === "Pending"; }).length,
+    ncrTotal: ncrs.length, ncrOpen: open.length,
+    overdue: open.filter(function(n){ return n.overdue; }).length,
+    ageing30: open.filter(function(n){ return n.ageDays > 30; }).length,
+    avgClosure: closed.length ? closed.reduce(function(a,n){ return a + n.ageDays; },0) / closed.length : 0
+  };
+}
+
+/* ============ Renderers ============ */
+function renderKpis(rows){
+  var s = stats(rows);
+  var cards = [
+    ["إجمالي طلبات الفحص","Total Inspections", fmt(s.total), "ضمن التصفية الحالية", "var(--blue)"],
+    ["النجاح من أول مرة","First-Pass Rate", pct(s.fpr), s.fpr >= 80 ? '<span class="up">▲ ضمن الهدف (≥80%)</span>' : '<span class="down">▼ دون الهدف (80%)</span>', "var(--teal)"],
+    ["مرفوض","Rejected", fmt(s.rejected), pct(s.decided ? s.rejected/s.decided*100 : 0) + " من الطلبات المحسومة", "var(--red)"],
+    ["قيد الانتظار","Pending", fmt(s.pending), "بانتظار الفحص أو الاعتماد", "var(--amber)"],
+    ["NCR مفتوحة","Open NCRs", fmt(s.ncrOpen), "من أصل " + fmt(s.ncrTotal) + " حالة عدم مطابقة", "var(--violet)"],
+    ["متأخرة عن الإغلاق","Overdue", fmt(s.overdue), "تجاوزت 14 يوماً دون إغلاق", "var(--red)"],
+    ["NCR أقدم من 30 يوماً","Ageing > 30d", fmt(s.ageing30), "أعلى أولوية للإغلاق", "var(--amber)"],
+    ["متوسط أيام الإغلاق","Avg. Closure", s.avgClosure ? String(Math.round(s.avgClosure*10)/10) : "—", "يوم — للحالات المغلقة فقط", "var(--green)"]
+  ];
+  $("kpis").innerHTML = cards.map(function(c){
+    return '<div class="kpi" style="--accent:' + c[4] + '"><div class="k-label">' + c[0] +
+      ' · <span class="en">' + c[1] + '</span></div><div class="k-val num">' + c[2] +
+      '</div><div class="k-sub">' + c[3] + '</div></div>';
+  }).join("");
+  $("resultCount").textContent = "عرض " + fmt(rows.length) + " من " + fmt(DATA.length) + " طلب فحص";
+}
+
+function renderActionList(rows){
+  var open = rows.filter(function(r){ return r.ncr && r.ncr.open; })
+                 .sort(function(a,b){ return b.ncr.ageDays - a.ncr.ageDays; }).slice(0,7);
+  $("actionList").innerHTML = open.length ? open.map(function(r){
+    var cls = r.ncr.ageDays > 30 ? "red" : r.ncr.overdue ? "amber" : "blue";
+    var tag = r.ncr.ageDays > 30 ? "حرج" : r.ncr.overdue ? "متأخر" : "قيد المعالجة";
+    return "<li><div><b class='num'>" + r.ncr.id + "</b> · " + esc(r.element) +
+      "<br><small style='color:var(--muted)'>" + esc(r.discipline) + " — " + esc(r.contractor) +
+      " · مفتوح منذ <span class='num'>" + r.ncr.ageDays + "</span> يوم</small></div>" +
+      "<span class='pill " + cls + "'>" + tag + "</span></li>";
+  }).join("") : "<li>لا توجد حالات NCR مفتوحة ضمن التصفية الحالية. 🎉</li>";
+}
+
+function renderDonut(rows){
+  var counts = STATUSES.map(function(s){ return rows.filter(function(r){ return r.status === s; }).length; });
+  var total = counts.reduce(function(a,b){ return a+b; },0) || 1;
+  var R = 62, C = 2 * Math.PI * R, offset = 0, segs = "";
+  counts.forEach(function(c, i){
+    var frac = c / total;
+    segs += '<circle cx="84" cy="84" r="' + R + '" fill="none" stroke="' + STATUS_COLOR[STATUSES[i]] +
+      '" stroke-width="26" stroke-dasharray="' + (frac*C).toFixed(1) + " " + C.toFixed(1) +
+      '" stroke-dashoffset="' + (-offset*C).toFixed(1) + '" transform="rotate(-90 84 84)"/>';
+    offset += frac;
+  });
+  var s = stats(rows);
+  $("donut").innerHTML = segs +
+    '<text x="84" y="80" text-anchor="middle" font-size="24" font-weight="700" fill="currentColor">' + pct(s.fpr) + '</text>' +
+    '<text x="84" y="100" text-anchor="middle" font-size="11" fill="currentColor" opacity=".65">First-Pass Rate</text>';
+  $("donutLegend").innerHTML = STATUSES.map(function(st, i){
+    return "<div><span><i style='display:inline-block;width:11px;height:11px;border-radius:3px;background:" +
+      STATUS_COLOR[st] + ";margin-inline-end:6px'></i>" + STATUS_AR[st] +
+      " <span class='en' style='color:var(--muted);font-size:.82em'>" + st + "</span></span><b class='num'>" +
+      fmt(counts[i]) + " (" + pct(counts[i]/total*100) + ")</b></div>";
+  }).join("");
+}
+
+function renderTrend(rows){
+  var W = 640, H = 240, pad = 34, bw = (W - pad*2) / MONTHS.length;
+  var per = MONTHS.map(function(m){
+    var mr = rows.filter(function(r){ return r.month === m; });
+    return { m:m, n:mr.length, fpr: stats(mr).fpr };
+  });
+  var maxN = Math.max.apply(null, per.map(function(x){ return x.n; }).concat([1]));
+  var bars = "", line = "", dots = "", labels = "";
+  per.forEach(function(x, i){
+    var cx = pad + bw*i + bw/2, bh = (H - 70) * x.n / maxN, by = H - 44 - bh;
+    bars += '<rect x="' + (cx-20) + '" y="' + by + '" width="40" height="' + bh + '" rx="5" fill="#2f7fc4" opacity=".85"/>' +
+            '<text x="' + cx + '" y="' + (by-6) + '" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">' + x.n + '</text>';
+    var ly = H - 44 - (H - 90) * x.fpr / 100;
+    line += (i ? " L" : "M") + cx + " " + ly;
+    dots += '<circle cx="' + cx + '" cy="' + ly + '" r="4.5" fill="#0e9a8b" stroke="#fff" stroke-width="1.6"/>' +
+            '<text x="' + cx + '" y="' + (ly-11) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#087f72">' + Math.round(x.fpr) + '%</text>';
+    labels += '<text x="' + cx + '" y="' + (H-22) + '" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">' +
+      MONTH_AR[x.m].replace(" 2026","") + '</text>';
+  });
+  var targetY = H - 44 - (H - 90) * 0.8;
+  $("trendChart").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" style="width:100%;height:auto;direction:ltr" role="img" aria-label="الاتجاه الشهري">' +
+    '<line x1="' + pad + '" y1="' + targetY + '" x2="' + (W-pad) + '" y2="' + targetY + '" stroke="#d9534a" stroke-dasharray="5 5" opacity=".7"/>' +
+    '<text x="' + (W-pad) + '" y="' + (targetY-6) + '" text-anchor="end" font-size="11" fill="#d9534a">هدف 80%</text>' +
+    bars + '<path d="' + line + '" fill="none" stroke="#0e9a8b" stroke-width="2.6"/>' + dots + labels + "</svg>";
+}
+
+function renderAgeing(rows){
+  var open = rows.filter(function(r){ return r.ncr && r.ncr.open; }).map(function(r){ return r.ncr; });
+  var buckets = [
+    ["0–7 أيام", open.filter(function(n){ return n.ageDays <= 7; }).length, ""],
+    ["8–14 يوماً", open.filter(function(n){ return n.ageDays > 7 && n.ageDays <= 14; }).length, ""],
+    ["15–30 يوماً", open.filter(function(n){ return n.ageDays > 14 && n.ageDays <= 30; }).length, "warn"],
+    ["أكثر من 30 يوماً", open.filter(function(n){ return n.ageDays > 30; }).length, "hot"]
+  ];
+  $("ageGrid").innerHTML = buckets.map(function(b){
+    return '<div class="age-box ' + b[2] + '"><div class="n num">' + b[1] + '</div><div class="t">' + b[0] + "</div></div>";
+  }).join("");
+  var hot = buckets[3][1];
+  $("ageNote").textContent = hot
+    ? "تنبيه: " + hot + " حالة تجاوزت 30 يوماً — هذه أول ما يجب تصعيده في اجتماع الجودة الأسبوعي."
+    : "لا حالات متجاوزة 30 يوماً ضمن التصفية الحالية — الإغلاق ضمن المسار الصحيح.";
+}
+
+function stackedRows(groups){
+  return groups.map(function(g){
+    var total = g.rows.length || 1;
+    var segs = STATUSES.map(function(s){
+      var c = g.rows.filter(function(r){ return r.status === s; }).length;
+      return c ? '<div class="bar-seg" style="width:' + (c/total*100) + "%;background:" + STATUS_COLOR[s] +
+        '" title="' + STATUS_AR[s] + ": " + c + '"></div>' : "";
+    }).join("");
+    return '<div class="bar-row"><span>' + esc(g.label) + '</span><div class="bar-track">' + segs +
+      '</div><span class="v num">' + pct(stats(g.rows).fpr) + "</span></div>";
+  }).join("");
+}
+function renderDisciplines(rows){
+  var groups = Object.keys(DISCIPLINES).map(function(d){
+    return { label:d, rows: rows.filter(function(r){ return r.discipline === d; }) };
+  }).filter(function(g){ return g.rows.length; })
+    .sort(function(a,b){ return stats(a.rows).fpr - stats(b.rows).fpr; });
+  $("discChart").innerHTML = groups.length ? stackedRows(groups) : '<div class="empty">لا بيانات</div>';
+}
+function renderContractors(rows){
+  var groups = CONTRACTORS.map(function(c){
+    var cr = rows.filter(function(r){ return r.contractor === c; });
+    return { label:c + " (" + cr.length + ")", rows:cr };
+  }).filter(function(g){ return g.rows.length; })
+    .sort(function(a,b){ return stats(b.rows).fpr - stats(a.rows).fpr; });
+  $("contractorChart").innerHTML = groups.length ? stackedRows(groups) : '<div class="empty">لا بيانات</div>';
+}
+function renderPareto(rows){
+  var rej = rows.filter(function(r){ return r.status === "Rejected"; });
+  var counts = REASONS.map(function(reason){
+    return { reason:reason, n: rej.filter(function(r){ return r.reason === reason; }).length };
+  }).filter(function(x){ return x.n; }).sort(function(a,b){ return b.n - a.n; });
+  var max = counts.length ? counts[0].n : 1;
+  $("paretoChart").innerHTML = counts.length ? counts.map(function(x, i){
+    return '<div class="bar-row"><span>' + esc(x.reason) + '</span><div class="bar-track">' +
+      '<div class="bar-seg" style="width:' + (x.n/max*100) + "%;background:" + (i===0 ? "#d9534a" : "#e8a13a") + '"></div></div>' +
+      '<span class="v num">' + x.n + " (" + pct(rej.length ? x.n/rej.length*100 : 0) + ")</span></div>";
+  }).join("") : '<div class="empty">لا توجد طلبات مرفوضة ضمن التصفية الحالية</div>';
+}
+
+function renderExec(rows){
+  var s = stats(rows);
+  var worst = Object.keys(DISCIPLINES).map(function(d){
+    var dr = rows.filter(function(r){ return r.discipline === d; });
+    return { d:d, n:dr.length, fpr: stats(dr).fpr };
+  }).filter(function(x){ return x.n >= 8; }).sort(function(a,b){ return a.fpr - b.fpr; })[0];
+  $("execSummary").innerHTML =
+    "<p style='margin-top:0'>تم تنفيذ <b class='num'>" + fmt(s.total) + "</b> طلب فحص ضمن النطاق المعروض، بنسبة نجاح من أول مرة " +
+    "<b class='num'>" + pct(s.fpr) + "</b> " + (s.fpr >= 80 ? "(ضمن الهدف 80%)" : "(دون الهدف 80% — يحتاج متابعة)") +
+    ". توجد <b class='num'>" + fmt(s.ncrOpen) + "</b> حالة عدم مطابقة مفتوحة، منها <b class='num'>" + fmt(s.overdue) +
+    "</b> متأخرة عن موعد الإغلاق و<b class='num'>" + fmt(s.ageing30) + "</b> تجاوزت 30 يوماً.</p>" +
+    (worst ? "<p>أضعف تخصص حالياً هو <b><span class='en'>" + worst.d + "</span></b> بنسبة نجاح من أول مرة <b class='num'>" +
+      pct(worst.fpr) + "</b> — وهو أولوية التحسين قبل أن يتحول إلى تأخير في التسليم.</p>" : "") +
+    "<p style='margin-bottom:0'>متوسط إغلاق حالات عدم المطابقة <b class='num'>" +
+    (s.avgClosure ? Math.round(s.avgClosure*10)/10 : "—") + "</b> يوم. القرار المطلوب: تصعيد الحالات المتجاوزة 30 يوماً في اجتماع الجودة الأسبوعي.</p>";
+  var risks = [
+    [s.fpr >= 85 ? "g" : s.fpr >= 75 ? "a" : "r", "First-Pass Rate: " + pct(s.fpr),
+     s.fpr >= 80 ? "ضمن الهدف — إعادة الفحص تحت السيطرة." : "دون الهدف 80% — إعادة الفحص تستهلك وقت الفريق والبرنامج."],
+    [s.ageing30 === 0 ? "g" : s.ageing30 <= 5 ? "a" : "r", "NCR أقدم من 30 يوماً: " + fmt(s.ageing30),
+     s.ageing30 ? "حالات عالقة قد تؤثر على أعمال لاحقة والتسليم." : "لا حالات عالقة طويلاً."],
+    [s.overdue === 0 ? "g" : s.overdue <= 8 ? "a" : "r", "متأخرات الإغلاق: " + fmt(s.overdue),
+     s.overdue ? "تجاوزت موعد الإغلاق المتفق عليه (14 يوماً)." : "كل الحالات ضمن مواعيدها."],
+    [s.pending <= 10 ? "g" : "a", "طلبات قيد الانتظار: " + fmt(s.pending),
+     s.pending > 10 ? "تراكم بانتظار الفحص — راجع طاقة فريق الجودة." : "حجم الانتظار طبيعي."]
+  ];
+  $("riskList").innerHTML = risks.map(function(r){
+    return '<div class="risk"><span class="dot ' + r[0] + '"></span><div><b>' + r[1] + "</b><p>" + r[2] + "</p></div></div>";
+  }).join("");
+}
+
+/* ============ Table ============ */
+function statusPill(s){
+  var cls = s === "Approved" ? "green" : s === "Rejected" ? "red" : s === "Pending" ? "grey" : "amber";
+  return "<span class='pill " + cls + "'>" + STATUS_AR[s] + "</span>";
+}
+function renderTable(rows){
+  var pages = Math.max(1, Math.ceil(rows.length / state.perPage));
+  if (state.page > pages) state.page = pages;
+  var start = (state.page - 1) * state.perPage;
+  var pageRows = rows.slice(start, start + state.perPage);
+  $("tbody").innerHTML = pageRows.map(function(r){
+    return '<tr data-id="' + r.id + '" tabindex="0"><td class="num"><b>' + r.id + '</b></td><td class="num">' + fmtDate(r.date) +
+      '</td><td class="hide-m">' + esc(r.project) + '</td><td><span class="en">' + esc(r.discipline) + "</span></td><td>" +
+      esc(r.element) + '</td><td class="hide-m">' + esc(r.contractor) + "</td><td>" + statusPill(r.status) + '</td><td class="hide-m">' +
+      (r.ncr ? "<span class='num'>" + r.ncr.id + "</span> " +
+        (r.ncr.open ? "<span class='pill " + (r.ncr.ageDays > 30 ? "red" : "amber") + "'>مفتوح " + r.ncr.ageDays + " يوم</span>"
+                    : "<span class='pill green'>مغلق</span>") : "—") + "</td></tr>";
+  }).join("");
+  $("emptyState").hidden = rows.length > 0;
+  $("pageInfo").textContent = rows.length
+    ? "عرض " + fmt(start+1) + "–" + fmt(start + pageRows.length) + " من " + fmt(rows.length) + " · صفحة " + state.page + " من " + pages
+    : "";
+  $("btnPrev").disabled = state.page <= 1;
+  $("btnNext").disabled = state.page >= pages;
+  Array.prototype.forEach.call($("tbody").querySelectorAll("tr"), function(tr){
+    tr.addEventListener("click", function(){ openDrawer(tr.getAttribute("data-id")); });
+    tr.addEventListener("keydown", function(e){ if (e.key === "Enter") openDrawer(tr.getAttribute("data-id")); });
+  });
+}
+
+/* ============ Drawer ============ */
+function openDrawer(id){
+  var r = DATA.filter(function(x){ return x.id === id; })[0];
+  if (!r) return;
+  $("drawerTitle").innerHTML = "<span class='num'>" + r.id + "</span> — " + esc(r.element);
+  $("drawerSub").innerHTML = esc(r.project) + " · <span class='en'>" + esc(r.discipline) + "</span>";
+  var kv = [
+    ["تاريخ الطلب", fmtDate(r.date)], ["الحالة", STATUS_AR[r.status] + " (" + r.status + ")"],
+    ["المقاول", r.contractor], ["الشهر", MONTH_AR[r.month]]
+  ];
+  if (r.reason) kv.push(["سبب الرفض", r.reason]);
+  if (r.ncr){
+    kv.push(["حالة عدم المطابقة", r.ncr.id]);
+    kv.push(["وضع الـ NCR", r.ncr.open ? "مفتوح منذ " + r.ncr.ageDays + " يوم" + (r.ncr.overdue ? " — متأخر عن موعد الإغلاق" : "") : "مغلق خلال " + r.ncr.ageDays + " يوم"]);
+  }
+  $("drawerBody").innerHTML = kv.map(function(p){
+    return '<div class="kv"><span>' + p[0] + "</span><b>" + esc(p[1]) + "</b></div>";
+  }).join("") +
+  '<p style="color:var(--muted);font-size:.88rem;margin-top:16px">في النسخة التشغيلية يرتبط هذا السجل بالمخططات المعتمدة وصور الفحص وتوقيع المهندس المشرف.</p>';
+  $("overlay").classList.add("open");
+  var dr = $("drawer"); dr.hidden = false;
+  requestAnimationFrame(function(){ dr.classList.add("open"); });
+}
+function closeDrawer(){
+  $("overlay").classList.remove("open");
+  var dr = $("drawer"); dr.classList.remove("open");
+  setTimeout(function(){ if (!dr.classList.contains("open")) dr.hidden = true; }, 320);
+}
+
+/* ============ Build Your Report ============ */
+var REPORT_SECTIONS = [
+  ["summary","الملخص التنفيذي"],["kpis","مؤشرات KPI"],["group","التحليل حسب التجميع"],
+  ["reasons","أسباب الرفض"],["ageing","NCR Ageing"],["actions","قائمة الإجراءات"]
+];
+var reportOn = { summary:true, kpis:true, group:true, reasons:false, ageing:true, actions:false };
+function renderChips(){
+  $("reportChips").innerHTML = REPORT_SECTIONS.map(function(s){
+    return '<button type="button" class="chip" data-sec="' + s[0] + '" aria-pressed="' + !!reportOn[s[0]] + '">' + s[1] + "</button>";
+  }).join("");
+  Array.prototype.forEach.call($("reportChips").querySelectorAll(".chip"), function(ch){
+    ch.addEventListener("click", function(){
+      reportOn[ch.getAttribute("data-sec")] = !reportOn[ch.getAttribute("data-sec")];
+      renderChips(); renderReport();
+    });
+  });
+}
+function buildReportText(rows){
+  var s = stats(rows), lines = [];
+  lines.push("تقرير متابعة الفحص والجودة — Inspections Report");
+  lines.push("البيانات حتى: " + fmtDate(AS_OF) + " | النطاق: " + fmt(rows.length) + " طلب فحص (بيانات عرض توضيحية)");
+  lines.push("=".repeat(52));
+  if (reportOn.summary){
+    lines.push("", "■ الملخص التنفيذي");
+    lines.push("نسبة النجاح من أول مرة " + pct(s.fpr) + " (الهدف 80%). حالات NCR مفتوحة: " + s.ncrOpen +
+      "، متأخرة: " + s.overdue + "، أقدم من 30 يوماً: " + s.ageing30 + ".");
+  }
+  if (reportOn.kpis){
+    lines.push("", "■ مؤشرات KPI");
+    lines.push("- إجمالي طلبات الفحص: " + s.total);
+    lines.push("- First-Pass Rate: " + pct(s.fpr));
+    lines.push("- مرفوض: " + s.rejected + " | قيد الانتظار: " + s.pending);
+    lines.push("- NCR مفتوحة: " + s.ncrOpen + " من " + s.ncrTotal);
+    lines.push("- متوسط أيام إغلاق NCR: " + (s.avgClosure ? Math.round(s.avgClosure*10)/10 : "—"));
+  }
+  if (reportOn.group){
+    var key = $("reportGroup").value;
+    var names = key === "discipline" ? Object.keys(DISCIPLINES)
+      : key === "project" ? PROJECTS : key === "contractor" ? CONTRACTORS : MONTHS;
+    lines.push("", "■ التحليل حسب " + $("reportGroup").selectedOptions[0].textContent);
+    names.forEach(function(name){
+      var gr = rows.filter(function(r){ return r[key] === name; });
+      if (!gr.length) return;
+      var gs = stats(gr);
+      lines.push("- " + (key === "month" ? MONTH_AR[name] : name) + ": " + gs.total +
+        " طلب، First-Pass " + pct(gs.fpr) + "، NCR مفتوحة " + gs.ncrOpen);
+    });
+  }
+  if (reportOn.reasons){
+    var rej = rows.filter(function(r){ return r.status === "Rejected"; });
+    lines.push("", "■ أسباب الرفض");
+    REASONS.map(function(reason){
+      return { reason:reason, n: rej.filter(function(r){ return r.reason === reason; }).length };
+    }).filter(function(x){ return x.n; }).sort(function(a,b){ return b.n - a.n; })
+      .forEach(function(x){ lines.push("- " + x.reason + ": " + x.n + " (" + pct(rej.length ? x.n/rej.length*100 : 0) + ")"); });
+    if (!rej.length) lines.push("- لا طلبات مرفوضة في النطاق.");
+  }
+  if (reportOn.ageing){
+    var open = rows.filter(function(r){ return r.ncr && r.ncr.open; }).map(function(r){ return r.ncr; });
+    lines.push("", "■ NCR Ageing (حالات مفتوحة)");
+    lines.push("- 0–7 أيام: " + open.filter(function(n){ return n.ageDays <= 7; }).length);
+    lines.push("- 8–14 يوماً: " + open.filter(function(n){ return n.ageDays > 7 && n.ageDays <= 14; }).length);
+    lines.push("- 15–30 يوماً: " + open.filter(function(n){ return n.ageDays > 14 && n.ageDays <= 30; }).length);
+    lines.push("- أكثر من 30 يوماً: " + open.filter(function(n){ return n.ageDays > 30; }).length);
+  }
+  if (reportOn.actions){
+    lines.push("", "■ قائمة الإجراءات (أقدم الحالات المفتوحة)");
+    var acts = rows.filter(function(r){ return r.ncr && r.ncr.open; })
+      .sort(function(a,b){ return b.ncr.ageDays - a.ncr.ageDays; }).slice(0,10);
+    if (!acts.length) lines.push("- لا إجراءات معلقة.");
+    acts.forEach(function(r){
+      lines.push("- " + r.ncr.id + " | " + r.element + " | " + r.discipline + " | " +
+        r.contractor + " | مفتوح منذ " + r.ncr.ageDays + " يوم");
+    });
+  }
+  lines.push("", "— ORMITA Analytics Solutions");
+  return lines.join("\n");
+}
+function renderReport(){ $("reportPreview").textContent = buildReportText(filtered()); }
+
+function download(name, content, type){
+  var blob = new Blob(["\ufeff" + content], { type: type });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+}
+var toastTimer;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+/* ============ Wiring ============ */
+function fillSelect(id, allLabel, values, labels){
+  $(id).innerHTML = '<option value="">' + allLabel + "</option>" + values.map(function(v, i){
+    return '<option value="' + esc(v) + '">' + esc(labels ? labels[i] : v) + "</option>";
+  }).join("");
+}
+function refresh(){
+  var rows = filtered();
+  renderKpis(rows); renderActionList(rows); renderDonut(rows);
+  renderTrend(rows); renderAgeing(rows); renderDisciplines(rows);
+  renderPareto(rows); renderContractors(rows); renderExec(rows);
+  renderTable(rows); renderReport();
+}
+fillSelect("fProject", "كل المشاريع", PROJECTS);
+fillSelect("fDiscipline", "كل التخصصات", Object.keys(DISCIPLINES));
+fillSelect("fStatus", "كل الحالات", STATUSES, STATUSES.map(function(s){ return STATUS_AR[s] + " (" + s + ")"; }));
+fillSelect("fMonth", "كل الأشهر", MONTHS, MONTHS.map(function(m){ return MONTH_AR[m]; }));
+$("asOf").textContent = fmtDate(AS_OF);
+
+["fProject","fDiscipline","fStatus","fMonth"].forEach(function(id){
+  $(id).addEventListener("change", function(){ state.page = 1; refresh(); });
+});
+$("fSearch").addEventListener("input", function(){ state.page = 1; refresh(); });
+$("btnReset").addEventListener("click", function(){
+  ["fProject","fDiscipline","fStatus","fMonth"].forEach(function(id){ $(id).value = ""; });
+  $("fSearch").value = ""; state.page = 1; refresh(); toast("تمت إعادة تعيين عوامل التصفية");
+});
+$("btnPrev").addEventListener("click", function(){ if (state.page > 1){ state.page--; renderTable(filtered()); } });
+$("btnNext").addEventListener("click", function(){ state.page++; renderTable(filtered()); });
+$("reportGroup").addEventListener("change", renderReport);
+
+Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(tab){
+  tab.addEventListener("click", function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){ t.setAttribute("aria-selected","false"); });
+    tab.setAttribute("aria-selected","true");
+    ["team","manager","exec"].forEach(function(v){
+      $("view-" + v).classList.toggle("active", v === tab.getAttribute("data-view"));
+    });
+  });
+});
+$("overlay").addEventListener("click", closeDrawer);
+$("drawerClose").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeDrawer(); });
+
+$("btnDownloadReport").addEventListener("click", function(){
+  download("inspections-report.txt", buildReportText(filtered()), "text/plain;charset=utf-8");
+  toast("تم تنزيل التقرير");
+});
+$("btnDownloadCsv").addEventListener("click", function(){
+  var rows = filtered();
+  var csv = ["IR No,Date,Project,Discipline,Element,Contractor,Status,Rejection Reason,NCR No,NCR Status,NCR Age Days"]
+    .concat(rows.map(function(r){
+      return [r.id, fmtDate(r.date), r.project, r.discipline, r.element, r.contractor, r.status, r.reason,
+        r.ncr ? r.ncr.id : "", r.ncr ? (r.ncr.open ? "Open" : "Closed") : "", r.ncr ? r.ncr.ageDays : ""]
+        .map(function(v){ return '"' + String(v).replace(/"/g,'""') + '"'; }).join(",");
+    })).join("\n");
+  download("inspections-register.csv", csv, "text/csv;charset=utf-8");
+  toast("تم تنزيل " + fmt(rows.length) + " سجل بصيغة CSV");
+});
+$("btnCopy").addEventListener("click", function(){
+  var text = buildReportText(filtered());
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast("تم نسخ الملخص"); },
+      function(){ toast("تعذر النسخ التلقائي — حدد نص المعاينة وانسخه يدوياً"); });
+  } else { toast("حدد نص المعاينة وانسخه يدوياً"); }
+});
+
+renderChips();
+refresh();
+</script>
+<footer style="padding:24px;text-align:center"><p>ORMITA: <a href="https://ormita.netlify.app/inspections-dashboard.html">live demo on ORMITA</a></p><h2>Sources &amp; limitations — المصادر والحدود</h2><p>Demo data only: clearly labelled illustrative data, not a real project and not real published data. The sixteen projects 01-16 use real published Saudi data; this additional demo shows dashboard structure and KPI definitions only, to be replaced with client data in production.</p></footer></body>
+</html>
