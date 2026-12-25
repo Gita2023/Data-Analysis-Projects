@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Saudi Labour Market Monitor: Unemployment Down, Participation Down Too — ORMITA Analytics Lab</title><style>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مرصد سوق العمل السعودي: البطالة تنخفض والمشاركة تنخفض أيضاً — ORMITA Analytics Lab</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#eef2f7;color:#0f2a43;line-height:1.55}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px 56px}
 .hero{margin:0 -20px;padding:56px 44px 44px;background:linear-gradient(135deg,#081c30 0%,#0f2a43 55%,#0d6e63 130%);color:#fff;border-radius:0 0 28px 28px;box-shadow:0 18px 44px rgba(8,28,48,.28)}
@@ -39,8 +39,21 @@ th{background:#0f2a43;color:#fff;text-align:left;padding:12px 14px;font-size:.88
 .tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:700}
 .tag.primary{background:#ccfbf1;color:#115e59}.foot{color:#64748b;font-size:.88rem;margin-top:18px}
 @media(max-width:640px){.hero{padding:40px 24px 34px}.cta{padding:28px 20px}}
+
+.langbar{display:flex;gap:8px;justify-content:flex-end;margin:14px 0}
+.langbar button{background:#fff;color:#0f2a43;border:1px solid #cbd5e1;padding:9px 18px;border-radius:999px;font-weight:700;cursor:pointer;font:inherit}
+.langbar button.active{background:#0d9488;color:#fff;border-color:#0d9488}
+.hero{border-radius:28px}
+[dir="rtl"] th{text-align:right}
+[dir="rtl"] .finding-card{border-left:0;border-right:6px solid #0d9488}
+[dir="rtl"] .eyebrow,[dir="rtl"] .kpi-label,[dir="rtl"] .decision h2{letter-spacing:0;text-transform:none}
+svg{direction:ltr}
 </style></head>
 <body><div class="wrap">
+<div class="langbar">
+<button id="btn-ar" class="active" onclick="setLang('ar')">العربية</button>
+<button id="btn-en" onclick="setLang('en')">English</button>
+</div>
 <header class="hero"><p class="eyebrow">Project 15 · Saudi labour market</p>
 <h1>Unemployment fell. So did participation. Only one of those is good news.</h1>
 <p class="finding">Saudi unemployment eased from <b>7.1%</b> to <b>6.5%</b> over nine quarters — but Saudi participation fell from a <b>51.5%</b> peak to <b>48.7%</b>, and the employment-to-population ratio dropped <b>1.7 pp</b> to 45.5%. Headline progress, denominator warning.</p>
@@ -171,4 +184,179 @@ renderSources(['Nine quarters is short: trend p-values and seasonal means are fr
 'Labour Force Survey estimates (household survey, ILO definitions, age 15+) are not register-based employment counts; levels differ by design.',
 'No wage, hours, region or sector breakdown — Table 1 only, so every row stays traceable to one published table.']);
 
+</script>
+<script>
+/* Bilingual toggle (POS method): every visible string has an Arabic
+   counterpart below; English is the original rendered text, restored
+   verbatim. Numbers, charts and data are untouched. */
+const I18N_AR={
+ "Saudi Labour Market Monitor: Unemployment Down, Participation Down Too — ORMITA Analytics Lab": "مرصد سوق العمل السعودي: البطالة تنخفض والمشاركة تنخفض أيضاً — ORMITA Analytics Lab",
+ "Project 15 · Saudi labour market": "المشروع 15 · سوق العمل السعودي",
+ "Unemployment fell. So did participation. Only one of those is good news.": "انخفضت البطالة. وانخفضت المشاركة أيضاً. واحد فقط من هذين خبر جيد.",
+ "Saudi unemployment eased from": "تراجعت بطالة السعوديين من",
+ "to": "إلى",
+ "over nine quarters — but Saudi participation fell from a": "عبر تسعة أرباع — لكن مشاركة السعوديين هبطت من ذروة قدرها",
+ "peak to": "إلى",
+ ", and the employment-to-population ratio dropped": "، وتراجعت نسبة التوظيف إلى السكان بمقدار",
+ "1.7 pp": "1.7 نقطة مئوية",
+ "to 45.5%. Headline progress, denominator warning.": "إلى 45.5%. تقدّم في العنوان، وتحذير في المقام.",
+ "−1.95 pp": "−1.95 نقطة مئوية",
+ "participation effect on the employment ratio — dwarfing the +0.29 pp unemployment effect": "أثر المشاركة في نسبة التوظيف — ويطغى على أثر البطالة البالغ +0.29 نقطة مئوية",
+ "The decision": "القرار",
+ "Report Saudi labour-market progress as a trio — unemployment, participation, employment ratio. A falling unemployment rate alongside falling participation is a warning to investigate, not a win to announce.": "اعرضوا تقدّم سوق العمل السعودي ثلاثياً — البطالة والمشاركة ونسبة التوظيف. انخفاض معدل البطالة مع انخفاض المشاركة تحذير يستدعي التحقيق، لا مكسب يُعلن.",
+ "Findings that matter": "النتائج الجوهرية",
+ "Problem first, evidence second — each finding states what it does": "المشكلة أولاً والأدلة ثانياً — كل نتيجة توضّح ما",
+ "not": "لا",
+ "prove.": "تُثبته.",
+ "Participation is the statistically clear trend": "المشاركة هي الاتجاه الواضح إحصائياً",
+ "OLS slope −0.36 pp/quarter (95% CI −0.55 to −0.17, p = 0.003, R² = 0.74). Unemployment's slope CI includes zero — nine quarters cannot establish its trend either way.": "ميل OLS ‏−0.36 نقطة مئوية/ربع (فترة ثقة 95% من −0.55 إلى −0.17، p = 0.003، R² = 0.74). وفترة ثقة ميل البطالة تشمل الصفر — تسعة أرباع لا تستطيع تأسيس اتجاهها في أي اتجاه.",
+ "The decomposition settles the argument": "التفكيك يحسم الجدل",
+ "Employment ratio = participation × (1 − unemployment). Participation effect −1.95 pp, unemployment effect +0.29 pp, net −1.7 pp. Arithmetic, reconciled to within 0.10 pp — not causation.": "نسبة التوظيف = المشاركة × (1 − البطالة). أثر المشاركة −1.95 نقطة مئوية، أثر البطالة +0.29 نقطة مئوية، الصافي −1.7 نقطة مئوية. حساب مُطابَق ضمن 0.10 نقطة مئوية — لا سببية.",
+ "The gender gap narrowed, and is still the widest fact": "ضاقت الفجوة بين الجنسين، وما زالت أوسع حقيقة",
+ "Female unemployment above male in all 9 quarters; gap 8.8 pp → 4.8 pp, mean 6.6 pp. Female rate 12.8% → 9.6% is real progress inside a still-wide gap.": "بطالة الإناث فوق بطالة الذكور في الأرباع الـ9 كلها؛ الفجوة 8.8 ← 4.8 نقطة مئوية، والمتوسط 6.6 نقطة مئوية. ومعدل الإناث 12.8% ← 9.6% تقدّم حقيقي داخل فجوة ما زالت واسعة.",
+ "Seasonality beats trend in the holdout — weakly": "الموسمية تتفوق على الاتجاه في عينة الاحتجاز — بضعف",
+ "Seasonal-naive MAE 0.20 pp vs trend 0.57 pp on two held-out quarters: a hint about Q3 peaks, not a validated forecast. No single next-quarter number is quoted.": "MAE للنموذج الموسمي الساذج 0.20 نقطة مئوية مقابل 0.57 نقطة مئوية للاتجاه على ربعين محتجَزين: تلميح عن ذرى Q3، لا توقع مُتحقق منه. ولا يُقتبس أي رقم واحد للربع القادم.",
+ "The evidence, chart by chart": "الأدلة، رسماً بعد رسم",
+ "Every chart is drawn live from the same results file the pipeline writes — hover points for values.": "يُرسم كل رسم مباشرة من ملف النتائج نفسه الذي يكتبه خط المعالجة — مرّروا المؤشر فوق النقاط لعرض القيم.",
+ "Unemployment by nationality (%)": "البطالة بحسب الجنسية (%)",
+ "Saudi rate well above total; non-Saudi near 1%.": "معدل السعوديين فوق الإجمالي بكثير؛ وغير السعوديين قرب 1%.",
+ "Saudi participation vs employment ratio (%)": "مشاركة السعوديين مقابل نسبة التوظيف (%)",
+ "Both fell from the 2024Q3–2025Q1 plateau.": "انخفض كلاهما من هضبة 2024Q3–2025Q1.",
+ "Saudi unemployment by sex (%)": "بطالة السعوديين بحسب الجنس (%)",
+ "Female rate fell faster; gap remains wide.": "انخفض معدل الإناث أسرع؛ والفجوة ما زالت واسعة.",
+ "NEW — Gender unemployment gap (pp)": "جديد — فجوة بطالة الجنسين (نقطة مئوية)",
+ "8.8 pp → 4.8 pp across nine quarters.": "8.8 ← 4.8 نقطة مئوية عبر تسعة أرباع.",
+ "Employment-ratio decomposition (pp)": "تفكيك نسبة التوظيف (نقطة مئوية)",
+ "Participation explains the fall; lower unemployment offset only part.": "المشاركة تفسّر الانخفاض؛ وانخفاض البطالة عوّض جزءاً فقط.",
+ "Seasonal pattern — Saudi unemployment": "النمط الموسمي — بطالة السعوديين",
+ "Q3 averages highest (7.65%), Q1 lowest (6.35%) in this short window.": "متوسط Q3 الأعلى (7.65%) وQ1 الأدنى (6.35%) في هذه النافذة القصيرة.",
+ "How the analysis was done": "كيف أُجري التحليل",
+ "All stages, in order — so a client or reviewer can rerun and challenge every step.": "جميع المراحل، بالترتيب — ليتمكن العميل أو المراجع من إعادة التشغيل ومساءلة كل خطوة.",
+ "Statistics, honestly sized": "الإحصاء، بحجمه الصادق",
+ "Test / measure": "الاختبار / المقياس",
+ "Result": "النتيجة",
+ "How to read it": "كيف تُقرأ",
+ "Recommendations": "التوصيات",
+ "Decisions this evidence can support — and the next data to get before going further.": "القرارات التي تستطيع هذه الأدلة دعمها — والبيانات التالية المطلوبة قبل المضي أبعد.",
+ "1 · Publish the trio, every quarter": "1 · انشروا الثلاثي، كل ربع",
+ "Unemployment alone misleads when participation moves. Put participation and employment ratio on the same page, same size.": "البطالة وحدها مضللة عندما تتحرك المشاركة. ضعوا المشاركة ونسبة التوظيف في الصفحة نفسها وبالحجم نفسه.",
+ "2 · Investigate the participation fall": "2 · حققوا في هبوط المشاركة",
+ "Survey microdata or register data by age, sex and region can locate who left the labour force; Table 1 aggregates cannot.": "تستطيع البيانات الجزئية للمسح أو بيانات السجلات بحسب العمر والجنس والمنطقة تحديد من غادر قوة العمل؛ أما مجاميع الجدول 1 فلا تستطيع.",
+ "3 · Keep the gender lens on": "3 · أبقوا عدسة الجنسين مفتوحة",
+ "Track the gap and female participation (35.4% → ~33–34% range) together; closing one without the other is half a result.": "تتبعوا الفجوة ومشاركة الإناث (35.4% ← نطاق ~33–34%) معاً؛ فإغلاق إحداهما دون الأخرى نصف نتيجة.",
+ "Want this clarity on your own numbers?": "هل تريدون هذا الوضوح على أرقامكم؟",
+ "ORMITA Analytics Solutions turns Saudi market, operations and engineering data into dashboards and decisions you can defend — every figure traceable, every limit stated.": "تحوّل ORMITA Analytics Solutions بيانات السوق والعمليات والهندسة في السعودية إلى لوحات وقرارات يمكنكم الدفاع عنها — كل رقم قابل للتتبع، وكل حدّ مذكور.",
+ "Explore ORMITA Analytics Solutions →": "استكشفوا ORMITA Analytics Solutions ←",
+ "Saudi unemployment": "بطالة السعوديين",
+ "2026Q2, from 7.1% in 2024Q2": "2026Q2، من 7.1% في 2024Q2",
+ "Saudi participation": "مشاركة السعوديين",
+ "from 51.5% peak (2024Q3)": "من ذروة 51.5% ‏(2024Q3)",
+ "Employment ratio": "نسبة التوظيف",
+ "−1.7 pp over nine quarters": "−1.7 نقطة مئوية عبر تسعة أرباع",
+ "Gender gap": "الفجوة بين الجنسين",
+ "4.8 pp": "4.8 نقطة مئوية",
+ "female 9.6% vs male 4.8%, 2026Q2": "الإناث 9.6% مقابل الذكور 4.8%، 2026Q2",
+ "Saudi": "السعوديون",
+ "Total": "الإجمالي",
+ "Non-Saudi": "غير السعوديين",
+ "Participation": "المشاركة",
+ "Female": "الإناث",
+ "Male": "الذكور",
+ "change": "التغيّر",
+ "effect": "الأثر",
+ "Unemployment": "البطالة",
+ "Frame the decision": "تأطير القرار",
+ "Is Saudi labour-market progress real if unemployment falls while fewer Saudis participate or work?": "هل تقدّم سوق العمل السعودي حقيقي إذا انخفضت البطالة بينما يشارك أو يعمل سعوديون أقل؟",
+ "Audit every row": "تدقيق كل صف",
+ "243 rows = 9 quarters x 27 indicator cells; source URL and flags on every row; 2026Q2 secondary-flagged.": "243 صفاً = 9 أرباع × 27 خلية مؤشر؛ رابط مصدر وأعلام في كل صف؛ و2026Q2 موسوم كثانوي.",
+ "Validate and reconcile": "التحقق والمطابقة",
+ "Schema, source URL and primary/secondary + press-only flags asserted in code; derived figures labelled derived and computed only from published values.": "يُتحقق برمجياً من المخطط ورابط المصدر وأعلام الأساسي/الثانوي + الصحفي فقط؛ والأرقام المشتقة موسومة كمشتقة ومحسوبة من قيم منشورة فقط.",
+ "Describe before modelling": "الوصف قبل النمذجة",
+ "Unemployment, participation, employment ratio and gender gap summarised; identity employment = participation x (1-unemployment) reconciled (max error in KPIs).": "لُخّصت البطالة والمشاركة ونسبة التوظيف وفجوة الجنسين؛ وطُوبقت متطابقة التوظيف = المشاركة × (1−البطالة) (أقصى خطأ في المؤشرات).",
+ "Trend and association": "الاتجاه والارتباط",
+ "OLS with 95% CI, p and R-squared plus Spearman/Mann-Kendall for each headline rate; participation-unemployment Pearson/Spearman with Fisher CIs in levels and changes.": "OLS مع فترة ثقة 95% وp وR-squared إضافة إلى Spearman/Mann-Kendall لكل معدل رئيسي؛ وPearson/Spearman بين المشاركة والبطالة مع فترات Fisher في المستويات والتغيرات.",
+ "Group test and bootstrap": "اختبار المجموعات وBootstrap",
+ "Paired Wilcoxon female vs male unemployment across 9 quarters with Cohen dz / rank-biserial effect; seeded bootstrap means.": "Wilcoxon مقترن لبطالة الإناث مقابل الذكور عبر 9 أرباع مع أثر Cohen dz / rank-biserial؛ ومتوسطات Bootstrap ببذرة ثابتة.",
+ "Decide, then state limits": "القرار، ثم ذكر الحدود",
+ "Report the trio (unemployment, participation, employment ratio) together. Sources and limitations last.": "اعرضوا الثلاثي (البطالة والمشاركة ونسبة التوظيف) معاً. المصادر والحدود أخيراً.",
+ "9 published quarters. Every inferential number carries that n; participation and employment-ratio slopes exclude zero while unemployment does not, and even it is descriptive, not causal.": "9 أرباع منشورة. كل رقم استدلالي يحمل ذلك n؛ وميلا المشاركة ونسبة التوظيف يستبعدان الصفر بينما ميل البطالة لا يستبعده، وحتى ذلك وصفي لا سببي.",
+ "Descriptive — Saudi unemployment (n=9)": "وصفي — بطالة السعوديين (n=9)",
+ "mean 6.96%, median 7.0%, SD 0.51, range 6.3–7.8%": "المتوسط 6.96%، الوسيط 7.0%، SD ‏0.51، المدى 6.3–7.8%",
+ "One-decimal published rates; 0.1 pp moves are within rounding plus survey error.": "معدلات منشورة بعشرية واحدة؛ وتحركات 0.1 نقطة مئوية ضمن التقريب مضافاً إليه خطأ المسح.",
+ "OLS trend — participation": "اتجاه OLS — المشاركة",
+ "slope -0.357 pp/qtr, 95% CI [-0.55, -0.17], p = 0.003, R² = 0.74": "الميل -0.357 نقطة مئوية/ربع، فترة ثقة 95% [-0.55, -0.17]، p = 0.003، R² = 0.74",
+ "The clear descriptive trend in the window. Still not a cause and not a forecast.": "الاتجاه الوصفي الواضح في النافذة. وما زال ليس سبباً ولا توقعاً.",
+ "OLS trend — unemployment": "اتجاه OLS — البطالة",
+ "slope -0.083 pp/qtr, 95% CI [-0.23, 0.06], p = 0.225, R² = 0.20": "الميل -0.083 نقطة مئوية/ربع، فترة ثقة 95% [-0.23, 0.06]، p = 0.225، R² = 0.20",
+ "CI includes zero: do not claim an established downward trend from 9 quarters.": "فترة الثقة تشمل الصفر: لا تدّعوا اتجاهاً هابطاً مؤسساً من 9 أرباع.",
+ "Spearman / Mann–Kendall — participation": "Spearman / Mann–Kendall — المشاركة",
+ "rho = -0.82 (p = 0.007), MK S = -23, tau = -0.65 (p = 0.016)": "rho = -0.82 (p = 0.007)، MK S = -23، tau = -0.65 (p = 0.016)",
+ "Rank check confirms the participation decline without assuming linearity.": "يؤكد فحص الرتب انخفاض المشاركة دون افتراض الخطية.",
+ "Pearson + Spearman — participation vs unemployment": "Pearson + Spearman — المشاركة مقابل البطالة",
+ "r = 0.26 Fisher 95% CI [-0.49, 0.79]; rho = 0.23": "r = 0.26، فترة Fisher 95% [-0.49, 0.79]؛ rho = 0.23",
+ "Weak, CI spans zero, sign flips in quarterly changes: no mechanical link claimed.": "ضعيف، وفترة الثقة تشمل الصفر، والإشارة تنقلب في التغيرات ربع السنوية: لا يُدّعى رابط ميكانيكي.",
+ "Group test — female vs male unemployment (paired, n=9)": "اختبار المجموعات — بطالة الإناث مقابل الذكور (مقترن، n=9)",
+ "Wilcoxon p = 0.004, mean gap 6.61 pp, Cohen dz = 3.77, rank-biserial = 1.00": "Wilcoxon p = 0.004، متوسط الفجوة 6.61 نقطة مئوية، Cohen dz = 3.77، rank-biserial = 1.00",
+ "Female rate higher every quarter; effect size, not just p, shows the scale.": "معدل الإناث أعلى في كل ربع؛ وحجم الأثر، لا p فقط، يُظهر المقياس.",
+ "Bootstrap — mean gender gap": "Bootstrap — متوسط فجوة الجنسين",
+ "mean 6.61 pp, 95% CI [5.51, 7.68] (seed 42)": "المتوسط 6.61 نقطة مئوية، فترة ثقة 95% [5.51, 7.68] (البذرة 42)",
+ "Even the low end of the interval is a wide gap.": "حتى الطرف الأدنى من الفترة فجوة واسعة.",
+ "Decomposition (pp, not CAGR)": "التفكيك (نقطة مئوية، لا CAGR)",
+ "participation -1.95, unemployment +0.29, net -1.70": "المشاركة -1.95، البطالة +0.29، الصافي -1.70",
+ "Rates decompose in pp; CAGR on a percent rate would be meaningless. Identity max error 0.096 pp.": "تتفكك المعدلات بالنقاط المئوية؛ وCAGR على معدل نسبي لا معنى له. أقصى خطأ للمتطابقة 0.096 نقطة مئوية.",
+ "Sources & limitations": "المصادر والحدود",
+ "Fully real data, no simulated layer.": "بيانات حقيقية بالكامل، بلا أي طبقة محاكاة.",
+ "Every row in the underlying CSV carries one source URL, a primary/secondary flag and a press-only flag. Derived figures are arithmetic on published values and are labelled derived.": "يحمل كل صف في ملف CSV الأساسي رابط مصدر واحداً وعلم أساسي/ثانوي وعلم صحفي فقط. والأرقام المشتقة حساب على قيم منشورة وموسومة كمشتقة.",
+ "GASTAT Labor Market Statistics Q1 2026, Table 1 —": "GASTAT — إحصاءات سوق العمل Q1 2026، الجدول 1 —",
+ "primary": "أساسي",
+ "(81 rows)": "(81 صفاً)",
+ "GASTAT Labor Market Statistics Q2 2025, Table 1 —": "GASTAT — إحصاءات سوق العمل Q2 2025، الجدول 1 —",
+ "(54 rows)": "(54 صفاً)",
+ "GASTAT Labor Market Statistics Q2 2026, Table 1, via secondary reproduction of the bulletin (primary PDF not retrievable from stats.gov.sa at retrieval) —": "GASTAT — إحصاءات سوق العمل Q2 2026، الجدول 1، عبر إعادة نشر ثانوية للنشرة (تعذّر جلب PDF الأساسي من stats.gov.sa عند الاسترجاع) —",
+ "secondary": "ثانوي",
+ "(27 rows)": "(27 صفاً)",
+ "GASTAT Labor Market Statistics Q3 2025, Table 1 —": "GASTAT — إحصاءات سوق العمل Q3 2025، الجدول 1 —",
+ "GASTAT Labor Market Statistics Q4 2025, Table 1 —": "GASTAT — إحصاءات سوق العمل Q4 2025، الجدول 1 —",
+ "Limitations — read before quoting": "الحدود — اقرأوها قبل الاقتباس",
+ "Nine quarters is short: trend p-values and seasonal means are fragile, and no causal claim is made about why participation fell.": "تسعة أرباع فترة قصيرة: قيم p للاتجاه والمتوسطات الموسمية هشة، ولا يُدّعى أي سبب لهبوط المشاركة.",
+ "Rates are published to one decimal; GASTAT does not publish standard errors in the bulletin table used here.": "تُنشر المعدلات بعشرية واحدة؛ ولا تنشر GASTAT الأخطاء المعيارية في جدول النشرة المستخدم هنا.",
+ "2026Q2 rows are secondary-flagged (primary PDF not retrievable at retrieval); re-verify against the primary bulletin before operational use.": "صفوف 2026Q2 موسومة كثانوية (تعذّر جلب PDF الأساسي عند الاسترجاع)؛ أعيدوا التحقق مقابل النشرة الأساسية قبل أي استخدام تشغيلي.",
+ "Labour Force Survey estimates (household survey, ILO definitions, age 15+) are not register-based employment counts; levels differ by design.": "تقديرات مسح القوى العاملة (مسح أسر، تعريفات ILO، العمر 15+) ليست أعداد توظيف من السجلات؛ والمستويات تختلف بالتصميم.",
+ "No wage, hours, region or sector breakdown — Table 1 only, so every row stays traceable to one published table.": "لا تفصيل للأجور أو الساعات أو المنطقة أو القطاع — الجدول 1 فقط، ليبقى كل صف قابلاً للتتبع إلى جدول منشور واحد.",
+ "ORMITA Analytics Lab · Reproducible pipeline:": "ORMITA Analytics Lab · خط معالجة قابل لإعادة الإنتاج:",
+ "regenerates results, figures and this dashboard's data. Association is never presented as causation, and no single forecast headline is quoted from these short series.": "يعيد توليد النتائج والأشكال وبيانات هذه اللوحة. لا يُعرض الارتباط أبداً على أنه سببية، ولا يُقتبس أي عنوان توقع واحد من هذه السلاسل القصيرة."
+};
+const I18N_TITLES={ar:"مرصد سوق العمل السعودي: البطالة تنخفض والمشاركة تنخفض أيضاً — ORMITA Analytics Lab",en:"Saudi Labour Market Monitor: Unemployment Down, Participation Down Too — ORMITA Analytics Lab"};
+const I18N_MONTHS={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};
+const _i18nOrig=new Map();
+function _i18nAr(core){
+ if(Object.prototype.hasOwnProperty.call(I18N_AR,core))return I18N_AR[core];
+ const m=core.match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec): ([\d.]+)$/);
+ if(m)return I18N_MONTHS[m[1]]+': '+m[2];
+ return null;
+}
+function setLang(l){
+ document.documentElement.lang=l;
+ document.documentElement.dir=(l==='ar'?'rtl':'ltr');
+ document.title=I18N_TITLES[l];
+ document.getElementById('btn-ar').classList.toggle('active',l==='ar');
+ document.getElementById('btn-en').classList.toggle('active',l==='en');
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let n;
+ while((n=w.nextNode())){
+  const p=n.parentElement;
+  if(!p||p.closest('.langbar')||p.closest('script')||p.closest('style'))continue;
+  if(!_i18nOrig.has(n))_i18nOrig.set(n,n.nodeValue);
+  const o=_i18nOrig.get(n),core=o.trim();
+  const ar=(l==='ar')?_i18nAr(core):null;
+  if(ar!==null){
+   const lead=o.slice(0,o.length-o.trimStart().length);
+   const tail=o.slice(o.trimEnd().length);
+   n.nodeValue=lead+ar+tail;
+  }else{
+   n.nodeValue=o;
+  }
+ }
+}
+setLang('ar');
 </script></body></html>

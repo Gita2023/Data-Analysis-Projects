@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Saudi Motor Insurance: Claims Outran Premiums — ORMITA Analytics Lab</title><style>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تأمين المركبات في السعودية: المطالبات تجاوزت الأقساط — ORMITA Analytics Lab</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#eef2f7;color:#0f2a43;line-height:1.55}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px 56px}
 .hero{margin:0 -20px;padding:56px 44px 44px;background:linear-gradient(135deg,#081c30 0%,#0f2a43 55%,#0d6e63 130%);color:#fff;border-radius:0 0 28px 28px;box-shadow:0 18px 44px rgba(8,28,48,.28)}
@@ -39,8 +39,21 @@ th{background:#0f2a43;color:#fff;text-align:left;padding:12px 14px;font-size:.88
 .tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:700}
 .tag.primary{background:#ccfbf1;color:#115e59}.foot{color:#64748b;font-size:.88rem;margin-top:18px}
 @media(max-width:640px){.hero{padding:40px 24px 34px}.cta{padding:28px 20px}}
+
+.langbar{display:flex;gap:8px;justify-content:flex-end;margin:14px 0}
+.langbar button{background:#fff;color:#0f2a43;border:1px solid #cbd5e1;padding:9px 18px;border-radius:999px;font-weight:700;cursor:pointer;font:inherit}
+.langbar button.active{background:#0d9488;color:#fff;border-color:#0d9488}
+.hero{border-radius:28px}
+[dir="rtl"] th{text-align:right}
+[dir="rtl"] .finding-card{border-left:0;border-right:6px solid #0d9488}
+[dir="rtl"] .eyebrow,[dir="rtl"] .kpi-label,[dir="rtl"] .decision h2{letter-spacing:0;text-transform:none}
+svg{direction:ltr}
 </style></head>
 <body><div class="wrap">
+<div class="langbar">
+<button id="btn-ar" class="active" onclick="setLang('ar')">العربية</button>
+<button id="btn-en" onclick="setLang('en')">English</button>
+</div>
 <header class="hero"><p class="eyebrow">Project 13 · Saudi motor insurance</p>
 <h1>Claims outran premiums — and the line crossed breakeven.</h1>
 <p class="finding">Saudi motor insurance's net combined ratio jumped from <b>87.2%</b> in 2024 to <b>107.3%</b> in 2025 and was still <b>102.5%</b> in 2026-Q1. Claims grew roughly twice as fast as premiums while motor carried the highest complaint intensity of any line.</p>
@@ -169,4 +182,183 @@ renderSources(['No claim-level or stage-level timing is published in the sources
 'Secondary deadline rows (*) and press-only Najm rows must be re-verified against primary texts before external or operational use.',
 'Complaint intensity uses active-insured (annual) and policies (quarterly) denominators; they are not interchangeable.']);
 
+</script>
+<script>
+/* Bilingual toggle (POS method): every visible string has an Arabic
+   counterpart below; English is the original rendered text, restored
+   verbatim. Numbers, charts and data are untouched. */
+const I18N_AR={
+ "Saudi Motor Insurance: Claims Outran Premiums — ORMITA Analytics Lab": "تأمين المركبات في السعودية: المطالبات تجاوزت الأقساط — ORMITA Analytics Lab",
+ "Project 13 · Saudi motor insurance": "المشروع 13 · تأمين المركبات في السعودية",
+ "Claims outran premiums — and the line crossed breakeven.": "تجاوزت المطالبات الأقساط — وعبر الفرع نقطة التعادل.",
+ "Saudi motor insurance's net combined ratio jumped from": "قفزت النسبة المجمعة الصافية لتأمين المركبات في السعودية من",
+ "in 2024 to": "في 2024 إلى",
+ "in 2025 and was still": "في 2025 وبقيت",
+ "in 2026-Q1. Claims grew roughly twice as fast as premiums while motor carried the highest complaint intensity of any line.": "في 2026-Q1. نمت المطالبات بنحو ضعف سرعة نمو الأقساط، بينما سجّل فرع المركبات أعلى كثافة شكاوى بين الفروع.",
+ "2025 net combined ratio — above the 100% breakeven line": "النسبة المجمعة الصافية 2025 — فوق خط التعادل 100%",
+ "The decision": "القرار",
+ "Fund the internal claim-level investigation now: frequency vs severity, stage timestamps against the complete-file deadline rules, and complaint root causes. Public aggregates size the pressure — they cannot locate your bottleneck.": "موّلوا الآن التحقيق الداخلي على مستوى المطالبة: التكرار مقابل الشدة، والطوابع الزمنية لكل مرحلة مقابل قواعد مهل الملف المكتمل، والأسباب الجذرية للشكاوى. المجاميع العامة تُقدّر حجم الضغط — لكنها لا تستطيع تحديد موضع الاختناق لديكم.",
+ "Findings that matter": "النتائج الجوهرية",
+ "Problem first, evidence second — each finding states what it does": "المشكلة أولاً والأدلة ثانياً — كل نتيجة توضّح ما",
+ "not": "لا",
+ "prove.": "تُثبته.",
+ "Above breakeven, then only partly back": "فوق نقطة التعادل، ثم عودة جزئية فقط",
+ "107.3% in 2025, easing to 102.5% in 2026-Q1 — improved, still above 100%. Both published component ratios rose in 2025: gross claims 70.4% → 84.0% and attributable expense 16.0% → 22.3%.": "107.3% في 2025، ثم تراجع إلى 102.5% في 2026-Q1 — تحسّن، لكنه ما زال فوق 100%. وارتفعت النسبتان المكوّنتان المنشورتان في 2025: المطالبات الإجمالية 70.4% ← 84.0% والمصروفات المنسوبة 16.0% ← 22.3%.",
+ "Claims per vehicle grew ~3× premium per vehicle": "نمت المطالبات لكل مركبة بنحو 3× نمو القسط لكل مركبة",
+ "Derived from rounded published totals: claims per insured vehicle +14.5% vs GWP per vehicle +5.0% in 2025, on 11.0m insured vehicles (+6.8%). Direction is robust; exact levels inherit rounding.": "مشتق من مجاميع منشورة مقربة: المطالبات لكل مركبة مؤمّنة +14.5% مقابل GWP لكل مركبة +5.0% في 2025، على 11.0 مليون مركبة مؤمّنة (+6.8%). الاتجاه متين؛ أما المستويات الدقيقة فترث التقريب.",
+ "Customers feel it first in motor": "العملاء يشعرون بذلك أولاً في فرع المركبات",
+ "Motor complaint intensity 12.4 per 10,000 active insured in 2025 — highest of the three lines — and 76% of all complaints were claims-related. The settlement clock is where cost and experience meet.": "بلغت كثافة شكاوى المركبات 12.4 لكل 10,000 مؤمّن نشط في 2025 — الأعلى بين الفروع الثلاثة — وكان 76% من جميع الشكاوى متعلقاً بالمطالبات. ساعة التسوية هي حيث تلتقي التكلفة بتجربة العميل.",
+ "The clock itself is not published": "الساعة نفسها غير منشورة",
+ "Deadline rules exist (5 / 15 / 45 working days by claim type, complete file), but no published stage-level settlement-time distribution was found. Anyone quoting a market settlement duration from public data is inventing it.": "توجد قواعد مهل (5 / 15 / 45 يوم عمل بحسب نوع المطالبة، لملف مكتمل)، لكن لم يُعثر على أي توزيع منشور لأزمنة التسوية على مستوى المرحلة. ومن يقتبس مدة تسوية سوقية من البيانات العامة فهو يخترعها.",
+ "The evidence, chart by chart": "الأدلة، رسماً بعد رسم",
+ "Every chart is drawn live from the same results file the pipeline writes — hover points for values.": "يُرسم كل رسم مباشرة من ملف النتائج نفسه الذي يكتبه خط المعالجة — مرّروا المؤشر فوق النقاط لعرض القيم.",
+ "Net combined ratio vs breakeven": "النسبة المجمعة الصافية مقابل نقطة التعادل",
+ "Still above 100% in 2026-Q1.": "ما زالت فوق 100% في 2026-Q1.",
+ "Premiums vs claims (SAR bn)": "الأقساط مقابل المطالبات (مليار ر.س)",
+ "Claims chart value +22.2% vs GWP +12.2% in 2025 (derived from rounded chart values).": "قيمة المطالبات في الرسم +22.2% مقابل GWP +12.2% في 2025 (مشتقة من قيم رسم مقربة).",
+ "Both published ratios rose": "ارتفعت النسبتان المنشورتان",
+ "Gross claims +13.6 pp and expense +6.3 pp in 2025.": "المطالبات الإجمالية +13.6 نقطة مئوية والمصروفات +6.3 نقطة مئوية في 2025.",
+ "NEW — Decomposing the +20.1 pp jump": "جديد — تفكيك قفزة +20.1 نقطة مئوية",
+ "Claims ratio explains most of it; residual is arithmetic only, not an identity.": "تفسّر نسبة المطالبات معظمها؛ والباقي حسابي فقط، وليس متطابقة محاسبية.",
+ "Complaint intensity by line, 2025": "كثافة الشكاوى بحسب الفرع، 2025",
+ "Motor highest at 12.4 per 10,000 active insured.": "المركبات الأعلى عند 12.4 لكل 10,000 مؤمّن نشط.",
+ "Settlement-deadline rules": "قواعد مهل التسوية",
+ "Complete-file rules, not measured durations. Secondary rows flagged in sources.": "قواعد لملف مكتمل، لا مدد مقاسة. الصفوف الثانوية موسومة في المصادر.",
+ "How the analysis was done": "كيف أُجري التحليل",
+ "All stages, in order — so a client or reviewer can rerun and challenge every step.": "جميع المراحل، بالترتيب — ليتمكن العميل أو المراجع من إعادة التشغيل ومساءلة كل خطوة.",
+ "Statistics, honestly sized": "الإحصاء، بحجمه الصادق",
+ "Test / measure": "الاختبار / المقياس",
+ "Result": "النتيجة",
+ "How to read it": "كيف تُقرأ",
+ "Recommendations": "التوصيات",
+ "Decisions this evidence can support — and the next data to get before going further.": "القرارات التي تستطيع هذه الأدلة دعمها — والبيانات التالية المطلوبة قبل المضي أبعد.",
+ "1 · Split frequency from severity": "1 · افصلوا التكرار عن الشدة",
+ "Internal claim counts and average cost by cover type will show which side of the +14.5% per-vehicle claims growth is frequency, severity or mix.": "ستُظهر أعداد المطالبات الداخلية ومتوسط التكلفة بحسب نوع التغطية أيّ جانب من نمو المطالبات لكل مركبة البالغ +14.5% يعود إلى التكرار أو الشدة أو المزيج.",
+ "2 · Instrument the clock": "2 · قيسوا الساعة بأدوات دقيقة",
+ "Timestamp every stage against the 5/15/45-day complete-file rules; report median and 90th percentile, not just averages, by claim type.": "ضعوا طابعاً زمنياً لكل مرحلة مقابل قواعد الملف المكتمل 5/15/45 يوماً؛ وأبلغوا عن الوسيط والمئوي 90، لا المتوسطات فقط، بحسب نوع المطالبة.",
+ "3 · Attack complaint drivers": "3 · عالجوا محركات الشكاوى",
+ "With 76% of complaints claims-related, code complaint root causes to the stage that caused them and publish the fix list internally each quarter.": "مع كون 76% من الشكاوى متعلقاً بالمطالبات، رمّزوا الأسباب الجذرية للشكاوى بحسب المرحلة المسببة لها وانشروا قائمة الإصلاح داخلياً كل ربع.",
+ "Want this clarity on your own numbers?": "هل تريدون هذا الوضوح على أرقامكم؟",
+ "ORMITA Analytics Solutions turns Saudi market, operations and engineering data into dashboards and decisions you can defend — every figure traceable, every limit stated.": "تحوّل ORMITA Analytics Solutions بيانات السوق والعمليات والهندسة في السعودية إلى لوحات وقرارات يمكنكم الدفاع عنها — كل رقم قابل للتتبع، وكل حدّ مذكور.",
+ "Explore ORMITA Analytics Solutions →": "استكشفوا ORMITA Analytics Solutions ←",
+ "Net combined ratio 2025": "النسبة المجمعة الصافية 2025",
+ "87.2% in 2024 → 102.5% in 2026-Q1": "87.2% في 2024 ← 102.5% في 2026-Q1",
+ "Claims growth 2025": "نمو المطالبات 2025",
+ "SAR 9.9bn → 12.1bn, chart value, derived": "9.9 ← 12.1 مليار ر.س، قيمة رسم، مشتقة",
+ "GWP growth 2025": "نمو GWP في 2025",
+ "SAR 13.9bn → 15.6bn, published": "13.9 ← 15.6 مليار ر.س، منشور",
+ "Complaint intensity": "كثافة الشكاوى",
+ "per 10,000 active insured — highest line": "لكل 10,000 مؤمّن نشط — الفرع الأعلى",
+ "breakeven 100%": "نقطة التعادل 100%",
+ "Motor GWP": "GWP المركبات",
+ "Claims (chart)": "المطالبات (الرسم)",
+ "Gross claims": "المطالبات الإجمالية",
+ "ratio": "النسبة",
+ "Expense": "المصروفات",
+ "Net combined": "المجمعة الصافية",
+ "Arithmetic": "الباقي",
+ "residual": "الحسابي",
+ "Combined": "تغيّر المجمعة",
+ "change": "الكلي",
+ "Motor": "المركبات",
+ "Health": "الصحي",
+ "General": "العام",
+ "SAMA TPL ≤SAR 2,000": "SAMA TPL ≤ 2,000 ر.س",
+ "(primary)": "(أساسي)",
+ "Unified policy": "الوثيقة الموحدة",
+ "individual*": "فرد*",
+ "juristic*": "اعتباري*",
+ "Frame the decision": "تأطير القرار",
+ "Can public data locate a settlement bottleneck, or only size motor-line pressure and state the deadline rules?": "هل تستطيع البيانات العامة تحديد موضع اختناق التسوية، أم فقط تقدير ضغط فرع المركبات وذكر قواعد المهل؟",
+ "Audit every row": "تدقيق كل صف",
+ "45 rows checked for one source URL, source_type and press_only; press-only Najm and secondary deadline rows kept labelled and out of headline ratios.": "فُحص 45 صفاً للتأكد من رابط مصدر واحد وsource_type وpress_only؛ وبقيت صفوف Najm الصحفية فقط وصفوف المهل الثانوية موسومة وخارج النسب الرئيسية.",
+ "Validate and reconcile": "التحقق والمطابقة",
+ "Schema, source URL and primary/secondary + press-only flags asserted in code; derived figures labelled derived and computed only from published values.": "يُتحقق برمجياً من المخطط ورابط المصدر وأعلام الأساسي/الثانوي + الصحفي فقط؛ والأرقام المشتقة موسومة كمشتقة ومحسوبة من قيم منشورة فقط.",
+ "Describe before modelling": "الوصف قبل النمذجة",
+ "Combined ratio, complaint intensity and derived per-vehicle amounts summarised with n, median, spread and first-to-last change.": "لُخّصت النسبة المجمعة وكثافة الشكاوى والمبالغ المشتقة لكل مركبة مع n والوسيط والانتشار والتغير من الأول إلى الأخير.",
+ "Trend and association": "الاتجاه والارتباط",
+ "OLS + Spearman/Mann-Kendall on the 3 observed combined-ratio periods; GWP-claims pair shown with undefined Fisher CI at n=2.": "OLS + Spearman/Mann-Kendall على فترات النسبة المجمعة 3 المرصودة؛ وزوج GWP–المطالبات معروض مع فترة Fisher غير معرّفة عند n=2.",
+ "Group test and bootstrap": "اختبار المجموعات وBootstrap",
+ "Paired Wilcoxon across the 3 published ratios (2025 vs 2024) with Cohen dz and rank-biserial effect; seeded bootstrap of observed means.": "Wilcoxon مقترن عبر النسب 3 المنشورة (2025 مقابل 2024) مع Cohen dz والأثر rank-biserial؛ وBootstrap ببذرة ثابتة للمتوسطات المرصودة.",
+ "Decide, then state limits": "القرار، ثم ذكر الحدود",
+ "Recommend an internal claim-level investigation; sources and limitations are stated last, after the decision.": "التوصية بتحقيق داخلي على مستوى المطالبة؛ وتُذكر المصادر والحدود أخيراً، بعد القرار.",
+ "Existing published aggregates only. n is tiny (2 annual points, 1 quarter), so intervals are wide or undefined by design; that honesty is the finding about what public data can support.": "مجاميع منشورة قائمة فقط. n صغيرة جداً (2 نقطة سنوية، 1 ربع)، لذا الفترات واسعة أو غير معرّفة بالتصميم؛ وهذه الصراحة هي النتيجة بشأن ما تستطيع البيانات العامة دعمه.",
+ "Descriptive — combined ratio (n=3)": "وصفي — النسبة المجمعة (n=3)",
+ "mean 99.0%, median 102.5%, range 20.1 pp": "المتوسط 99.0%، الوسيط 102.5%، المدى 20.1 نقطة مئوية",
+ "Three observed periods only; the spread is the story, not a stable level.": "3 فترات مرصودة فقط؛ الانتشار هو القصة، لا مستوى مستقر.",
+ "OLS trend — combined ratio": "اتجاه OLS — النسبة المجمعة",
+ "slope 7.65 pp/step, 95% CI [-83.68, 98.98], p = 0.480, R² = 0.53": "الميل 7.65 نقطة مئوية/خطوة، فترة ثقة 95% [-83.68, 98.98]، p = 0.480، R² = 0.53",
+ "CI spans zero by a wide margin: the 2025 jump is fact, a trend is not established. Unequal period spacing.": "تشمل فترة الثقة الصفر بهامش واسع: قفزة 2025 حقيقة، أما الاتجاه فغير مؤسس. والتباعد بين الفترات غير متساوٍ.",
+ "Spearman / Mann–Kendall": "Spearman / Mann–Kendall",
+ "rho = 0.50 (p = 0.667), MK S = 1, tau = 0.33 (p = 1.000)": "rho = 0.50 (p = 0.667)، MK S = 1، tau = 0.33 (p = 1.000)",
+ "Rank check agrees: no monotonic trend can be claimed from 3 points.": "يتفق فحص الرتب: لا يمكن ادعاء اتجاه رتيب من 3 نقاط.",
+ "Pearson + Spearman — GWP vs claims (n=2)": "Pearson + Spearman — GWP مقابل المطالبات (n=2)",
+ "r = 1.00, rho = 1.00, Fisher 95% CI undefined at this n": "r = 1.00، rho = 1.00، فترة Fisher 95% غير معرّفة عند هذا n",
+ "Mechanically +1 with two points; CI undefined. Reported to show why no association claim is made.": "+1 ميكانيكياً مع نقطتين؛ وفترة الثقة غير معرّفة. يُعرض لبيان سبب عدم ادعاء أي ارتباط.",
+ "Group test — 2025 vs 2024 ratios (paired, n=3)": "اختبار المجموعات — نسب 2025 مقابل 2024 (مقترن، n=3)",
+ "Wilcoxon p = 0.250, mean diff +13.3 pp, Cohen dz = 1.93, rank-biserial = 1.00": "Wilcoxon p = 0.250، متوسط الفرق +13.3 نقطة مئوية، Cohen dz = 1.93، rank-biserial = 1.00",
+ "All 3 ratios rose (large effect); 3 items cannot produce a small p-value.": "ارتفعت النسب 3 كلها (أثر كبير)؛ و3 عناصر لا تستطيع إنتاج قيمة p صغيرة.",
+ "Bootstrap — mean combined ratio": "Bootstrap — متوسط النسبة المجمعة",
+ "mean 99.0%, 95% CI [87.20, 107.30] (seed 42, 10,000 resamples)": "المتوسط 99.0%، فترة ثقة 95% [87.20, 107.30] (البذرة 42، 10,000 إعادة معاينة)",
+ "Resampling 3 points spans the observed range — exactly the honest uncertainty.": "إعادة معاينة 3 نقاط تمتد على المدى المرصود — وهو بالضبط عدم اليقين الصادق.",
+ "Growth decomposition 2024→2025": "تفكيك النمو 2024←2025",
+ "claims +22.2%, GWP +12.2%, vehicles +6.8%": "المطالبات +22.2%، GWP +12.2%، المركبات +6.8%",
+ "One annual interval, so CAGR = one-year growth. Per vehicle: claims +14.5% vs premium +5.0% (derived).": "فترة سنوية واحدة، لذا CAGR = نمو سنة واحدة. لكل مركبة: المطالبات +14.5% مقابل القسط +5.0% (مشتق).",
+ "Sources & limitations": "المصادر والحدود",
+ "Fully real data, no simulated layer.": "بيانات حقيقية بالكامل، بلا أي طبقة محاكاة.",
+ "Every row in the underlying CSV carries one source URL, a primary/secondary flag and a press-only flag. Derived figures are arithmetic on published values and are labelled derived.": "يحمل كل صف في ملف CSV الأساسي رابط مصدر واحداً وعلم أساسي/ثانوي وعلم صحفي فقط. والأرقام المشتقة حساب على قيم منشورة وموسومة كمشتقة.",
+ "Atlas Magazine reporting Najm Insurance Services CEO statement —": "Atlas Magazine نقلاً عن تصريح الرئيس التنفيذي لـNajm Insurance Services —",
+ "secondary · press-only": "ثانوي · صحفي فقط",
+ "(3 rows)": "(3 صفوف)",
+ "Insurance Authority Saudi Arabia Insurance Market Pulse Q1 2026 —": "Insurance Authority — نبض سوق التأمين في السعودية Q1 2026 —",
+ "primary": "أساسي",
+ "(7 rows)": "(7 صفوف)",
+ "Insurance Authority The Saudi Insurance Market Report 2025 —": "Insurance Authority — تقرير سوق التأمين السعودي 2025 —",
+ "(30 rows)": "(30 صفاً)",
+ "SAMA announcement on procedures for settlement of compulsory motor insurance claims for individuals —": "إعلان SAMA بشأن إجراءات تسوية مطالبات تأمين المركبات الإلزامي للأفراد —",
+ "(2 rows)": "(عدد الصفوف: 2)",
+ "Unified Compulsory Motor Insurance Policy Article 7 via legal summary —": "وثيقة تأمين المركبات الإلزامي الموحدة، المادة 7، عبر ملخص قانوني —",
+ "secondary": "ثانوي",
+ "Limitations — read before quoting": "الحدود — اقرأوها قبل الاقتباس",
+ "No claim-level or stage-level timing is published in the sources used, so settlement speed, bottlenecks and SLA performance cannot be measured here.": "لا تُنشر في المصادر المستخدمة أزمنة على مستوى المطالبة أو المرحلة، لذا لا يمكن هنا قياس سرعة التسوية أو الاختناقات أو أداء SLA.",
+ "Annual aggregates plus one quarter cannot identify causes: frequency, severity, mix, reserving and expense effects cannot be separated from these rows alone.": "المجاميع السنوية مضافاً إليها ربع واحد لا تستطيع تحديد الأسباب: لا يمكن فصل آثار التكرار والشدة والمزيج والاحتياطيات والمصروفات من هذه الصفوف وحدها.",
+ "Claims totals are chart values and several figures are rounded or approximate; derived growth and per-vehicle numbers inherit that rounding.": "مجاميع المطالبات قيم من رسم بياني وعدة أرقام مقربة أو تقريبية؛ وأرقام النمو ولكل مركبة المشتقة ترث ذلك التقريب.",
+ "Secondary deadline rows (*) and press-only Najm rows must be re-verified against primary texts before external or operational use.": "يجب إعادة التحقق من صفوف المهل الثانوية (*) وصفوف Najm الصحفية فقط مقابل النصوص الأساسية قبل أي استخدام خارجي أو تشغيلي.",
+ "Complaint intensity uses active-insured (annual) and policies (quarterly) denominators; they are not interchangeable.": "تستخدم كثافة الشكاوى مقامات المؤمّنين النشطين (سنوياً) والوثائق (ربع سنوي)؛ وهي غير قابلة للتبادل.",
+ "ORMITA Analytics Lab · Reproducible pipeline:": "ORMITA Analytics Lab · خط معالجة قابل لإعادة الإنتاج:",
+ "regenerates results, figures and this dashboard's data. Association is never presented as causation, and no single forecast headline is quoted from these short series.": "يعيد توليد النتائج والأشكال وبيانات هذه اللوحة. لا يُعرض الارتباط أبداً على أنه سببية، ولا يُقتبس أي عنوان توقع واحد من هذه السلاسل القصيرة."
+};
+const I18N_TITLES={ar:"تأمين المركبات في السعودية: المطالبات تجاوزت الأقساط — ORMITA Analytics Lab",en:"Saudi Motor Insurance: Claims Outran Premiums — ORMITA Analytics Lab"};
+const I18N_MONTHS={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};
+const _i18nOrig=new Map();
+function _i18nAr(core){
+ if(Object.prototype.hasOwnProperty.call(I18N_AR,core))return I18N_AR[core];
+ const m=core.match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec): ([\d.]+)$/);
+ if(m)return I18N_MONTHS[m[1]]+': '+m[2];
+ return null;
+}
+function setLang(l){
+ document.documentElement.lang=l;
+ document.documentElement.dir=(l==='ar'?'rtl':'ltr');
+ document.title=I18N_TITLES[l];
+ document.getElementById('btn-ar').classList.toggle('active',l==='ar');
+ document.getElementById('btn-en').classList.toggle('active',l==='en');
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let n;
+ while((n=w.nextNode())){
+  const p=n.parentElement;
+  if(!p||p.closest('.langbar')||p.closest('script')||p.closest('style'))continue;
+  if(!_i18nOrig.has(n))_i18nOrig.set(n,n.nodeValue);
+  const o=_i18nOrig.get(n),core=o.trim();
+  const ar=(l==='ar')?_i18nAr(core):null;
+  if(ar!==null){
+   const lead=o.slice(0,o.length-o.trimStart().length);
+   const tail=o.slice(o.trimEnd().length);
+   n.nodeValue=lead+ar+tail;
+  }else{
+   n.nodeValue=o;
+  }
+ }
+}
+setLang('ar');
 </script></body></html>

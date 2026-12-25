@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Saudi Retail Trade Monitor: Growth Cooling, E-Commerce Still Ahead — ORMITA Analytics Lab</title><style>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراقب تجارة التجزئة السعودية: النمو يبرد والتجارة الإلكترونية ما زالت متقدمة — ORMITA Analytics Lab</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#eef2f7;color:#0f2a43;line-height:1.55}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px 56px}
 .hero{margin:0 -20px;padding:56px 44px 44px;background:linear-gradient(135deg,#081c30 0%,#0f2a43 55%,#0d6e63 130%);color:#fff;border-radius:0 0 28px 28px;box-shadow:0 18px 44px rgba(8,28,48,.28)}
@@ -39,8 +39,21 @@ th{background:#0f2a43;color:#fff;text-align:left;padding:12px 14px;font-size:.88
 .tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:700}
 .tag.primary{background:#ccfbf1;color:#115e59}.foot{color:#64748b;font-size:.88rem;margin-top:18px}
 @media(max-width:640px){.hero{padding:40px 24px 34px}.cta{padding:28px 20px}}
+
+.langbar{display:flex;gap:8px;justify-content:flex-end;margin:14px 0}
+.langbar button{background:#fff;color:#0f2a43;border:1px solid #cbd5e1;padding:9px 18px;border-radius:999px;font-weight:700;cursor:pointer;font:inherit}
+.langbar button.active{background:#0d9488;color:#fff;border-color:#0d9488}
+.hero{border-radius:28px}
+[dir="rtl"] th{text-align:right}
+[dir="rtl"] .finding-card{border-left:0;border-right:6px solid #0d9488}
+[dir="rtl"] .eyebrow,[dir="rtl"] .kpi-label,[dir="rtl"] .decision h2{letter-spacing:0;text-transform:none}
+svg{direction:ltr}
 </style></head>
 <body><div class="wrap">
+<div class="langbar">
+<button id="btn-ar" class="active" onclick="setLang('ar')">العربية</button>
+<button id="btn-en" onclick="setLang('en')">English</button>
+</div>
 <header class="hero"><p class="eyebrow">Project 16 · Saudi retail trade</p>
 <h1>Growth cooled from 13.5% to 4.0% — and e-commerce stopped pulling away.</h1>
 <p class="finding">General operating-revenue growth fell from <b>13.5%</b> to <b>4.0% YoY</b> in five quarters. Retail e-commerce cooled faster (<b>33.9% → 6.6%</b>), shrinking its premium over retail revenue growth from <b>16.9 pp to 2.7 pp</b> — while compensation growth stayed near <b>10%</b>.</p>
@@ -172,4 +185,175 @@ renderSources(['Five quarters is short: this bulletin series starts at 2025Q3, s
 'Indices are 2023 = 100 and growth rates are nominal as published; no price adjustment is applied.',
 'No levels, market shares, regions or store formats — bulletin growth rates only, so every row stays traceable to one published figure.']);
 
+</script>
+<script>
+/* Bilingual toggle (POS method): every visible string has an Arabic
+   counterpart below; English is the original rendered text, restored
+   verbatim. Numbers, charts and data are untouched. */
+const I18N_AR={
+ "Saudi Retail Trade Monitor: Growth Cooling, E-Commerce Still Ahead — ORMITA Analytics Lab": "مراقب تجارة التجزئة السعودية: النمو يبرد والتجارة الإلكترونية ما زالت متقدمة — ORMITA Analytics Lab",
+ "Project 16 · Saudi retail trade": "المشروع 16 · تجارة التجزئة السعودية",
+ "Growth cooled from 13.5% to 4.0% — and e-commerce stopped pulling away.": "برد النمو من 13.5% إلى 4.0% — وتوقفت التجارة الإلكترونية عن الابتعاد.",
+ "General operating-revenue growth fell from": "انخفض نمو إيرادات التشغيل العام من",
+ "to": "إلى",
+ "4.0% YoY": "4.0% على أساس سنوي",
+ "in five quarters. Retail e-commerce cooled faster (": "في خمسة أرباع. وبردت التجارة الإلكترونية في التجزئة أسرع (",
+ "), shrinking its premium over retail revenue growth from": " )، فتقلصت علاوتها على نمو إيرادات التجزئة من",
+ "16.9 pp to 2.7 pp": "16.9 إلى 2.7 نقطة مئوية",
+ "— while compensation growth stayed near": "— بينما بقي نمو التعويضات قرب",
+ "2.7 pp": "2.7 نقطة مئوية",
+ "remaining e-commerce premium, down from 16.9 pp five quarters earlier": "علاوة التجارة الإلكترونية المتبقية، منخفضة من 16.9 نقطة مئوية قبل خمسة أرباع",
+ "The decision": "القرار",
+ "Budget Saudi retail growth on the cooled 2026 pace, not the 2025 pace. Do not assume double-digit e-commerce outperformance, and watch compensation-vs-revenue growth in the next bulletin before committing to hiring plans.": "ضعوا موازنة نمو التجزئة السعودية على وتيرة 2026 الباردة، لا وتيرة 2025. ولا تفترضوا تفوقاً للتجارة الإلكترونية من خانتين، وراقبوا نمو التعويضات مقابل الإيرادات في النشرة القادمة قبل الالتزام بخطط توظيف.",
+ "Findings that matter": "النتائج الجوهرية",
+ "Problem first, evidence second — each finding states what it does": "المشكلة أولاً والأدلة ثانياً — كل نتيجة توضّح ما",
+ "not": "لا",
+ "prove.": "تُثبته.",
+ "Cooling is broad, retail cooled most": "البرود واسع، والتجزئة بردت أكثر",
+ "Retail revenue growth 17.0% → 3.9%; wholesale troughed at 0.8% in 2026Q2; motor-vehicle sale/repair re-accelerated to 7.6% in 2026Q3, fastest that quarter.": "نمو إيرادات التجزئة 17.0% ← 3.9%؛ وبلغت الجملة قاعها عند 0.8% في 2026Q2؛ وأعاد بيع/إصلاح المركبات التسارع إلى 7.6% في 2026Q3، الأسرع في ذلك الربع.",
+ "E-commerce premium is converging, not vanishing": "علاوة التجارة الإلكترونية تتقارب، لا تختفي",
+ "Above retail revenue growth in every quarter, but the gap narrowed 16.9 → 2.7 pp. That is growth-rate arithmetic; it does not show e-commerce share of sales, which this bulletin does not publish here.": "فوق نمو إيرادات التجزئة في كل ربع، لكن الفجوة ضاقت 16.9 ← 2.7 نقطة مئوية. هذا حساب معدلات نمو؛ وهو لا يُظهر حصة التجارة الإلكترونية من المبيعات، التي لا تنشرها هذه النشرة هنا.",
+ "Pay growth did not cool with revenue": "نمو الأجور لم يبرد مع الإيرادات",
+ "General compensation +10.1% / +9.0% / +10.0% in 2026Q1–Q3 against revenue +7.3% / +3.2% / +4.0%. Without levels, hours or headcount, that gap does not prove margin compression.": "التعويضات العامة +10.1% / +9.0% / +10.0% في 2026Q1–Q3 مقابل الإيرادات +7.3% / +3.2% / +4.0%. ودون مستويات أو ساعات أو عدد موظفين، لا تثبت هذه الفجوة انضغاط الهوامش.",
+ "Five quarters describe a window, not a trajectory": "خمسة أرباع تصف نافذة، لا مساراً",
+ "OLS and rank trends agree on cooling, but preliminary values get revised and two holdout points cannot validate a forecast. No single next-quarter number is quoted.": "يتفق OLS واتجاهات الرتب على البرود، لكن القيم الأولية تُراجع ونقطتا احتجاز لا تستطيعان التحقق من توقع. ولا يُقتبس أي رقم واحد للربع القادم.",
+ "The evidence, chart by chart": "الأدلة، رسماً بعد رسم",
+ "Every chart is drawn live from the same results file the pipeline writes — hover points for values.": "يُرسم كل رسم مباشرة من ملف النتائج نفسه الذي يكتبه خط المعالجة — مرّروا المؤشر فوق النقاط لعرض القيم.",
+ "Operating revenues, YoY % by activity": "إيرادات التشغيل، % على أساس سنوي بحسب النشاط",
+ "General index 13.5% → 4.0%; retail cooled most.": "المؤشر العام 13.5% ← 4.0%؛ والتجزئة بردت أكثر.",
+ "E-commerce sales, YoY %": "مبيعات التجارة الإلكترونية، % على أساس سنوي",
+ "Retail e-commerce 33.9% → 6.6%, still above revenue growth.": "التجارة الإلكترونية في التجزئة 33.9% ← 6.6%، وما زالت فوق نمو الإيرادات.",
+ "Employees compensation, YoY %": "تعويضات الموظفين، % على أساس سنوي",
+ "Near 10% while revenue growth cooled.": "قرب 10% بينما برد نمو الإيرادات.",
+ "Retail e-commerce premium (pp)": "علاوة التجارة الإلكترونية في التجزئة (نقطة مئوية)",
+ "16.9 pp → 2.7 pp: convergence in growth rates.": "16.9 ← 2.7 نقطة مئوية: تقارب في معدلات النمو.",
+ "NEW — E-commerce vs revenue growth": "جديد — التجارة الإلكترونية مقابل نمو الإيرادات",
+ "Every quarter above the equal-growth line, moving toward it.": "كل ربع فوق خط النمو المتساوي، ويتحرك نحوه.",
+ "Automobile sales vs general revenue, YoY %": "مبيعات السيارات مقابل الإيرادات العامة، % على أساس سنوي",
+ "Auto tracked the cooling, then bounced to 4.3%.": "تتبعت السيارات البرود، ثم ارتدت إلى 4.3%.",
+ "How the analysis was done": "كيف أُجري التحليل",
+ "All stages, in order — so a client or reviewer can rerun and challenge every step.": "جميع المراحل، بالترتيب — ليتمكن العميل أو المراجع من إعادة التشغيل ومساءلة كل خطوة.",
+ "Statistics, honestly sized": "الإحصاء، بحجمه الصادق",
+ "Test / measure": "الاختبار / المقياس",
+ "Result": "النتيجة",
+ "How to read it": "كيف تُقرأ",
+ "Recommendations": "التوصيات",
+ "Decisions this evidence can support — and the next data to get before going further.": "القرارات التي تستطيع هذه الأدلة دعمها — والبيانات التالية المطلوبة قبل المضي أبعد.",
+ "1 · Re-base the plan": "1 · أعيدوا بناء الخطة",
+ "Use the 2026 cooled pace for revenue assumptions; treat 2025 growth rates as a different regime until two more bulletins confirm otherwise.": "استخدموا وتيرة 2026 الباردة لافتراضات الإيرادات؛ وعاملوا معدلات نمو 2025 كنظام مختلف حتى تؤكد نشرتان إضافيتان خلاف ذلك.",
+ "2 · Price e-commerce realistically": "2 · سعّروا التجارة الإلكترونية بواقعية",
+ "A 2.7 pp premium no longer justifies assuming channel shift carries the plan; compete on conversion and basket, not market tailwind.": "علاوة 2.7 نقطة مئوية لم تعد تبرر افتراض أن تحول القناة يحمل الخطة؛ نافسوا على التحويل والسلة، لا على رياح السوق المواتية.",
+ "3 · Watch the pay-revenue gap": "3 · راقبوا فجوة الأجور والإيرادات",
+ "If compensation stays near 10% while revenue stays near 4%, hiring and hours decisions need levels data — get headcount and hours before concluding on margins.": "إذا بقيت التعويضات قرب 10% بينما بقيت الإيرادات قرب 4%، فقرارات التوظيف والساعات تحتاج بيانات مستويات — احصلوا على عدد الموظفين والساعات قبل الاستنتاج بشأن الهوامش.",
+ "Want this clarity on your own numbers?": "هل تريدون هذا الوضوح على أرقامكم؟",
+ "ORMITA Analytics Solutions turns Saudi market, operations and engineering data into dashboards and decisions you can defend — every figure traceable, every limit stated.": "تحوّل ORMITA Analytics Solutions بيانات السوق والعمليات والهندسة في السعودية إلى لوحات وقرارات يمكنكم الدفاع عنها — كل رقم قابل للتتبع، وكل حدّ مذكور.",
+ "Explore ORMITA Analytics Solutions →": "استكشفوا ORMITA Analytics Solutions ←",
+ "General revenue growth": "نمو الإيرادات العامة",
+ "YoY 2026Q3, from 13.5%": "على أساس سنوي 2026Q3، من 13.5%",
+ "Retail e-commerce": "التجارة الإلكترونية في التجزئة",
+ "YoY, from 33.9% five quarters ago": "على أساس سنوي، من 33.9% قبل خمسة أرباع",
+ "E-commerce premium": "علاوة التجارة الإلكترونية",
+ "down from 16.9 pp": "منخفضة من 16.9 نقطة مئوية",
+ "Compensation growth": "نمو التعويضات",
+ "general, YoY 2026Q3": "عام، على أساس سنوي 2026Q3",
+ "General": "عام",
+ "Retail": "التجزئة",
+ "Wholesale": "الجملة",
+ "Motor vehicles": "المركبات",
+ "equal growth": "النمو المتساوي",
+ "General revenue": "الإيرادات العامة",
+ "Automobile sales": "مبيعات السيارات",
+ "Frame the decision": "تأطير القرار",
+ "Is Saudi retail growth cooling, is e-commerce still pulling away, and is pay growth cooling with revenue?": "هل يبرد نمو التجزئة السعودية، وهل ما زالت التجارة الإلكترونية تبتعد، وهل يبرد نمو الأجور مع الإيرادات؟",
+ "Audit every row": "تدقيق كل صف",
+ "61 rows with source URL and flags; absent general e-commerce/compensation cells for 2025Q3-Q4 left absent, never estimated; 2026Q2 secondary-flagged.": "61 صفاً مع رابط مصدر وأعلام؛ وخلايا التجارة الإلكترونية/التعويضات العامة الغائبة لـ2025Q3-Q4 تُركت غائبة ولم تُقدّر أبداً؛ و2026Q2 موسوم كثانوي.",
+ "Validate and reconcile": "التحقق والمطابقة",
+ "Schema, source URL and primary/secondary + press-only flags asserted in code; derived figures labelled derived and computed only from published values.": "يُتحقق برمجياً من المخطط ورابط المصدر وأعلام الأساسي/الثانوي + الصحفي فقط؛ والأرقام المشتقة موسومة كمشتقة ومحسوبة من قيم منشورة فقط.",
+ "Describe before modelling": "الوصف قبل النمذجة",
+ "General/retail revenue, retail e-commerce and the e-commerce premium summarised over 5 quarters before modelling.": "لُخّصت إيرادات العام/التجزئة والتجارة الإلكترونية في التجزئة وعلاوة التجارة الإلكترونية عبر 5 أرباع قبل النمذجة.",
+ "Trend and association": "الاتجاه والارتباط",
+ "OLS with 95% CI, p and R-squared plus Spearman/Mann-Kendall on growth and premium; Pearson/Spearman with Fisher CIs for e-commerce vs revenue.": "OLS مع فترة ثقة 95% وp وR-squared إضافة إلى Spearman/Mann-Kendall على النمو والعلاوة؛ وPearson/Spearman مع فترات Fisher للتجارة الإلكترونية مقابل الإيرادات.",
+ "Group test and bootstrap": "اختبار المجموعات وBootstrap",
+ "Paired Wilcoxon retail vs wholesale revenue growth with Cohen dz / rank-biserial effect; seeded bootstrap means.": "Wilcoxon مقترن لنمو إيرادات التجزئة مقابل الجملة مع أثر Cohen dz / rank-biserial؛ ومتوسطات Bootstrap ببذرة ثابتة.",
+ "Decide, then state limits": "القرار، ثم ذكر الحدود",
+ "Budget on the cooled pace and watch compensation vs revenue next bulletin. Sources and limitations last.": "الموازنة على الوتيرة الباردة ومراقبة التعويضات مقابل الإيرادات في النشرة القادمة. المصادر والحدود أخيراً.",
+ "5 published quarters of YoY growth rates. Slopes describe this short window; with n=5 every interval is wide and no forecast or cause is claimed.": "5 أرباع منشورة من معدلات النمو على أساس سنوي. الميول تصف هذه النافذة القصيرة؛ ومع n=5 كل فترة واسعة ولا يُدّعى توقع أو سبب.",
+ "Descriptive — general revenue YoY (n=5)": "وصفي — الإيرادات العامة على أساس سنوي (n=5)",
+ "mean 7.7%, median 7.3%, SD 4.35, range 3.2–13.5%": "المتوسط 7.7%، الوسيط 7.3%، SD ‏4.35، المدى 3.2–13.5%",
+ "Wide spread because the window contains a regime change, not stable growth.": "انتشار واسع لأن النافذة تحتوي تغيّر نظام، لا نمواً مستقراً.",
+ "OLS trend — general revenue growth": "اتجاه OLS — نمو الإيرادات العامة",
+ "slope -2.63 pp/qtr, 95% CI [-4.10, -1.16], p = 0.011, R² = 0.92": "الميل -2.63 نقطة مئوية/ربع، فترة ثقة 95% [-4.10, -1.16]، p = 0.011، R² = 0.92",
+ "Describes five quarters; preliminary values and revisions can move it. Not a forecast.": "يصف خمسة أرباع؛ والقيم الأولية والمراجعات قد تحركه. ليس توقعاً.",
+ "OLS trend — e-commerce premium": "اتجاه OLS — علاوة التجارة الإلكترونية",
+ "slope -3.79 pp/qtr, 95% CI [-6.22, -1.36], p = 0.016, R² = 0.89": "الميل -3.79 نقطة مئوية/ربع، فترة ثقة 95% [-6.22, -1.36]، p = 0.016، R² = 0.89",
+ "Convergence is consistent across the window, with a wide interval at n=5.": "التقارب متسق عبر النافذة، مع فترة واسعة عند n=5.",
+ "Spearman / Mann–Kendall — general growth": "Spearman / Mann–Kendall — النمو العام",
+ "rho = -0.90 (p = 0.037), MK S = -8, tau = -0.80 (p = 0.083)": "rho = -0.90 (p = 0.037)، MK S = -8، tau = -0.80 (p = 0.083)",
+ "Rank trend agrees on cooling; MK p is larger because n=5 gives little power.": "يتفق اتجاه الرتب على البرود؛ وقيمة p لـMK أكبر لأن n=5 تعطي قوة قليلة.",
+ "Pearson + Spearman — e-commerce vs revenue (retail)": "Pearson + Spearman — التجارة الإلكترونية مقابل الإيرادات (التجزئة)",
+ "r = 0.98 Fisher 95% CI [0.71, 1.00]; rho = 1.00": "r = 0.98، فترة Fisher 95% [0.71, 1.00]؛ rho = 1.00",
+ "Both cooled together — shared time trend, not evidence one causes the other.": "برد كلاهما معاً — اتجاه زمني مشترك، لا دليل أن أحدهما يسبب الآخر.",
+ "Group test — retail vs wholesale revenue (paired, n=5)": "اختبار المجموعات — إيرادات التجزئة مقابل الجملة (مقترن، n=5)",
+ "Wilcoxon p = 0.063, mean diff +3.84 pp, Cohen dz = 3.20, rank-biserial = 1.00": "Wilcoxon p = 0.063، متوسط الفرق +3.84 نقطة مئوية، Cohen dz = 3.20، rank-biserial = 1.00",
+ "Retail beat wholesale all 5 quarters; 0.0625 is the smallest p possible at n=5, so effect size carries it.": "تفوقت التجزئة على الجملة في الأرباع الـ5 كلها؛ و0.0625 أصغر قيمة p ممكنة عند n=5، لذا حجم الأثر هو الذي يحمل الاستنتاج.",
+ "Bootstrap — mean e-commerce premium": "Bootstrap — متوسط علاوة التجارة الإلكترونية",
+ "mean 10.86 pp, 95% CI [6.12, 15.64] (seed 42)": "المتوسط 10.86 نقطة مئوية، فترة ثقة 95% [6.12, 15.64] (البذرة 42)",
+ "The average premium over the window is imprecise; the latest quarter (2.7 pp) matters more for planning.": "متوسط العلاوة عبر النافذة غير دقيق؛ والربع الأحدث (2.7 نقطة مئوية) أهم للتخطيط.",
+ "Decomposition (pp, not CAGR)": "التفكيك (نقطة مئوية، لا CAGR)",
+ "premium -14.2 = e-commerce -27.3 minus revenue -13.1": "العلاوة -14.2 = التجارة الإلكترونية -27.3 ناقص الإيرادات -13.1",
+ "Inputs are YoY rates; compounding them into a CAGR would be meaningless.": "المدخلات معدلات على أساس سنوي؛ وتركيبها في CAGR لا معنى له.",
+ "Sources & limitations": "المصادر والحدود",
+ "Fully real data, no simulated layer.": "بيانات حقيقية بالكامل، بلا أي طبقة محاكاة.",
+ "Every row in the underlying CSV carries one source URL, a primary/secondary flag and a press-only flag. Derived figures are arithmetic on published values and are labelled derived.": "يحمل كل صف في ملف CSV الأساسي رابط مصدر واحداً وعلم أساسي/ثانوي وعلم صحفي فقط. والأرقام المشتقة حساب على قيم منشورة وموسومة كمشتقة.",
+ "GASTAT Wholesale and Retail Trade Statistics Q1 2026 —": "GASTAT — إحصاءات تجارة الجملة والتجزئة Q1 2026 —",
+ "primary": "أساسي",
+ "(13 rows)": "(13 صفاً)",
+ "GASTAT Wholesale and Retail Trade Statistics Q2 2026 (secondary reproduction) —": "GASTAT — إحصاءات تجارة الجملة والتجزئة Q2 2026 (إعادة نشر ثانوية) —",
+ "secondary": "ثانوي",
+ "GASTAT Wholesale and Retail Trade Statistics Q3 2025 —": "GASTAT — إحصاءات تجارة الجملة والتجزئة Q3 2025 —",
+ "(11 rows)": "(11 صفاً)",
+ "GASTAT Wholesale and Retail Trade Statistics Q3 2026 —": "GASTAT — إحصاءات تجارة الجملة والتجزئة Q3 2026 —",
+ "GASTAT Wholesale and Retail Trade Statistics Q4 2025 —": "GASTAT — إحصاءات تجارة الجملة والتجزئة Q4 2025 —",
+ "Limitations — read before quoting": "الحدود — اقرأوها قبل الاقتباس",
+ "Five quarters is short: this bulletin series starts at 2025Q3, so trend p-values are fragile and no causal claim is made about why growth cooled.": "خمسة أرباع فترة قصيرة: سلسلة هذه النشرة تبدأ من 2025Q3، لذا قيم p للاتجاه هشة ولا يُدّعى أي سبب لبرود النمو.",
+ "Values are preliminary as first published and get revised; 2026Q2 general growth was later reported at 4.0% on the revised series vs 3.2% originally.": "القيم أولية كما نُشرت أولاً وتُراجع؛ ونمو 2026Q2 العام أُبلغ لاحقاً عند 4.0% في السلسلة المراجعة مقابل 3.2% أصلاً.",
+ "2026Q2 rows are secondary-flagged; re-verify against the primary GASTAT bulletin before operational use.": "صفوف 2026Q2 موسومة كثانوية؛ أعيدوا التحقق مقابل نشرة GASTAT الأساسية قبل أي استخدام تشغيلي.",
+ "Indices are 2023 = 100 and growth rates are nominal as published; no price adjustment is applied.": "المؤشرات 2023 = 100 ومعدلات النمو اسمية كما نُشرت؛ ولا يُطبق أي تعديل أسعار.",
+ "No levels, market shares, regions or store formats — bulletin growth rates only, so every row stays traceable to one published figure.": "لا مستويات أو حصص سوقية أو مناطق أو صيغ متاجر — معدلات نمو النشرة فقط، ليبقى كل صف قابلاً للتتبع إلى رقم منشور واحد.",
+ "ORMITA Analytics Lab · Reproducible pipeline:": "ORMITA Analytics Lab · خط معالجة قابل لإعادة الإنتاج:",
+ "regenerates results, figures and this dashboard's data. Association is never presented as causation, and no single forecast headline is quoted from these short series.": "يعيد توليد النتائج والأشكال وبيانات هذه اللوحة. لا يُعرض الارتباط أبداً على أنه سببية، ولا يُقتبس أي عنوان توقع واحد من هذه السلاسل القصيرة."
+};
+const I18N_TITLES={ar:"مراقب تجارة التجزئة السعودية: النمو يبرد والتجارة الإلكترونية ما زالت متقدمة — ORMITA Analytics Lab",en:"Saudi Retail Trade Monitor: Growth Cooling, E-Commerce Still Ahead — ORMITA Analytics Lab"};
+const I18N_MONTHS={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};
+const _i18nOrig=new Map();
+function _i18nAr(core){
+ if(Object.prototype.hasOwnProperty.call(I18N_AR,core))return I18N_AR[core];
+ const m=core.match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec): ([\d.]+)$/);
+ if(m)return I18N_MONTHS[m[1]]+': '+m[2];
+ return null;
+}
+function setLang(l){
+ document.documentElement.lang=l;
+ document.documentElement.dir=(l==='ar'?'rtl':'ltr');
+ document.title=I18N_TITLES[l];
+ document.getElementById('btn-ar').classList.toggle('active',l==='ar');
+ document.getElementById('btn-en').classList.toggle('active',l==='en');
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let n;
+ while((n=w.nextNode())){
+  const p=n.parentElement;
+  if(!p||p.closest('.langbar')||p.closest('script')||p.closest('style'))continue;
+  if(!_i18nOrig.has(n))_i18nOrig.set(n,n.nodeValue);
+  const o=_i18nOrig.get(n),core=o.trim();
+  const ar=(l==='ar')?_i18nAr(core):null;
+  if(ar!==null){
+   const lead=o.slice(0,o.length-o.trimStart().length);
+   const tail=o.slice(o.trimEnd().length);
+   n.nodeValue=lead+ar+tail;
+  }else{
+   n.nodeValue=o;
+  }
+ }
+}
+setLang('ar');
 </script></body></html>

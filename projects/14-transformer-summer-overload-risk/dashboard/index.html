@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Saudi Grid Peak, Transformer Fleet and Summer Heat — ORMITA Analytics Lab</title><style>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ذروة الشبكة السعودية وأسطول المحولات وحرارة الصيف — ORMITA Analytics Lab</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#eef2f7;color:#0f2a43;line-height:1.55}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px 56px}
 .hero{margin:0 -20px;padding:56px 44px 44px;background:linear-gradient(135deg,#081c30 0%,#0f2a43 55%,#0d6e63 130%);color:#fff;border-radius:0 0 28px 28px;box-shadow:0 18px 44px rgba(8,28,48,.28)}
@@ -39,8 +39,21 @@ th{background:#0f2a43;color:#fff;text-align:left;padding:12px 14px;font-size:.88
 .tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:700}
 .tag.primary{background:#ccfbf1;color:#115e59}.foot{color:#64748b;font-size:.88rem;margin-top:18px}
 @media(max-width:640px){.hero{padding:40px 24px 34px}.cta{padding:28px 20px}}
+
+.langbar{display:flex;gap:8px;justify-content:flex-end;margin:14px 0}
+.langbar button{background:#fff;color:#0f2a43;border:1px solid #cbd5e1;padding:9px 18px;border-radius:999px;font-weight:700;cursor:pointer;font:inherit}
+.langbar button.active{background:#0d9488;color:#fff;border-color:#0d9488}
+.hero{border-radius:28px}
+[dir="rtl"] th{text-align:right}
+[dir="rtl"] .finding-card{border-left:0;border-right:6px solid #0d9488}
+[dir="rtl"] .eyebrow,[dir="rtl"] .kpi-label,[dir="rtl"] .decision h2{letter-spacing:0;text-transform:none}
+svg{direction:ltr}
 </style></head>
 <body><div class="wrap">
+<div class="langbar">
+<button id="btn-ar" class="active" onclick="setLang('ar')">العربية</button>
+<button id="btn-en" onclick="setLang('en')">English</button>
+</div>
 <header class="hero"><p class="eyebrow">Project 14 · Saudi grid &amp; summer heat</p>
 <h1>Riyadh baked through 92 days above 45°C. Fleet totals can't tell you which transformer fails first.</h1>
 <p class="finding">Grid peak hit <b>74.8 GW</b> in 2024 (+5.8%, primary) with a press-only-reported <b>77.1 GW</b> in 2025. The fleet grew ~8% to <b>697,068 transformers</b> — but extreme heat concentrates in Riyadh (92 days ≥45°C in 2023–2025 vs 18 in Dammam, 11 in Jeddah), and overload is decided unit by unit.</p>
@@ -172,4 +185,199 @@ renderSources(['No public unit-level loading, feeder topology, nameplate-by-unit
 'Two primary annual fleet points and three summers cannot support a trend or single forecast headline; none is quoted.',
 'Consumption shares are annual; they do not give the hourly or seasonal load shape that actually stresses transformers.']);
 
+</script>
+<script>
+/* Bilingual toggle (POS method): every visible string has an Arabic
+   counterpart below; English is the original rendered text, restored
+   verbatim. Numbers, charts and data are untouched. */
+const I18N_AR={
+ "Saudi Grid Peak, Transformer Fleet and Summer Heat — ORMITA Analytics Lab": "ذروة الشبكة السعودية وأسطول المحولات وحرارة الصيف — ORMITA Analytics Lab",
+ "Project 14 · Saudi grid & summer heat": "المشروع 14 · الشبكة السعودية وحرارة الصيف",
+ "Riyadh baked through 92 days above 45°C. Fleet totals can't tell you which transformer fails first.": "عاشت الرياض 92 يوماً فوق 45°C. ومجاميع الأسطول لا تستطيع أن تخبركم أيّ محول يتعطل أولاً.",
+ "Grid peak hit": "بلغت ذروة الشبكة",
+ "in 2024 (+5.8%, primary) with a press-only-reported": "في 2024 (+5.8%، أساسي) مع رقم منشور صحفياً فقط قدره",
+ "in 2025. The fleet grew ~8% to": "في 2025. ونما الأسطول بنحو 8% إلى",
+ "697,068 transformers": "697,068 محولاً",
+ "— but extreme heat concentrates in Riyadh (92 days ≥45°C in 2023–2025 vs 18 in Dammam, 11 in Jeddah), and overload is decided unit by unit.": "— لكن الحرارة القصوى تتركز في الرياض (92 يوماً ≥45°C في 2023–2025 مقابل 18 في الدمام و11 في جدة)، والحمل الزائد يُحسم عند كل وحدة على حدة.",
+ "92 days": "92 يوماً",
+ "Riyadh at or above 45°C, 2023–2025 (daily reanalysis)": "الرياض عند 45°C أو فوقها، 2023–2025 (إعادة تحليل يومية)",
+ "The decision": "القرار",
+ "Use this for heat-exposure screening and capacity context. Asset ranking, uprating and load-transfer calls need operator smart-meter and feeder loading data — verify the press-only monitoring claims in a primary release, then judge the workflow built on them.": "استخدموا هذا لفرز التعرض للحرارة وسياق السعة. أما ترتيب الأصول ورفع القدرة وقرارات نقل الحمل فتحتاج بيانات العدادات الذكية وتحميل المغذيات لدى المشغّل — تحققوا من ادعاءات المراقبة الصحفية فقط في إصدار أساسي، ثم احكموا على سير العمل المبني عليها.",
+ "Findings that matter": "النتائج الجوهرية",
+ "Problem first, evidence second — each finding states what it does": "المشكلة أولاً والأدلة ثانياً — كل نتيجة توضّح ما",
+ "not": "لا",
+ "prove.": "تُثبته.",
+ "Peak keeps rising; the 2025 figure is press-only": "الذروة تواصل الارتفاع؛ ورقم 2025 صحفي فقط",
+ "74.8 GW in 2024 is primary. 77.1 GW for 2025 is secondary press reporting and stays hatched/labelled everywhere it appears — re-verify before investment use.": "رقم 74.8 GW في 2024 أساسي. أما 77.1 GW لعام 2025 فتغطية صحفية ثانوية ويبقى مظللاً/موسوماً أينما ظهر — أعيدوا التحقق قبل أي استخدام استثماري.",
+ "Fleet growth = more units, not bigger units": "نمو الأسطول = وحدات أكثر، لا وحدات أكبر",
+ "Transformers +8.0% and capacity +7.7% in 2024; log decomposition shows average unit size slightly fell (545 → 543 kVA derived). Capacity context, not headroom at any given feeder.": "المحولات +8.0% والسعة +7.7% في 2024؛ ويُظهر التفكيك اللوغاريتمي أن متوسط حجم الوحدة انخفض قليلاً (545 ← 543 kVA مشتق). هذا سياق سعة، لا هامش متاح عند أي مغذٍّ بعينه.",
+ "Heat exposure is city-specific": "التعرض للحرارة خاص بكل مدينة",
+ "Summer median daily Tmax: Riyadh 43.9°C vs Dammam 42.2°C and Jeddah 41.8°C, with Riyadh's distribution shifted hottest. National averages hide exactly the variation that stresses assets.": "وسيط Tmax اليومية صيفاً: الرياض 43.9°C مقابل الدمام 42.2°C وجدة 41.8°C، وتوزيع الرياض منزاح نحو الأشد حرارة. المتوسطات الوطنية تخفي بالضبط التباين الذي يجهد الأصول.",
+ "Residential demand drives the peak shape": "الطلب السكني يقود شكل الذروة",
+ "Residential share 47.4% of 2024 consumption — consistent with a summer cooling peak, but annual shares alone do not prove what drove any single peak day.": "حصة القطاع السكني 47.4% من استهلاك 2024 — وهو ما يتسق مع ذروة تبريد صيفية، لكن الحصص السنوية وحدها لا تثبت ما قاد أي يوم ذروة بعينه.",
+ "The evidence, chart by chart": "الأدلة، رسماً بعد رسم",
+ "Every chart is drawn live from the same results file the pipeline writes — hover points for values.": "يُرسم كل رسم مباشرة من ملف النتائج نفسه الذي يكتبه خط المعالجة — مرّروا المؤشر فوق النقاط لعرض القيم.",
+ "Grid peak load (GW)": "حمل ذروة الشبكة (GW)",
+ "2025 is press-only reporting; 2024 is primary.": "رقم 2025 تغطية صحفية فقط؛ ورقم 2024 أساسي.",
+ "Fleet scale, 2023 → 2024 (primary)": "حجم الأسطول، 2023 ← 2024 (أساسي)",
+ "Count and capacity both grew about 8%; average size broadly stable.": "نما العدد والسعة كلاهما بنحو 8%؛ ومتوسط الحجم مستقر عموماً.",
+ "Monthly mean daily Tmax by city": "المتوسط الشهري لـTmax اليومية بحسب المدينة",
+ "Summer months sit near or above 42°C in all three cities.": "أشهر الصيف قرب 42°C أو فوقها في المدن الثلاث كلها.",
+ "Extreme-heat days ≥45°C by year": "أيام الحرارة القصوى ≥45°C بحسب السنة",
+ "Riyadh dominates every year: 31 / 37 / 24 days.": "تتصدر الرياض كل سنة: 31 / 37 / 24 يوماً.",
+ "NEW — Summer Tmax distribution by city": "جديد — توزيع Tmax الصيفية بحسب المدينة",
+ "The full distribution, not just the average: Riyadh's box sits hottest.": "التوزيع الكامل، لا المتوسط فقط: صندوق الرياض هو الأشد حرارة.",
+ "Consumption mix 2024 (%)": "مزيج الاستهلاك 2024 (%)",
+ "Residential is the largest share at 47.4%.": "القطاع السكني هو الحصة الأكبر عند 47.4%.",
+ "How the analysis was done": "كيف أُجري التحليل",
+ "All stages, in order — so a client or reviewer can rerun and challenge every step.": "جميع المراحل، بالترتيب — ليتمكن العميل أو المراجع من إعادة التشغيل ومساءلة كل خطوة.",
+ "Statistics, honestly sized": "الإحصاء، بحجمه الصادق",
+ "Test / measure": "الاختبار / المقياس",
+ "Result": "النتيجة",
+ "How to read it": "كيف تُقرأ",
+ "Recommendations": "التوصيات",
+ "Decisions this evidence can support — and the next data to get before going further.": "القرارات التي تستطيع هذه الأدلة دعمها — والبيانات التالية المطلوبة قبل المضي أبعد.",
+ "1 · Screen by heat, decide by loading": "1 · الفرز بالحرارة، والحسم بالتحميل",
+ "Rank candidate areas by summer heat exposure from data like this, then confirm with feeder/unit loading before any uprating or transfer.": "رتّبوا المناطق المرشحة بحسب التعرض لحرارة الصيف من بيانات كهذه، ثم أكّدوا ببيانات تحميل المغذي/الوحدة قبل أي رفع قدرة أو نقل حمل.",
+ "2 · Verify the monitoring claim": "2 · تحققوا من ادعاء المراقبة",
+ "Press-only reporting says ~700k transformers are monitored with overload prediction up to 3 months ahead. Get the primary release; if true, the constraint is decision workflow, not data.": "تقول تغطية صحفية فقط إن نحو 700 ألف محول تُراقب مع تنبؤ بالحمل الزائد حتى 3 أشهر مقدماً. احصلوا على الإصدار الأساسي؛ فإن صحّ، فالقيد هو سير عمل القرار لا البيانات.",
+ "3 · Plan for Riyadh-grade summers": "3 · خططوا لصيف بدرجة الرياض",
+ "Design margins and maintenance windows should assume repeated ≥45°C spells in the central region, not national-average weather.": "ينبغي أن تفترض هوامش التصميم ونوافذ الصيانة موجات متكررة ≥45°C في المنطقة الوسطى، لا طقس المتوسط الوطني.",
+ "Want this clarity on your own numbers?": "هل تريدون هذا الوضوح على أرقامكم؟",
+ "ORMITA Analytics Solutions turns Saudi market, operations and engineering data into dashboards and decisions you can defend — every figure traceable, every limit stated.": "تحوّل ORMITA Analytics Solutions بيانات السوق والعمليات والهندسة في السعودية إلى لوحات وقرارات يمكنكم الدفاع عنها — كل رقم قابل للتتبع، وكل حدّ مذكور.",
+ "Explore ORMITA Analytics Solutions →": "استكشفوا ORMITA Analytics Solutions ←",
+ "Peak load 2024": "حمل الذروة 2024",
+ "+5.8% published, primary": "+5.8% منشور، أساسي",
+ "Peak load 2025": "حمل الذروة 2025",
+ "press-only reporting — verify": "تغطية صحفية فقط — تحققوا",
+ "Transformers 2024": "المحولات 2024",
+ "378,624 MVA, +8.0% / +7.7%": "378,624 MVA، +8.0% / +7.7%",
+ "Riyadh days ≥45°C": "أيام الرياض ≥45°C",
+ "2023–2025 vs 18 Dammam, 11 Jeddah": "2023–2025 مقابل 18 الدمام، 11 جدة",
+ "(primary)": "(أساسي)",
+ "(press-only)": "(صحفي فقط)",
+ "Transformers": "المحولات",
+ "(thousand)": "(بالألف)",
+ "Capacity": "السعة",
+ "(thousand MVA)": "(ألف MVA)",
+ "Riyadh": "الرياض",
+ "Jeddah": "جدة",
+ "Dammam": "الدمام",
+ "Jan": "يناير",
+ "Feb": "فبراير",
+ "Mar": "مارس",
+ "Apr": "أبريل",
+ "May": "مايو",
+ "Jun": "يونيو",
+ "Jul": "يوليو",
+ "Aug": "أغسطس",
+ "Sep": "سبتمبر",
+ "Oct": "أكتوبر",
+ "Nov": "نوفمبر",
+ "Dec": "ديسمبر",
+ "max 47.8°": "الأقصى 47.8°",
+ "Riyadh · median 43.9°": "الرياض · الوسيط 43.9°",
+ "max 46.8°": "الأقصى 46.8°",
+ "Dammam · median 42.2°": "الدمام · الوسيط 42.2°",
+ "max 48.1°": "الأقصى 48.1°",
+ "Jeddah · median 41.8°": "جدة · الوسيط 41.8°",
+ "Residential": "سكني",
+ "Industrial": "صناعي",
+ "Commercial": "تجاري",
+ "Government": "حكومي",
+ "Frame the decision": "تأطير القرار",
+ "Where does summer heat stress concentrate, and can public fleet totals say which transformers overload? (They cannot.)": "أين يتركز إجهاد حرارة الصيف، وهل تستطيع مجاميع الأسطول العامة أن تقول أيّ المحولات تُحمّل فوق طاقتها؟ (لا تستطيع.)",
+ "Audit every row": "تدقيق كل صف",
+ "42 aggregate rows audited by source_type/press_only; 3,288 NASA POWER daily rows checked per city (1,096 each) with per-row API URLs.": "دُقّق 42 صفاً مجمعاً بحسب source_type/press_only؛ وفُحص 3,288 صفاً يومياً من NASA POWER بحسب المدينة (1,096 لكل منها) مع روابط API لكل صف.",
+ "Validate and reconcile": "التحقق والمطابقة",
+ "Schema, source URL and primary/secondary + press-only flags asserted in code; derived figures labelled derived and computed only from published values.": "يُتحقق برمجياً من المخطط ورابط المصدر وأعلام الأساسي/الثانوي + الصحفي فقط؛ والأرقام المشتقة موسومة كمشتقة ومحسوبة من قيم منشورة فقط.",
+ "Describe before modelling": "الوصف قبل النمذجة",
+ "Daily and summer Tmax distributions by city (median, quartiles, extremes) before any test; fleet scale kept as published totals.": "توزيعات Tmax اليومية والصيفية بحسب المدينة (الوسيط والربيعيات والقيم القصوى) قبل أي اختبار؛ وحجم الأسطول كما هو مجاميع منشورة.",
+ "Trend and association": "الاتجاه والارتباط",
+ "OLS + Spearman/Mann-Kendall on 36 deseasonalised Riyadh monthly anomalies; Tmax-humidity Pearson/Spearman with Fisher CIs, monthly and daily.": "OLS + Spearman/Mann-Kendall على 36 شذوذاً شهرياً للرياض بعد إزالة الموسمية؛ وPearson/Spearman بين Tmax والرطوبة مع فترات Fisher، شهرياً ويومياً.",
+ "Group test and bootstrap": "اختبار المجموعات وBootstrap",
+ "Kruskal-Wallis across cities for summer daily Tmax with epsilon-squared effect; seeded bootstrap over 12 summer monthly means.": "Kruskal-Wallis عبر المدن لـTmax اليومية الصيفية مع أثر epsilon-squared؛ وBootstrap ببذرة ثابتة على 12 متوسطاً شهرياً صيفياً.",
+ "Decide, then state limits": "القرار، ثم ذكر الحدود",
+ "Use for heat-exposure screening and capacity context; unit decisions need operator loading data. Sources and limitations last.": "الاستخدام لفرز التعرض للحرارة وسياق السعة؛ وقرارات الوحدة تحتاج بيانات تحميل المشغّل. المصادر والحدود أخيراً.",
+ "NASA POWER daily rows (3,288) support real distributional statistics; annual fleet/peak aggregates (2 primary points) do not support trend inference and none is claimed for them.": "تدعم الصفوف اليومية من NASA POWER ‏(3,288) إحصاءً توزيعياً حقيقياً؛ أما مجاميع الأسطول/الذروة السنوية (2 نقطة أساسية) فلا تدعم استنتاج اتجاه ولا يُدّعى لها أي اتجاه.",
+ "Descriptive — summer daily Tmax": "وصفي — Tmax اليومية الصيفية",
+ "Riyadh median 43.9°C (IQR 42.4–45.0), Dammam 42.2°C, Jeddah 41.8°C; n=366 days each": "وسيط الرياض 43.9°C ‏(IQR 42.4–45.0)، الدمام 42.2°C، جدة 41.8°C؛ n=366 يوماً لكل منها",
+ "Distributions first: Riyadh is hottest through the whole summer, not just on record days.": "التوزيعات أولاً: الرياض هي الأشد حرارة طوال الصيف، لا في أيام الأرقام القياسية فقط.",
+ "OLS trend — Riyadh monthly Tmax anomaly (36m)": "اتجاه OLS — شذوذ Tmax الشهري للرياض (36 شهراً)",
+ "slope -0.002 °C/month, 95% CI [-0.05, 0.04], p = 0.918, R² = 0.000": "الميل -0.002 °C/شهر، فترة ثقة 95% [-0.05, 0.04]، p = 0.918، R² = 0.000",
+ "No detectable deseasonalised trend over 3 years; that neither proves nor rules out longer warming.": "لا اتجاه قابل للكشف بعد إزالة الموسمية عبر 3 سنوات؛ وهذا لا يثبت احتراراً أطول ولا ينفيه.",
+ "Spearman / Mann–Kendall (36m)": "Spearman / Mann–Kendall (36 شهراً)",
+ "rho = -0.16 (p = 0.365), MK S = -78, tau = -0.12 (p = 0.288)": "rho = -0.16 (p = 0.365)، MK S = -78، tau = -0.12 (p = 0.288)",
+ "Rank check agrees with OLS: no monotonic drift in this window.": "يتفق فحص الرتب مع OLS: لا انجراف رتيب في هذه النافذة.",
+ "Pearson + Spearman — Tmax vs humidity, Riyadh monthly": "Pearson + Spearman — Tmax مقابل الرطوبة، الرياض شهرياً",
+ "r = -0.92 Fisher 95% CI [-0.96, -0.84]; rho = -0.91 CI [-0.95, -0.83]": "r = -0.92، فترة Fisher 95% [-0.96, -0.84]؛ rho = -0.91، فترة الثقة [-0.95, -0.83]",
+ "Hotter months are much drier — weather structure, not a load effect. Daily pair (n=1,096) in results.json.": "الأشهر الأشد حرارة أجف بكثير — بنية طقس، لا أثر حمل. الزوج اليومي (n=1,096) في results.json.",
+ "Group test — summer Tmax by city": "اختبار المجموعات — Tmax الصيفية بحسب المدينة",
+ "Kruskal–Wallis H = 200.1, p < 0.001, epsilon² = 0.18": "Kruskal–Wallis H = 200.1، p < 0.001، epsilon² = 0.18",
+ "City exposure differs materially; daily autocorrelation means p is screening evidence, not 1,098 independent trials.": "يختلف تعرض المدن اختلافاً جوهرياً؛ والارتباط الذاتي اليومي يعني أن p دليل فرز، لا 1,098 تجربة مستقلة.",
+ "Bootstrap — Riyadh summer monthly mean": "Bootstrap — المتوسط الشهري الصيفي للرياض",
+ "mean 43.62°C, 95% CI [42.83, 44.32] (12 months, seed 42)": "المتوسط 43.62°C، فترة ثقة 95% [42.83, 44.32] (12 شهراً، البذرة 42)",
+ "Monthly means resampled to respect within-month correlation better than daily resampling.": "أُعيدت معاينة المتوسطات الشهرية لاحترام الارتباط داخل الشهر أفضل من إعادة المعاينة اليومية.",
+ "Growth decomposition 2023→2024": "تفكيك النمو 2023←2024",
+ "transformers +8.0%, capacity +7.7%, network +5.2%": "المحولات +8.0%، السعة +7.7%، الشبكة +5.2%",
+ "One primary interval (CAGR = one-year growth). Log split: count 0.077 vs avg size -0.003.": "فترة أساسية واحدة (CAGR = نمو سنة واحدة). التفكيك اللوغاريتمي: العدد 0.077 مقابل متوسط الحجم -0.003.",
+ "Sources & limitations": "المصادر والحدود",
+ "Fully real data, no simulated layer.": "بيانات حقيقية بالكامل، بلا أي طبقة محاكاة.",
+ "Every row in the underlying CSV carries one source URL, a primary/secondary flag and a press-only flag. Derived figures are arithmetic on published values and are labelled derived.": "يحمل كل صف في ملف CSV الأساسي رابط مصدر واحداً وعلم أساسي/ثانوي وعلم صحفي فقط. والأرقام المشتقة حساب على قيم منشورة وموسومة كمشتقة.",
+ "Arab News reporting Saudi Energy VP Smart Grid at Saudi Smart Grid Conference 15 Dec 2026 —": "Arab News نقلاً عن نائب رئيس الشبكة الذكية في Saudi Energy في مؤتمر Saudi Smart Grid بتاريخ 15 ديسمبر 2026 —",
+ "secondary · press-only": "ثانوي · صحفي فقط",
+ "(6 rows)": "(6 صفوف)",
+ "GASTAT Electrical Energy Statistics 2024 —": "GASTAT — إحصاءات الطاقة الكهربائية 2024 —",
+ "primary": "أساسي",
+ "(11 rows)": "(11 صفاً)",
+ "GASTAT Household Energy Statistics 2024 —": "GASTAT — إحصاءات طاقة الأسر 2024 —",
+ "(1 rows)": "(عدد الصفوف: 1)",
+ "Saudi Electricity Company FY2024 earnings release 6 Mar 2025 —": "Saudi Electricity Company — إصدار أرباح السنة المالية 2024، 6 مارس 2025 —",
+ "(16 rows)": "(16 صفاً)",
+ "Saudi Energy FY2025 results via Saudi Press Agency reporting —": "نتائج Saudi Energy للسنة المالية 2025 عبر تغطية وكالة الأنباء السعودية —",
+ "(8 rows)": "(8 صفوف)",
+ "NASA POWER Daily API (MERRA2/SYN1DEG reanalysis), per-city API URLs on every daily row —": "NASA POWER Daily API ‏(إعادة تحليل MERRA2/SYN1DEG)، روابط API بحسب المدينة في كل صف يومي —",
+ "(3288 rows)": "(3288 صفاً)",
+ "Limitations — read before quoting": "الحدود — اقرأوها قبل الاقتباس",
+ "No public unit-level loading, feeder topology, nameplate-by-unit or failure data was found, so overload location and failure risk cannot be estimated here. National peak divided by summed nameplate capacity is not a load factor and is not quoted.": "لم يُعثر على بيانات عامة للتحميل على مستوى الوحدة أو طبولوجيا المغذيات أو القدرة الاسمية لكل وحدة أو الأعطال، لذا لا يمكن هنا تقدير موضع الحمل الزائد أو خطر العطل. وذروة الدولة مقسومة على مجموع السعة الاسمية ليست معامل حمل ولا تُقتبس.",
+ "All 2025 results and smart-meter figures are press-only secondary reporting; re-verify against primary Saudi Energy releases before operational or investment use.": "جميع نتائج 2025 وأرقام العدادات الذكية تغطية ثانوية صحفية فقط؛ أعيدوا التحقق مقابل إصدارات Saudi Energy الأساسية قبل أي استخدام تشغيلي أو استثماري.",
+ "NASA POWER is gridded reanalysis at three city points, not substation ambient measurement; urban heat islands and microclimates are not resolved.": "NASA POWER إعادة تحليل شبكية عند ثلاث نقاط مدن، لا قياس لحرارة محيط المحطات الفرعية؛ وجزر الحرارة الحضرية والمناخات المصغرة غير محلولة.",
+ "Two primary annual fleet points and three summers cannot support a trend or single forecast headline; none is quoted.": "نقطتان سنويتان أساسيتان للأسطول وثلاثة فصول صيف لا تستطيع دعم اتجاه أو عنوان توقع واحد؛ ولا يُقتبس أي منهما.",
+ "Consumption shares are annual; they do not give the hourly or seasonal load shape that actually stresses transformers.": "حصص الاستهلاك سنوية؛ وهي لا تعطي شكل الحمل بالساعة أو بالموسم الذي يجهد المحولات فعلياً.",
+ "ORMITA Analytics Lab · Reproducible pipeline:": "ORMITA Analytics Lab · خط معالجة قابل لإعادة الإنتاج:",
+ "regenerates results, figures and this dashboard's data. Association is never presented as causation, and no single forecast headline is quoted from these short series.": "يعيد توليد النتائج والأشكال وبيانات هذه اللوحة. لا يُعرض الارتباط أبداً على أنه سببية، ولا يُقتبس أي عنوان توقع واحد من هذه السلاسل القصيرة."
+};
+const I18N_TITLES={ar:"ذروة الشبكة السعودية وأسطول المحولات وحرارة الصيف — ORMITA Analytics Lab",en:"Saudi Grid Peak, Transformer Fleet and Summer Heat — ORMITA Analytics Lab"};
+const I18N_MONTHS={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};
+const _i18nOrig=new Map();
+function _i18nAr(core){
+ if(Object.prototype.hasOwnProperty.call(I18N_AR,core))return I18N_AR[core];
+ const m=core.match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec): ([\d.]+)$/);
+ if(m)return I18N_MONTHS[m[1]]+': '+m[2];
+ return null;
+}
+function setLang(l){
+ document.documentElement.lang=l;
+ document.documentElement.dir=(l==='ar'?'rtl':'ltr');
+ document.title=I18N_TITLES[l];
+ document.getElementById('btn-ar').classList.toggle('active',l==='ar');
+ document.getElementById('btn-en').classList.toggle('active',l==='en');
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let n;
+ while((n=w.nextNode())){
+  const p=n.parentElement;
+  if(!p||p.closest('.langbar')||p.closest('script')||p.closest('style'))continue;
+  if(!_i18nOrig.has(n))_i18nOrig.set(n,n.nodeValue);
+  const o=_i18nOrig.get(n),core=o.trim();
+  const ar=(l==='ar')?_i18nAr(core):null;
+  if(ar!==null){
+   const lead=o.slice(0,o.length-o.trimStart().length);
+   const tail=o.slice(o.trimEnd().length);
+   n.nodeValue=lead+ar+tail;
+  }else{
+   n.nodeValue=o;
+  }
+ }
+}
+setLang('ar');
 </script></body></html>
