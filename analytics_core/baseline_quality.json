@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "Published aggregate CSVs only; excludes NASA daily series and project 17 demo.",
+  "source_verification": "Repository labels only; source URLs and analytical validity not independently verified.",
+  "projects": [
+    {
+      "id": "01",
+      "slug": "01-construction-delay-cost-early-warning",
+      "sector": "Construction",
+      "sector_ar": "البناء والهندسة",
+      "rows": 36,
+      "primary": 33,
+      "secondary": 3,
+      "press_only": 0,
+      "inputs": [
+        {
+          "file": "projects/01-construction-delay-cost-early-warning/data/published_aggregates.csv",
+          "sha256": "9616008018c7970021ffe0a421698abb0da20fc89589089566026d6e8282d8e2"
+        }
+      ],
+      "primary_share_pct": 91.7
+    },
+    {
+      "id": "02",
+      "slug": "02-auto-parts-pricing-margin-leak",
+      "sector": "Retail & Commerce",
+      "sector_ar": "التجزئة والتجارة",
+      "rows": 27,
+      "primary": 14,
+      "secondary": 13,
+      "press_only": 13,
+      "inputs": [
+        {
+          "file": "projects/02-auto-parts-pricing-margin-leak/data/published_aggregates.csv",
+          "sha256": "9963125798a30f40e2cc1edb262145fbfd3260e02bbc2f06639a014576001bfd"
+        }
+      ],
+      "primary_share_pct": 51.9
+    },
+    {
+      "id": "03",
+      "slug": "03-ramadan-retail-demand-forecasting",
+      "sector": "Retail & Commerce",
+      "sector_ar": "التجزئة والتجارة",
+      "rows": 46,
+      "primary": 6,
+      "secondary": 40,
+      "press_only": 10,
+      "inputs": [
+        {
+          "file": "projects/03-ramadan-retail-demand-forecasting/data/published_aggregates.csv",
+          "sha256": "3206a57c2f9b3c01872f6802544bd72eca87696ceb77891cd0a12766c0318316"
+        }
+      ],
+      "primary_share_pct": 13.0
+    },
+    {
+      "id": "04",
+      "slug": "04-last-mile-delivery-sla-returns",
+      "sector": "Logistics",
+      "sector_ar": "الخدمات اللوجستية",
+      "rows": 23,
+      "primary": 14,
+      "secondary": 9,
+      "press_only": 9,
+      "inputs": [
+        {
+          "file": "projects/04-last-mile-delivery-sla-returns/data/published_aggregates.csv",
+          "sha256": "6a6a529aa48823f9ea41c2ca4466250306028e79cf6521bfdf6279bf1e08adbc"
+        }
+      ],
+      "primary_share_pct": 60.9
+    },
+    {
+      "id": "05",
+      "slug": "05-saudi-real-estate-rent-price-monitor",
+      "sector": "Property & Hospitality",
+      "sector_ar": "العقارات والضيافة",
+      "rows": 42,
+      "primary": 29,
+      "secondary": 13,
+      "press_only": 11,
+      "inputs": [
+        {
+          "file": "projects/05-saudi-real-estate-rent-price-monitor/data/published_aggregates.csv",
+          "sha256": "c75be9db7f6f704ca59593abb35fe20c6ed4bdb3e94c4797cd51b3eb9a378bef"
+        }
+      ],
+      "primary_share_pct": 69.0
+    },
+    {
+      "id": "06",
+      "slug": "06-workforce-turnover-saudization-planning",
+      "sector": "Workforce",
+      "sector_ar": "سوق العمل",
+      "rows": 41,
+      "primary": 5,
+      "secondary": 36,
+      "press_only": 5,
+      "inputs": [
+        {
+          "file": "projects/06-workforce-turnover-saudization-planning/data/published_aggregates.csv",
+          "sha256": "7ddda5d8f9e8940aa4c80d1929abd20f25db5f2f182ef6eacbb44a5492869eaf"
+        }
+      ],
+      "primary_share_pct": 12.2
+    },
+    {
+      "id": "07",
+      "slug": "07-restaurant-food-waste-menu-engineering",
+      "sector": "Food & Hospitality",
+      "sector_ar": "المطاعم وخدمات الزوار",
+      "rows": 25,
+      "primary": 0,
+      "secondary": 25,
+      "press_only": 15,
+      "inputs": [
+        {
+          "file": "projects/07-restaurant-food-waste-menu-engineering/data/published_aggregates.csv",
+          "sha256": "907c2488a2bb093e38ff06f49eb5273fc310533e0da2ac333298ca75f26b1474"
+        }
+      ],
+      "primary_share_pct": 0.0
+    },
+    {
+      "id": "08",
+      "slug": "08-water-nrw-hotspots",
+      "sector": "Energy & Utilities",
+      "sector_ar": "الطاقة والمرافق",
+      "rows": 27,
+      "primary": 0,
+      "secondary": 27,
+      "press_only": 0,
+      "inputs": [
+        {
+          "file": "projects/08-water-nrw-hotspots/data/published_aggregates.csv",
+          "sha256": "244e0b8d385b67183cdf9d0e060810da56a13df650eb623911a87ce29751a8fc"
+        }
+      ],
+      "primary_share_pct": 0.0
+    },
+    {
+      "id": "09",
+      "slug": "09-saudi-ports-throughput-monitor",
+      "sector": "Logistics",
+      "sector_ar": "الخدمات اللوجستية",
+      "rows": 86,
+      "primary": 12,
+      "secondary": 74,
+      "press_only": 74,
+      "inputs": [
+        {
+          "file": "projects/09-saudi-ports-throughput-monitor/data/published_aggregates.csv",
+          "sha256": "ae0210bc2575ef170f4ef2da5c03e0e9aaabe68813104b16d879ded9204bc87d"
+        }
+      ],
+      "primary_share_pct": 14.0
+    },
+    {
+      "id": "10",
+      "slug": "10-hajj-umrah-peak-capacity-planning",
+      "sector": "Food & Hospitality",
+      "sector_ar": "المطاعم وخدمات الزوار",
+      "rows": 13,
+      "primary": 6,
+      "secondary": 7,
+      "press_only": 7,
+      "inputs": [
+        {
+          "file": "projects/10-hajj-umrah-peak-capacity-planning/data/published_aggregates.csv",
+          "sha256": "a99dea489e5503602d2914efefd5cc1d886c638d6dc07ed7c2e7250134b696e6"
+        }
+      ],
+      "primary_share_pct": 46.2
+    },
+    {
+      "id": "11",
+      "slug": "11-solar-panel-cleaning-optimisation",
+      "sector": "Energy & Utilities",
+      "sector_ar": "الطاقة والمرافق",
+      "rows": 28,
+      "primary": 13,
+      "secondary": 15,
+      "press_only": 15,
+      "inputs": [
+        {
+          "file": "projects/11-solar-panel-cleaning-optimisation/data/published_aggregates.csv",
+          "sha256": "cddfbf6cb249bcf86a1ab07c15ec40f38db06fbf6651e2e2a48ad63d88597cdc"
+        }
+      ],
+      "primary_share_pct": 46.4
+    },
+    {
+      "id": "12",
+      "slug": "12-hotel-revpar-new-supply",
+      "sector": "Property & Hospitality",
+      "sector_ar": "العقارات والضيافة",
+      "rows": 60,
+      "primary": 24,
+      "secondary": 36,
+      "press_only": 36,
+      "inputs": [
+        {
+          "file": "projects/12-hotel-revpar-new-supply/data/published_aggregates.csv",
+          "sha256": "c48bb809625651bf442186729c9561e03a1ec9d2768dca6c026b2284b7e2d35c"
+        }
+      ],
+      "primary_share_pct": 40.0
+    },
+    {
+      "id": "13",
+      "slug": "13-motor-claims-settlement-clock",
+      "sector": "Insurance",
+      "sector_ar": "التأمين",
+      "rows": 45,
+      "primary": 39,
+      "secondary": 6,
+      "press_only": 3,
+      "inputs": [
+        {
+          "file": "projects/13-motor-claims-settlement-clock/data/published_aggregates.csv",
+          "sha256": "47a775ea27b4e19663e368171a9f0110ef155c876cafb6076de831da3b4f76ff"
+        }
+      ],
+      "primary_share_pct": 86.7
+    },
+    {
+      "id": "14",
+      "slug": "14-transformer-summer-overload-risk",
+      "sector": "Energy & Utilities",
+      "sector_ar": "الطاقة والمرافق",
+      "rows": 42,
+      "primary": 28,
+      "secondary": 14,
+      "press_only": 14,
+      "inputs": [
+        {
+          "file": "projects/14-transformer-summer-overload-risk/data/published_aggregates.csv",
+          "sha256": "ebe5573ad3d837eb5cf740a377baacd01ae201267e435ae24cd02f06f4125011"
+        }
+      ],
+      "primary_share_pct": 66.7
+    },
+    {
+      "id": "15",
+      "slug": "15-saudi-labour-market-monitor",
+      "sector": "Workforce",
+      "sector_ar": "سوق العمل",
+      "rows": 243,
+      "primary": 216,
+      "secondary": 27,
+      "press_only": 0,
+      "inputs": [
+        {
+          "file": "projects/15-saudi-labour-market-monitor/data/published_labour_market.csv",
+          "sha256": "538461b3177d7f6ec0ad753edb56a1b6dd007bb731e1f69e3ec478ac39e1f20f"
+        }
+      ],
+      "primary_share_pct": 88.9
+    },
+    {
+      "id": "16",
+      "slug": "16-saudi-retail-trade-monitor",
+      "sector": "Retail & Commerce",
+      "sector_ar": "التجزئة والتجارة",
+      "rows": 61,
+      "primary": 48,
+      "secondary": 13,
+      "press_only": 0,
+      "inputs": [
+        {
+          "file": "projects/16-saudi-retail-trade-monitor/data/published_retail_trade.csv",
+          "sha256": "f03afe2b85791666fc263201049553078e834b60f8b5fd2aa2fe2ed586ddcfeb"
+        }
+      ],
+      "primary_share_pct": 78.7
+    }
+  ],
+  "quality": {
+    "errors": [],
+    "repeated_keys_for_review": [],
+    "total_rows": 845,
+    "primary": 487,
+    "secondary": 358,
+    "press_only": 212
+  }
+}

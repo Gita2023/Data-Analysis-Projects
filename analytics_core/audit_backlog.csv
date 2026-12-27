@@ -1,0 +1,17 @@
+project_id,priority,review_action,product_gap
+01,high,Verify official CCI and energy source periods,Project cost baseline actual cost schedule and QA events
+02,medium,Replace proxy transport measures where possible,SKU prices acquisition cost inventory margin
+03,high,Collect historical official weekly POS and align Hijri calendar,Multi-season store-level demand backtesting
+04,medium,Distinguish parcels from delivery orders,Order attempt SLA and returns timestamps
+05,medium,Keep REPI and rent CPI universes separate,Property type district and transactions
+06,high,Verify register population definitions,Company roster and actual staff exits
+07,high,Replace secondary food loss estimates with primary releases,Recipe POS waste and cost logs
+08,high,Separate water-loss estimates from targets,DMA water balances and metering
+09,high,Reconcile monthly and annual throughput with Mawani,Terminal operations and dwell time
+10,medium,Verify consistent Hajj and Umrah definitions,Hourly arrivals and capacity inputs
+11,medium,Account for time series autocorrelation,Plant power soiling cleaning cost
+12,medium,Decompose occupancy and ADR rather than infer causation,Room-day bookings and channel costs
+13,medium,Check claim and premium definitions,Claim-level timestamps and aging
+14,medium,Validate weather proxy versus operational risk,Transformer load rating and temperature
+15,medium,Extend quarterly history and track revisions,Rolling and expanding-window backtesting
+16,medium,Extend official series and segment data,Sales margin and channel forecasts
