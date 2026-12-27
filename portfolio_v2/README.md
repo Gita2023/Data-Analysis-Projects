@@ -18,3 +18,6 @@ The 15-file build validates schema, unique observation keys, finite values, unit
 
 ## Next research checkpoint
 Verify all remaining external publication tables and definitions, especially 03, 06, 07, 08 and 09; reconcile port residuals, extend historical series and secure consented client data for operational KPIs. Implement forecasting only after sufficient comparable data and out-of-sample backtests. Do not publish private client data in this public repository. Visual browser testing and deployment are distinct from code tests.
+
+## Source review supplement
+See [representative source cross-check](source_review.md), including the 30-row primary SAMA comparison in project 03 and unresolved release differences.
