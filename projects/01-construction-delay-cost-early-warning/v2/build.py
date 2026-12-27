@@ -85,7 +85,7 @@ def main():
     result=calculate(load())
     (HERE/"research.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     with (HERE/"source_audit.csv").open("w",encoding="utf-8",newline="") as f:
-        w=csv.DictWriter(f,fieldnames=list(result["records"][0]));w.writeheader();w.writerows(result["records"])
+        w=csv.DictWriter(f,fieldnames=list(result["records"][0]),lineterminator="\n");w.writeheader();w.writerows(result["records"])
     template=(HERE/"dashboard.template.html").read_text(encoding="utf-8")
     encoded=json.dumps(result,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     (HERE/"index.html").write_text(template.replace("__RESEARCH_JSON__",encoded),encoding="utf-8")
